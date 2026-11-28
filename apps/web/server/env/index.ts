@@ -19,7 +19,16 @@ export function serverEnv(): ServerEnv {
   cached ??= envSchema.parse({
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-    SITE_URL: process.env.SITE_URL,
+    SITE_URL: process.env.SITE_URL ?? vercelPreviewUrl(),
   });
   return cached;
+}
+
+/**
+ * En las previews de Vercel, si no se define SITE_URL, se usa la URL estable de la rama
+ * (variable de sistema VERCEL_BRANCH_URL). Nunca se usa la cabecera Host de la petición.
+ */
+function vercelPreviewUrl(): string | undefined {
+  const branchUrl = process.env.VERCEL_BRANCH_URL;
+  return process.env.VERCEL_ENV === "preview" && branchUrl ? `https://${branchUrl}` : undefined;
 }

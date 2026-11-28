@@ -22,27 +22,16 @@ export async function proxy(request: NextRequest) {
   const pendingCookies: PendingCookie[] = [];
   let noCacheHeaders: Record<string, string> = {};
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet, headers) {
-          for (const cookie of cookiesToSet) {
-            // Actualiza la petición para que los Server Components vean la sesión refrescada.
-            request.cookies.set(cookie.name, cookie.value);
-            pendingCookies.push(cookie);
-          }
-          noCacheHeaders = headers;
-        },
-      },
-    },
-  );
-  // getClaims valida el JWT; no usar getSession en servidor (aviso de la documentación de Supabase).
-  await supabase.auth.getClaims();
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  // Sin Supabase configurado (p. ej. una preview sin variables) las páginas públicas
+  // siguen funcionando; solo el login y el panel lo necesitan.
+  if (supabaseUrl && supabaseKey) {
+    await refreshSession(request, supabaseUrl, supabaseKey, pendingCookies, (headers) => {
+      noCacheHeaders = headers;
+    });
+  }
 
   const nonce = createNonce();
   const csp = contentSecurityPolicy(nonce, process.env.NODE_ENV === "development");
@@ -76,3 +65,30 @@ export const config = {
     },
   ],
 };
+
+/** Refresca la sesión de Supabase (guía oficial de Supabase SSR para Next.js). */
+async function refreshSession(
+  request: NextRequest,
+  url: string,
+  key: string,
+  pendingCookies: PendingCookie[],
+  onHeaders: (headers: Record<string, string>) => void,
+) {
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet, headers) {
+        for (const cookie of cookiesToSet) {
+          // Actualiza la petición para que los Server Components vean la sesión refrescada.
+          request.cookies.set(cookie.name, cookie.value);
+          pendingCookies.push(cookie);
+        }
+        onHeaders(headers);
+      },
+    },
+  });
+  // getClaims valida el JWT; no usar getSession en servidor (aviso de la documentación de Supabase).
+  await supabase.auth.getClaims();
+}
