@@ -1,0 +1,51 @@
+"use server";
+
+import { magicLinkRequestSchema } from "@cortame/core";
+import { isLocale } from "@cortame/i18n";
+import { getLocale } from "next-intl/server";
+import { redirect } from "next/navigation";
+import { serverEnv } from "../env";
+import { createSupabaseServerClient } from "../supabase/server";
+
+export type MagicLinkState = { status: "idle" | "sent" | "invalid" | "error" };
+
+/**
+ * Solicita un enlace mágico (RF-01, RNF-02).
+ * - Valida en servidor con el esquema de @cortame/core (RNF-20).
+ * - La respuesta no depende de si el email existe: sin enumeración de cuentas.
+ * - No registra el email en ningún log (RNF-41).
+ * - El límite de envíos lo aplica Supabase Auth (supabase/config.jsonc, auth.rate_limit y auth.email.max_frequency).
+ */
+export async function requestMagicLink(
+  _prev: MagicLinkState,
+  formData: FormData,
+): Promise<MagicLinkState> {
+  const parsed = magicLinkRequestSchema.safeParse({
+    email: formData.get("email"),
+    locale: await getLocale(),
+  });
+  if (!parsed.success) return { status: "invalid" };
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email: parsed.data.email,
+    options: {
+      shouldCreateUser: true,
+      emailRedirectTo: `${serverEnv().SITE_URL}/auth/confirm`,
+      data: isLocale(parsed.data.locale) ? { locale: parsed.data.locale } : undefined,
+    },
+  });
+
+  // Solo los fallos de servicio (p. ej. límite de envíos) muestran un error genérico.
+  if (error && (error.status === undefined || error.status >= 429)) {
+    return { status: "error" };
+  }
+  return { status: "sent" };
+}
+
+export async function signOut(): Promise<never> {
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.signOut();
+  const locale = await getLocale();
+  redirect(locale === "es" ? "/entrar" : `/${locale}/entrar`);
+}

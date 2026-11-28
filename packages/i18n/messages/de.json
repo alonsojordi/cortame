@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Cortame",
+    "description": "Terminplanung und Buchungen für Friseursalons und Barbershops, ohne Provision"
+  },
+  "common": { "appName": "Cortame", "skipToContent": "Zum Inhalt springen" },
+  "language": {
+    "label": "Sprache",
+    "change": "Sprache ändern",
+    "machineNotice": "Maschinelle Übersetzung. Sie kann Fehler enthalten."
+  },
+  "home": {
+    "title": "Dein Kalender, ohne Provision",
+    "body": "Online-Buchungen für deinen Salon oder Barbershop, und deine Kunden bleiben deine.",
+    "login": "Zum Dashboard"
+  },
+  "auth": {
+    "login": {
+      "title": "Melde dich in deinem Dashboard an",
+      "intro": "Wir schicken dir einen Link per E-Mail. Ohne Passwort.",
+      "emailLabel": "E-Mail",
+      "submit": "Link an mich senden",
+      "sending": "Wird gesendet…",
+      "sent": "Wenn diese E-Mail-Adresse Zugang hat, kommt in wenigen Sekunden ein Link an. Er läuft in 10 Minuten ab.",
+      "invalidEmail": "Prüfe die E-Mail-Adresse: Es scheint etwas zu fehlen.",
+      "error": "Wir konnten den Link nicht senden. Versuche es in einer Minute erneut.",
+      "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
+    }
+  },
+  "panel": {
+    "title": "Dashboard",
+    "greeting": "Hallo, {email}",
+    "empty": "Du hast noch keinen Salon. Bald kannst du ihn hier anlegen.",
+    "signOut": "Abmelden"
+  }
+}

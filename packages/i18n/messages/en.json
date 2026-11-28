@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Cortame",
+    "description": "Scheduling and bookings for hair salons and barbershops, no commission"
+  },
+  "common": { "appName": "Cortame", "skipToContent": "Skip to content" },
+  "language": {
+    "label": "Language",
+    "change": "Change language",
+    "machineNotice": "Machine translation. It may contain errors."
+  },
+  "home": {
+    "title": "Your calendar, commission-free",
+    "body": "Online bookings for your salon or barbershop, and your clients stay yours.",
+    "login": "Go to your dashboard"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to your dashboard",
+      "intro": "We email you a link. No passwords.",
+      "emailLabel": "Email",
+      "submit": "Email me the link",
+      "sending": "Sending…",
+      "sent": "If that email has access, a link will arrive in a few seconds. It expires in 10 minutes.",
+      "invalidEmail": "Check the email: something seems to be missing.",
+      "error": "We couldn't send the link. Try again in a minute.",
+      "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one."
+    }
+  },
+  "panel": {
+    "title": "Dashboard",
+    "greeting": "Hello, {email}",
+    "empty": "You don't have a salon yet. You'll soon be able to create one from here.",
+    "signOut": "Sign out"
+  }
+}

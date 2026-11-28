@@ -1,0 +1,59 @@
+# Cortame
+
+Agenda y reservas online para peluquerías y barberías de 1 a 5 personas en España, sin comisión sobre los clientes propios del salón.
+
+La documentación de producto, requisitos, arquitectura y diseño está en [`docs/`](docs). Las normas de trabajo están en [`CLAUDE.md`](CLAUDE.md).
+
+## Requisitos
+
+- Node.js LTS activa (ver `.nvmrc`) y pnpm (versión fijada en `packageManager`; `corepack enable` la activa).
+- Docker, para Supabase local.
+
+## Puesta en marcha
+
+```bash
+pnpm install
+pnpm db:start                        # arranca Supabase local y aplica migraciones y seed
+cp .env.example apps/web/.env.local  # rellena URL y clave publicable con la salida de `supabase status`
+pnpm dev                             # http://localhost:3000
+```
+
+Para entrar en local, pide el enlace con `toni@example.com` o `montse@example.com` (usuarios del seed) y ábrelo desde Mailpit en http://localhost:54324.
+
+## Comandos
+
+| Comando                                      | Qué hace                                           |
+| -------------------------------------------- | -------------------------------------------------- |
+| `pnpm dev`                                   | Web en desarrollo                                  |
+| `pnpm lint` · `pnpm typecheck` · `pnpm test` | ESLint, TypeScript y Vitest en todos los paquetes  |
+| `pnpm format`                                | Prettier                                           |
+| `pnpm db:start` · `pnpm db:stop`             | Supabase local                                     |
+| `pnpm db:reset`                              | Recrea la BD con migraciones y `supabase/seed.sql` |
+| `pnpm db:test`                               | Tests pgTAP de RLS y restricciones                 |
+| `pnpm db:types`                              | Regenera `packages/db/src/types.ts`                |
+
+Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test`.
+
+## Estructura
+
+| Ruta              | Contenido                                                           |
+| ----------------- | ------------------------------------------------------------------- |
+| `apps/web`        | Next.js 16 (App Router): web pública, login y panel                 |
+| `packages/core`   | Lógica pura y esquemas Zod                                          |
+| `packages/db`     | Tipos generados de Supabase                                         |
+| `packages/i18n`   | Idiomas y mensajes ICU (es, ca, en, de, ar)                         |
+| `packages/tokens` | Tokens de diseño y comprobador de contraste WCAG                    |
+| `supabase/`       | Configuración, migraciones, tests pgTAP, seed y plantillas de email |
+
+## Idiomas
+
+Cada persona elige su idioma en la cabecera. El castellano va sin prefijo y el resto con prefijo (`/ca`, `/en`, `/de`, `/ar`). Cómo añadir un idioma: [`packages/i18n/README.md`](packages/i18n/README.md). Decisión: [ADR 0002](docs/decisiones/0002-autenticacion-e-idiomas.md).
+
+## Despliegue de preview (pendiente)
+
+Necesita una cuenta de Vercel (o Cloudflare) y un proyecto Supabase de staging en región UE:
+
+1. Crear el proyecto Supabase de staging (Frankfurt) y aplicar las migraciones desde CI.
+2. Importar el repo en Vercel con raíz `apps/web` y región de funciones `fra1`.
+3. Definir `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `SITE_URL` en el entorno Preview.
+4. Añadir la URL de preview a las URL de redirección permitidas de Supabase Auth.

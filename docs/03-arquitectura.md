@@ -12,7 +12,7 @@ Una sola base de código TypeScript en un monorepo, con dos aplicaciones que com
 | `apps/mobile` | Expo (SDK 58 o superior) + Expo Router | App nativa iOS/Android **para el salón**: modo silla, notificaciones push nativas, agenda sin conexión | 1b |
 | `packages/core` | TypeScript puro | Motor de huecos, reglas de negocio, esquemas de validación (Zod), tipos de dominio | 1 |
 | `packages/db` | Tipos generados de Supabase + clientes tipados | Acceso a datos compartido por web y móvil | 1 |
-| `packages/i18n` | Mensajes ICU es/ca | Textos de web, móvil y emails | 1 |
+| `packages/i18n` | Mensajes ICU: es (fuente), ca (nativo), en/de/ar (automático, RTL) | Textos de web, móvil y emails | 1 |
 | `packages/tokens` | Tokens de diseño | Colores, tipografía y espaciado para CSS y React Native | 1 |
 | `supabase/` | Postgres + Auth + Storage | Migraciones, políticas RLS, funciones, tests de base de datos | 1 |
 
@@ -43,10 +43,13 @@ cortame/
 ├── apps/
 │   ├── web/
 │   │   ├── app/
-│   │   │   ├── (public)/s/[slug]/      página pública y reserva
-│   │   │   ├── (public)/cita/[token]/  gestionar cita (cancelar, cambiar)
-│   │   │   ├── (salon)/panel/          panel del salón (requiere sesión)
-│   │   │   └── (legal)/                privacidad, aviso legal, cookies, accesibilidad
+│   │   │   ├── [locale]/               idioma en la URL (es sin prefijo; ADR 0002)
+│   │   │   │   ├── (public)/s/[slug]/      página pública y reserva
+│   │   │   │   ├── (public)/cita/[token]/  gestionar cita (cancelar, cambiar)
+│   │   │   │   ├── panel/                  panel del salón (requiere sesión)
+│   │   │   │   └── (legal)/                privacidad, aviso legal, cookies, accesibilidad
+│   │   │   └── auth/confirm/           canje del enlace mágico
+│   │   ├── proxy.ts                    sesión, CSP con nonce e idioma
 │   │   ├── server/                     server actions y lógica solo de servidor
 │   │   └── e2e/                        tests Playwright
 │   └── mobile/                         (Fase 1b)
@@ -148,7 +151,7 @@ Patrón outbox: la transacción de la cita inserta en `notification_outbox`; un 
 ## 5. Seguridad aplicada
 | Área | Decisión |
 |---|---|
-| Autenticación | Supabase Auth: enlace mágico + MFA TOTP obligatoria para propietarios. Passkeys detrás de una bandera, porque en Supabase siguen en fase experimental |
+| Autenticación | Supabase Auth: enlace mágico (10 min, un solo uso) + MFA TOTP obligatoria para propietarios desde la iteración 1. Passkeys detrás de una bandera, porque en Supabase siguen en fase experimental (ADR 0002) |
 | Sesión web | Cookies HttpOnly, Secure, SameSite=Lax mediante `@supabase/ssr` |
 | Sesión móvil | Tokens en `expo-secure-store` (Keychain/Keystore), nunca en AsyncStorage |
 | Antibots | Desafío de prueba de trabajo autoalojado (p. ej. ALTCHA), sin terceros ni rompecabezas |

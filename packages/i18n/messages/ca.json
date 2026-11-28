@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Cortame",
+    "description": "Agenda i reserves per a perruqueries i barberies, sense comissió"
+  },
+  "common": { "appName": "Cortame", "skipToContent": "Saltar al contingut" },
+  "language": {
+    "label": "Idioma",
+    "change": "Canviar d'idioma",
+    "machineNotice": "Traducció automàtica. Pot contenir errors."
+  },
+  "home": {
+    "title": "La teva agenda, sense comissions",
+    "body": "Reserves en línia per a la teva perruqueria o barberia, i els teus clients continuen sent teus.",
+    "login": "Entrar al tauler"
+  },
+  "auth": {
+    "login": {
+      "title": "Entra al teu tauler",
+      "intro": "T'enviem un enllaç al correu. Sense contrasenyes.",
+      "emailLabel": "Correu electrònic",
+      "submit": "Envia'm l'enllaç",
+      "sending": "Enviant…",
+      "sent": "Si aquest correu té accés, en uns segons et arribarà un enllaç. Caduca d'aquí a 10 minuts.",
+      "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
+      "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
+      "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou."
+    }
+  },
+  "panel": {
+    "title": "Tauler",
+    "greeting": "Hola, {email}",
+    "empty": "Encara no tens cap local. Aviat el podràs crear des d'aquí.",
+    "signOut": "Tancar la sessió"
+  }
+}
