@@ -216,3 +216,17 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* El QR debe tener fondo claro y margen para que las cámaras lo lean también en modo oscuro. */
+.qr {
+  background: var(--color-blanco);
+  padding: var(--space-3);
+  border-radius: var(--radius-pequeno);
+}
+
+.secret {
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-1);
+  letter-spacing: 0.1em;
+  word-break: break-all;
+}

@@ -17,7 +17,7 @@
     },
     "e2e": {
       "cache": false,
-      "passThroughEnv": ["CI", "PW_CHROMIUM_PATH", "MAILPIT_URL"]
+      "passThroughEnv": ["CI", "PW_CHROMIUM_PATH", "MAILPIT_URL", "E2E_SUPABASE_SECRET_KEY"]
     }
   }
 }
