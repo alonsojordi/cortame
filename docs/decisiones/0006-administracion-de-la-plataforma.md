@@ -7,7 +7,7 @@ Jordi necesita un área para administrar Cortame como responsable de la platafor
 
 ## Decisión
 - **Quién administra.** Las cuentas cuyo correo está en la variable de servidor `PLATFORM_ADMIN_EMAILS`, separados por comas. El correo sale del JWT, que el servidor verifica con `getClaims`. Supabase solo emite ese JWT después de confirmar el correo con el enlace mágico. La variable no lleva el prefijo `NEXT_PUBLIC_`, así que no llega al navegador. Tampoco hay ningún correo en el repositorio ni en las migraciones.
-- **MFA obligatoria.** Para administrar hay que tener la verificación en dos pasos activada y haber pasado el código en la sesión (`aal2`), igual que los propietarios (RNF-01).
+- **MFA obligatoria.** Para administrar hay que tener la verificación en dos pasos activada y haber pasado el código en la sesión (`aal2`), como los propietarios que la han activado (RNF-01). Aquí no se puede aplazar (ADR 0007).
 - **Acceso.** Ruta `/admin`. A quien no administra se le responde 404, así que no se revela que la página existe. Sin sesión, se redirige a entrar.
 - **Datos.** El servidor lee los datos con la clave secreta de Supabase (`SUPABASE_SECRET_KEY`), que se salta la RLS. Por eso solo se usa después de comprobar al administrador, y siempre en Server Components.
   - Se muestran los salones con nombre, dirección, fecha de alta y número de personas con acceso, profesionales y servicios.

@@ -147,7 +147,7 @@ Objetivo: **OWASP ASVS 5.0 nivel 2** para la web y la API; **OWASP MASVS** si se
 **Identidad y sesiones**
 | ID | Requisito | Prio | Fase |
 |---|---|---|---|
-| RNF-01 | MFA (TOTP) obligatoria para el rol propietario (iteración 1). Passkeys (WebAuthn) como mejora detrás de una bandera, prioridad S (ADR 0002) | M | 1 |
+| RNF-01 | MFA (TOTP) para el rol propietario (iteración 1): se puede aplazar con un recordatorio y, una vez activada, es obligatoria en cada sesión (ADR 0007). Obligatoria para la administración de la plataforma (ADR 0006). Passkeys (WebAuthn) como mejora detrás de una bandera, prioridad S (ADR 0002) | M | 1 |
 | RNF-02 | Enlaces mágicos de un solo uso con caducidad corta; sin enumeración de cuentas en registro, login y recuperación | M | 1 |
 | RNF-03 | Cookies de sesión HttpOnly, Secure y SameSite; rotación al iniciar sesión; cierre remoto de sesiones | M | 1 |
 | RNF-04 | Bloqueo progresivo ante intentos fallidos y alertas de inicio de sesión nuevo | M | 1 |
