@@ -223,5 +223,22 @@
       "limit": "Has llegado al máximo de profesionales de un salón.",
       "generic": "No hemos podido guardar el profesional. Prueba de nuevo."
     }
+  },
+  "admin": {
+    "link": "Administración de la plataforma",
+    "title": "Administración",
+    "intro": "Resumen de Cortame. Por protección de datos, aquí no se muestran correos ni datos de los clientes de cada salón.",
+    "accounts": "Cuentas",
+    "salons": "Salones",
+    "tableCaption": "Salones dados de alta, del más reciente al más antiguo",
+    "colName": "Salón",
+    "colSlug": "Dirección",
+    "colCreated": "Alta",
+    "colMembers": "Personas con acceso",
+    "colStaff": "Profesionales",
+    "colServices": "Servicios",
+    "empty": "Aún no hay salones.",
+    "notConfigured": "Falta la clave secreta de Supabase en el servidor (SUPABASE_SECRET_KEY), así que no se pueden mostrar los datos.",
+    "back": "Volver al panel"
   }
 }

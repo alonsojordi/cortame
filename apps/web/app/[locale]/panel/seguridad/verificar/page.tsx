@@ -12,7 +12,7 @@ export default async function VerifyMfaPage() {
     redirect({ href: "/entrar", locale });
     return null;
   }
-  const requirement = await ownerMfaRequirement(supabase, data.claims.sub);
+  const requirement = await ownerMfaRequirement(supabase, data.claims);
   if (requirement !== "verify") {
     redirect({ href: requirement === "enroll" ? MFA_PATHS.enroll : "/panel", locale });
     return null;
