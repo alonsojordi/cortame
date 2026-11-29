@@ -18,7 +18,7 @@ cp .env.example apps/web/.env.local  # rellena URL y clave publicable con la sal
 pnpm dev                             # http://localhost:3000
 ```
 
-Para entrar en local, pide el enlace con `toni@example.com` o `montse@example.com` (usuarios del seed) y ábrelo desde Mailpit en http://localhost:54324.
+Para entrar en local, pide el enlace con `toni@example.com` o `montse@example.com` (usuarios del seed) y ábrelo desde Mailpit en http://localhost:54324. Con el modo prueba encendido (`CORTAME_TEST_MODE=true` en `apps/web/.env.local`), en `/entrar` también puedes probar sin correo como cliente, gestor o administrador con los datos demo (ADR 0012).
 
 ## Comandos
 

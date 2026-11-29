@@ -320,8 +320,20 @@ isOneToOne: false
 "create_salon":
 { Args: { "p_address"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
                            },
+"demo_account_kind":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"demo_directory":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"demo_salon_ids":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
+                           },
+"is_demo_salon":
+{ Args: { "p_salon_id": string }; Returns: boolean
                            },
 "is_test_mode":
 { Args: Record<PropertyKey, never>; Returns: boolean

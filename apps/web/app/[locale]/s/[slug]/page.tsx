@@ -8,6 +8,7 @@ import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking
 import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
 import { newChallenge } from "@/server/booking/pow";
+import { isDemoSalon } from "@/server/demo/queries";
 import {
   getAvailability,
   getBookingSalon,
@@ -86,11 +87,18 @@ export default async function BookingPage({
   );
 }
 
-function SalonHeader({ salon }: { salon: BookingSalon }) {
+async function SalonHeader({ salon }: { salon: BookingSalon }) {
+  // Salón demo (ADR 0012): lo que se escriba aquí lo verá cualquiera que entre como gestor demo.
+  const [demo, t] = await Promise.all([isDemoSalon(salon.id), getTranslations("demo")]);
   return (
     <div className="booking-salon">
       <p className="booking-salon-name">{salon.name}</p>
       {salon.address ? <p className="hint">{salon.address}</p> : null}
+      {demo ? (
+        <p className="notice" role="note">
+          {t("salonNotice")}
+        </p>
+      ) : null}
     </div>
   );
 }

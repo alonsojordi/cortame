@@ -886,3 +886,40 @@ main:has(.agenda-wide) {
 .agenda-service {
   font-size: var(--font-size--1);
 }
+
+/* demo por rol (ADR 0012): tres formas de probar Cortame, separadas con una línea. */
+.demo {
+  margin-block-end: var(--space-8);
+  padding-block-end: var(--space-4);
+  border-block-end: 2px dashed var(--color-texto);
+}
+.demo-roles,
+.demo-salons {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.demo-roles {
+  border-block-start: 1px solid var(--color-texto);
+}
+.demo-role {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-texto);
+}
+.demo-role h3,
+.demo-role p {
+  margin: 0;
+}
+.demo-salons {
+  gap: var(--space-2);
+}
+.demo-salons a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

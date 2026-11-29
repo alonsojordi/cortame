@@ -17,11 +17,11 @@ async function databaseTestMode(): Promise<boolean> {
 
 export default async function AdminPage() {
   // Sesión, correo de administración y MFA (ADR 0006). Si no, 404 o a la MFA.
-  await requirePlatformAdmin();
+  const { demo } = await requirePlatformAdmin();
   const [t, format, overview, dbTestMode] = await Promise.all([
     getTranslations("admin"),
     getFormatter(),
-    getAdminOverview(),
+    getAdminOverview({ demo }),
     databaseTestMode(),
   ]);
   const webTestMode = isTestModeFromProcess();
@@ -30,6 +30,12 @@ export default async function AdminPage() {
   return (
     <>
       <h1>{t("title")}</h1>
+      {demo ? (
+        // Administrador demo (ADR 0012): solo ve los salones demo.
+        <p className="notice" role="note">
+          {t("demoNotice")}
+        </p>
+      ) : null}
       <p>{t("intro")}</p>
 
       {/* Solo para consultar: se cambia en Vercel y en el workflow de Supabase (ADR 0010). */}
@@ -64,10 +70,12 @@ export default async function AdminPage() {
               <dt>{t("salons")}</dt>
               <dd className="numeric">{format.number(overview.salons.length)}</dd>
             </div>
-            <div>
-              <dt>{t("accounts")}</dt>
-              <dd className="numeric">{format.number(overview.accounts)}</dd>
-            </div>
+            {overview.accounts === null ? null : (
+              <div>
+                <dt>{t("accounts")}</dt>
+                <dd className="numeric">{format.number(overview.accounts)}</dd>
+              </div>
+            )}
           </dl>
 
           {overview.salons.length === 0 ? (

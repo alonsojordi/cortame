@@ -1,5 +1,6 @@
 import "server-only";
 import { isPlatformAdminFromProcess } from "../admin/config";
+import { demoRoleOf } from "../demo/queries";
 import { isTestModeFromProcess } from "../env/test-mode";
 import type { createSupabaseServerClient } from "../supabase/server";
 import { decideMfaRequirement, type MfaRequirement } from "./mfa-policy";
@@ -29,6 +30,9 @@ export async function ownerMfaRequirement(
     needsMfa = Boolean(owned && owned.length > 0);
   }
   if (!needsMfa) return "none";
+  // Cuentas demo compartidas (ADR 0012): nadie tendría su segundo factor, así que no se pide
+  // ni se propone. La base de datos lo permite porque están en modo prueba y sin factor.
+  if (await demoRoleOf(supabase)) return "none";
 
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   return decideMfaRequirement({

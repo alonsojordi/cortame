@@ -1,0 +1,70 @@
+name: demo-diaria
+
+# Restablece cada noche la demo de staging (ADR 0012): cuentas demo compartidas y dos
+# peluquerías con equipo, servicios, horarios y citas en los próximos días. Así, lo que
+# alguien cambie o escriba en la demo desaparece al día siguiente y las citas no se quedan
+# en el pasado.
+# - GitHub ejecuta los workflows programados en la rama por defecto (main), en UTC.
+#   https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule
+# - En un repositorio privado cuenta para los minutos gratuitos de Actions (unos 2 al día).
+on:
+  schedule:
+    # 03:17 UTC: las 4 o las 5 de la mañana en España. Fuera de la hora en punto, como
+    # recomienda GitHub para no coincidir con los picos de carga.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Comparte grupo con supabase-staging: nunca a la vez que un despliegue.
+concurrency:
+  group: supabase-staging
+  cancel-in-progress: false
+
+env:
+  STAGING_PROJECT_REF: hzjdostogfriunhdtcez
+
+jobs:
+  restablecer:
+    name: restablecer la demo de staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - name: Comprobar secretos
+        id: secretos
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "::warning::Faltan los secretos SUPABASE_ACCESS_TOKEN o SUPABASE_DB_PASSWORD del repositorio; no se restablece."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secretos.outputs.ok == 'true'
+        uses: actions/checkout@v5
+      - if: steps.secretos.outputs.ok == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.secretos.outputs.ok == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.secretos.outputs.ok == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Vincular el proyecto
+        # Como en supabase-staging.yml: una copia de supabase/ con la configuración en TOML.
+        if: steps.secretos.outputs.ok == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/staging"
+          cp -r supabase "$RUNNER_TEMP/staging/supabase"
+          pnpm exec supabase config convert --to toml --workdir "$RUNNER_TEMP/staging"
+          pnpm exec supabase link --project-ref "$STAGING_PROJECT_REF" --workdir "$RUNNER_TEMP/staging" --yes
+      - name: Restablecer la demo
+        # Se niega si el modo prueba de staging está apagado (ADR 0010): nunca toca producción.
+        if: steps.secretos.outputs.ok == 'true'
+        run: |
+          pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --yes \
+            "select app.demo_reset()"
