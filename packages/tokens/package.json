@@ -1,0 +1,20 @@
+{
+  "name": "@cortame/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./css": "./src/css.ts",
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "build:css": "node --experimental-strip-types --no-warnings scripts/write-css.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4"
+  }
+}

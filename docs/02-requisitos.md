@@ -1,6 +1,6 @@
 # 02 · Requisitos
 
-Estado: borrador v0.2 · 2026-11-28 · Sustituye a la v0.1.
+Estado: borrador v0.3 · 2026-11-28 · Sustituye a la v0.2 (cambios de ADR 0002).
 
 **Prioridad:** M = imprescindible · S = deseable · C = opcional
 **Fase:** 1 = MVP web · 1b = app móvil del salón · 2 = primer trimestre tras lanzamiento · 3 = marketplace y escala
@@ -35,7 +35,7 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 ### 1.1 Cuenta, salón y equipo
 | ID | Requisito | Prio | Fase |
 |---|---|---|---|
-| RF-01 | Registro del responsable con email y verificación. Acceso con **passkey** o enlace mágico; contraseña solo como alternativa | M | 1 |
+| RF-01 | Registro del responsable con email y verificación. Acceso con **enlace mágico**; passkeys detrás de una bandera cuando Supabase las estabilice (ADR 0002) | M | 1 |
 | RF-02 | Crear el salón: nombre, dirección, teléfono, zona horaria (por defecto Europe/Madrid), idioma por defecto y slug público | M | 1 |
 | RF-03 | Asistente inicial en ≤ 5 pasos con **plantillas de servicios** (peluquería, barbería, mixto) editables ★ | M | 1 |
 | RF-04 | Roles: propietario, profesional y recepción, con permisos distintos | M | 1 |
@@ -100,9 +100,9 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 ### 1.6 Idiomas
 | ID | Requisito | Prio | Fase |
 |---|---|---|---|
-| RF-50 | Interfaz, página pública y emails en castellano y catalán | M | 1 |
+| RF-50 | Interfaz, página pública y emails en castellano y catalán nativos; cada persona elige su idioma | M | 1 |
 | RF-51 | Textos externalizados (formato ICU); añadir idioma sin tocar código | M | 1 |
-| RF-52 | Inglés y alemán (zonas turísticas) | C | 2 |
+| RF-52 | Más idiomas con traducción automática marcada como tal (de inicio inglés, alemán y árabe, con soporte RTL); revisión humana posterior (ADR 0002) | S | 1 |
 
 ### 1.7 Datos, privacidad y portabilidad
 | ID | Requisito | Prio | Fase |
@@ -147,7 +147,7 @@ Objetivo: **OWASP ASVS 5.0 nivel 2** para la web y la API; **OWASP MASVS** si se
 **Identidad y sesiones**
 | ID | Requisito | Prio | Fase |
 |---|---|---|---|
-| RNF-01 | Passkeys (WebAuthn) como método preferente; MFA obligatoria para el rol propietario | M | 1 |
+| RNF-01 | MFA (TOTP) obligatoria para el rol propietario (iteración 1). Passkeys (WebAuthn) como mejora detrás de una bandera, prioridad S (ADR 0002) | M | 1 |
 | RNF-02 | Enlaces mágicos de un solo uso con caducidad corta; sin enumeración de cuentas en registro, login y recuperación | M | 1 |
 | RNF-03 | Cookies de sesión HttpOnly, Secure y SameSite; rotación al iniciar sesión; cierre remoto de sesiones | M | 1 |
 | RNF-04 | Bloqueo progresivo ante intentos fallidos y alertas de inicio de sesión nuevo | M | 1 |

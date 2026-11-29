@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: lint, tipos y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Igual que una preview de Vercel recién creada: la build no debe depender de las variables.
+      - name: Build sin variables de entorno
+        run: pnpm --filter @cortame/web build
+
+  base-de-datos:
+    name: migraciones, RLS (pgTAP) y tipos
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Solo los servicios necesarios para migrar y probar.
+      - run: pnpm exec supabase db start
+      - run: pnpm db:test
+      - name: Los tipos generados están al día
+        run: |
+          pnpm db:types
+          git diff --exit-code packages/db/src/types.ts
+
+  e2e:
+    name: e2e y accesibilidad (Playwright + axe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Supabase con Auth y Mailpit; sin los servicios que la web no usa todavía.
+      - run: pnpm exec supabase start -x studio,edge-runtime,imgproxy,storage-api,realtime,postgres-meta,vector,logflare,supavisor
+      - name: Variables de entorno de la web
+        run: |
+          KEY=$(pnpm exec supabase status -o env | grep '^PUBLISHABLE_KEY=' | cut -d'"' -f2)
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY"
+            echo "SITE_URL=http://localhost:3000"
+          } > apps/web/.env.local
+      - run: pnpm --filter @cortame/web build
+      - run: pnpm --filter @cortame/web exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7

@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+.next
+.turbo
+node_modules
+coverage
+supabase/.temp
+supabase/.branches
+packages/db/src/types.ts
+CLAUDE.md
+docs/
+packages/tokens/tokens.css

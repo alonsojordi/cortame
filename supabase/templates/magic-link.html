@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Tu enlace para entrar en Cortame</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #f3f5f4;
+      color: #1d2b36;
+      font-family: Arial, Helvetica, sans-serif;
+    "
+  >
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      style="background-color: #f3f5f4"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 16px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="max-width: 480px"
+          >
+            <tr>
+              <td
+                style="
+                  font-size: 20px;
+                  line-height: 28px;
+                  font-weight: bold;
+                  color: #1d2b36;
+                  padding-bottom: 16px;
+                "
+              >
+                Cortame
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size: 16px; line-height: 24px; color: #1d2b36; padding-bottom: 24px">
+                <p style="margin: 0 0 12px 0">
+                  Pulsa el botón para entrar en Cortame. El enlace caduca en 10 minutos y solo sirve
+                  una vez.
+                </p>
+                <p lang="ca" style="margin: 0">
+                  Prem el botó per entrar a Cortame. L’enllaç caduca en 10 minuts i només serveix
+                  una vegada.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding-bottom: 24px">
+                <a
+                  href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email"
+                  style="
+                    display: inline-block;
+                    background-color: #0f6e6e;
+                    color: #ffffff;
+                    font-size: 16px;
+                    line-height: 24px;
+                    font-weight: bold;
+                    text-decoration: none;
+                    padding: 12px 24px;
+                    border-radius: 6px;
+                  "
+                  >Entrar en Cortame · Entrar a Cortame</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size: 14px; line-height: 20px; color: #1d2b36">
+                <p style="margin: 0 0 8px 0">Si no has pedido este enlace, ignora este mensaje.</p>
+                <p lang="ca" style="margin: 0">
+                  Si no has demanat aquest enllaç, ignora aquest missatge.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

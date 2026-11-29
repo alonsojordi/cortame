@@ -1,0 +1,49 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page } from "@playwright/test";
+
+/** Recoge los errores de consola, incluidas las violaciones de CSP. */
+export function collectConsoleErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  return errors;
+}
+
+/** Comprueba que los estilos de @cortame/tokens están aplicados. */
+export async function expectTokensApplied(page: Page) {
+  const fondo = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue("--color-fondo").trim(),
+  );
+  expect(fondo).not.toBe("");
+}
+
+/** Analiza la página con axe contra WCAG 2.2 AA (RNF-60, RNF-61). */
+export async function expectNoA11yViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+}
+
+const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
+
+/** Devuelve el enlace de acceso del último email recibido por esa dirección en Mailpit. */
+export async function getMagicLink(email: string): Promise<string> {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const response = await fetch(
+      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`,
+    );
+    const body = (await response.json()) as { messages?: { ID: string }[] };
+    const id = body.messages?.[0]?.ID;
+    if (id) {
+      const message = (await (await fetch(`${MAILPIT}/api/v1/message/${id}`)).json()) as {
+        HTML: string;
+      };
+      const match = message.HTML.match(/href="([^"]*\/auth\/confirm[^"]*)"/);
+      if (match?.[1]) return match[1].replaceAll("&amp;", "&");
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error("No ha llegado el email con el enlace");
+}

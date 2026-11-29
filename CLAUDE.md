@@ -16,19 +16,25 @@ Documentación (léela cuando la tarea lo requiera; no la cargues entera por def
 - Supabase: Postgres, Auth, Storage. Región UE.
 
 ## Comandos
-<!-- Se crean en la iteración 0; mantener esta lista al día -->
 - Instalar: `pnpm install`
 - Desarrollo: `pnpm dev` (requiere `pnpm db:start`)
 - Base de datos local: `pnpm db:start` · reset con seed: `pnpm db:reset`
 - Tipos de BD: `pnpm db:types`
 - Tests: `pnpm test` · BD/RLS: `pnpm db:test` · E2E: `pnpm e2e`
 - Calidad: `pnpm lint` · `pnpm typecheck` · `pnpm format`
-- Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test`
+- Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test && pnpm e2e` (e2e necesita `pnpm db:start` y `pnpm build`)
+
+## Calidad (obligatorio en todo cambio)
+- Ningún cambio se fusiona sin la CI en verde. La CI tiene 3 trabajos: formato, lint, tipos y tests unitarios; migraciones, RLS (pgTAP) y tipos de BD; e2e con Playwright y accesibilidad con axe (WCAG 2.2 AA).
+- Cada pantalla o flujo nuevo lleva su test e2e en `apps/web/e2e/`, con análisis axe incluido, en móvil y escritorio.
+- Cada fallo corregido lleva un test que lo habría detectado.
+- Nunca se desactiva, salta ni relaja un test para conseguir el verde.
 
 ## Forma de trabajar
 - Antes de programar algo no trivial, propone un plan breve y cita los requisitos (RF/RNF) que cubre.
-- Iteraciones pequeñas que funcionen de extremo a extremo. Una rama por tarea: `feat/<rf-id>-descripcion`, `fix/...`, `chore/...`.
-- Commits convencionales en castellano (`feat: añade asistente de alta`).
+- Iteraciones pequeñas que funcionen de extremo a extremo.
+- GitHub Flow (ADR 0003): `main` está protegida y solo cambia por PR con la CI en verde y la revisión de Jordi. Una rama corta por tarea, que sale de `main`: `feat/<rf-id>-descripcion`, `fix/...`, `chore/...` o `docs/...` (las de Claude empiezan por `claude/`). Se fusiona con squash merge y después se borra la rama. Las versiones van con etiquetas `vX.Y.Z`.
+- Commits y títulos de PR convencionales en castellano (`feat: añade asistente de alta`).
 - Cada cambio de lógica lleva tests. Cada tabla nueva lleva política RLS y test pgTAP de acceso cruzado.
 - Si una decisión de arquitectura cambia, crea un ADR en `docs/decisiones/`.
 - Si algo del requisito es ambiguo, pregunta antes de inventar.

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Cortame",
+    "description": "Agenda y reservas para peluquerías y barberías, sin comisión"
+  },
+  "common": { "appName": "Cortame", "skipToContent": "Saltar al contenido" },
+  "language": {
+    "label": "Idioma",
+    "change": "Cambiar idioma",
+    "machineNotice": "Traducción automática. Puede contener errores."
+  },
+  "home": {
+    "title": "Tu agenda, sin comisiones",
+    "body": "Reservas online para tu peluquería o barbería, y tus clientes siguen siendo tuyos.",
+    "login": "Entrar en el panel"
+  },
+  "auth": {
+    "login": {
+      "title": "Entra en tu panel",
+      "intro": "Te enviamos un enlace a tu email. Sin contraseñas.",
+      "emailLabel": "Email",
+      "submit": "Enviarme el enlace",
+      "sending": "Enviando…",
+      "sent": "Si ese email tiene acceso, te llegará un enlace en unos segundos. Caduca en 10 minutos.",
+      "invalidEmail": "Revisa el email: parece que falta algo.",
+      "error": "No hemos podido enviar el enlace. Prueba de nuevo en un minuto.",
+      "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo."
+    }
+  },
+  "panel": {
+    "title": "Panel",
+    "greeting": "Hola, {email}",
+    "empty": "Aún no tienes ningún salón. Pronto podrás crearlo desde aquí.",
+    "signOut": "Cerrar sesión"
+  }
+}
