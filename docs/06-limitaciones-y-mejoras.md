@@ -31,11 +31,13 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - las páginas llevan `noindex`;
 - la MFA de los propietarios se puede aplazar aunque el salón tenga citas.
 
-**Dónde lo prueban.** En la rama `prueba`, que el workflow `rama-prueba.yml` copia de `main` en cada fusión. Su URL fija es `https://cortame-git-prueba-alonsojordis-projects.vercel.app`. Es la única URL que se abre al público. En Vercel (plan Hobby, gratis) tiene esta configuración:
-- **Deployment Protection → Deployment Protection Exceptions:** solo esa URL. Las demás previews siguen pidiendo iniciar sesión en Vercel.
+**Dónde lo prueban.** En `https://cortame-test.vercel.app`, que sirve la rama `prueba`. El workflow `rama-prueba.yml` copia esa rama de `main` en cada fusión. Es la única URL que se abre al público. En Vercel (plan Hobby, gratis) tiene esta configuración:
+- **Settings → Domains:** `cortame-test.vercel.app`, asignado al entorno Preview y a la rama `prueba`. Los nombres `.vercel.app` se dan al primero que los pide ([Working with domains](https://vercel.com/docs/domains/working-with-domains)). Si Vercel no deja usarlo, la alternativa gratuita es la URL de la rama, `https://cortame-git-prueba-alonsojordis-projects.vercel.app`.
+- **Deployment Protection → Deployment Protection Exceptions:** solo ese dominio. Las demás previews siguen pidiendo iniciar sesión en Vercel.
 - **Variables de Preview:**
   - `CORTAME_TEST_MODE=true`, tipo Config, para todo Preview;
-  - `TEST_LOGIN_ENABLED=false`, tipo Config, solo para la rama `prueba`, así que el botón de la cuenta compartida no aparece.
+  - solo para la rama `prueba`, `TEST_LOGIN_ENABLED=false`, tipo Config, para que no aparezca el botón de la cuenta compartida;
+  - solo para la rama `prueba`, `SITE_URL=https://cortame-test.vercel.app`, tipo Config, para que el enlace mágico lleve a ese dominio. Supabase de staging ya lo admite como redirección (`supabase-staging.yml`).
 
 **Limitaciones:**
 - **Correo.** Sin un dominio propio verificado en Resend, el enlace mágico solo llega al correo de Jordi. El correo de Supabase solo llega a los miembros del proyecto. Mientras no haya dominio, los amigos pueden reservar como clientes, pero no pueden entrar como propietarios. Un dominio cuesta dinero, así que queda pendiente.
@@ -47,7 +49,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 
 ### Qué hacer al salir del modo prueba
 1. En Vercel, borra `CORTAME_TEST_MODE` de Preview. Producción no debe tenerla nunca, y además el servidor la ignora con `VERCEL_ENV=production`.
-2. En Vercel, quita la URL de la rama `prueba` de *Deployment Protection Exceptions*. Después, borra el workflow `rama-prueba.yml` y la rama `prueba`.
+2. En Vercel, quita `cortame-test.vercel.app` de *Deployment Protection Exceptions* y de *Domains*. Después, borra el workflow `rama-prueba.yml` y la rama `prueba`, y quita ese dominio de `PREVIEW_REDIRECTS` en `supabase-staging.yml`.
 3. En la base de datos del entorno, deja `app.environment.test_mode` en `false`:
    - quita el paso "Modo prueba de staging" de `supabase-staging.yml` y el secreto `CORTAME_TEST_MODE` de la función `send-email`;
    - ejecuta una vez `update app.environment set test_mode = false where id` con `supabase db query --remote`.

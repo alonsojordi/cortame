@@ -33,7 +33,8 @@ env:
   # URL de las previews de Vercel de este repositorio.
   PREVIEW_SITE_URL: https://cortame-git-main-alonsojordis-projects.vercel.app
   FUNCTIONS_URL: https://hzjdostogfriunhdtcez.supabase.co/functions/v1
-  PREVIEW_REDIRECTS: '"https://cortame-git-*-alonsojordis-projects.vercel.app/auth/confirm", "https://cortame-*-alonsojordis-projects.vercel.app/auth/confirm", "http://localhost:3000/auth/confirm"'
+  # cortame-test.vercel.app: el dominio de la rama `prueba`, la que usan los amigos (ADR 0010).
+  PREVIEW_REDIRECTS: '"https://cortame-test.vercel.app/auth/confirm", "https://cortame-git-*-alonsojordis-projects.vercel.app/auth/confirm", "https://cortame-*-alonsojordis-projects.vercel.app/auth/confirm", "http://localhost:3000/auth/confirm"'
 
 jobs:
   desplegar:

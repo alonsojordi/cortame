@@ -1,7 +1,7 @@
 name: rama-prueba
 
-# Rama `prueba` (ADR 0010): la versión que prueban los amigos, en una URL fija de Vercel
-# (https://cortame-git-prueba-alonsojordis-projects.vercel.app). Este workflow la pone igual
+# Rama `prueba` (ADR 0010): la versión que prueban los amigos, en https://cortame-test.vercel.app
+# (dominio asignado a esta rama en Vercel). Este workflow la pone igual
 # que `main` después de cada fusión. Nadie trabaja ni hace push a mano en ella.
 # Sin --force: si alguien hubiera escrito en `prueba`, el push falla en lugar de borrarlo.
 on:
