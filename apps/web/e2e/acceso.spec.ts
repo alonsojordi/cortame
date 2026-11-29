@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+import { collectConsoleErrors, expectNoA11yViolations, getMagicLink } from "./helpers";
+
+test.describe("acceso con enlace mágico", () => {
+  test("pide el enlace, entra al panel, rechaza reutilizarlo y cierra sesión", async ({
+    page,
+  }, testInfo) => {
+    const errors = collectConsoleErrors(page);
+    const email = `e2e-${testInfo.project.name}-${Date.now()}@example.com`;
+
+    await page.goto("/entrar");
+    await page.getByLabel("Email").fill(email);
+    await page.getByRole("button", { name: "Enviarme el enlace" }).click();
+    await expect(page.getByRole("status")).toContainText("te llegará un enlace");
+
+    const link = await getMagicLink(email);
+    await page.goto(link);
+    await expect(page).toHaveURL(/\/panel$/);
+    await expect(page.getByText(`Hola, ${email}`)).toBeVisible();
+    await expect(page.getByText("Aún no tienes ningún salón")).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    await page.goto(link);
+    await expect(page).toHaveURL(/\/entrar\?error=enlace$/);
+
+    await page.goto("/panel");
+    await page.getByRole("button", { name: "Cerrar sesión" }).click();
+    await expect(page).toHaveURL(/\/entrar$/);
+    await page.goto("/panel");
+    await expect(page).toHaveURL(/\/entrar$/);
+
+    expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
+  });
+
+  test("un email mal escrito muestra el error sin enviar nada", async ({ page }) => {
+    await page.goto("/entrar");
+    await page.getByLabel("Email").fill("no-es-un-email");
+    await page.getByRole("button", { name: "Enviarme el enlace" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Revisa el email" })).toBeVisible();
+  });
+
+  test("sin sesión, el panel redirige a entrar", async ({ page }) => {
+    await page.goto("/panel");
+    await expect(page).toHaveURL(/\/entrar$/);
+  });
+});
+
+test("las cabeceras de seguridad están presentes", async ({ request }) => {
+  const response = await request.get("/");
+  const headers = response.headers();
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).toMatch(
+    /script-src 'self' 'nonce-[^']+' 'strict-dynamic'/,
+  );
+  expect(headers["strict-transport-security"]).toContain("max-age=");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+});

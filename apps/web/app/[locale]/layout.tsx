@@ -1,15 +1,12 @@
 import { getDirection, isLocale, LOCALE_META, LOCALES } from "@cortame/i18n";
-import { cssVariables } from "@cortame/tokens/css";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import "@cortame/tokens/tokens.css";
 import "../globals.css";
-
-const tokensCss = cssVariables();
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -29,15 +26,11 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
 
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const t = await getTranslations({ locale, namespace: "language" });
   const tc = await getTranslations({ locale, namespace: "common" });
 
   return (
     <html lang={locale} dir={getDirection(locale)}>
-      <head>
-        <style nonce={nonce}>{tokensCss}</style>
-      </head>
       <body>
         <a className="skip-link" href="#contenido">
           {tc("skipToContent")}

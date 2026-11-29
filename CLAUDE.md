@@ -22,7 +22,13 @@ Documentación (léela cuando la tarea lo requiera; no la cargues entera por def
 - Tipos de BD: `pnpm db:types`
 - Tests: `pnpm test` · BD/RLS: `pnpm db:test` · E2E: `pnpm e2e`
 - Calidad: `pnpm lint` · `pnpm typecheck` · `pnpm format`
-- Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test`
+- Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test && pnpm e2e` (e2e necesita `pnpm db:start` y `pnpm build`)
+
+## Calidad (obligatorio en todo cambio)
+- Ningún cambio se fusiona sin la CI en verde. La CI tiene 3 trabajos: formato, lint, tipos y tests unitarios; migraciones, RLS (pgTAP) y tipos de BD; e2e con Playwright y accesibilidad con axe (WCAG 2.2 AA).
+- Cada pantalla o flujo nuevo lleva su test e2e en `apps/web/e2e/`, con análisis axe incluido, en móvil y escritorio.
+- Cada fallo corregido lleva un test que lo habría detectado.
+- Nunca se desactiva, salta ni relaja un test para conseguir el verde.
 
 ## Forma de trabajar
 - Antes de programar algo no trivial, propone un plan breve y cita los requisitos (RF/RNF) que cubre.

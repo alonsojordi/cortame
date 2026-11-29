@@ -22,17 +22,19 @@ Para entrar en local, pide el enlace con `toni@example.com` o `montse@example.co
 
 ## Comandos
 
-| Comando                                      | Qué hace                                           |
-| -------------------------------------------- | -------------------------------------------------- |
-| `pnpm dev`                                   | Web en desarrollo                                  |
-| `pnpm lint` · `pnpm typecheck` · `pnpm test` | ESLint, TypeScript y Vitest en todos los paquetes  |
-| `pnpm format`                                | Prettier                                           |
-| `pnpm db:start` · `pnpm db:stop`             | Supabase local                                     |
-| `pnpm db:reset`                              | Recrea la BD con migraciones y `supabase/seed.sql` |
-| `pnpm db:test`                               | Tests pgTAP de RLS y restricciones                 |
-| `pnpm db:types`                              | Regenera `packages/db/src/types.ts`                |
+| Comando                                      | Qué hace                                                                                 |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `pnpm dev`                                   | Web en desarrollo                                                                        |
+| `pnpm lint` · `pnpm typecheck` · `pnpm test` | ESLint, TypeScript y Vitest en todos los paquetes                                        |
+| `pnpm format`                                | Prettier                                                                                 |
+| `pnpm db:start` · `pnpm db:stop`             | Supabase local                                                                           |
+| `pnpm db:reset`                              | Recrea la BD con migraciones y `supabase/seed.sql`                                       |
+| `pnpm db:test`                               | Tests pgTAP de RLS y restricciones                                                       |
+| `pnpm db:types`                              | Regenera `packages/db/src/types.ts`                                                      |
+| `pnpm e2e`                                   | Tests e2e y de accesibilidad (Playwright + axe); requiere `pnpm db:start` y `pnpm build` |
+| `pnpm --filter @cortame/tokens build:css`    | Regenera `packages/tokens/tokens.css` tras cambiar un token                              |
 
-Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test`.
+Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test && pnpm db:test && pnpm e2e`.
 
 ## Estructura
 

@@ -1,4 +1,4 @@
-export { contrastRatio } from "./contrast";
+export { contrastRatio } from "./contrast.ts";
 
 export const colors = {
   toalla: "#F3F5F4",

@@ -3,12 +3,21 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["NEXT_PUBLIC_*", "SITE_URL"]
     },
-    "dev": { "cache": false, "persistent": true },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
     "lint": {},
     "typecheck": {},
-    "test": { "outputs": [] },
-    "e2e": { "cache": false }
+    "test": {
+      "outputs": []
+    },
+    "e2e": {
+      "cache": false,
+      "passThroughEnv": ["CI", "PW_CHROMIUM_PATH", "MAILPIT_URL"]
+    }
   }
 }

@@ -43,7 +43,7 @@
     U+A720-A7FF;
 }
 
-/* Las variables --color-*, --space-*, etc. llegan de @cortame/tokens (inyectadas en el layout). */
+/* Las variables --color-*, --space-*, etc. llegan de @cortame/tokens/tokens.css (importado en el layout). */
 *,
 *::before,
 *::after {

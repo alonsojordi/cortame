@@ -8,3 +8,4 @@ supabase/.branches
 packages/db/src/types.ts
 CLAUDE.md
 docs/
+packages/tokens/tokens.css

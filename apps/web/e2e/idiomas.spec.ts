@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+import { collectConsoleErrors, expectNoA11yViolations, expectTokensApplied } from "./helpers";
+
+test.describe("cambio de idioma", () => {
+  test("mantiene los estilos al cambiar de idioma sin recargar", async ({ page }) => {
+    const errors = collectConsoleErrors(page);
+    await page.goto("/");
+    await expectTokensApplied(page);
+
+    for (const locale of ["ca", "en", "de", "ar", "es"]) {
+      await page.locator(`a[hreflang=${locale}]`).first().click();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expectTokensApplied(page);
+    }
+    expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
+  });
+
+  test("el árabe se muestra de derecha a izquierda", async ({ page }) => {
+    await page.goto("/ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByRole("note")).toBeVisible();
+  });
+
+  test("el castellano no lleva prefijo y el catalán sí", async ({ page }) => {
+    await page.goto("/es");
+    await expect(page).toHaveURL(/localhost:3000\/$/);
+    await page.goto("/ca/entrar");
+    await expect(page.locator("h1")).toHaveText("Entra al teu tauler");
+  });
+});
+
+test.describe("accesibilidad (axe, WCAG 2.2 AA)", () => {
+  for (const path of ["/", "/entrar", "/ca/entrar", "/ar/entrar"]) {
+    test(`sin infracciones en ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await expectNoA11yViolations(page);
+    });
+  }
+
+  test("sin infracciones en modo oscuro", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/entrar");
+    await expectNoA11yViolations(page);
+  });
+});

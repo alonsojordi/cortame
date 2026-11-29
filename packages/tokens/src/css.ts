@@ -1,4 +1,4 @@
-import { colors, darkColors, fontFamily, fontSize, minTarget, radius, space } from "./index";
+import { colors, darkColors, fontFamily, fontSize, minTarget, radius, space } from "./index.ts";
 
 function toKebab(name: string): string {
   return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
