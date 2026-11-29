@@ -15,11 +15,14 @@ export function WeekHoursForm({
   hidden,
   initial,
   submitLabel,
+  inherit,
 }: {
   action: (prev: WeekFormState, formData: FormData) => Promise<WeekFormState>;
   hidden: Record<string, string>;
   initial: WeekFormValues;
   submitLabel: string;
+  /** Solo para profesionales: elegir entre el horario del salón y uno propio (RF-12). */
+  inherit?: { custom: boolean; salonSummary: string };
 }) {
   const t = useTranslations("hours");
   const [state, formAction, pending] = useActionState<WeekFormState, FormData>(action, {
@@ -29,6 +32,7 @@ export function WeekHoursForm({
   });
   const values = state.values ?? initial;
   const [open, setOpen] = useState(() => new Set(WEEKDAYS.filter((d) => initial[d].open)));
+  const [custom, setCustom] = useState(inherit?.custom ?? true);
   const [split, setSplit] = useState(() => new Set(WEEKDAYS.filter((d) => initial[d].split)));
 
   const hasDayErrors = Object.keys(state.errors).length > 0;
@@ -84,7 +88,39 @@ export function WeekHoursForm({
         <input key={name} type="hidden" name={name} value={value} />
       ))}
 
-      <div className="week">
+      {inherit ? (
+        <fieldset className="phases">
+          <legend>{t("inheritLegend")}</legend>
+          <div className="check">
+            <input
+              id="custom-salon"
+              name="custom"
+              type="radio"
+              value="salon"
+              checked={!custom}
+              onChange={() => setCustom(false)}
+              aria-describedby="custom-salon-hint"
+            />
+            <label htmlFor="custom-salon">{t("inheritSalon")}</label>
+          </div>
+          <p id="custom-salon-hint" className="hint numeric">
+            {inherit.salonSummary}
+          </p>
+          <div className="check">
+            <input
+              id="custom-own"
+              name="custom"
+              type="radio"
+              value="own"
+              checked={custom}
+              onChange={() => setCustom(true)}
+            />
+            <label htmlFor="custom-own">{t("inheritOwn")}</label>
+          </div>
+        </fieldset>
+      ) : null}
+
+      <div className="week" hidden={!custom}>
         {WEEKDAYS.map((day) => {
           const v = values[day];
           const isOpen = open.has(day);

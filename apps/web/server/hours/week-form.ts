@@ -108,3 +108,28 @@ export function fromRows(
       .sort((a, b) => compareTimes(a.startsAt, b.startsAt)),
   }));
 }
+
+/**
+ * Resumen corto de un horario: agrupa los días seguidos con las mismas horas
+ * ("Lunes a sábado 09:30–20:00"). Los días cerrados no salen.
+ */
+export function summarizeWeek(
+  days: readonly DayRanges[],
+  dayName: (day: Weekday) => string,
+  dayRange: (from: string, to: string) => string,
+): string[] {
+  const key = (d: DayRanges) => d.ranges.map((r) => `${r.startsAt}–${r.endsAt}`).join(" · ");
+  const groups: { from: Weekday; to: Weekday; hours: string }[] = [];
+  for (const day of days) {
+    if (day.ranges.length === 0) continue;
+    const hours = key(day);
+    const last = groups.at(-1);
+    if (last && last.hours === hours && last.to === day.weekday - 1) last.to = day.weekday;
+    else groups.push({ from: day.weekday, to: day.weekday, hours });
+  }
+  return groups.map((g) =>
+    g.from === g.to
+      ? `${dayName(g.from)} ${g.hours}`
+      : `${dayRange(dayName(g.from), dayName(g.to))} ${g.hours}`,
+  );
+}

@@ -208,7 +208,9 @@
     "servicesCount": "Services: {count}",
     "inactive": "Inactive",
     "edit": "Edit {name}",
-    "readOnly": "Only the owner can change the team."
+    "readOnly": "Only the owner can change the team.",
+    "hoursLink": "Hours and time off",
+    "hoursLinkFor": "Hours and time off for {name}"
   },
   "staffForm": {
     "titleNew": "New team member",
@@ -282,7 +284,13 @@
       "generic": "We couldn't save the opening hours. Please try again.",
       "order": "The closing time must be after the opening time.",
       "overlap": "The afternoon must start after the midday closing time."
-    }
+    },
+    "inheritLegend": "Which hours do they work?",
+    "inheritSalon": "Same as the salon",
+    "inheritOwn": "Different hours",
+    "dayRange": "{from} to {to}",
+    "allClosed": "Closed every day",
+    "sameAsSalon": "Same as the salon: {hours}"
   },
   "closures": {
     "title": "Closures",
@@ -304,6 +312,40 @@
       "tooLong": "A closure can last one year at most.",
       "limit": "You've reached the maximum number of saved closures.",
       "generic": "We couldn't add the closure. Please try again."
+    }
+  },
+  "timeOff": {
+    "title": "{name}'s hours",
+    "listTitle": "Time off and blocked time",
+    "hint": "Holidays, a doctor's appointment or any time they can't see clients. That time can't be booked with this person.",
+    "empty": "There is no upcoming time off.",
+    "rangeDays": "{from} to {to}",
+    "rangeHours": "{day}, {from} to {to}",
+    "remove": "Remove time off: {label}",
+    "addTitle": "Add time off",
+    "allDay": "All day",
+    "startsOn": "From",
+    "day": "Day",
+    "endsOn": "To",
+    "endsOnHint": "Leave it empty for a single day.",
+    "startsAt": "From",
+    "endsAt": "To",
+    "add": "Add time off",
+    "saving": "Adding…",
+    "saved": {
+      "horario": "Hours saved.",
+      "ausencia": "Time off added.",
+      "quitada": "Time off removed."
+    },
+    "errors": {
+      "startsOn": "Choose the day.",
+      "endsOn": "Choose the last day.",
+      "endsAt": "Choose the times.",
+      "orderDays": "The last day can't be before the first one.",
+      "orderTimes": "The end time must be after the start time.",
+      "tooLong": "Time off can last one year at most.",
+      "limit": "You've reached the maximum amount of saved time off.",
+      "generic": "We couldn't add the time off. Please try again."
     }
   }
 }

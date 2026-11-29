@@ -1,11 +1,11 @@
 "use server";
 
-import { closureSchema } from "@cortame/core";
+import { closureSchema, timeOffInterval, timeOffSchema } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { requirePanelSession } from "../auth/guard";
-import { uuidSchema } from "../salons/queries";
+import { getSalonAccess, uuidSchema } from "../salons/queries";
 import {
   parseWeekForm,
   readWeekForm,
@@ -126,4 +126,148 @@ export async function deleteClosure(formData: FormData): Promise<void> {
     .eq("id", ids.data.closureId);
 
   redirect({ href: `/panel/salones/${ids.data.salonId}/horario?guardado=quitado`, locale });
+}
+
+/**
+ * Horario de un profesional (RF-12): el del salón o uno propio. Valida con
+ * weeklyHoursSchema (RNF-20); public.save_staff_hours comprueba el permiso y aplica la RLS.
+ */
+export async function saveStaffHours(
+  _prev: WeekFormState,
+  formData: FormData,
+): Promise<WeekFormState> {
+  const session = await requirePanelSession();
+  const values = readWeekForm(formData);
+  const ids = z
+    .object({ salonId: uuidSchema, staffId: uuidSchema })
+    .safeParse({ salonId: text(formData, "salonId"), staffId: text(formData, "staffId") });
+  if (!ids.success) return { errors: {}, generic: true, values };
+
+  const custom = formData.get("custom") === "own";
+  let hours: ReturnType<typeof toRpcHours> = [];
+  if (custom) {
+    const parsed = parseWeekForm(values);
+    if (!parsed.ok) return { errors: parsed.errors, generic: false, values };
+    hours = toRpcHours(parsed.hours);
+  }
+
+  const { error } = await session.supabase.rpc("save_staff_hours", {
+    p_salon_id: ids.data.salonId,
+    p_staff_id: ids.data.staffId,
+    p_custom: custom,
+    p_hours: hours,
+  });
+  if (error) return { errors: {}, generic: true, values };
+
+  redirect({
+    href: `/panel/salones/${ids.data.salonId}/equipo/${ids.data.staffId}/horario?guardado=horario`,
+    locale: await getLocale(),
+  });
+  return { errors: {}, generic: false, values: null };
+}
+
+export type TimeOffError =
+  "startsOn" | "endsOn" | "endsAt" | "order" | "tooLong" | "limit" | "generic";
+
+export interface TimeOffFormValues {
+  allDay: boolean;
+  startsOn: string;
+  endsOn: string;
+  startsAt: string;
+  endsAt: string;
+}
+
+export interface TimeOffFormState {
+  error: TimeOffError | null;
+  values: TimeOffFormValues | null;
+}
+
+/**
+ * Apunta una ausencia o un bloqueo (RF-12). Las fechas y horas son del calendario del
+ * salón; se guardan en UTC con Temporal (ADR 0008).
+ */
+export async function addTimeOff(
+  _prev: TimeOffFormState,
+  formData: FormData,
+): Promise<TimeOffFormState> {
+  const session = await requirePanelSession();
+  const startsOn = text(formData, "startsOn");
+  const values: TimeOffFormValues = {
+    allDay: formData.get("allDay") === "on",
+    startsOn,
+    endsOn: text(formData, "endsOn") || startsOn,
+    startsAt: text(formData, "startsAt"),
+    endsAt: text(formData, "endsAt"),
+  };
+  const ids = z
+    .object({ salonId: uuidSchema, staffId: uuidSchema })
+    .safeParse({ salonId: text(formData, "salonId"), staffId: text(formData, "staffId") });
+  if (!ids.success) return { error: "generic", values };
+  // La zona horaria se lee de la base de datos, nunca del formulario.
+  const salon = await getSalonAccess(session, ids.data.salonId);
+  if (!salon) return { error: "generic", values };
+
+  const parsed = timeOffSchema.safeParse(
+    values.allDay
+      ? { allDay: true, startsOn: values.startsOn, endsOn: values.endsOn }
+      : {
+          allDay: false,
+          startsOn: values.startsOn,
+          startsAt: values.startsAt,
+          endsAt: values.endsAt,
+        },
+  );
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    const error: TimeOffError =
+      issue?.message === "order" || issue?.message === "tooLong"
+        ? issue.message
+        : issue?.path[0] === "endsOn"
+          ? "endsOn"
+          : issue?.path[0] === "startsAt" || issue?.path[0] === "endsAt"
+            ? "endsAt"
+            : "startsOn";
+    return { error, values };
+  }
+
+  const interval = timeOffInterval(parsed.data, salon.timeZone);
+  const { error } = await session.supabase.from("time_off").insert({
+    salon_id: ids.data.salonId,
+    staff_id: ids.data.staffId,
+    during: `[${interval.start.toString()},${interval.end.toString()})`,
+    all_day: parsed.data.allDay,
+  });
+  if (error) return { error: error.hint === "time_off_limit" ? "limit" : "generic", values };
+
+  redirect({
+    href: `/panel/salones/${ids.data.salonId}/equipo/${ids.data.staffId}/horario?guardado=ausencia`,
+    locale: await getLocale(),
+  });
+  return { error: null, values: null };
+}
+
+/** Quita una ausencia. La RLS impide borrar las de otro salón. */
+export async function deleteTimeOff(formData: FormData): Promise<void> {
+  const session = await requirePanelSession();
+  const locale = await getLocale();
+  const ids = z
+    .object({ salonId: uuidSchema, staffId: uuidSchema, timeOffId: uuidSchema })
+    .safeParse({
+      salonId: formData.get("salonId"),
+      staffId: formData.get("staffId"),
+      timeOffId: formData.get("timeOffId"),
+    });
+  if (!ids.success) return redirect({ href: "/panel", locale });
+
+  await session.supabase
+    .from("time_off")
+    .delete()
+    .eq("salon_id", ids.data.salonId)
+    .eq("staff_id", ids.data.staffId)
+    .eq("id", ids.data.timeOffId);
+
+  redirect({
+    href: `/panel/salones/${ids.data.salonId}/equipo/${ids.data.staffId}/horario?guardado=quitada`,
+    locale,
+  });
 }

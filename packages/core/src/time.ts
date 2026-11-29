@@ -110,3 +110,41 @@ export const TIME_OPTIONS: readonly string[] = Array.from({ length: 96 }, (_, i)
     .toString()
     .slice(0, 5),
 );
+
+/** Primer instante de un día del calendario en la zona del salón (no siempre son las 0:00). */
+export function startOfDay(date: string, timeZone: string): Temporal.Instant {
+  return Temporal.PlainDate.from(date).toZonedDateTime({ timeZone }).toInstant();
+}
+
+/** Día siguiente a una fecha del calendario. */
+export function nextDay(date: string): string {
+  return Temporal.PlainDate.from(date).add({ days: 1 }).toString();
+}
+
+/** Fecha y hora locales del salón de un instante UTC. */
+export function instantToLocal(
+  instant: Temporal.Instant | string,
+  timeZone: string,
+): { date: string; time: string } {
+  const zoned = Temporal.Instant.from(instant).toZonedDateTimeISO(timeZone);
+  return { date: zoned.toPlainDate().toString(), time: zoned.toPlainTime().toString().slice(0, 5) };
+}
+
+/** Día anterior a una fecha del calendario. */
+export function previousDay(date: string): string {
+  return Temporal.PlainDate.from(date).subtract({ days: 1 }).toString();
+}
+
+/**
+ * Lee un tstzrange de Postgres con el fin excluido: ["2026-08-02 22:00:00+00","…").
+ * Devuelve null si no tiene esa forma.
+ */
+export function parseTstzRange(value: string): Interval | null {
+  const match = /^\["?([^",]+)"?,"?([^",]+)"?\)$/.exec(value);
+  if (!match?.[1] || !match[2]) return null;
+  try {
+    return { start: Temporal.Instant.from(match[1]), end: Temporal.Instant.from(match[2]) };
+  } catch {
+    return null;
+  }
+}

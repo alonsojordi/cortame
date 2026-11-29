@@ -208,7 +208,9 @@
     "servicesCount": "Leistungen: {count}",
     "inactive": "Deaktiviert",
     "edit": "{name} bearbeiten",
-    "readOnly": "Nur die Inhaberin oder der Inhaber kann das Team ändern."
+    "readOnly": "Nur die Inhaberin oder der Inhaber kann das Team ändern.",
+    "hoursLink": "Arbeitszeiten und Abwesenheiten",
+    "hoursLinkFor": "Arbeitszeiten und Abwesenheiten von {name}"
   },
   "staffForm": {
     "titleNew": "Neues Teammitglied",
@@ -282,7 +284,13 @@
       "generic": "Die Öffnungszeiten konnten nicht gespeichert werden. Versuche es noch einmal.",
       "order": "Die Schließzeit muss nach der Öffnungszeit liegen.",
       "overlap": "Der Nachmittag muss nach der Mittagspause beginnen."
-    }
+    },
+    "inheritLegend": "Welche Arbeitszeiten?",
+    "inheritSalon": "Wie der Salon",
+    "inheritOwn": "Andere Arbeitszeiten",
+    "dayRange": "{from} bis {to}",
+    "allClosed": "Jeden Tag geschlossen",
+    "sameAsSalon": "Wie der Salon: {hours}"
   },
   "closures": {
     "title": "Schließtage",
@@ -304,6 +312,40 @@
       "tooLong": "Eine Schließung darf höchstens ein Jahr dauern.",
       "limit": "Du hast die maximale Anzahl gespeicherter Schließtage erreicht.",
       "generic": "Der Schließtag konnte nicht hinzugefügt werden. Versuche es noch einmal."
+    }
+  },
+  "timeOff": {
+    "title": "Arbeitszeiten von {name}",
+    "listTitle": "Abwesenheiten und Sperrzeiten",
+    "hint": "Urlaub, Arzttermin oder jede Zeit, in der keine Kunden bedient werden können. Diese Zeit kann bei dieser Person nicht gebucht werden.",
+    "empty": "Es gibt keine anstehenden Abwesenheiten.",
+    "rangeDays": "{from} bis {to}",
+    "rangeHours": "{day}, {from} bis {to}",
+    "remove": "Abwesenheit entfernen: {label}",
+    "addTitle": "Abwesenheit eintragen",
+    "allDay": "Ganztägig",
+    "startsOn": "Von",
+    "day": "Tag",
+    "endsOn": "Bis",
+    "endsOnHint": "Leer lassen, wenn es nur ein Tag ist.",
+    "startsAt": "Von",
+    "endsAt": "Bis",
+    "add": "Abwesenheit eintragen",
+    "saving": "Wird eingetragen…",
+    "saved": {
+      "horario": "Arbeitszeiten gespeichert.",
+      "ausencia": "Abwesenheit eingetragen.",
+      "quitada": "Abwesenheit entfernt."
+    },
+    "errors": {
+      "startsOn": "Wähle den Tag.",
+      "endsOn": "Wähle den letzten Tag.",
+      "endsAt": "Wähle die Uhrzeiten.",
+      "orderDays": "Der letzte Tag darf nicht vor dem ersten liegen.",
+      "orderTimes": "Die Endzeit muss nach der Anfangszeit liegen.",
+      "tooLong": "Eine Abwesenheit darf höchstens ein Jahr dauern.",
+      "limit": "Du hast die maximale Anzahl gespeicherter Abwesenheiten erreicht.",
+      "generic": "Die Abwesenheit konnte nicht eingetragen werden. Versuche es noch einmal."
     }
   }
 }
