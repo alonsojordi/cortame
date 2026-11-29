@@ -10,8 +10,9 @@ import { serverEnv } from "../env";
  * HttpOnly gestionadas por @supabase/ssr (RNF-03). Crear uno nuevo por petición.
  */
 export async function createSupabaseServerClient() {
-  const env = serverEnv();
+  // cookies() primero: marca la página como dinámica antes de leer el entorno.
   const cookieStore = await cookies();
+  const env = serverEnv();
 
   return createServerClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,

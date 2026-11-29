@@ -29,6 +29,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # Igual que una preview de Vercel recién creada: la build no debe depender de las variables.
+      - name: Build sin variables de entorno
+        run: pnpm --filter @cortame/web build
 
   base-de-datos:
     name: migraciones, RLS (pgTAP) y tipos

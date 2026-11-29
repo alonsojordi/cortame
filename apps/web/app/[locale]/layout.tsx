@@ -1,8 +1,9 @@
-import { getDirection, isLocale, LOCALE_META, LOCALES } from "@cortame/i18n";
+import { getDirection, isLocale, LOCALE_META } from "@cortame/i18n";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import "@cortame/tokens/tokens.css";
@@ -24,6 +25,8 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  // La CSP con nonce exige renderizado dinámico (guía oficial de CSP de Next.js).
+  await connection();
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "language" });
@@ -51,8 +54,4 @@ export default async function LocaleLayout({
       </body>
     </html>
   );
-}
-
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
 }

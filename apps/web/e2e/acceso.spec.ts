@@ -56,3 +56,13 @@ test("las cabeceras de seguridad están presentes", async ({ request }) => {
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 });
+
+test("todos los scripts de la página llevan el nonce de la CSP", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("/entrar");
+  const sinNonce = await page.evaluate(
+    () => [...document.scripts].filter((script) => !script.nonce).length,
+  );
+  expect(sinNonce).toBe(0);
+  expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
+});
