@@ -103,7 +103,8 @@
   },
   "salonHome": {
     "services": "Servicios",
-    "back": "Volver al panel"
+    "back": "Volver al panel",
+    "team": "Equipo"
   },
   "services": {
     "title": "Servicios",
@@ -184,6 +185,38 @@
       "arregloBarba": "Arreglo de barba",
       "afeitado": "Afeitado a navaja",
       "corteInfantil": "Corte infantil"
+    }
+  },
+  "staff": {
+    "title": "Equipo",
+    "new": "Añadir profesional",
+    "empty": "Aún no hay nadie en el equipo. Añade a cada persona que atiende a clientes, también a ti.",
+    "saved": "Profesional guardado.",
+    "servicesCount": "Servicios: {count}",
+    "inactive": "Desactivado",
+    "edit": "Editar {name}",
+    "readOnly": "Solo el propietario puede cambiar el equipo."
+  },
+  "staffForm": {
+    "titleNew": "Nuevo profesional",
+    "titleEdit": "Editar profesional",
+    "name": "Nombre",
+    "active": "Activo (aparece en la agenda y en las reservas)",
+    "services": "Servicios que hace",
+    "servicesHint": "Marca los servicios de esta persona. Si tarda más o menos de lo indicado, ajústalo: solo cambia el tiempo contigo, la exposición no.",
+    "noServices": "Aún no hay servicios. Podrás asignarlos cuando los crees.",
+    "extra": "Ajuste de tiempo para {name}",
+    "extraSame": "Igual que el servicio",
+    "extraMore": "{minutes} min más",
+    "extraLess": "{minutes} min menos",
+    "submit": "Guardar profesional",
+    "saving": "Guardando…",
+    "cancel": "Volver al equipo",
+    "errors": {
+      "name": "Escribe el nombre.",
+      "review": "Revisa los campos marcados.",
+      "limit": "Has llegado al máximo de profesionales de un salón.",
+      "generic": "No hemos podido guardar el profesional. Prueba de nuevo."
     }
   }
 }

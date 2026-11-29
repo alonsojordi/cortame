@@ -79,6 +79,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"staff": {
+                  Row: {
+                    "active": boolean,"created_at": string,"id": string,"name": string,"salon_id": string,"sort_order": number,"updated_at": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"id"?: string,"name": string,"salon_id": string,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"id"?: string,"name"?: string,"salon_id"?: string,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"staff_services": {
+                  Row: {
+                    "extra_minutes": number,"salon_id": string,"service_id": string,"staff_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "extra_minutes"?: number,"salon_id": string,"service_id": string,"staff_id": string
+                  }
+                  Update: {
+                    "extra_minutes"?: number,"salon_id"?: string,"service_id"?: string,"staff_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_services_service_fkey"
+      columns: ["service_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "staff_services_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -90,6 +136,9 @@ isOneToOne: false
                            },
 "save_service":
 { Args: { "p_active": boolean,"p_buffer_minutes": number,"p_category"?: string,"p_name": string,"p_online_bookable": boolean,"p_phases": Json,"p_price_cents"?: number,"p_price_from": boolean,"p_salon_id": string,"p_service_id"?: string }; Returns: string
+                           },
+"save_staff":
+{ Args: { "p_active": boolean,"p_name": string,"p_salon_id": string,"p_services": Json,"p_staff_id"?: string }; Returns: string
                            }
           }
           Enums: {

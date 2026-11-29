@@ -103,7 +103,8 @@
   },
   "salonHome": {
     "services": "Serveis",
-    "back": "Tornar al tauler"
+    "back": "Tornar al tauler",
+    "team": "Equip"
   },
   "services": {
     "title": "Serveis",
@@ -184,6 +185,38 @@
       "arregloBarba": "Arranjament de barba",
       "afeitado": "Afaitat amb navalla",
       "corteInfantil": "Tall infantil"
+    }
+  },
+  "staff": {
+    "title": "Equip",
+    "new": "Afegir professional",
+    "empty": "Encara no hi ha ningú a l'equip. Afegeix cada persona que atén clients, també tu.",
+    "saved": "Professional desat.",
+    "servicesCount": "Serveis: {count}",
+    "inactive": "Desactivat",
+    "edit": "Editar {name}",
+    "readOnly": "Només el propietari pot canviar l'equip."
+  },
+  "staffForm": {
+    "titleNew": "Nou professional",
+    "titleEdit": "Editar professional",
+    "name": "Nom",
+    "active": "Actiu (apareix a l'agenda i a les reserves)",
+    "services": "Serveis que fa",
+    "servicesHint": "Marca els serveis d'aquesta persona. Si triga més o menys del que s'indica, ajusta-ho: només canvia el temps amb tu, l'exposició no.",
+    "noServices": "Encara no hi ha serveis. Els podràs assignar quan els creïs.",
+    "extra": "Ajust de temps per a {name}",
+    "extraSame": "Igual que el servei",
+    "extraMore": "{minutes} min més",
+    "extraLess": "{minutes} min menys",
+    "submit": "Desar professional",
+    "saving": "Desant…",
+    "cancel": "Tornar a l'equip",
+    "errors": {
+      "name": "Escriu el nom.",
+      "review": "Revisa els camps marcats.",
+      "limit": "Has arribat al màxim de professionals d'un saló.",
+      "generic": "No hem pogut desar el professional. Torna-ho a provar."
     }
   }
 }
