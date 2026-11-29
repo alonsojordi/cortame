@@ -1,9 +1,13 @@
 name: rama-prueba
 
 # Rama `prueba` (ADR 0010): la versión que prueban los amigos, en https://cortame-test.vercel.app
-# (dominio asignado a esta rama en Vercel). Este workflow la pone igual
-# que `main` después de cada fusión. Nadie trabaja ni hace push a mano en ella.
-# Sin --force: si alguien hubiera escrito en `prueba`, el push falla en lugar de borrarlo.
+# (dominio asignado a esta rama en Vercel). Nadie trabaja ni hace push a mano en ella.
+#
+# Después de cada fusión, este workflow añade a `prueba` un commit nuevo con exactamente los
+# mismos archivos que `main`. Hace falta un commit propio porque, si `prueba` apunta al mismo
+# commit que `main`, Vercel no crea un despliegue de preview para la rama: ese commit ya lo
+# desplegó como producción. Así, el dominio de la rama siempre tiene su despliegue.
+# Sin --force: el commit nuevo desciende del anterior de `prueba`.
 on:
   push:
     branches: [main]
@@ -26,4 +30,22 @@ jobs:
         with:
           fetch-depth: 0
       - name: Actualizar la rama prueba
-        run: git push origin "${GITHUB_SHA}:refs/heads/prueba"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MAIN="$(git rev-parse HEAD)"
+          MESSAGE="chore: copia de main ($MAIN) en la rama prueba"
+          if git ls-remote --exit-code --heads origin prueba > /dev/null; then
+            git fetch origin prueba
+            PRUEBA="$(git rev-parse FETCH_HEAD)"
+            if [ "$PRUEBA" = "$MAIN" ]; then
+              NEW="$(git commit-tree "$MAIN^{tree}" -p "$PRUEBA" -m "$MESSAGE")"
+            else
+              NEW="$(git commit-tree "$MAIN^{tree}" -p "$PRUEBA" -p "$MAIN" -m "$MESSAGE")"
+            fi
+          else
+            NEW="$(git commit-tree "$MAIN^{tree}" -p "$MAIN" -m "$MESSAGE")"
+          fi
+          # Comprobación: los archivos de prueba son exactamente los de main.
+          test "$(git rev-parse "$NEW^{tree}")" = "$(git rev-parse "$MAIN^{tree}")"
+          git push origin "$NEW:refs/heads/prueba"
