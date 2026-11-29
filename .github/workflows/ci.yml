@@ -79,6 +79,9 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321"
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY"
             echo "SITE_URL=http://localhost:3000"
+            # Administración de la plataforma (ADR 0006) con cuentas solo de los tests.
+            echo "PLATFORM_ADMIN_EMAILS=admin-movil@example.com,admin-escritorio@example.com"
+            echo "SUPABASE_SECRET_KEY=$SECRET"
           } > apps/web/.env.local
       - run: pnpm --filter @cortame/web build
       - run: pnpm --filter @cortame/web exec playwright install --with-deps chromium

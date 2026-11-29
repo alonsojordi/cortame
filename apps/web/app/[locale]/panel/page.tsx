@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { signOut } from "@/server/auth/actions";
+import { isPlatformAdminFromProcess } from "@/server/admin/config";
 import { requirePanelSession } from "@/server/auth/guard";
 
 export default async function PanelPage() {
@@ -8,6 +9,7 @@ export default async function PanelPage() {
   const session = await requirePanelSession();
   const t = await getTranslations("panel");
   const tSalon = await getTranslations("salon");
+  const tAdmin = await getTranslations("admin");
   // RLS: solo devuelve los salones en los que la persona tiene membership.
   const { data: salons } = await session.supabase.from("salons").select("id, name").order("name");
 
@@ -31,6 +33,11 @@ export default async function PanelPage() {
           {tSalon("panelCta")}
         </Link>
       </p>
+      {isPlatformAdminFromProcess(session.email) ? (
+        <p>
+          <Link href="/admin">{tAdmin("link")}</Link>
+        </p>
+      ) : null}
       <form action={signOut}>
         <button className="button-secondary" type="submit">
           {t("signOut")}

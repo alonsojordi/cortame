@@ -149,3 +149,31 @@ export async function createOwnedSalon(page: Page, email: string, name: string):
   expect(id).toMatch(/^[0-9a-f-]{36}$/);
   return id;
 }
+
+/**
+ * Borra una cuenta del Supabase LOCAL, si existe, para empezar un test desde cero
+ * (por ejemplo, sin un factor de MFA de una ejecución anterior).
+ */
+export async function deleteAuthUser(email: string): Promise<void> {
+  const secret = process.env["E2E_SUPABASE_SECRET_KEY"];
+  if (!secret) throw new Error("Falta E2E_SUPABASE_SECRET_KEY (clave secreta del Supabase local)");
+  const api = process.env["E2E_SUPABASE_URL"] ?? "http://127.0.0.1:54321";
+  const headers = {
+    apikey: secret,
+    Authorization: `Bearer ${secret}`,
+    "Content-Type": "application/json",
+  };
+  // generate_link devuelve el id de la cuenta (y la crea si no existe).
+  const response = await fetch(`${api}/auth/v1/admin/generate_link`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ type: "magiclink", email }),
+  });
+  const body = (await response.json()) as { id?: string };
+  if (!body.id) throw new Error(`generate_link: ${response.status}`);
+  const deleted = await fetch(`${api}/auth/v1/admin/users/${body.id}`, {
+    method: "DELETE",
+    headers,
+  });
+  if (!deleted.ok) throw new Error(`delete user: ${deleted.status}`);
+}

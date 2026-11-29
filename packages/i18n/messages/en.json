@@ -218,5 +218,22 @@
       "limit": "You've reached the maximum number of team members for a salon.",
       "generic": "We couldn't save the team member. Please try again."
     }
+  },
+  "admin": {
+    "link": "Platform administration",
+    "title": "Administration",
+    "intro": "Cortame overview. For data protection, no emails or salon client data are shown here.",
+    "accounts": "Accounts",
+    "salons": "Salons",
+    "tableCaption": "Registered salons, newest first",
+    "colName": "Salon",
+    "colSlug": "Address",
+    "colCreated": "Created",
+    "colMembers": "People with access",
+    "colStaff": "Team members",
+    "colServices": "Services",
+    "empty": "There are no salons yet.",
+    "notConfigured": "The Supabase secret key (SUPABASE_SECRET_KEY) is missing on the server, so the data can't be shown.",
+    "back": "Back to the dashboard"
   }
 }

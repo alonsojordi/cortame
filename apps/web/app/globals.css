@@ -337,3 +337,42 @@ h2 {
   gap: var(--space-1) var(--space-4);
   margin: 0;
 }
+
+/* Administración (ADR 0006): cifras y tabla de salones. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-6);
+}
+.stats dt {
+  font-weight: 700;
+}
+.stats dd {
+  margin: 0;
+  font-size: var(--font-size-3);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-block-end: var(--space-6);
+}
+table {
+  border-collapse: collapse;
+  min-inline-size: 100%;
+}
+caption {
+  text-align: start;
+  font-weight: 700;
+  padding-block-end: var(--space-2);
+}
+th,
+td {
+  text-align: start;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-texto);
+  vertical-align: top;
+}
+thead th {
+  white-space: nowrap;
+}

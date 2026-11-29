@@ -218,5 +218,22 @@
       "limit": "Du hast die Höchstzahl an Teammitgliedern für einen Salon erreicht.",
       "generic": "Das Teammitglied konnte nicht gespeichert werden. Bitte versuche es erneut."
     }
+  },
+  "admin": {
+    "link": "Plattformverwaltung",
+    "title": "Verwaltung",
+    "intro": "Überblick über Cortame. Aus Datenschutzgründen werden hier keine E-Mails und keine Kundendaten der Salons angezeigt.",
+    "accounts": "Konten",
+    "salons": "Salons",
+    "tableCaption": "Angemeldete Salons, die neuesten zuerst",
+    "colName": "Salon",
+    "colSlug": "Adresse",
+    "colCreated": "Angelegt",
+    "colMembers": "Personen mit Zugang",
+    "colStaff": "Teammitglieder",
+    "colServices": "Leistungen",
+    "empty": "Noch keine Salons.",
+    "notConfigured": "Auf dem Server fehlt der geheime Supabase-Schlüssel (SUPABASE_SECRET_KEY), daher können die Daten nicht angezeigt werden.",
+    "back": "Zurück zum Dashboard"
   }
 }
