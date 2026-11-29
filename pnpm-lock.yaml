@@ -114,6 +114,19 @@ importers:
         specifier: 24.19.4
         version: 24.19.4
 
+  packages/email:
+    dependencies:
+      '@cortame/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@cortame/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+    devDependencies:
+      '@types/node':
+        specifier: 24.19.4
+        version: 24.19.4
+
   packages/i18n:
     devDependencies:
       '@types/node':

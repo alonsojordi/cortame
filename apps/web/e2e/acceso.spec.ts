@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { collectConsoleErrors, expectNoA11yViolations, getMagicLink } from "./helpers";
+import {
+  collectConsoleErrors,
+  expectNoA11yViolations,
+  getMagicLink,
+  getMagicLinkEmail,
+} from "./helpers";
 
 test.describe("acceso con enlace mágico", () => {
   test("pide el enlace, entra al panel, rechaza reutilizarlo y cierra sesión", async ({
@@ -30,6 +35,25 @@ test.describe("acceso con enlace mágico", () => {
     await expect(page).toHaveURL(/\/entrar$/);
 
     expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
+  });
+
+  test("el correo llega en el idioma elegido en la web y vuelve a ese idioma", async ({
+    page,
+  }, testInfo) => {
+    const email = `e2e-ca-${testInfo.project.name}-${Date.now()}@example.com`;
+
+    await page.goto("/ca/entrar");
+    await page.getByLabel("Correu electrònic").fill(email);
+    await page.getByRole("button", { name: "Envia'm l'enllaç" }).click();
+    await expect(page.getByRole("status")).toBeVisible();
+
+    const received = await getMagicLinkEmail(email);
+    expect(received.subject).toBe("El teu enllaç per entrar a Cortame");
+    expect(received.html).toContain('lang="ca"');
+    expect(new URL(received.link).searchParams.get("locale")).toBe("ca");
+
+    await page.goto(received.link);
+    await expect(page).toHaveURL(/\/ca\/panel$/);
   });
 
   test("un email mal escrito muestra el error sin enviar nada", async ({ page }) => {

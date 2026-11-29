@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./locales": "./src/locales.ts",
     "./messages/*": "./messages/*.json"
   },
   "scripts": {

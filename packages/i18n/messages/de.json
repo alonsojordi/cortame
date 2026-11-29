@@ -3,7 +3,10 @@
     "title": "Cortame",
     "description": "Terminplanung und Buchungen für Friseursalons und Barbershops, ohne Provision"
   },
-  "common": { "appName": "Cortame", "skipToContent": "Zum Inhalt springen" },
+  "common": {
+    "appName": "Cortame",
+    "skipToContent": "Zum Inhalt springen"
+  },
   "language": {
     "label": "Sprache",
     "change": "Sprache ändern",
@@ -32,5 +35,15 @@
     "greeting": "Hallo, {email}",
     "empty": "Du hast noch keinen Salon. Bald kannst du ihn hier anlegen.",
     "signOut": "Abmelden"
+  },
+  "email": {
+    "login": {
+      "subject": "Dein Link zur Anmeldung bei Cortame",
+      "preheader": "Er läuft in 10 Minuten ab und funktioniert nur einmal.",
+      "body": "Drücke den Button, um dich in deinem Cortame-Dashboard anzumelden. Der Link läuft in 10 Minuten ab und funktioniert nur einmal.",
+      "button": "Bei Cortame anmelden",
+      "fallback": "Wenn der Button nicht funktioniert, kopiere diese Adresse in deinen Browser:",
+      "ignore": "Wenn du diesen Link nicht angefordert hast, ignoriere diese Nachricht. Ohne ihn kann sich niemand anmelden."
+    }
   }
 }

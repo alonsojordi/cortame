@@ -7,12 +7,13 @@ Documentación (léela cuando la tarea lo requiera; no la cargues entera por def
 - Requisitos con IDs (RF-xx, RNF-xx): `docs/02-requisitos.md`
 - Arquitectura y modelo de datos: `docs/03-arquitectura.md`
 - Diseño, tokens y lista anti-plantilla: `docs/05-diseno.md`
+- Limitaciones de planes gratuitos y mejoras futuras: `docs/06-limitaciones-y-mejoras.md` (no se contratan planes de pago por ahora; anota ahí lo que los requiera)
 - Decisiones: `docs/decisiones/`
 
 ## Stack
 - Monorepo pnpm + Turborepo. Node LTS activa.
 - `apps/web`: Next.js 16, App Router, Server Actions. `apps/mobile`: Expo + Expo Router (Fase 1b).
-- `packages/core` (lógica pura y Zod), `packages/db`, `packages/i18n`, `packages/tokens`.
+- `packages/core` (lógica pura y Zod), `packages/db`, `packages/i18n`, `packages/tokens`, `packages/email` (correos de Auth, ADR 0004).
 - Supabase: Postgres, Auth, Storage. Región UE.
 
 ## Comandos

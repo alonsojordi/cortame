@@ -13,3 +13,4 @@ supabase/.branches/
 playwright-report/
 test-results/
 .DS_Store
+supabase/functions/*/_vendor/

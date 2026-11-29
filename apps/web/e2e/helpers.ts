@@ -29,7 +29,17 @@ export async function expectNoA11yViolations(page: Page) {
 const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
 
 /** Devuelve el enlace de acceso del último email recibido por esa dirección en Mailpit. */
+export interface ReceivedEmail {
+  subject: string;
+  html: string;
+  link: string;
+}
+
 export async function getMagicLink(email: string): Promise<string> {
+  return (await getMagicLinkEmail(email)).link;
+}
+
+export async function getMagicLinkEmail(email: string): Promise<ReceivedEmail> {
   for (let attempt = 0; attempt < 20; attempt++) {
     const response = await fetch(
       `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`,
@@ -39,9 +49,16 @@ export async function getMagicLink(email: string): Promise<string> {
     if (id) {
       const message = (await (await fetch(`${MAILPIT}/api/v1/message/${id}`)).json()) as {
         HTML: string;
+        Subject: string;
       };
       const match = message.HTML.match(/href="([^"]*\/auth\/confirm[^"]*)"/);
-      if (match?.[1]) return match[1].replaceAll("&amp;", "&");
+      if (match?.[1]) {
+        return {
+          subject: message.Subject,
+          html: message.HTML,
+          link: match[1].replaceAll("&amp;", "&"),
+        };
+      }
     }
     await new Promise((resolve) => setTimeout(resolve, 500));
   }

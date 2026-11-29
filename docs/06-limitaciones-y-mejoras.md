@@ -1,0 +1,29 @@
+# Limitaciones conocidas y mejoras futuras
+
+Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. Este archivo recoge lo que eso limita y lo que habrá que hacer antes de lanzar o al crecer. Cada punto cita su fuente oficial. Revísalo antes de cada versión.
+
+## Requieren plan de pago
+
+| Tema | Limitación actual | Mejora futura | Fuente |
+| --- | --- | --- | --- |
+| Protección de `main` (RNF-31) | En un repositorio privado con GitHub Free no hay rulesets. GitHub Flow se cumple por disciplina: nunca se hace push a `main`. | GitHub Pro (o hacer público el repositorio) y un ruleset con PR obligatorio y CI en verde. | ADR 0003; https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets |
+| Entornos de GitHub | En los repositorios privados con plan Free no hay Environments, así que los secretos de staging son secretos de repositorio. | Con GitHub Pro o Team: un entorno `staging` y otro `production` con revisores. | https://docs.github.com/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment |
+| Copias de seguridad de la base de datos | En el plan Free de Supabase no hay copias diarias automáticas ni PITR. | Supabase Pro antes de tener datos reales de salones. Mientras tanto, un `supabase db dump` periódico, como recomienda Supabase. | https://supabase.com/docs/guides/platform/backups |
+| Pausa por inactividad | Los proyectos Free de Supabase se pausan tras 1 semana sin actividad. Como máximo hay 2 proyectos gratuitos activos. | Supabase Pro para producción. | https://supabase.com/pricing |
+| Plan de Vercel | El plan Hobby es para uso personal y no tiene funciones de equipo. Las condiciones de uso comercial están en los términos de Vercel. | Revisar https://vercel.com/legal/terms antes de cobrar a salones y pasar a Pro si hace falta. | https://vercel.com/docs/plans/hobby |
+| MFA de propietarios | El plan Free de Supabase incluye TOTP. La verificación de intentos de MFA con hooks solo existe en Teams y Enterprise. | No hace falta para la iteración 1: TOTP basta. | https://supabase.com/docs/guides/auth/auth-hooks |
+
+## Del plan gratuito que ya usamos
+
+| Tema | Limitación | Qué hacer |
+| --- | --- | --- |
+| Correo con Resend Free | 3.000 correos al mes, 100 al día y 3 dominios. Sin dominio verificado no se puede enviar a cualquier dirección. | Comprar un dominio (por ejemplo cortame.es) y verificarlo en Resend en la región eu-west-1. |
+| Datos en Resend | Resend envía desde la UE, pero los datos de la cuenta se guardan en EE. UU. (DPA con cláusulas tipo y DPF). | Reflejarlo en el registro de tratamientos. Valorar un proveedor con datos en la UE si se exige. ADR 0004. |
+| Correo por defecto de Supabase | Si falta `RESEND_API_KEY`, el correo llega en inglés, solo a miembros del proyecto y con un máximo de 2 por hora. | Mantener `RESEND_API_KEY` en los secretos del repositorio. |
+| Producción sin Supabase | `cortame.vercel.app` no tiene variables de Supabase y el acceso no funciona allí. Las pruebas se hacen en las previews. | Crear el proyecto de producción (segundo proyecto gratuito o Pro) y su workflow solo desde `main` (RNF-84). |
+
+## Otras mejoras pendientes
+
+- Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
+- Una fuente árabe autoalojada.
+- Que las traducciones automáticas (en, de, ar) las revise una persona nativa.

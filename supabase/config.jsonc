@@ -283,18 +283,8 @@
       //   "sender_name": "Admin"
       // },
 
-      // Plantillas propias (castellano y catalán, sin recursos externos). Las rutas son relativas a
-      // la raíz del repo. Ambas enlazan a /auth/confirm con token_hash (flujo SSR con verifyOtp).
-      "template": {
-        "magic_link": {
-          "subject": "Tu enlace para entrar en Cortame",
-          "content_path": "./supabase/templates/magic-link.html",
-        },
-        "confirmation": {
-          "subject": "Confirma tu email en Cortame",
-          "content_path": "./supabase/templates/confirmation.html",
-        },
-      },
+      // Sin plantillas aquí: los correos de Auth los envía el Send Email Hook (auth.hook.send_email)
+      // en el idioma de cada persona, con los textos de packages/i18n (ver packages/email).
 
       // Uncomment to customize notification email template
       // "notification": {
@@ -342,17 +332,17 @@
     // },
 
     // This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
-    // "hook": {
-    //   "before_user_created": {
-    //     "enabled": true,
-    //     "uri": "pg-functions://postgres/auth/before-user-created-hook"
-    //   },
-    //   // This hook runs before a token is issued and allows you to add additional claims based on the authentication method used.
-    //   "custom_access_token": {
-    //     "enabled": true,
-    //     "uri": "pg-functions://<database>/<schema>/<hook_name>"
-    //   }
-    // },
+    // Send Email Hook: Auth no usa SMTP y llama a la función send-email, que envía el correo en el
+    // idioma elegido en la web. https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook
+    // El secreto es SOLO para desarrollo local y la CI (no protege nada real). En staging, el
+    // workflow supabase-staging lo sustituye por uno aleatorio.
+    "hook": {
+      "send_email": {
+        "enabled": true,
+        "uri": "http://host.docker.internal:54321/functions/v1/send-email",
+        "secrets": "v1,whsec_Y29ydGFtZS1sb2NhbC1vbmx5LWhvb2stc2VjcmV0LW5vdC1mb3ItcHJvZA==",
+      },
+    },
 
     // Multi-factor-authentication is available to Supabase Pro plan.
     "mfa": {
@@ -466,9 +456,19 @@
     // The Deno major version to use.
     "deno_version": 2,
 
-    // "secrets": {
-    //   "secret_key": "env(SECRET_VALUE)"
-    // },
+    // Solo desarrollo local y CI. En staging los secretos se guardan con `supabase secrets set`.
+    "secrets": {
+      "SEND_EMAIL_HOOK_SECRET": "v1,whsec_Y29ydGFtZS1sb2NhbC1vbmx5LWhvb2stc2VjcmV0LW5vdC1mb3ItcHJvZA==",
+      "MAILPIT_URL": "http://supabase_inbucket_cortame:8025",
+    },
+  },
+
+  // Los hooks se llaman antes de que exista una sesión, así que la función no exige JWT;
+  // se protege con la firma Standard Webhooks.
+  "functions": {
+    "send-email": {
+      "verify_jwt": false,
+    },
   },
 
   "analytics": {
