@@ -391,7 +391,6 @@
       "privacy": "Marca la casella per poder reservar.",
       "taken": "Aquest forat l'acaba d'agafar una altra persona. T'ensenyem els més propers.",
       "takenNone": "Aquest forat l'acaba d'agafar una altra persona i no en queden d'altres a prop. Tria un altre dia.",
-      "bookAt": "Reserva a les {time}",
       "rate": "Has fet molts intents seguits. Espera uns minuts i torna-ho a provar.",
       "bot": "No hem pogut comprovar la reserva. Torna a prémer el botó.",
       "generic": "No s'ha pogut reservar. Torna-ho a provar d'aquí a un moment.",

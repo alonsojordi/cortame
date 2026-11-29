@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { getBookingSalon } from "@/server/booking/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("privacy");
+  return { title: t("title") };
+}
+
+/**
+ * Información de privacidad de la reserva (RF-33). Segunda capa de la información que
+ * exige el artículo 13 del RGPD, como permite el artículo 11 de la LOPDGDD. Es un
+ * borrador hasta la revisión legal de la iteración 5.
+ */
+export default async function BookingPrivacyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const salon = await getBookingSalon(slug);
+  if (!salon) notFound();
+  const t = await getTranslations("privacy");
+  const sections = ["who", "what", "basis", "time", "rights"] as const;
+
+  return (
+    <article className="legal">
+      <h1>{t("title")}</h1>
+      <p className="notice" role="note">
+        {t("draft")}
+      </p>
+      <p>
+        <strong>{salon.name}</strong>
+        {salon.address ? `, ${salon.address}` : ""}
+        {salon.phone ? `, ${salon.phone}` : ""}
+      </p>
+      {sections.map((key) => (
+        <section key={key}>
+          <h2>{t(key)}</h2>
+          <p>{t(`${key}Text`)}</p>
+        </section>
+      ))}
+      <p>
+        <Link href={`/s/${salon.slug}`}>{t("back")}</Link>
+      </p>
+    </article>
+  );
+}

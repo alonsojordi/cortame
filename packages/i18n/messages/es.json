@@ -391,7 +391,6 @@
       "privacy": "Marca la casilla para poder reservar.",
       "taken": "Ese hueco lo acaba de coger otra persona. Te enseñamos los más cercanos.",
       "takenNone": "Ese hueco lo acaba de coger otra persona y no quedan otros cerca. Elige otro día.",
-      "bookAt": "Reservar a las {time}",
       "rate": "Has hecho muchos intentos seguidos. Espera unos minutos y vuelve a probar.",
       "bot": "No hemos podido comprobar la reserva. Pulsa otra vez el botón.",
       "generic": "No se ha podido reservar. Inténtalo de nuevo en un momento.",

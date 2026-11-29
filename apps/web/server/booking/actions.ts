@@ -10,6 +10,7 @@ import {
 import { getLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { localDate, timeLabel } from "../../components/booking/format";
 import type { PowChallenge } from "../../lib/proof-of-work";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { BOOKING_LIMITS } from "./limits";
@@ -18,12 +19,19 @@ import { createPowChallenge, verifyPowSolution } from "./pow";
 import { getAvailability, getBookingSalon } from "./queries";
 import { bookingSecret, hmacHex } from "./secret";
 
+/** Hueco cercano para volver a reservar con un toque, ya con su texto. */
+export interface AlternativeSlot {
+  startsAt: string;
+  time: string;
+  day: string;
+}
+
 export type BookingField = "name" | "phone" | "email" | "privacy";
 
 export type BookingState =
   | { status: "idle"; challenge: PowChallenge | null }
   | { status: "invalid"; fields: BookingField[]; challenge: PowChallenge | null }
-  | { status: "taken"; alternatives: string[]; challenge: PowChallenge | null }
+  | { status: "taken"; alternatives: AlternativeSlot[]; challenge: PowChallenge | null }
   | { status: "rate" | "bot" | "error"; challenge: PowChallenge | null };
 
 function text(formData: FormData, name: string): string {
@@ -34,11 +42,7 @@ function text(formData: FormData, name: string): string {
 /** IP de quien reserva. En Vercel la pone la plataforma; nunca se guarda en claro. */
 async function clientIp(): Promise<string> {
   const h = await headers();
-  return (
-    h.get("x-real-ip") ??
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown"
-  );
+  return h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 }
 
 function readChallenge(formData: FormData): PowChallenge {
@@ -83,7 +87,8 @@ export async function bookAppointment(
     const fields = new Set<BookingField>();
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
-      if (key === "name" || key === "phone" || key === "email" || key === "privacy") fields.add(key);
+      if (key === "name" || key === "phone" || key === "email" || key === "privacy")
+        fields.add(key);
     }
     // Un id o una hora manipulados no son culpa de la persona: error genérico.
     if (fields.size === 0) return { status: "error", challenge: await fresh() };
@@ -143,11 +148,19 @@ async function book(
     .flatMap((d) => d.slots)
     .find((s) => s.start.epochNanoseconds === start.epochNanoseconds);
 
+  const locale = await getLocale();
   const taken = async (): Promise<BookingState> => {
     const latest = await getAvailability(salon, service, request.staffId, day, nextWeek);
     return {
       status: "taken",
-      alternatives: nearestSlots(latest, start).map((s) => s.start.toString()),
+      alternatives: nearestSlots(latest, start).map((s) => ({
+        startsAt: s.start.toString(),
+        time: timeLabel(s.start, salon.timeZone),
+        day: localDate(s.start, salon.timeZone).toLocaleString(locale, {
+          weekday: "short",
+          day: "numeric",
+        }),
+      })),
       challenge: await fresh(),
     };
   };
@@ -162,14 +175,13 @@ async function book(
       p_client_name: request.name,
       p_client_phone: request.phone,
       p_client_email: request.email,
-      p_locale: await getLocale(),
+      p_locale: locale,
     })
     .single();
 
   if (error?.code === "23P01") return taken();
   if (error || !data) return { status: "error", challenge: await fresh() };
 
-  const locale = await getLocale();
   redirect(
     bookingPath(locale, salon.slug, {
       paso: "hecho",

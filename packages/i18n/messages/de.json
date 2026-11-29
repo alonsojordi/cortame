@@ -391,7 +391,6 @@
       "privacy": "Setze das Häkchen, um zu buchen.",
       "taken": "Diesen Termin hat gerade jemand anderes genommen. Hier sind die nächstgelegenen.",
       "takenNone": "Diesen Termin hat gerade jemand anderes genommen, und in der Nähe gibt es keine weiteren. Wähle einen anderen Tag.",
-      "bookAt": "Um {time} buchen",
       "rate": "Du hast viele Versuche hintereinander gemacht. Warte ein paar Minuten und versuche es erneut.",
       "bot": "Wir konnten die Buchung nicht prüfen. Drücke den Knopf noch einmal.",
       "generic": "Die Buchung hat nicht geklappt. Versuche es gleich noch einmal.",

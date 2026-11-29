@@ -44,7 +44,7 @@ cortame/
 │   ├── web/
 │   │   ├── app/
 │   │   │   ├── [locale]/               idioma en la URL (es sin prefijo; ADR 0002)
-│   │   │   │   ├── (public)/s/[slug]/      página pública y reserva
+│   │   │   │   ├── s/[slug]/               página pública y reserva
 │   │   │   │   ├── (public)/cita/[token]/  gestionar cita (cancelar, cambiar)
 │   │   │   │   ├── panel/                  panel del salón (requiere sesión)
 │   │   │   │   └── (legal)/                privacidad, aviso legal, cookies, accesibilidad
@@ -136,7 +136,7 @@ Cada tabla tiene políticas equivalentes y un test pgTAP que comprueba que un us
 ## 4. Flujos críticos
 
 ### Reserva pública
-1. El navegador pide huecos a un Route Handler de Next.js. El servidor calcula los huecos con `packages/core` a partir de datos públicos del salón (servicios, horarios y ocupación sin datos personales).
+1. La página `/s/<enlace>` calcula los huecos en el servidor al pintarse, con `packages/core` y a partir de datos públicos del salón (servicios, horarios y ocupación sin datos personales). Cada paso va en la dirección (ADR 0009).
 2. El cliente envía la reserva a una **Server Action** que valida con Zod, verifica el desafío antibots y aplica el límite de tasa.
 3. La Server Action llama a la función `public.book_appointment(...)`. Esa función **no es ejecutable por `anon`**: solo la invoca el servidor, con credenciales que nunca llegan al navegador.
 4. La función crea cliente, cita y tramos en una transacción; la restricción de exclusión garantiza que no haya solape.
@@ -154,7 +154,7 @@ Patrón outbox: la transacción de la cita inserta en `notification_outbox`; un 
 | Autenticación | Supabase Auth: enlace mágico (10 min, un solo uso) + MFA TOTP para propietarios desde la iteración 1, aplazable hasta que se activa (ADR 0007). Passkeys detrás de una bandera, porque en Supabase siguen en fase experimental (ADR 0002) |
 | Sesión web | Cookies HttpOnly, Secure, SameSite=Lax mediante `@supabase/ssr` |
 | Sesión móvil | Tokens en `expo-secure-store` (Keychain/Keystore), nunca en AsyncStorage |
-| Antibots | Desafío de prueba de trabajo autoalojado (p. ej. ALTCHA), sin terceros ni rompecabezas |
+| Antibots | Prueba de trabajo propia con el esquema de ALTCHA, sin terceros ni rompecabezas (ADR 0009) |
 | Límite de tasa | Por IP y por salón en reserva, login y envío de emails |
 | Cabeceras | CSP con nonces, HSTS, Referrer-Policy, Permissions-Policy, frame-ancestors 'none' |
 | Secretos | Variables de entorno del proveedor; `.env.example` sin valores; escaneo de secretos con push protection |

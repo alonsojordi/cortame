@@ -391,7 +391,6 @@
       "privacy": "Tick the box to book.",
       "taken": "Someone has just taken that slot. Here are the closest ones.",
       "takenNone": "Someone has just taken that slot and there are no others nearby. Choose another day.",
-      "bookAt": "Book at {time}",
       "rate": "You have made many attempts in a row. Wait a few minutes and try again.",
       "bot": "We could not verify the booking. Press the button again.",
       "generic": "The booking could not be made. Try again in a moment.",

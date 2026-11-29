@@ -25,6 +25,10 @@ Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. 
 
 ## Otras mejoras pendientes
 
+- **Límite de tasa de la reserva en Postgres** (ADR 0009). Basta para salones pequeños. Con mucho tráfico, pasar a un almacén en memoria (por ejemplo Upstash Redis, con plan gratuito limitado) sin cambiar la Server Action.
+- **Información de privacidad de la reserva:** borrador hasta la revisión legal de la iteración 5 (RGPD art. 13 y LOPDGDD art. 11).
+- **Confirmación por correo y `.ics`** de la reserva (RF-34): va en el PR siguiente. Mientras tanto, la pantalla final pide hacer una captura.
+
 - **Recuperar la cuenta si se pierde el móvil de la MFA.** Por ahora solo se puede hacer a mano: Jordi borra el factor desde el panel de Supabase (Authentication → Users). Supabase tiene códigos de recuperación en fase experimental (`mfa.recoveryCodes`). Se añadirán cuando sean estables, igual que las passkeys (ADR 0002).
 - Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
 - Una fuente árabe autoalojada.
