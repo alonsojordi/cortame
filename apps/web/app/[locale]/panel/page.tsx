@@ -1,40 +1,26 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { Link, redirect } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { signOut } from "@/server/auth/actions";
-import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
-import { createSupabaseServerClient } from "@/server/supabase/server";
+import { requirePanelSession } from "@/server/auth/guard";
 
 export default async function PanelPage() {
-  const supabase = await createSupabaseServerClient();
-  // getClaims verifica la firma del JWT en servidor; no confiar en getSession aquí.
-  const { data } = await supabase.auth.getClaims();
-  const locale = await getLocale();
-  const email = typeof data?.claims.email === "string" ? data.claims.email : null;
-  if (!data?.claims || !email) {
-    redirect({ href: "/entrar", locale });
-    return null;
-  }
-
-  // RNF-01: un propietario no entra al panel sin la verificación en dos pasos.
-  const mfa = await ownerMfaRequirement(supabase, data.claims.sub);
-  if (mfa !== "none") {
-    redirect({ href: MFA_PATHS[mfa], locale });
-    return null;
-  }
-
+  // Sesión verificada en servidor y, para propietarios, MFA (RNF-01).
+  const session = await requirePanelSession();
   const t = await getTranslations("panel");
   const tSalon = await getTranslations("salon");
   // RLS: solo devuelve los salones en los que la persona tiene membership.
-  const { data: salons } = await supabase.from("salons").select("id, name").order("name");
+  const { data: salons } = await session.supabase.from("salons").select("id, name").order("name");
 
   return (
     <>
       <h1>{t("title")}</h1>
-      <p>{t("greeting", { email })}</p>
+      <p>{t("greeting", { email: session.email })}</p>
       {salons && salons.length > 0 ? (
         <ul>
           {salons.map((salon) => (
-            <li key={salon.id}>{salon.name}</li>
+            <li key={salon.id}>
+              <Link href={`/panel/salones/${salon.id}`}>{salon.name}</Link>
+            </li>
           ))}
         </ul>
       ) : (

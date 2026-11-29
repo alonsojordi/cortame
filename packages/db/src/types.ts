@@ -39,6 +39,46 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"service_phases": {
+                  Row: {
+                    "duration_minutes": number,"id": string,"kind": Database["public"]['Enums']["service_phase_kind"],"position": number,"salon_id": string,"service_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "duration_minutes": number,"id"?: string,"kind": Database["public"]['Enums']["service_phase_kind"],"position": number,"salon_id": string,"service_id": string
+                  }
+                  Update: {
+                    "duration_minutes"?: number,"id"?: string,"kind"?: Database["public"]['Enums']["service_phase_kind"],"position"?: number,"salon_id"?: string,"service_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_phases_service_fkey"
+      columns: ["service_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
+                },"services": {
+                  Row: {
+                    "active": boolean,"buffer_minutes": number,"category": string | null,"created_at": string,"id": string,"name": string,"online_bookable": boolean,"price_cents": number | null,"price_from": boolean,"salon_id": string,"sort_order": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"buffer_minutes"?: number,"category"?: string | null,"created_at"?: string,"id"?: string,"name": string,"online_bookable"?: boolean,"price_cents"?: number | null,"price_from"?: boolean,"salon_id": string,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"buffer_minutes"?: number,"category"?: string | null,"created_at"?: string,"id"?: string,"name"?: string,"online_bookable"?: boolean,"price_cents"?: number | null,"price_from"?: boolean,"salon_id"?: string,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "services_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -47,10 +87,13 @@ isOneToOne: false
           Functions: {
             "create_salon":
 { Args: { "p_address"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
+                           },
+"save_service":
+{ Args: { "p_active": boolean,"p_buffer_minutes": number,"p_category"?: string,"p_name": string,"p_online_bookable": boolean,"p_phases": Json,"p_price_cents"?: number,"p_price_from": boolean,"p_salon_id": string,"p_service_id"?: string }; Returns: string
                            }
           }
           Enums: {
-            "membership_role": "owner"|"staff"|"reception"
+            "membership_role": "owner"|"staff"|"reception","service_phase_kind": "active"|"processing"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -166,7 +209,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "membership_role": ["owner", "staff", "reception"]
+            "membership_role": ["owner", "staff", "reception"],"service_phase_kind": ["active", "processing"]
           }
         }
 } as const
