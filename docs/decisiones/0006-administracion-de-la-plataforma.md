@@ -19,5 +19,5 @@ Jordi necesita un área para administrar Cortame como responsable de la platafor
 - **Ver todos los datos de los salones.** Para administrar no hace falta, y sería un tratamiento de datos personales sin necesidad.
 
 ## Consecuencias
-- En cada entorno (previews y, más adelante, producción) hay que configurar `PLATFORM_ADMIN_EMAILS` y `SUPABASE_SECRET_KEY` en el servidor.
+- En cada entorno (previews y, más adelante, producción) hay que configurar en el servidor `PLATFORM_ADMIN_EMAILS` y `SUPABASE_SECRET_KEY`, las dos en Vercel como tipo Secret.
 - Pendiente: un registro de auditoría de los accesos a `/admin` cuando exista `audit_log`.
