@@ -4,12 +4,7 @@ import { signOut } from "@/server/auth/actions";
 import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
-export default async function PanelPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const { creado } = await searchParams;
+export default async function PanelPage() {
   const supabase = await createSupabaseServerClient();
   // getClaims verifica la firma del JWT en servidor; no confiar en getSession aquí.
   const { data } = await supabase.auth.getClaims();
@@ -36,11 +31,6 @@ export default async function PanelPage({
     <>
       <h1>{t("title")}</h1>
       <p>{t("greeting", { email })}</p>
-      {creado === "1" ? (
-        <p className="notice" role="status">
-          {tSalon("created")}
-        </p>
-      ) : null}
       {salons && salons.length > 0 ? (
         <ul>
           {salons.map((salon) => (
