@@ -14,12 +14,14 @@
     "machineNotice": "Machine translation. It may contain errors."
   },
   "home": {
-    "title": "Your calendar, commission-free",
+    "title": "Do you run a salon?",
     "body": "Online bookings for your salon or barbershop, and your clients stay yours.",
     "login": "Go to your dashboard",
     "pointCommission": "No commission on your salon's own clients.",
     "pointBooking": "Your clients book at any time from their phone.",
-    "pointSimple": "Calendar, team and opening hours in one easy place."
+    "pointSimple": "Calendar, team and opening hours in one easy place.",
+    "clientsTitle": "Book your haircut in a minute",
+    "clientsBody": "Find your hair salon or barbershop and pick a day and time on your phone, no account needed."
   },
   "auth": {
     "login": {
@@ -155,7 +157,17 @@
     "appointments": "Upcoming appointments",
     "agenda": "Agenda",
     "intro": "Choose what you want to do in the menu. First step: share your booking page with your clients.",
-    "openPage": "Open my booking page"
+    "openPage": "Open my booking page",
+    "listedTitle": "Cortame search",
+    "listedOn": "Your salon appears in the search. Clients find it by its name or town.",
+    "listedOff": "Your salon does not appear in the search. Only people with your link can book.",
+    "listedHint": "Only the name, the address and your booking page are shown.",
+    "listedShow": "Appear in the search",
+    "listedHide": "Stop appearing",
+    "listedSaving": "Saving…",
+    "listedSavedOn": "Done: your salon now appears in the search.",
+    "listedSavedOff": "Done: your salon no longer appears in the search.",
+    "listedError": "It could not be saved. Please try again."
   },
   "services": {
     "title": "Services",
@@ -626,5 +638,17 @@
       "hint": "The platform overview. You will only see the demo salons.",
       "button": "Sign in as administrator"
     }
+  },
+  "directory": {
+    "metaTitle": "Find your salon",
+    "title": "Find your salon",
+    "label": "Salon name or town",
+    "hint": "For example: Barbería Toni or Lleida.",
+    "submit": "Search",
+    "results": "Results",
+    "tooShort": "Type at least 2 letters to search.",
+    "none": "We could not find any salon matching “{query}”.",
+    "noneHint": "Only salons that chose to appear are shown. If your salon uses Cortame, ask them for their booking link.",
+    "count": "{count, plural, one {# salon found} other {# salons found}}"
   }
 }

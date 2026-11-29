@@ -17,3 +17,9 @@ test("sin modo prueba no se ofrece la demo", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
   await expect(page.getByText("Salón de demostración", { exact: false })).toHaveCount(0);
 });
+
+test("sin modo prueba, el buscador no muestra las peluquerías de la demo", async ({ page }) => {
+  await page.goto("/buscar?q=demo");
+  await expect(page.getByRole("region", { name: "Resultados" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /\(demo\)/ })).toHaveCount(0);
+});
