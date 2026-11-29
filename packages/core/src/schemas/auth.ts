@@ -29,3 +29,9 @@ export const safeNextPathSchema = z
   .string()
   .max(512)
   .regex(/^\/(?![/\\])[^\s]*$/);
+
+/** Código TOTP de 6 cifras (RFC 6238). Admite espacios entre cifras, como lo muestran las apps. */
+export const totpCodeSchema = z
+  .string()
+  .transform((value) => value.replace(/\s/g, ""))
+  .pipe(z.string().regex(/^\d{6}$/));

@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { createHmac } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 
 /** Recoge los errores de consola, incluidas las violaciones de CSP. */
@@ -73,4 +74,61 @@ export async function signIn(page: Page, email: string): Promise<void> {
   await expect(page.getByRole("status")).toBeVisible();
   await page.goto(await getMagicLink(email));
   await expect(page).toHaveURL(/\/panel$/);
+}
+
+function base32Decode(input: string): Buffer {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = "";
+  for (const char of input.replace(/=+$/, "").toUpperCase()) {
+    const index = alphabet.indexOf(char);
+    if (index < 0) throw new Error("Clave TOTP no válida");
+    bits += index.toString(2).padStart(5, "0");
+  }
+  const bytes = bits.match(/.{8}/g) ?? [];
+  return Buffer.from(bytes.map((byte) => parseInt(byte, 2)));
+}
+
+/** Código TOTP (RFC 6238: SHA-1, 6 cifras, 30 s), como lo calcula una app de autenticación. */
+export function totp(secret: string, now: number = Date.now()): string {
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(now / 1000 / 30)));
+  const hmac = createHmac("sha1", base32Decode(secret)).update(counter).digest();
+  const offset = (hmac[hmac.length - 1] ?? 0) & 0x0f;
+  const code = (hmac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000;
+  return code.toString().padStart(6, "0");
+}
+
+/** Activa la MFA desde /panel/seguridad/activar y devuelve la clave TOTP. */
+export async function enrollTotp(page: Page): Promise<string> {
+  await expect(page).toHaveURL(/\/panel\/seguridad\/activar/);
+  await page.getByRole("button", { name: "Empezar" }).click();
+  const secret = (await page.getByTestId("totp-secret").textContent())?.trim() ?? "";
+  expect(secret).toMatch(/^[A-Z2-7]+=*$/);
+  await page.getByLabel("Código de 6 cifras").fill(totp(secret));
+  await page.getByRole("button", { name: "Activar" }).click();
+  await expect(page).toHaveURL(/\/panel$/);
+  return secret;
+}
+
+/**
+ * Enlace de acceso generado con la API de administración del Supabase LOCAL, sin enviar
+ * correo. Sirve para volver a entrar con la misma cuenta sin esperar al límite de un correo
+ * por minuto (auth.email.max_frequency). El flujo con correo real lo cubre acceso.spec.ts.
+ */
+export async function adminMagicLink(email: string): Promise<string> {
+  const secret = process.env["E2E_SUPABASE_SECRET_KEY"];
+  if (!secret) throw new Error("Falta E2E_SUPABASE_SECRET_KEY (clave secreta del Supabase local)");
+  const api = process.env["E2E_SUPABASE_URL"] ?? "http://127.0.0.1:54321";
+  const response = await fetch(`${api}/auth/v1/admin/generate_link`, {
+    method: "POST",
+    headers: {
+      apikey: secret,
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ type: "magiclink", email }),
+  });
+  const body = (await response.json()) as { hashed_token?: string };
+  if (!response.ok || !body.hashed_token) throw new Error(`generate_link: ${response.status}`);
+  return `/auth/confirm?token_hash=${body.hashed_token}&type=email`;
 }

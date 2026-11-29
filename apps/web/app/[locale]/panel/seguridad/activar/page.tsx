@@ -1,0 +1,40 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
+import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
+import { createSupabaseServerClient } from "@/server/supabase/server";
+import { EnrollForm } from "./enroll-form";
+
+export default async function EnrollMfaPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.auth.getClaims();
+  const locale = await getLocale();
+  if (!data?.claims) {
+    redirect({ href: "/entrar", locale });
+    return null;
+  }
+  // Con un factor ya verificado, lo que toca es verificar, no activar otro.
+  const requirement = await ownerMfaRequirement(supabase, data.claims.sub);
+  if (requirement === "verify") {
+    redirect({ href: MFA_PATHS.verify, locale });
+    return null;
+  }
+
+  const t = await getTranslations("mfa.setup");
+  const { creado } = await searchParams;
+  return (
+    <>
+      {creado === "1" ? (
+        <p className="notice" role="status">
+          {t("created")}
+        </p>
+      ) : null}
+      <h1>{t("title")}</h1>
+      <p>{t("intro")}</p>
+      <EnrollForm />
+    </>
+  );
+}

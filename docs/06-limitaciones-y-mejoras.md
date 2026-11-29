@@ -25,6 +25,7 @@ Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. 
 
 ## Otras mejoras pendientes
 
+- **Recuperar la cuenta si se pierde el móvil de la MFA.** Por ahora solo se puede hacer a mano: Jordi borra el factor desde el panel de Supabase (Authentication → Users). Supabase tiene códigos de recuperación en fase experimental (`mfa.recoveryCodes`). Se añadirán cuando sean estables, igual que las passkeys (ADR 0002).
 - Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
 - Una fuente árabe autoalojada.
 - Que las traducciones automáticas (en, de, ar) las revise una persona nativa.

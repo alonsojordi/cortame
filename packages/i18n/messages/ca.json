@@ -81,7 +81,29 @@
         "slugAuto": "El nom és massa curt per crear l'adreça: escriu-la tu."
       }
     },
-    "panelCta": "Crear el meu saló",
-    "created": "Saló creat."
+    "panelCta": "Crear el meu saló"
+  },
+  "mfa": {
+    "setup": {
+      "title": "Activa la verificació en dos passos",
+      "intro": "Com a responsable del saló, el teu compte protegeix les dades del teu saló i dels teus clients. A més de l'enllaç per correu, et demanarem un codi de 6 xifres d'una app d'autenticació.",
+      "created": "Saló creat. Abans d'entrar al tauler, protegeix el teu compte.",
+      "start": "Començar",
+      "starting": "Preparant…",
+      "scan": "Obre la teva app d'autenticació (per exemple, Google Authenticator, Microsoft Authenticator o Aegis) i escaneja aquest codi QR.",
+      "qrAlt": "Codi QR per afegir Cortame a la teva app d'autenticació",
+      "manual": "Si no el pots escanejar, escriu aquesta clau a l'app:",
+      "enter": "Després, escriu el codi de 6 xifres que mostra l'app.",
+      "submit": "Activar",
+      "error": "No hem pogut començar. Torna-ho a provar."
+    },
+    "verify": {
+      "title": "Verificació en dos passos",
+      "intro": "Escriu el codi de 6 xifres que mostra la teva app d'autenticació.",
+      "submit": "Verificar"
+    },
+    "codeLabel": "Codi de 6 xifres",
+    "checking": "Comprovant…",
+    "invalid": "Aquest codi no és vàlid o ha caducat. Prova amb el següent que mostri l'app."
   }
 }

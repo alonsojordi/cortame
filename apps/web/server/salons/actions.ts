@@ -77,6 +77,8 @@ export async function createSalon(
     return { errors: ["generic"], values };
   }
 
-  redirect({ href: "/panel?creado=1", locale });
+  // Recién creado, la persona es owner: toca activar la MFA (RNF-01). Si ya la tenía, el
+  // panel la deja pasar directamente.
+  redirect({ href: "/panel/seguridad/activar?creado=1", locale });
   return { errors: [], values };
 }

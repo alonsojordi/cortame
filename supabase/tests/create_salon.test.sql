@@ -2,7 +2,7 @@
 -- respeta el límite por propietario y no deja otra vía de alta.
 begin;
 
-select plan(14);
+select plan(15);
 
 insert into auth.users (id, email, aud, role)
 values
@@ -33,7 +33,7 @@ select ok(
 set local role authenticated;
 select set_config(
   'request.jwt.claims',
-  json_build_object('sub', 'dddddddd-0000-4000-8000-000000000004', 'role', 'authenticated')::text,
+  json_build_object('sub', 'dddddddd-0000-4000-8000-000000000004', 'role', 'authenticated', 'aal', 'aal1')::text,
   true
 );
 
@@ -51,6 +51,20 @@ select is(
   'ca',
   'guarda el idioma por defecto'
 );
+select throws_ok(
+  $$ select public.create_salon('Segundo sin MFA', 'segundo-d') $$,
+  '42501',
+  'mfa required',
+  'quien ya es owner necesita aal2 para crear otro salón (RNF-01)'
+);
+
+-- D verifica el segundo factor
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', 'dddddddd-0000-4000-8000-000000000004', 'role', 'authenticated', 'aal', 'aal2')::text,
+  true
+);
+
 select throws_ok(
   $$ select public.create_salon('Otra', 'barberia-d') $$,
   '23505',

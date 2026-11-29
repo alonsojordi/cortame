@@ -81,7 +81,29 @@
         "slugAuto": "El nombre es demasiado corto para crear la dirección: escríbela tú."
       }
     },
-    "panelCta": "Crear mi salón",
-    "created": "Salón creado."
+    "panelCta": "Crear mi salón"
+  },
+  "mfa": {
+    "setup": {
+      "title": "Activa la verificación en dos pasos",
+      "intro": "Como responsable del salón, tu cuenta protege los datos de tu salón y de tus clientes. Además del enlace por email, te pediremos un código de 6 cifras de una app de autenticación.",
+      "created": "Salón creado. Antes de entrar al panel, protege tu cuenta.",
+      "start": "Empezar",
+      "starting": "Preparando…",
+      "scan": "Abre tu app de autenticación (por ejemplo, Google Authenticator, Microsoft Authenticator o Aegis) y escanea este código QR.",
+      "qrAlt": "Código QR para añadir Cortame a tu app de autenticación",
+      "manual": "Si no puedes escanearlo, escribe esta clave en la app:",
+      "enter": "Después, escribe el código de 6 cifras que muestra la app.",
+      "submit": "Activar",
+      "error": "No hemos podido empezar. Prueba de nuevo."
+    },
+    "verify": {
+      "title": "Verificación en dos pasos",
+      "intro": "Escribe el código de 6 cifras que muestra tu app de autenticación.",
+      "submit": "Verificar"
+    },
+    "codeLabel": "Código de 6 cifras",
+    "checking": "Comprobando…",
+    "invalid": "Ese código no es válido o ha caducado. Prueba con el siguiente que muestre la app."
   }
 }
