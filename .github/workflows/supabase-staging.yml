@@ -30,11 +30,15 @@ concurrency:
 
 env:
   STAGING_PROJECT_REF: hzjdostogfriunhdtcez
-  # URL de las previews de Vercel de este repositorio.
-  PREVIEW_SITE_URL: https://cortame-git-main-alonsojordis-projects.vercel.app
+  # URL principal de staging: la de la rama `prueba`, la que usan los amigos (ADR 0010).
+  # Supabase la usa si rechaza la redirección pedida. No puede ser cortame-git-main: esa es la
+  # rama de producción de Vercel, que no tiene las variables de Supabase y da error.
+  PREVIEW_SITE_URL: https://cortame-test.vercel.app
   FUNCTIONS_URL: https://hzjdostogfriunhdtcez.supabase.co/functions/v1
-  # cortame-test.vercel.app: el dominio de la rama `prueba`, la que usan los amigos (ADR 0010).
-  PREVIEW_REDIRECTS: '"https://cortame-test.vercel.app/auth/confirm", "https://cortame-git-*-alonsojordis-projects.vercel.app/auth/confirm", "https://cortame-*-alonsojordis-projects.vercel.app/auth/confirm", "http://localhost:3000/auth/confirm"'
+  # Redirecciones permitidas. Terminan en /** porque la web añade ?locale=... a /auth/confirm:
+  # una URL exacta sin comodín no coincide con la misma URL más la query, y Supabase la cambia
+  # por site_url. https://supabase.com/docs/guides/auth/redirect-urls
+  PREVIEW_REDIRECTS: '"https://cortame-test.vercel.app/**", "https://cortame-git-*-alonsojordis-projects.vercel.app/**", "https://cortame-*-alonsojordis-projects.vercel.app/**", "http://localhost:3000/**"'
 
 jobs:
   desplegar:
@@ -103,6 +107,10 @@ jobs:
           fi
           grep -q "^site_url = \"$PREVIEW_SITE_URL\"" "$CONFIG"
           grep -q "cortame-git-\*" "$CONFIG"
+          # Cada redirección termina en /**: sin comodín, /auth/confirm?locale=... no coincide.
+          if grep '^additional_redirect_urls = ' "$CONFIG" | grep -q '/auth/confirm"'; then
+            echo "::error::Las redirecciones de staging deben terminar en /** para admitir ?locale=." && exit 1
+          fi
           if grep -q "host.docker.internal\|cortame-local-only\|Y29ydGFtZS1sb2NhbC1vbmx5" "$CONFIG"; then
             if [ -n "$RESEND_API_KEY" ] || grep -A1 '^\[auth.hook.send_email\]' "$CONFIG" | grep -q "enabled = true"; then
               echo "::error::Quedan valores locales en la configuración de staging." && exit 1
