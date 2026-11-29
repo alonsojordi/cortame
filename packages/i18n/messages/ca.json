@@ -28,6 +28,11 @@
       "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
       "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
       "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou."
+    },
+    "testLogin": {
+      "title": "Versió de prova",
+      "hint": "Només a les versions de prova: entra a l'instant amb un compte de prova, sense esperar cap correu.",
+      "button": "Entrar amb el compte de prova"
     }
   },
   "panel": {

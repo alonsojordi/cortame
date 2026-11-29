@@ -28,6 +28,11 @@
       "invalidEmail": "Prüfe die E-Mail-Adresse: Es scheint etwas zu fehlen.",
       "error": "Wir konnten den Link nicht senden. Versuche es in einer Minute erneut.",
       "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
+    },
+    "testLogin": {
+      "title": "Testversion",
+      "hint": "Nur in Testversionen: Melde dich sofort mit einem Testkonto an, ohne auf eine E-Mail zu warten.",
+      "button": "Mit dem Testkonto anmelden"
     }
   },
   "panel": {

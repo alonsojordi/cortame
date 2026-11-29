@@ -28,6 +28,11 @@
       "invalidEmail": "Check the email: something seems to be missing.",
       "error": "We couldn't send the link. Try again in a minute.",
       "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one."
+    },
+    "testLogin": {
+      "title": "Test version",
+      "hint": "Test versions only: sign in straight away with a test account, without waiting for an email.",
+      "button": "Sign in with the test account"
     }
   },
   "panel": {

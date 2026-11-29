@@ -216,3 +216,18 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+h2 {
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  font-size: var(--font-size-2);
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* Acceso de prueba (ADR 0005): separado del acceso normal con una línea. */
+.test-login {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 2px dashed var(--color-texto);
+}

@@ -70,10 +70,16 @@ jobs:
       - name: Variables de entorno de la web
         run: |
           KEY=$(pnpm exec supabase status -o env | grep '^PUBLISHABLE_KEY=' | cut -d'"' -f2)
+          SECRET=$(pnpm exec supabase status -o env | grep '^SECRET_KEY=' | cut -d'"' -f2)
+          echo "::add-mask::$SECRET"
+          # Acceso de prueba sin correo activado como en las previews (ADR 0005). La clave
+          # secreta es la del Supabase local de la CI, que se destruye al terminar.
           {
             echo "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321"
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY"
             echo "SITE_URL=http://localhost:3000"
+            echo "TEST_LOGIN_ENABLED=true"
+            echo "SUPABASE_SECRET_KEY=$SECRET"
           } > apps/web/.env.local
       - run: pnpm --filter @cortame/web build
       - run: pnpm --filter @cortame/web exec playwright install --with-deps chromium
