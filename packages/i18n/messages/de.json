@@ -127,7 +127,8 @@
       "submit": "Aktivieren",
       "error": "Wir konnten nicht starten. Versuche es erneut.",
       "later": "Später einrichten",
-      "laterHint": "Du kannst deinen Salon schon nutzen. Wir erinnern dich im Dashboard daran, bis du sie aktivierst."
+      "laterHint": "Du kannst deinen Salon schon nutzen. Wir erinnern dich im Dashboard daran, bis du sie aktivierst.",
+      "requiredHint": "Dein Salon hat bereits Termine mit Kundendaten. Um ihn weiter zu nutzen, aktiviere die Zwei-Schritt-Verifizierung."
     },
     "verify": {
       "title": "Zwei-Schritt-Verifizierung",

@@ -20,7 +20,7 @@ export async function requirePlatformAdmin(): Promise<{ email: string }> {
   if (!isPlatformAdminFromProcess(data.claims.email)) notFound();
 
   const mfa = await ownerMfaRequirement(supabase, data.claims);
-  if (mfa === "suggest") return redirect({ href: MFA_PATHS.enroll, locale });
+  if (mfa === "suggest" || mfa === "enroll") return redirect({ href: MFA_PATHS.enroll, locale });
   if (mfa === "verify") return redirect({ href: MFA_PATHS.verify, locale });
   return { email: String(data.claims.email) };
 }

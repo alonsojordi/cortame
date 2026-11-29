@@ -81,6 +81,9 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY"
             echo "SITE_URL=http://localhost:3000"
             echo "TEST_LOGIN_ENABLED=true"
+            # Modo prueba (ADR 0010), como las previews. Los e2e de sin-modo-prueba/ usan otra
+            # web con CORTAME_TEST_MODE=false (playwright.config.ts).
+            echo "CORTAME_TEST_MODE=true"
             # Administración de la plataforma (ADR 0006) con cuentas solo de los tests.
             echo "PLATFORM_ADMIN_EMAILS=admin-movil@example.com,admin-escritorio@example.com"
             echo "SUPABASE_SECRET_KEY=$SECRET"
