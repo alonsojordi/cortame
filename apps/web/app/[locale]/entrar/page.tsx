@@ -26,20 +26,26 @@ export default async function LoginPage({
           {t("linkInvalid")}
         </p>
       ) : null}
-      {demo ? <DemoRoles directory={demo} /> : null}
-      {demo ? <h2>{t("withEmail")}</h2> : null}
       <p>{t("intro")}</p>
       <LoginForm />
-      {testLogin ? (
-        <section aria-labelledby="test-login-title" className="stack test-login">
-          <h2 id="test-login-title">{tTest("title")}</h2>
-          <p className="hint">{tTest("hint")}</p>
-          <form action={signInAsTestUser}>
-            <button className="button-secondary" type="submit">
-              {tTest("button")}
-            </button>
-          </form>
-        </section>
+      {demo || testLogin ? (
+        // Web de prueba: un botón despliega las demás formas de entrar (ADR 0012). Con
+        // <details> funciona sin JavaScript y el lector de pantalla anuncia si está abierto.
+        <details className="test-access">
+          <summary className="button-secondary">{tTest("toggle")}</summary>
+          {demo ? <DemoRoles directory={demo} /> : null}
+          {testLogin ? (
+            <section aria-labelledby="test-login-title" className="stack test-login">
+              <h2 id="test-login-title">{tTest("title")}</h2>
+              <p className="hint">{tTest("hint")}</p>
+              <form action={signInAsTestUser}>
+                <button className="button-secondary" type="submit">
+                  {tTest("button")}
+                </button>
+              </form>
+            </section>
+          ) : null}
+        </details>
       ) : null}
     </>
   );
