@@ -337,3 +337,10 @@ h2 {
   gap: var(--space-1) var(--space-4);
   margin: 0;
 }
+
+/* Acceso de prueba (ADR 0005): separado del acceso normal con una línea. */
+.test-login {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 2px dashed var(--color-texto);
+}
