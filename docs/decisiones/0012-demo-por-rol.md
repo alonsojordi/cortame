@@ -32,6 +32,8 @@ En `/entrar` aparece "Prueba Cortame sin registrarte" solo si se cumplen todas e
 - existe la clave secreta de Supabase en el servidor;
 - la base de datos, también en modo prueba, anuncia la demo (`public.demo_directory()`, solo para `service_role`).
 
+Están detrás de un botón "Activar modo test", debajo del acceso con email. Es un `<details>`: funciona sin JavaScript y el lector de pantalla anuncia si está abierto. Dentro también está la cuenta de prueba del ADR 0005, si `TEST_LOGIN_ENABLED` está encendido. En `/admin`, el bloque "Modo prueba" indica si la demo está disponible y, si no, qué falta: el modo prueba de la web, la clave secreta o los datos en la base de datos.
+
 Las tres formas son estas:
 - **Como cliente:** un enlace a la reserva pública de cada peluquería demo. El cliente no tiene cuenta, como en la app real (RF-31). La página del salón demo avisa: "lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados".
 - **Como gestor de peluquería:** una Server Action genera un enlace de acceso con la API de administración de Supabase y lo verifica en el servidor, como el ADR 0005. No sale ningún correo. Entra como propietario de las dos peluquerías demo. Como la cuenta es compartida y Supabase guarda un solo enlace por cuenta, si dos personas entran a la vez se reintenta.
