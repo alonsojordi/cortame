@@ -1,6 +1,13 @@
 import { DEFAULT_WEEKLY_HOURS } from "@cortame/core";
 import { describe, expect, it } from "vitest";
-import { fromRows, parseWeekForm, readWeekForm, toRpcHours, toWeekFormValues } from "./week-form";
+import {
+  fromRows,
+  parseWeekForm,
+  readWeekForm,
+  summarizeWeek,
+  toRpcHours,
+  toWeekFormValues,
+} from "./week-form";
 
 function form(entries: Record<string, string>): FormData {
   const data = new FormData();
@@ -78,5 +85,20 @@ describe("formulario de horario semanal", () => {
       ],
     });
     expect(days[0]?.ranges).toEqual([]);
+  });
+
+  it("resume el horario agrupando los días seguidos con las mismas horas", () => {
+    const names = ["", "L", "M", "X", "J", "V", "S", "D"];
+    const days = fromRows([
+      ...[1, 2, 3, 4, 5].map((weekday) => ({ weekday, starts_at: "09:30", ends_at: "20:00" })),
+      { weekday: 6, starts_at: "09:00", ends_at: "14:00" },
+    ]);
+    expect(
+      summarizeWeek(
+        days,
+        (d) => names[d] ?? "",
+        (from, to) => `${from} a ${to}`,
+      ),
+    ).toEqual(["L a V 09:30–20:00", "S 09:00–14:00"]);
   });
 });

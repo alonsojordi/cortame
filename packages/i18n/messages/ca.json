@@ -208,7 +208,9 @@
     "servicesCount": "Serveis: {count}",
     "inactive": "Desactivat",
     "edit": "Editar {name}",
-    "readOnly": "Només el propietari pot canviar l'equip."
+    "readOnly": "Només el propietari pot canviar l'equip.",
+    "hoursLink": "Horari i absències",
+    "hoursLinkFor": "Horari i absències de {name}"
   },
   "staffForm": {
     "titleNew": "Nou professional",
@@ -282,7 +284,13 @@
       "generic": "No hem pogut desar l'horari. Torna-ho a provar.",
       "order": "L'hora de tancar ha de ser posterior a la d'obrir.",
       "overlap": "La tarda ha de començar després de tancar al migdia."
-    }
+    },
+    "inheritLegend": "Quin horari té?",
+    "inheritSalon": "El mateix que el saló",
+    "inheritOwn": "Un altre horari",
+    "dayRange": "{from} a {to}",
+    "allClosed": "Tancat tots els dies",
+    "sameAsSalon": "El mateix que el saló: {hours}"
   },
   "closures": {
     "title": "Dies de tancament",
@@ -304,6 +312,40 @@
       "tooLong": "Un tancament pot durar com a màxim un any.",
       "limit": "Has arribat al màxim de dies de tancament desats.",
       "generic": "No hem pogut afegir el dia de tancament. Torna-ho a provar."
+    }
+  },
+  "timeOff": {
+    "title": "Horari de {name}",
+    "listTitle": "Absències i bloquejos",
+    "hint": "Vacances, metge o qualsevol estona en què no pot atendre. Aquest temps no es pot reservar amb aquesta persona.",
+    "empty": "No hi ha cap absència propera.",
+    "rangeDays": "Del {from} al {to}",
+    "rangeHours": "{day}, de {from} a {to}",
+    "remove": "Treu l'absència: {label}",
+    "addTitle": "Apunta una absència",
+    "allDay": "Tot el dia",
+    "startsOn": "Des de",
+    "day": "Dia",
+    "endsOn": "Fins a",
+    "endsOnHint": "Deixa-ho buit si és un sol dia.",
+    "startsAt": "De",
+    "endsAt": "A",
+    "add": "Apunta l'absència",
+    "saving": "Apuntant…",
+    "saved": {
+      "horario": "Horari desat.",
+      "ausencia": "Absència apuntada.",
+      "quitada": "Absència treta."
+    },
+    "errors": {
+      "startsOn": "Tria el dia.",
+      "endsOn": "Tria l'últim dia.",
+      "endsAt": "Tria les hores.",
+      "orderDays": "L'últim dia no pot ser anterior al primer.",
+      "orderTimes": "L'hora final ha de ser posterior a la inicial.",
+      "tooLong": "Una absència pot durar com a màxim un any.",
+      "limit": "Has arribat al màxim d'absències desades.",
+      "generic": "No hem pogut apuntar l'absència. Torna-ho a provar."
     }
   }
 }
