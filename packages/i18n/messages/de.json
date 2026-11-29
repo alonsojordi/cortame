@@ -76,7 +76,29 @@
         "slugAuto": "Der Name ist zu kurz, um die Adresse zu erstellen: Gib sie selbst ein."
       }
     },
-    "panelCta": "Meinen Salon erstellen",
-    "created": "Salon erstellt."
+    "panelCta": "Meinen Salon erstellen"
+  },
+  "mfa": {
+    "setup": {
+      "title": "Aktiviere die Zwei-Schritt-Verifizierung",
+      "intro": "Da du für den Salon verantwortlich bist, schützt dein Konto die Daten deines Salons und deiner Kundschaft. Zusätzlich zum E-Mail-Link fragen wir nach einem 6-stelligen Code aus einer Authenticator-App.",
+      "created": "Salon erstellt. Schütze dein Konto, bevor du das Dashboard öffnest.",
+      "start": "Loslegen",
+      "starting": "Wird vorbereitet…",
+      "scan": "Öffne deine Authenticator-App (zum Beispiel Google Authenticator, Microsoft Authenticator oder Aegis) und scanne diesen QR-Code.",
+      "qrAlt": "QR-Code, um Cortame zu deiner Authenticator-App hinzuzufügen",
+      "manual": "Wenn du ihn nicht scannen kannst, gib diesen Schlüssel in der App ein:",
+      "enter": "Gib danach den 6-stelligen Code aus der App ein.",
+      "submit": "Aktivieren",
+      "error": "Wir konnten nicht starten. Versuche es erneut."
+    },
+    "verify": {
+      "title": "Zwei-Schritt-Verifizierung",
+      "intro": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+      "submit": "Bestätigen"
+    },
+    "codeLabel": "6-stelliger Code",
+    "checking": "Wird geprüft…",
+    "invalid": "Dieser Code ist ungültig oder abgelaufen. Versuche den nächsten Code aus der App."
   }
 }

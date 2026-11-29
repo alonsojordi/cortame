@@ -3,6 +3,7 @@ import {
   emailSchema,
   magicLinkRequestSchema,
   membershipRoleSchema,
+  totpCodeSchema,
   safeNextPathSchema,
   slugSchema,
 } from "./auth";
@@ -58,5 +59,16 @@ describe("safeNextPathSchema", () => {
     for (const valor of ["https://malo.com", "//malo.com", "/\\malo.com", "panel", "/ a"]) {
       expect(safeNextPathSchema.safeParse(valor).success).toBe(false);
     }
+  });
+});
+
+describe("totpCodeSchema", () => {
+  it("acepta 6 cifras, con o sin espacios", () => {
+    expect(totpCodeSchema.parse("123456")).toBe("123456");
+    expect(totpCodeSchema.parse(" 123 456 ")).toBe("123456");
+  });
+
+  it.each(["12345", "1234567", "abcdef", ""])("rechaza %j", (value) => {
+    expect(totpCodeSchema.safeParse(value).success).toBe(false);
   });
 });

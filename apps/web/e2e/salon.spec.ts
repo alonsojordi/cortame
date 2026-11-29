@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoA11yViolations, signIn } from "./helpers";
+import { enrollTotp, expectNoA11yViolations, signIn } from "./helpers";
 
 test.describe("alta del salón (RF-02, RF-04)", () => {
   test("crea el salón desde el panel con el slug generado a partir del nombre", async ({
@@ -17,8 +17,12 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
     await page.getByLabel("Teléfono (opcional)").fill("600 111 222");
     await page.getByRole("button", { name: "Crear salón" }).click();
 
-    await expect(page).toHaveURL(/\/panel\?creado=1$/);
-    await expect(page.getByRole("status")).toHaveText("Salón creado.");
+    // RNF-01: al ser propietario, lo siguiente es activar la verificación en dos pasos.
+    await expect(page).toHaveURL(/\/panel\/seguridad\/activar\?creado=1$/);
+    await expect(page.getByRole("status")).toHaveText(
+      "Salón creado. Antes de entrar al panel, protege tu cuenta.",
+    );
+    await enrollTotp(page);
     await expect(
       page.getByRole("listitem").filter({ hasText: `Barbería Prueba ${stamp}` }),
     ).toBeVisible();

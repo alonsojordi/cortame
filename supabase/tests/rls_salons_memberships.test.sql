@@ -52,7 +52,7 @@ select ok(
 set local role authenticated;
 select set_config(
   'request.jwt.claims',
-  json_build_object('sub', 'aaaaaaaa-0000-4000-8000-000000000001', 'role', 'authenticated')::text,
+  json_build_object('sub', 'aaaaaaaa-0000-4000-8000-000000000001', 'role', 'authenticated', 'aal', 'aal2')::text,
   true
 );
 

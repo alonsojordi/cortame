@@ -76,7 +76,29 @@
         "slugAuto": "The name is too short to create the address: please type one."
       }
     },
-    "panelCta": "Create my salon",
-    "created": "Salon created."
+    "panelCta": "Create my salon"
+  },
+  "mfa": {
+    "setup": {
+      "title": "Turn on two-step verification",
+      "intro": "As the person in charge of the salon, your account protects your salon's and your clients' data. Besides the email link, we'll ask for a 6-digit code from an authenticator app.",
+      "created": "Salon created. Before entering the dashboard, protect your account.",
+      "start": "Get started",
+      "starting": "Preparing…",
+      "scan": "Open your authenticator app (for example Google Authenticator, Microsoft Authenticator or Aegis) and scan this QR code.",
+      "qrAlt": "QR code to add Cortame to your authenticator app",
+      "manual": "If you can't scan it, type this key into the app:",
+      "enter": "Then enter the 6-digit code the app shows.",
+      "submit": "Turn on",
+      "error": "We couldn't get started. Please try again."
+    },
+    "verify": {
+      "title": "Two-step verification",
+      "intro": "Enter the 6-digit code shown in your authenticator app.",
+      "submit": "Verify"
+    },
+    "codeLabel": "6-digit code",
+    "checking": "Checking…",
+    "invalid": "That code isn't valid or has expired. Try the next one the app shows."
   }
 }
