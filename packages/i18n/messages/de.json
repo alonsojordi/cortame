@@ -31,7 +31,8 @@
       "sent": "Wenn diese E-Mail-Adresse Zugang hat, kommt in wenigen Sekunden ein Link an. Er läuft in 10 Minuten ab.",
       "invalidEmail": "Prüfe die E-Mail-Adresse: Es scheint etwas zu fehlen.",
       "error": "Wir konnten den Link nicht senden. Versuche es in einer Minute erneut.",
-      "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
+      "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
+      "withEmail": "Mit deiner E-Mail"
     },
     "testLogin": {
       "title": "Testversion",
@@ -133,7 +134,9 @@
       "error": "Wir konnten nicht starten. Versuche es erneut.",
       "later": "Später einrichten",
       "laterHint": "Du kannst deinen Salon schon nutzen. Wir erinnern dich im Dashboard daran, bis du sie aktivierst.",
-      "requiredHint": "Dein Salon hat bereits Termine mit Kundendaten. Um ihn weiter zu nutzen, aktiviere die Zwei-Schritt-Verifizierung."
+      "requiredHint": "Dein Salon hat bereits Termine mit Kundendaten. Um ihn weiter zu nutzen, aktiviere die Zwei-Schritt-Verifizierung.",
+      "demoUnavailable": "Für das Demo-Konto lässt sie sich nicht aktivieren: Es ist geteilt, und wer sie aktiviert, würde alle anderen aussperren.",
+      "demoBack": "Zurück zum Dashboard"
     },
     "verify": {
       "title": "Zwei-Schritt-Verifizierung",
@@ -293,7 +296,8 @@
       "off": "Aus",
       "mismatch": "Website und Datenbank stimmen nicht überein. Bis dahin gilt für die Zwei-Schritt-Verifizierung die strengere Regel.",
       "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier."
-    }
+    },
+    "demoNotice": "Du bist in der Demo-Verwaltung: Du siehst nur die Demo-Salons. Echte Salons und Konten erscheinen hier nicht."
   },
   "hours": {
     "title": "Öffnungszeiten",
@@ -601,5 +605,26 @@
     "mySalons": "Meine Salons",
     "sections": "Bereiche des Salons",
     "overview": "Übersicht"
+  },
+  "demo": {
+    "title": "Cortame ohne Registrierung ausprobieren",
+    "intro": "Wähle, wie du es ausprobieren möchtest. Alle Daten sind erfunden.",
+    "reset": "Die Demo-Konten sind geteilt und werden jede Nacht zurückgesetzt. Gib keine echten Daten ein.",
+    "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten.",
+    "client": {
+      "title": "Als Kundin oder Kunde",
+      "hint": "Buche einen Termin ohne Konto, so wie die Kundschaft eines Salons.",
+      "book": "Bei {salon} buchen"
+    },
+    "manager": {
+      "title": "Als Salonleitung",
+      "hint": "Kalender, Termine, Team, Leistungen und Öffnungszeiten der zwei Demo-Salons.",
+      "button": "Als Salonleitung anmelden"
+    },
+    "admin": {
+      "title": "Als Cortame-Administration",
+      "hint": "Die Übersicht der Plattform. Du siehst nur die Demo-Salons.",
+      "button": "Als Administration anmelden"
+    }
   }
 }

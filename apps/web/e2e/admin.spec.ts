@@ -29,7 +29,7 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole("heading", { level: 1, name: "Administración" })).toBeVisible();
     // barberia-toni viene del seed (supabase/seed.sql).
-    await expect(page.getByRole("row").filter({ hasText: "barberia-toni" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "barberia-toni", exact: true })).toBeVisible();
     await expect(page.getByText(email)).toHaveCount(0);
     // Estado del modo prueba (ADR 0010), solo para consultarlo: la CI lo enciende en los dos.
     const testMode = page.getByRole("region", { name: "Modo prueba" });

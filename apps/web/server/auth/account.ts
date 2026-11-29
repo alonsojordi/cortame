@@ -1,5 +1,6 @@
 import "server-only";
 import { isPlatformAdminFromProcess } from "../admin/config";
+import { demoRoleOf } from "../demo/queries";
 import { createSupabaseServerClient } from "../supabase/server";
 
 /**
@@ -16,5 +17,8 @@ export async function getAccountMenu(): Promise<{ isAdmin: boolean } | null> {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims) return null;
-  return { isAdmin: isPlatformAdminFromProcess(data.claims.email) };
+  // El administrador demo (ADR 0012) también ve el enlace; solo verá los salones demo.
+  const isAdmin =
+    isPlatformAdminFromProcess(data.claims.email) || (await demoRoleOf(supabase)) === "admin";
+  return { isAdmin };
 }

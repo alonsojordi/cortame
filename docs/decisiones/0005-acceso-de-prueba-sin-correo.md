@@ -29,4 +29,4 @@ En la página de acceso aparece un botón "Entrar como cuenta de prueba". Entra 
 - La clave secreta de staging se guarda en Vercel (Preview). Supabase indica que se use solo en el servidor y nunca en el navegador (https://supabase.com/docs/guides/api/api-keys).
 - Los cambios de variables en Vercel solo se aplican a los despliegues nuevos (https://vercel.com/docs/environment-variables).
 - Cuando exista producción, el proyecto de producción no debe tener nunca `TEST_LOGIN_ENABLED`.
-- En la rama `prueba`, la que usan los amigos (ADR 0010), `TEST_LOGIN_ENABLED` vale `false` con una variable solo para esa rama. Así, en una URL pública no aparece el acceso con la cuenta compartida.
+- En la rama `prueba`, la que usan los amigos (ADR 0010), `TEST_LOGIN_ENABLED` vale `false` con una variable solo para esa rama. Así, en una URL pública no aparece el acceso con la cuenta compartida. En su lugar, allí se ofrece la demo por rol, con cuentas compartidas que avisan y se restablecen (ADR 0012).

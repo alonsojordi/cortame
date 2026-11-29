@@ -31,7 +31,8 @@
       "sent": "Si ese email tiene acceso, te llegará un enlace en unos segundos. Caduca en 10 minutos.",
       "invalidEmail": "Revisa el email: parece que falta algo.",
       "error": "No hemos podido enviar el enlace. Prueba de nuevo en un minuto.",
-      "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo."
+      "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo.",
+      "withEmail": "Con tu email"
     },
     "testLogin": {
       "title": "Versión de prueba",
@@ -133,7 +134,9 @@
       "error": "No hemos podido empezar. Prueba de nuevo.",
       "later": "Configurar más tarde",
       "laterHint": "Puedes usar tu salón ya. Te lo recordaremos en el panel hasta que la actives.",
-      "requiredHint": "Tu salón ya tiene citas con datos de clientes. Para seguir usándolo, activa la verificación en dos pasos."
+      "requiredHint": "Tu salón ya tiene citas con datos de clientes. Para seguir usándolo, activa la verificación en dos pasos.",
+      "demoUnavailable": "En la cuenta demo no se puede activar: es compartida, y quien la activara dejaría fuera a todos los demás.",
+      "demoBack": "Volver al panel"
     },
     "verify": {
       "title": "Verificación en dos pasos",
@@ -293,7 +296,8 @@
       "off": "Apagado",
       "mismatch": "La web y la base de datos no coinciden. Mientras tanto, la verificación en dos pasos sigue la regla más estricta.",
       "hint": "Se cambia con la variable CORTAME_TEST_MODE de Vercel y con el workflow de Supabase, no desde aquí."
-    }
+    },
+    "demoNotice": "Estás en la administración demo: solo ves las peluquerías demo. Los salones y las cuentas reales no aparecen aquí."
   },
   "hours": {
     "title": "Horario",
@@ -601,5 +605,26 @@
     "mySalons": "Mis salones",
     "sections": "Secciones del salón",
     "overview": "Inicio"
+  },
+  "demo": {
+    "title": "Prueba Cortame sin registrarte",
+    "intro": "Elige cómo quieres probarlo. Todo son datos inventados.",
+    "reset": "Las cuentas demo son compartidas y se restablecen cada noche. No escribas datos reales.",
+    "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados.",
+    "client": {
+      "title": "Como cliente",
+      "hint": "Reserva una cita sin cuenta, como lo haría la clientela de un salón.",
+      "book": "Reservar en {salon}"
+    },
+    "manager": {
+      "title": "Como gestor de peluquería",
+      "hint": "Agenda, citas, equipo, servicios y horarios de las dos peluquerías demo.",
+      "button": "Entrar como gestor"
+    },
+    "admin": {
+      "title": "Como administrador de Cortame",
+      "hint": "El resumen de la plataforma. Solo verás las peluquerías demo.",
+      "button": "Entrar como administrador"
+    }
   }
 }

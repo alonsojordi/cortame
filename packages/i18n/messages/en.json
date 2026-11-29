@@ -31,7 +31,8 @@
       "sent": "If that email has access, a link will arrive in a few seconds. It expires in 10 minutes.",
       "invalidEmail": "Check the email: something seems to be missing.",
       "error": "We couldn't send the link. Try again in a minute.",
-      "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one."
+      "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one.",
+      "withEmail": "With your email"
     },
     "testLogin": {
       "title": "Test version",
@@ -133,7 +134,9 @@
       "error": "We couldn't get started. Please try again.",
       "later": "Set up later",
       "laterHint": "You can use your salon now. We'll remind you in the dashboard until you turn it on.",
-      "requiredHint": "Your salon already has appointments with client data. To keep using it, turn on two-step verification."
+      "requiredHint": "Your salon already has appointments with client data. To keep using it, turn on two-step verification.",
+      "demoUnavailable": "It can't be turned on for the demo account: it is shared, and whoever turned it on would lock everyone else out.",
+      "demoBack": "Back to the dashboard"
     },
     "verify": {
       "title": "Two-step verification",
@@ -293,7 +296,8 @@
       "off": "Off",
       "mismatch": "The website and the database don't match. Until they do, two-step verification follows the stricter rule.",
       "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here."
-    }
+    },
+    "demoNotice": "You are in the demo administration: you only see the demo salons. Real salons and accounts do not appear here."
   },
   "hours": {
     "title": "Opening hours",
@@ -601,5 +605,26 @@
     "mySalons": "My salons",
     "sections": "Salon sections",
     "overview": "Overview"
+  },
+  "demo": {
+    "title": "Try Cortame without signing up",
+    "intro": "Choose how you want to try it. All the data is made up.",
+    "reset": "The demo accounts are shared and reset every night. Don't enter real data.",
+    "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data.",
+    "client": {
+      "title": "As a client",
+      "hint": "Book an appointment without an account, as a salon's clients would.",
+      "book": "Book at {salon}"
+    },
+    "manager": {
+      "title": "As a salon manager",
+      "hint": "Calendar, appointments, team, services and opening hours of the two demo salons.",
+      "button": "Sign in as manager"
+    },
+    "admin": {
+      "title": "As a Cortame administrator",
+      "hint": "The platform overview. You will only see the demo salons.",
+      "button": "Sign in as administrator"
+    }
   }
 }
