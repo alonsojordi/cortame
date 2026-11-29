@@ -17,7 +17,7 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     trace: "off",
-    // Idioma del navegador: next-intl redirige según Accept-Language.
+    // Idioma del navegador. No cambia el idioma de la web (ADR 0011), pero sí el formato de fechas.
     locale: "es-ES",
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },

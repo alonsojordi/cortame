@@ -16,7 +16,10 @@
   "home": {
     "title": "La teva agenda, sense comissions",
     "body": "Reserves en línia per a la teva perruqueria o barberia, i els teus clients continuen sent teus.",
-    "login": "Entrar al tauler"
+    "login": "Entrar al tauler",
+    "pointCommission": "Sense comissió pels clients del teu saló.",
+    "pointBooking": "Els teus clients reserven a qualsevol hora des del mòbil.",
+    "pointSimple": "Agenda, equip i horaris en un sol lloc, fàcil d'usar."
   },
   "auth": {
     "login": {
@@ -38,7 +41,7 @@
     }
   },
   "panel": {
-    "title": "Tauler",
+    "title": "Els meus salons",
     "greeting": "Hola, {email}",
     "empty": "Encara no tens cap saló.",
     "signOut": "Tancar la sessió",
@@ -150,7 +153,9 @@
     "team": "Equip",
     "hours": "Horari",
     "appointments": "Properes cites",
-    "agenda": "Agenda"
+    "agenda": "Agenda",
+    "intro": "Tria al menú què vols fer. El primer: comparteix la teva pàgina de reserves amb els teus clients.",
+    "openPage": "Obrir la meva pàgina de reserves"
   },
   "services": {
     "title": "Serveis",
@@ -592,6 +597,14 @@
       "error": "No s'ha pogut desar. Torna-ho a provar."
     },
     "minutes": "{minutes} min"
+  },
+  "nav": {
+    "main": "Principal",
+    "home": "Cortame, anar a la portada",
+    "account": "El teu compte",
+    "mySalons": "Els meus salons",
+    "sections": "Seccions del saló",
+    "overview": "Inici"
   },
   "demo": {
     "title": "Prova Cortame sense registrar-te",
