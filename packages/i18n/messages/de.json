@@ -528,6 +528,51 @@
       "online": "Online gebucht",
       "manual": "Im Salon eingetragen",
       "walk_in": "Ohne Termin"
-    }
+    },
+    "new": "Neuer Termin",
+    "newTitle": "Neuer Termin",
+    "newHint": "Für einen Termin per Telefon oder für jemanden, der vorbeikommt.",
+    "chooseService": "Welche Leistung?",
+    "chooseStaff": "Bei wem?",
+    "chooseTime": "An welchem Tag und um wie viel Uhr?",
+    "clientTitle": "Für wen?",
+    "changeChoice": "Ändern",
+    "noServices": "Es gibt noch keine Leistungen zum Eintragen. Füge eine Leistung hinzu und wer sie macht.",
+    "name": "Name der Kundin oder des Kunden",
+    "phone": "Handy",
+    "phoneHint": "Wenn nicht aus Spanien, mit Ländervorwahl, zum Beispiel +33 6 12 34 56 78.",
+    "email": "E-Mail (optional)",
+    "walkIn": "Die Person ist schon im Salon",
+    "submit": "Termin um {time} eintragen",
+    "submitting": "Wird eingetragen…",
+    "move": "Tag oder Uhrzeit ändern",
+    "moveTitle": "Termin ändern",
+    "moveConfirmTitle": "Auf diese Uhrzeit ändern?",
+    "moveSubmit": "Auf {time} ändern",
+    "moving": "Wird geändert…",
+    "before": "Vorher",
+    "after": "Jetzt",
+    "cancel": "Termin absagen",
+    "cancelTitle": "Diesen Termin absagen?",
+    "cancelHint": "Die Zeit ist sofort wieder frei. Wenn eine E-Mail angegeben wurde, sagen wir Bescheid.",
+    "cancelSubmit": "Ja, absagen",
+    "cancelling": "Wird abgesagt…",
+    "keep": "Nein, zurück zum Termin",
+    "errors": {
+      "name": "Gib den Namen ein.",
+      "phone": "Gib eine gültige Handynummer ein.",
+      "email": "Prüfe die E-Mail oder lass sie leer.",
+      "taken": "Diese Uhrzeit wurde gerade vergeben. Wähle eine andere.",
+      "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
+      "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
+    },
+    "notice": {
+      "created": "Termin eingetragen.",
+      "moved": "Termin geändert.",
+      "cancelled": "Termin abgesagt.",
+      "taken": "Diese Uhrzeit wurde gerade vergeben. Wähle eine andere.",
+      "error": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
+    },
+    "minutes": "{minutes} Min."
   }
 }

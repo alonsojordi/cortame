@@ -32,6 +32,8 @@ Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. 
 - **El `.ics` termina con la limpieza incluida** (la hora en que el profesional queda libre), no con el fin del servicio.
 - **Antelación para cambiar o cancelar** (RF-35): es fija, 1 hora antes (`MANAGE_NOTICE_MINUTES`), la misma que para reservar. Será configurable por salón con RF-36.
 - **Cambiar la cita desde el enlace** mantiene el servicio y el profesional. Para cambiar de servicio o de profesional, se cancela y se reserva otra.
+- **Citas apuntadas desde la agenda** (RF-21): no envían confirmación al cliente ni le dan enlace de gestión, porque el salón ya habla con él. Si el salón mueve una cita, tampoco se avisa por correo (el enlace en claro solo lo tiene el cliente). Sí se avisa cuando el salón cancela y el cliente dio su email. La mejora es generar un enlace nuevo al apuntar o mover y enviarlo, junto con los recordatorios de RF-40.
+- **Una cita apuntada a mano lleva un solo servicio.** Las citas con varios servicios llegarán con la reserva de varios servicios.
 
 - **Recuperar la cuenta si se pierde el móvil de la MFA.** Por ahora solo se puede hacer a mano: Jordi borra el factor desde el panel de Supabase (Authentication → Users). Supabase tiene códigos de recuperación en fase experimental (`mfa.recoveryCodes`). Se añadirán cuando sean estables, igual que las passkeys (ADR 0002).
 - Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
