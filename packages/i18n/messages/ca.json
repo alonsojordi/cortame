@@ -100,5 +100,90 @@
     "codeLabel": "Codi de 6 xifres",
     "checking": "Comprovant…",
     "invalid": "Aquest codi no és vàlid o ha caducat. Prova amb el següent que mostri l'app."
+  },
+  "salonHome": {
+    "services": "Serveis",
+    "back": "Tornar al tauler"
+  },
+  "services": {
+    "title": "Serveis",
+    "new": "Crear un servei",
+    "empty": "Encara no hi ha serveis. Comença amb una plantilla o crea el primer.",
+    "templatesTitle": "Començar amb una plantilla",
+    "templatesHint": "Afegeix els serveis més habituals amb preus orientatius. Revisa'ls després: són teus.",
+    "applyTemplate": "Fer servir la plantilla de {kind}",
+    "kinds": {
+      "peluqueria": "perruqueria",
+      "barberia": "barberia",
+      "mixto": "saló mixt"
+    },
+    "templateApplied": "Plantilla afegida. Revisa els preus i les durades.",
+    "saved": "Servei desat.",
+    "duration": "{minutes} min",
+    "durationWithProcessing": "{minutes} min, {active} amb tu",
+    "priceFrom": "des de {price}",
+    "noPrice": "Sense preu publicat",
+    "internal": "Només al saló",
+    "inactive": "Desactivat",
+    "edit": "Editar {name}",
+    "readOnly": "Només el propietari pot canviar els serveis."
+  },
+  "serviceForm": {
+    "titleNew": "Nou servei",
+    "titleEdit": "Editar el servei",
+    "name": "Nom",
+    "category": "Categoria (opcional)",
+    "price": "Preu en euros (opcional)",
+    "priceHint": "Per exemple, 15 o 12,50. Deixa'l buit si prefereixes no publicar-lo.",
+    "priceFrom": "És un preu «des de» (varia segons la llargada o el producte)",
+    "phases": "Temps",
+    "phasesHint": "Si el servei té exposició (per exemple, un tint), afegeix les fases: durant l'exposició pots atendre una altra persona.",
+    "phase": "Fase {n}",
+    "phaseKind": "Tipus de la fase {n}",
+    "phaseDuration": "Durada de la fase {n}",
+    "kinds": {
+      "active": "Amb tu",
+      "processing": "Exposició (quedes lliure)"
+    },
+    "addPhase": "Afegir una fase",
+    "removePhase": "Treure la fase {n}",
+    "buffer": "Marge després (neteja o preparació)",
+    "total": "Durada total: {minutes} min",
+    "onlineBookable": "Es pot reservar en línia",
+    "active": "Actiu",
+    "submit": "Desar el servei",
+    "saving": "Desant…",
+    "cancel": "Tornar als serveis",
+    "minutes": "{minutes} min",
+    "errors": {
+      "name": "Escriu el nom del servei.",
+      "category": "La categoria és massa llarga.",
+      "price": "Escriu el preu en euros, per exemple 15 o 12,50.",
+      "priceFrom": "Per a un preu «des de», escriu el preu.",
+      "phases": "La primera i l'última fase són amb tu, i no hi pot haver dues exposicions seguides.",
+      "review": "Revisa els camps marcats.",
+      "generic": "No hem pogut desar el servei. Torna-ho a provar."
+    }
+  },
+  "templates": {
+    "categories": {
+      "corte": "Tall",
+      "color": "Color",
+      "peinado": "Pentinat",
+      "barba": "Barba",
+      "tratamiento": "Tractament"
+    },
+    "services": {
+      "corteMujer": "Tall de dona",
+      "lavarPeinar": "Rentar i pentinar",
+      "tinteRaiz": "Tint d'arrel",
+      "mechas": "Metxes",
+      "tratamiento": "Tractament capil·lar",
+      "corteHombre": "Tall d'home",
+      "corteBarba": "Tall i barba",
+      "arregloBarba": "Arranjament de barba",
+      "afeitado": "Afaitat amb navalla",
+      "corteInfantil": "Tall infantil"
+    }
   }
 }

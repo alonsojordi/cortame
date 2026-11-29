@@ -100,5 +100,90 @@
     "codeLabel": "Código de 6 cifras",
     "checking": "Comprobando…",
     "invalid": "Ese código no es válido o ha caducado. Prueba con el siguiente que muestre la app."
+  },
+  "salonHome": {
+    "services": "Servicios",
+    "back": "Volver al panel"
+  },
+  "services": {
+    "title": "Servicios",
+    "new": "Crear servicio",
+    "empty": "Aún no hay servicios. Empieza con una plantilla o crea el primero.",
+    "templatesTitle": "Empezar con una plantilla",
+    "templatesHint": "Añade los servicios más habituales con precios orientativos. Revísalos después: son tuyos.",
+    "applyTemplate": "Usar plantilla de {kind}",
+    "kinds": {
+      "peluqueria": "peluquería",
+      "barberia": "barbería",
+      "mixto": "salón mixto"
+    },
+    "templateApplied": "Plantilla añadida. Revisa los precios y las duraciones.",
+    "saved": "Servicio guardado.",
+    "duration": "{minutes} min",
+    "durationWithProcessing": "{minutes} min, {active} contigo",
+    "priceFrom": "desde {price}",
+    "noPrice": "Sin precio publicado",
+    "internal": "Solo en el salón",
+    "inactive": "Desactivado",
+    "edit": "Editar {name}",
+    "readOnly": "Solo el propietario puede cambiar los servicios."
+  },
+  "serviceForm": {
+    "titleNew": "Nuevo servicio",
+    "titleEdit": "Editar servicio",
+    "name": "Nombre",
+    "category": "Categoría (opcional)",
+    "price": "Precio en euros (opcional)",
+    "priceHint": "Por ejemplo, 15 o 12,50. Déjalo vacío si prefieres no publicarlo.",
+    "priceFrom": "Es un precio «desde» (varía según el largo o el producto)",
+    "phases": "Tiempo",
+    "phasesHint": "Si el servicio tiene exposición (por ejemplo, un tinte), añade las fases: durante la exposición puedes atender a otra persona.",
+    "phase": "Fase {n}",
+    "phaseKind": "Tipo de la fase {n}",
+    "phaseDuration": "Duración de la fase {n}",
+    "kinds": {
+      "active": "Contigo",
+      "processing": "Exposición (quedas libre)"
+    },
+    "addPhase": "Añadir fase",
+    "removePhase": "Quitar la fase {n}",
+    "buffer": "Margen después (limpieza o preparación)",
+    "total": "Duración total: {minutes} min",
+    "onlineBookable": "Se puede reservar online",
+    "active": "Activo",
+    "submit": "Guardar servicio",
+    "saving": "Guardando…",
+    "cancel": "Volver a servicios",
+    "minutes": "{minutes} min",
+    "errors": {
+      "name": "Escribe el nombre del servicio.",
+      "category": "La categoría es demasiado larga.",
+      "price": "Escribe el precio en euros, por ejemplo 15 o 12,50.",
+      "priceFrom": "Para un precio «desde», escribe el precio.",
+      "phases": "La primera y la última fase son contigo, y no puede haber dos exposiciones seguidas.",
+      "review": "Revisa los campos marcados.",
+      "generic": "No hemos podido guardar el servicio. Prueba de nuevo."
+    }
+  },
+  "templates": {
+    "categories": {
+      "corte": "Corte",
+      "color": "Color",
+      "peinado": "Peinado",
+      "barba": "Barba",
+      "tratamiento": "Tratamiento"
+    },
+    "services": {
+      "corteMujer": "Corte de mujer",
+      "lavarPeinar": "Lavar y peinar",
+      "tinteRaiz": "Tinte de raíz",
+      "mechas": "Mechas",
+      "tratamiento": "Tratamiento capilar",
+      "corteHombre": "Corte de hombre",
+      "corteBarba": "Corte y barba",
+      "arregloBarba": "Arreglo de barba",
+      "afeitado": "Afeitado a navaja",
+      "corteInfantil": "Corte infantil"
+    }
   }
 }

@@ -100,5 +100,90 @@
     "codeLabel": "6-digit code",
     "checking": "Checking…",
     "invalid": "That code isn't valid or has expired. Try the next one the app shows."
+  },
+  "salonHome": {
+    "services": "Services",
+    "back": "Back to dashboard"
+  },
+  "services": {
+    "title": "Services",
+    "new": "Create service",
+    "empty": "No services yet. Start with a template or create the first one.",
+    "templatesTitle": "Start with a template",
+    "templatesHint": "Add the most common services with suggested prices. Review them afterwards: they're yours.",
+    "applyTemplate": "Use the {kind} template",
+    "kinds": {
+      "peluqueria": "hair salon",
+      "barberia": "barbershop",
+      "mixto": "mixed salon"
+    },
+    "templateApplied": "Template added. Review the prices and durations.",
+    "saved": "Service saved.",
+    "duration": "{minutes} min",
+    "durationWithProcessing": "{minutes} min, {active} with you",
+    "priceFrom": "from {price}",
+    "noPrice": "No published price",
+    "internal": "In-salon only",
+    "inactive": "Turned off",
+    "edit": "Edit {name}",
+    "readOnly": "Only the owner can change services."
+  },
+  "serviceForm": {
+    "titleNew": "New service",
+    "titleEdit": "Edit service",
+    "name": "Name",
+    "category": "Category (optional)",
+    "price": "Price in euros (optional)",
+    "priceHint": "For example 15 or 12,50. Leave it empty if you'd rather not publish it.",
+    "priceFrom": "It's a \"from\" price (depends on length or product)",
+    "phases": "Time",
+    "phasesHint": "If the service has processing time (for example a colour), add the phases: during processing you can serve someone else.",
+    "phase": "Phase {n}",
+    "phaseKind": "Type of phase {n}",
+    "phaseDuration": "Duration of phase {n}",
+    "kinds": {
+      "active": "With you",
+      "processing": "Processing (you're free)"
+    },
+    "addPhase": "Add phase",
+    "removePhase": "Remove phase {n}",
+    "buffer": "Time after (cleaning or setup)",
+    "total": "Total duration: {minutes} min",
+    "onlineBookable": "Can be booked online",
+    "active": "Active",
+    "submit": "Save service",
+    "saving": "Saving…",
+    "cancel": "Back to services",
+    "minutes": "{minutes} min",
+    "errors": {
+      "name": "Enter the service name.",
+      "category": "The category is too long.",
+      "price": "Enter the price in euros, for example 15 or 12,50.",
+      "priceFrom": "For a \"from\" price, enter the price.",
+      "phases": "The first and last phases are with you, and there can't be two processing phases in a row.",
+      "review": "Check the highlighted fields.",
+      "generic": "We couldn't save the service. Please try again."
+    }
+  },
+  "templates": {
+    "categories": {
+      "corte": "Cut",
+      "color": "Colour",
+      "peinado": "Styling",
+      "barba": "Beard",
+      "tratamiento": "Treatment"
+    },
+    "services": {
+      "corteMujer": "Women's cut",
+      "lavarPeinar": "Wash and style",
+      "tinteRaiz": "Root colour",
+      "mechas": "Highlights",
+      "tratamiento": "Hair treatment",
+      "corteHombre": "Men's cut",
+      "corteBarba": "Cut and beard",
+      "arregloBarba": "Beard trim",
+      "afeitado": "Straight razor shave",
+      "corteInfantil": "Kids' cut"
+    }
   }
 }

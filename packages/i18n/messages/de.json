@@ -100,5 +100,90 @@
     "codeLabel": "6-stelliger Code",
     "checking": "Wird geprüft…",
     "invalid": "Dieser Code ist ungültig oder abgelaufen. Versuche den nächsten Code aus der App."
+  },
+  "salonHome": {
+    "services": "Leistungen",
+    "back": "Zurück zum Dashboard"
+  },
+  "services": {
+    "title": "Leistungen",
+    "new": "Leistung erstellen",
+    "empty": "Noch keine Leistungen. Beginne mit einer Vorlage oder erstelle die erste.",
+    "templatesTitle": "Mit einer Vorlage beginnen",
+    "templatesHint": "Füge die üblichsten Leistungen mit Richtpreisen hinzu. Prüfe sie danach: Sie gehören dir.",
+    "applyTemplate": "Vorlage {kind} verwenden",
+    "kinds": {
+      "peluqueria": "Friseursalon",
+      "barberia": "Barbershop",
+      "mixto": "gemischter Salon"
+    },
+    "templateApplied": "Vorlage hinzugefügt. Prüfe Preise und Dauer.",
+    "saved": "Leistung gespeichert.",
+    "duration": "{minutes} Min.",
+    "durationWithProcessing": "{minutes} Min., davon {active} mit dir",
+    "priceFrom": "ab {price}",
+    "noPrice": "Kein veröffentlichter Preis",
+    "internal": "Nur im Salon",
+    "inactive": "Deaktiviert",
+    "edit": "{name} bearbeiten",
+    "readOnly": "Nur der Inhaber kann Leistungen ändern."
+  },
+  "serviceForm": {
+    "titleNew": "Neue Leistung",
+    "titleEdit": "Leistung bearbeiten",
+    "name": "Name",
+    "category": "Kategorie (optional)",
+    "price": "Preis in Euro (optional)",
+    "priceHint": "Zum Beispiel 15 oder 12,50. Lass das Feld leer, wenn du ihn nicht veröffentlichen möchtest.",
+    "priceFrom": "Es ist ein Ab-Preis (je nach Länge oder Produkt)",
+    "phases": "Zeit",
+    "phasesHint": "Hat die Leistung eine Einwirkzeit (zum Beispiel beim Färben), füge die Phasen hinzu: Während der Einwirkzeit kannst du jemand anderen bedienen.",
+    "phase": "Phase {n}",
+    "phaseKind": "Art der Phase {n}",
+    "phaseDuration": "Dauer der Phase {n}",
+    "kinds": {
+      "active": "Mit dir",
+      "processing": "Einwirkzeit (du bist frei)"
+    },
+    "addPhase": "Phase hinzufügen",
+    "removePhase": "Phase {n} entfernen",
+    "buffer": "Zeit danach (Reinigung oder Vorbereitung)",
+    "total": "Gesamtdauer: {minutes} Min.",
+    "onlineBookable": "Online buchbar",
+    "active": "Aktiv",
+    "submit": "Leistung speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Zurück zu den Leistungen",
+    "minutes": "{minutes} Min.",
+    "errors": {
+      "name": "Gib den Namen der Leistung ein.",
+      "category": "Die Kategorie ist zu lang.",
+      "price": "Gib den Preis in Euro ein, zum Beispiel 15 oder 12,50.",
+      "priceFrom": "Gib für einen Ab-Preis den Preis ein.",
+      "phases": "Die erste und die letzte Phase sind mit dir, und es dürfen keine zwei Einwirkzeiten aufeinanderfolgen.",
+      "review": "Prüfe die markierten Felder.",
+      "generic": "Wir konnten die Leistung nicht speichern. Versuche es erneut."
+    }
+  },
+  "templates": {
+    "categories": {
+      "corte": "Schnitt",
+      "color": "Farbe",
+      "peinado": "Styling",
+      "barba": "Bart",
+      "tratamiento": "Pflege"
+    },
+    "services": {
+      "corteMujer": "Damenhaarschnitt",
+      "lavarPeinar": "Waschen und Föhnen",
+      "tinteRaiz": "Ansatzfarbe",
+      "mechas": "Strähnchen",
+      "tratamiento": "Haarpflege",
+      "corteHombre": "Herrenhaarschnitt",
+      "corteBarba": "Schnitt und Bart",
+      "arregloBarba": "Bartpflege",
+      "afeitado": "Nassrasur",
+      "corteInfantil": "Kinderhaarschnitt"
+    }
   }
 }
