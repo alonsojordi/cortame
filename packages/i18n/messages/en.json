@@ -3,7 +3,10 @@
     "title": "Cortame",
     "description": "Scheduling and bookings for hair salons and barbershops, no commission"
   },
-  "common": { "appName": "Cortame", "skipToContent": "Skip to content" },
+  "common": {
+    "appName": "Cortame",
+    "skipToContent": "Skip to content"
+  },
   "language": {
     "label": "Language",
     "change": "Change language",
@@ -32,5 +35,15 @@
     "greeting": "Hello, {email}",
     "empty": "You don't have a salon yet. You'll soon be able to create one from here.",
     "signOut": "Sign out"
+  },
+  "email": {
+    "login": {
+      "subject": "Your link to sign in to Cortame",
+      "preheader": "It expires in 10 minutes and works only once.",
+      "body": "Press the button to sign in to your Cortame dashboard. The link expires in 10 minutes and works only once.",
+      "button": "Sign in to Cortame",
+      "fallback": "If the button doesn't work, copy this address into your browser:",
+      "ignore": "If you didn't ask for this link, ignore this message. Nobody can sign in without it."
+    }
   }
 }

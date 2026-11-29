@@ -26,12 +26,17 @@ export async function requestMagicLink(
   });
   if (!parsed.success) return { status: "invalid" };
 
+  // El idioma viaja en redirect_to: lo usa el Send Email Hook para el correo y /auth/confirm
+  // para volver a la web en ese idioma (RF-52). Supabase conserva la query al validar la URL.
+  const redirectTo = new URL("/auth/confirm", serverEnv().SITE_URL);
+  if (isLocale(parsed.data.locale)) redirectTo.searchParams.set("locale", parsed.data.locale);
+
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data.email,
     options: {
       shouldCreateUser: true,
-      emailRedirectTo: `${serverEnv().SITE_URL}/auth/confirm`,
+      emailRedirectTo: redirectTo.toString(),
       data: isLocale(parsed.data.locale) ? { locale: parsed.data.locale } : undefined,
     },
   });

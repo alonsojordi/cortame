@@ -3,7 +3,10 @@
     "title": "Cortame",
     "description": "Agenda y reservas para peluquerías y barberías, sin comisión"
   },
-  "common": { "appName": "Cortame", "skipToContent": "Saltar al contenido" },
+  "common": {
+    "appName": "Cortame",
+    "skipToContent": "Saltar al contenido"
+  },
   "language": {
     "label": "Idioma",
     "change": "Cambiar idioma",
@@ -32,5 +35,15 @@
     "greeting": "Hola, {email}",
     "empty": "Aún no tienes ningún salón. Pronto podrás crearlo desde aquí.",
     "signOut": "Cerrar sesión"
+  },
+  "email": {
+    "login": {
+      "subject": "Tu enlace para entrar en Cortame",
+      "preheader": "Caduca en 10 minutos y solo sirve una vez.",
+      "body": "Pulsa el botón para entrar en tu panel de Cortame. El enlace caduca en 10 minutos y solo sirve una vez.",
+      "button": "Entrar en Cortame",
+      "fallback": "Si el botón no funciona, copia esta dirección en tu navegador:",
+      "ignore": "Si no has pedido este enlace, ignora este mensaje. Nadie puede entrar sin él."
+    }
   }
 }

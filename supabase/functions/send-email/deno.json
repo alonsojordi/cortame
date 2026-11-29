@@ -1,0 +1,12 @@
+{
+  "imports": {
+    "@cortame/email": "../../../packages/email/src/index.ts",
+    "@cortame/i18n/locales": "../../../packages/i18n/src/locales.ts",
+    "@cortame/i18n/messages/es": "../../../packages/i18n/messages/es.json",
+    "@cortame/i18n/messages/ca": "../../../packages/i18n/messages/ca.json",
+    "@cortame/i18n/messages/en": "../../../packages/i18n/messages/en.json",
+    "@cortame/i18n/messages/de": "../../../packages/i18n/messages/de.json",
+    "@cortame/i18n/messages/ar": "../../../packages/i18n/messages/ar.json",
+    "@cortame/tokens": "../../../packages/tokens/src/index.ts"
+  }
+}

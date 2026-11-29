@@ -3,7 +3,10 @@
     "title": "Cortame",
     "description": "Agenda i reserves per a perruqueries i barberies, sense comissió"
   },
-  "common": { "appName": "Cortame", "skipToContent": "Saltar al contingut" },
+  "common": {
+    "appName": "Cortame",
+    "skipToContent": "Saltar al contingut"
+  },
   "language": {
     "label": "Idioma",
     "change": "Canviar d'idioma",
@@ -32,5 +35,15 @@
     "greeting": "Hola, {email}",
     "empty": "Encara no tens cap local. Aviat el podràs crear des d'aquí.",
     "signOut": "Tancar la sessió"
+  },
+  "email": {
+    "login": {
+      "subject": "El teu enllaç per entrar a Cortame",
+      "preheader": "Caduca en 10 minuts i només serveix una vegada.",
+      "body": "Prem el botó per entrar al teu tauler de Cortame. L’enllaç caduca en 10 minuts i només serveix una vegada.",
+      "button": "Entrar a Cortame",
+      "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
+      "ignore": "Si no has demanat aquest enllaç, ignora aquest missatge. Ningú no pot entrar sense ell."
+    }
   }
 }

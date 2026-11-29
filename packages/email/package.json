@@ -1,0 +1,21 @@
+{
+  "name": "@cortame/email",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@cortame/i18n": "workspace:*",
+    "@cortame/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4"
+  }
+}
