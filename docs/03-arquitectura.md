@@ -143,7 +143,7 @@ Cada tabla tiene políticas equivalentes y un test pgTAP que comprueba que un us
 5. Se genera un token aleatorio de 256 bits, se guarda su hash y se encola el email de confirmación con el `.ics`.
 
 ### Gestión de cita sin cuenta
-El enlace del email contiene el token. El servidor compara el hash, comprueba caducidad y antelación mínima, y permite cancelar o cambiar. El token se invalida al usarse para cancelar.
+La reserva genera un token aleatorio de 256 bits y guarda solo su SHA-256 en `appointments.manage_token_hash`. Después de reservar, el cliente llega a `/cita/<token>`, que hace de confirmación; el email lleva el mismo enlace. El servidor busca la cita por el hash. Hasta la antelación mínima permite cancelar (`public.cancel_appointment_by_token`) o cambiar de hora con el mismo servicio y profesional (`public.reschedule_appointment_by_token`, en una transacción con la misma restricción de exclusión). Las dos funciones solo las ejecuta `service_role`. Cuando la cita está cancelada o ya pasó, el enlace solo la muestra.
 
 ### Notificaciones
 Patrón outbox: la transacción de la cita inserta en `notification_outbox`; un proceso programado envía y reintenta. Si el proveedor de email falla, la reserva no se pierde.

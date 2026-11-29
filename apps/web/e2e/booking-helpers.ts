@@ -1,0 +1,105 @@
+import type { Browser, Page } from "@playwright/test";
+
+/**
+ * Ayudas para los tests de la reserva pública: datos del salón con la API del Supabase
+ * LOCAL y un navegador de cliente sin sesión.
+ */
+
+const API = process.env["E2E_SUPABASE_URL"] ?? "http://127.0.0.1:54321";
+
+export async function rest<T>(
+  path: string,
+  init: { method?: string; body?: unknown } = {},
+): Promise<T> {
+  const secret = process.env["E2E_SUPABASE_SECRET_KEY"];
+  if (!secret) throw new Error("Falta E2E_SUPABASE_SECRET_KEY (clave secreta del Supabase local)");
+  const response = await fetch(`${API}/rest/v1/${path}`, {
+    method: init.method ?? "GET",
+    headers: {
+      apikey: secret,
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+    },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+  });
+  if (!response.ok) throw new Error(`${path}: ${response.status} ${await response.text()}`);
+  return (await response.json()) as T;
+}
+
+/**
+ * Un corte de 30 min (+5 de limpieza) reservable online y los profesionales indicados.
+ * El salón abre de lunes a sábado de 9:30 a 20:00 (horario por defecto).
+ */
+export async function seedBookableSalon(options: {
+  salonId?: string;
+  name: string;
+  staff: string[];
+}): Promise<{ salonId: string; slug: string }> {
+  let salonId = options.salonId;
+  if (!salonId) {
+    const slug = options.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60);
+    const [salon] = await rest<{ id: string }[]>("salons", {
+      method: "POST",
+      body: { name: options.name, slug, phone: "+34931112233", address: "Carrer Major 1" },
+    });
+    salonId = salon?.id ?? "";
+  }
+  const [{ slug } = { slug: "" }] = await rest<{ slug: string }[]>(
+    `salons?id=eq.${salonId}&select=slug`,
+  );
+  const [service] = await rest<{ id: string }[]>("services", {
+    method: "POST",
+    body: { salon_id: salonId, name: "Corte", price_cents: 1800, buffer_minutes: 5 },
+  });
+  await rest("service_phases", {
+    method: "POST",
+    body: {
+      salon_id: salonId,
+      service_id: service?.id,
+      position: 1,
+      kind: "active",
+      duration_minutes: 30,
+    },
+  });
+  const staff = await rest<{ id: string }[]>("staff", {
+    method: "POST",
+    body: options.staff.map((name, i) => ({ salon_id: salonId, name, sort_order: i })),
+  });
+  await rest("staff_services", {
+    method: "POST",
+    body: staff.map((s) => ({ staff_id: s.id, service_id: service?.id, salon_id: salonId })),
+  });
+  return { salonId, slug };
+}
+
+/** Un navegador sin sesión, como el de un cliente, con su propia IP para el límite de tasa. */
+export async function clientPage(browser: Browser, page: Page, ip: string) {
+  const context = await browser.newContext({
+    ...(page.viewportSize() ? { viewport: page.viewportSize() } : {}),
+    locale: "es-ES",
+    extraHTTPHeaders: { "x-forwarded-for": ip },
+  });
+  return context.newPage();
+}
+
+export function randomIp() {
+  return `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+}
+
+export async function fillDetails(page: Page, name: string, phone: string) {
+  await page.getByLabel("Nombre").fill(name);
+  await page.getByLabel("Móvil").fill(phone);
+  await page.getByLabel("Email").fill(
+    `${name
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLowerCase()
+      .replace(/\s+/g, ".")}@example.com`,
+  );
+  await page.getByLabel("He leído la información de privacidad").check();
+}

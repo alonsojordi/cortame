@@ -160,6 +160,8 @@ export async function getAvailability(
   from: Temporal.PlainDate,
   to: Temporal.PlainDate,
   now: Temporal.Instant = Temporal.Now.instant(),
+  /** Al cambiar una cita de hora, su propio tiempo cuenta como libre. */
+  ignoreAppointmentId?: string,
 ): Promise<DaySlots[]> {
   const supabase = createSupabaseAdminClient();
   if (!supabase) return [];
@@ -190,7 +192,7 @@ export async function getAvailability(
       .overlaps("during", window),
     supabase
       .from("appointment_segments")
-      .select("staff_id, during")
+      .select("appointment_id, staff_id, during")
       .eq("salon_id", salon.id)
       .eq("kind", "active")
       .eq("is_blocking", true)
@@ -204,7 +206,10 @@ export async function getAvailability(
   }));
 
   const busyByStaff = new Map<string, BusyInterval[]>();
-  for (const row of [...(timeOffResult.data ?? []), ...(segmentsResult.data ?? [])]) {
+  const segments = (segmentsResult.data ?? []).filter(
+    (row) => row.appointment_id !== ignoreAppointmentId,
+  );
+  for (const row of [...(timeOffResult.data ?? []), ...segments]) {
     const interval = typeof row.during === "string" ? parseTstzRange(row.during) : null;
     if (!interval) continue;
     const list = busyByStaff.get(row.staff_id) ?? [];

@@ -399,7 +399,6 @@
     "doneTitle": "Reservado",
     "doneText": "Te esperamos el {date} a las {time} con {staff}.",
     "doneTextAny": "Te esperamos el {date} a las {time}.",
-    "doneScreenshot": "Haz una captura para tenerlo a mano.",
     "doneAgain": "Reservar otra cita",
     "notFound": "No encontramos este salón. Revisa el enlace."
   },
@@ -428,5 +427,37 @@
     "with": "con {staff}",
     "call": "Llamar a {name}",
     "back": "Volver al salón"
+  },
+  "manage": {
+    "metaTitle": "Tu cita en {salon}",
+    "title": "Tu cita",
+    "keepLink": "Guarda esta página en favoritos o haz una captura: desde aquí puedes cambiar o cancelar la cita.",
+    "change": "Cambiar día u hora",
+    "cancel": "Cancelar la cita",
+    "lockedHint": "Falta menos de {hours, plural, one {# hora} other {# horas}}: para cambiar o cancelar, llama al salón.",
+    "cancelTitle": "¿Cancelar la cita?",
+    "cancelConfirm": "Sí, cancelar",
+    "cancelKeep": "No, mantenerla",
+    "cancelledTitle": "Cita cancelada",
+    "cancelledText": "El hueco ya queda libre para otra persona.",
+    "pastTitle": "Esta cita ya pasó",
+    "changeTitle": "Elige el nuevo día y hora",
+    "changeConfirmTitle": "¿Cambiar la cita?",
+    "before": "Antes",
+    "after": "Ahora",
+    "changeSubmit": "Cambiar a las {time}",
+    "changing": "Cambiando…",
+    "backToAppointment": "Volver a mi cita",
+    "serviceGone": "Este servicio ya no se reserva online. Llama al salón para cambiar la cita.",
+    "notice": {
+      "cambiada": "Cita cambiada.",
+      "cancelada": "Has cancelado la cita.",
+      "tarde": "Ya no se puede cambiar ni cancelar online porque falta muy poco. Llama al salón.",
+      "ocupado": "Esa hora la acaba de coger otra persona. Elige otra.",
+      "error": "No se ha podido hacer el cambio. Inténtalo otra vez."
+    },
+    "cancelling": "Cancelando…",
+    "when": "El {date} a las {time} con {staff}.",
+    "whenAny": "El {date} a las {time}."
   }
 }

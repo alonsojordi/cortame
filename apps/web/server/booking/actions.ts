@@ -1,20 +1,15 @@
 "use server";
 
-import {
-  ANY_STAFF,
-  bookingRequestSchema,
-  nearestSlots,
-  Temporal,
-  type BookingRequest,
-} from "@cortame/core";
+import { bookingRequestSchema, nearestSlots, Temporal, type BookingRequest } from "@cortame/core";
 import { getLocale } from "next-intl/server";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { localDate, timeLabel } from "../../components/booking/format";
 import type { PowChallenge } from "../../lib/proof-of-work";
 import { createSupabaseAdminClient } from "../supabase/admin";
+import { managePath } from "../manage/paths";
+import { newManageToken } from "../manage/token";
+import { clientIp } from "./ip";
 import { BOOKING_LIMITS } from "./limits";
-import { bookingPath } from "./paths";
 import { createPowChallenge, verifyPowSolution } from "./pow";
 import { getAvailability, getBookingSalon } from "./queries";
 import { bookingSecret, hmacHex } from "./secret";
@@ -37,12 +32,6 @@ export type BookingState =
 function text(formData: FormData, name: string): string {
   const value = formData.get(name);
   return typeof value === "string" ? value : "";
-}
-
-/** IP de quien reserva. En Vercel la pone la plataforma; nunca se guarda en claro. */
-async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 }
 
 function readChallenge(formData: FormData): PowChallenge {
@@ -166,6 +155,7 @@ async function book(
   };
   if (!slot) return taken();
 
+  const { token, hash } = newManageToken();
   const { data, error } = await supabase
     .rpc("book_appointment", {
       p_salon_id: salon.id,
@@ -176,18 +166,14 @@ async function book(
       p_client_phone: request.phone,
       p_client_email: request.email,
       p_locale: locale,
+      p_manage_token_hash: hash,
     })
     .single();
 
   if (error?.code === "23P01") return taken();
   if (error || !data) return { status: "error", challenge: await fresh() };
 
-  redirect(
-    bookingPath(locale, salon.slug, {
-      paso: "hecho",
-      servicio: service.id,
-      profesional: request.staffId === ANY_STAFF ? data.staff_id : request.staffId,
-      hora: start.toString(),
-    }),
-  );
+  // La página del enlace hace de confirmación: así el cliente ya tiene a mano cómo
+  // cambiar o cancelar, llegue o no el correo.
+  redirect(managePath(locale, token, "", { nueva: "1" }));
 }

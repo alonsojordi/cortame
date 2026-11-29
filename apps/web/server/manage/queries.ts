@@ -1,0 +1,74 @@
+import "server-only";
+import { manageTokenSchema, Temporal } from "@cortame/core";
+import { createSupabaseAdminClient } from "../supabase/admin";
+import { managedState, type ManagedState } from "./state";
+import { hashManageToken } from "./token";
+
+/** Lo que ve quien abre el enlace de gestión: su cita y nada más (RF-35). */
+export interface ManagedAppointment {
+  id: string;
+  state: ManagedState;
+  startsAt: Temporal.Instant;
+  endsAt: Temporal.Instant;
+  serviceId: string | null;
+  serviceName: string;
+  staffId: string;
+  staffName: string;
+  clientName: string;
+  salon: {
+    slug: string;
+    name: string;
+    address: string | null;
+    phone: string | null;
+    timeZone: string;
+  };
+}
+
+/**
+ * Busca la cita por el hash del token. La página no tiene sesión, así que se lee en el
+ * servidor con la clave secreta y solo con el hash: un token mal formado ni consulta.
+ * Del cliente solo se lee el nombre, para el saludo; ni el móvil ni el email.
+ */
+export async function getManagedAppointment(
+  token: string,
+  now: Temporal.Instant = Temporal.Now.instant(),
+): Promise<ManagedAppointment | null> {
+  if (!manageTokenSchema.safeParse(token).success) return null;
+  const supabase = createSupabaseAdminClient();
+  if (!supabase) return null;
+
+  const { data } = await supabase
+    .from("appointments")
+    .select(
+      "id, status, starts_at, ends_at, clients(name), salons(slug, name, address, phone, time_zone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+    )
+    .eq("manage_token_hash", hashManageToken(token))
+    .maybeSingle();
+  if (!data?.salons) return null;
+
+  const item = [...data.appointment_items].sort((a, b) => a.position - b.position)[0];
+  if (!item) return null;
+
+  const startsAt = Temporal.Instant.from(data.starts_at);
+  const endsAt = Temporal.Instant.from(data.ends_at);
+  const state = managedState(data.status, startsAt, endsAt, now);
+
+  return {
+    id: data.id,
+    state,
+    startsAt,
+    endsAt,
+    serviceId: item.service_id,
+    serviceName: item.service_name,
+    staffId: item.staff_id,
+    staffName: item.staff?.name ?? "",
+    clientName: data.clients?.name ?? "",
+    salon: {
+      slug: data.salons.slug,
+      name: data.salons.name,
+      address: data.salons.address,
+      phone: data.salons.phone,
+      timeZone: data.salons.time_zone,
+    },
+  };
+}

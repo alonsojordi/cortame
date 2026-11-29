@@ -399,7 +399,6 @@
     "doneTitle": "Reservat",
     "doneText": "T'esperem el {date} a les {time} amb {staff}.",
     "doneTextAny": "T'esperem el {date} a les {time}.",
-    "doneScreenshot": "Fes una captura per tenir-ho a mà.",
     "doneAgain": "Reservar una altra cita",
     "notFound": "No trobem aquest saló. Revisa l'enllaç."
   },
@@ -428,5 +427,37 @@
     "with": "amb {staff}",
     "call": "Trucar a {name}",
     "back": "Tornar al saló"
+  },
+  "manage": {
+    "metaTitle": "La teva cita a {salon}",
+    "title": "La teva cita",
+    "keepLink": "Desa aquesta pàgina a les adreces d'interès o fes-ne una captura: des d'aquí pots canviar o cancel·lar la cita.",
+    "change": "Canviar el dia o l'hora",
+    "cancel": "Cancel·lar la cita",
+    "lockedHint": "Falta menys d'{hours, plural, one {# hora} other {# hores}}: per canviar o cancel·lar, truca al saló.",
+    "cancelTitle": "Vols cancel·lar la cita?",
+    "cancelConfirm": "Sí, cancel·la-la",
+    "cancelKeep": "No, mantén-la",
+    "cancelledTitle": "Cita cancel·lada",
+    "cancelledText": "El forat ja queda lliure per a una altra persona.",
+    "pastTitle": "Aquesta cita ja ha passat",
+    "changeTitle": "Tria el nou dia i hora",
+    "changeConfirmTitle": "Vols canviar la cita?",
+    "before": "Abans",
+    "after": "Ara",
+    "changeSubmit": "Canviar a les {time}",
+    "changing": "Canviant…",
+    "backToAppointment": "Tornar a la meva cita",
+    "serviceGone": "Aquest servei ja no es reserva en línia. Truca al saló per canviar la cita.",
+    "notice": {
+      "cambiada": "Cita canviada.",
+      "cancelada": "Has cancel·lat la cita.",
+      "tarde": "Ja no es pot canviar ni cancel·lar en línia perquè falta molt poc. Truca al saló.",
+      "ocupado": "Aquesta hora l'acaba d'agafar una altra persona. Tria'n una altra.",
+      "error": "No s'ha pogut fer el canvi. Torna-ho a provar."
+    },
+    "cancelling": "Cancel·lant…",
+    "when": "El {date} a les {time} amb {staff}.",
+    "whenAny": "El {date} a les {time}."
   }
 }

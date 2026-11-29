@@ -1,16 +1,10 @@
-import { ANY_STAFF, bookingStepSchema, dayComb, Temporal, type DaySlots } from "@cortame/core";
+import { ANY_STAFF, bookingStepSchema, Temporal } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/booking/booking-form";
-import { Comb } from "@/components/booking/comb";
-import {
-  localDate,
-  longDate,
-  priceLabel,
-  shortWeekday,
-  timeLabel,
-} from "@/components/booking/format";
+import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking/format";
+import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
 import { newChallenge } from "@/server/booking/pow";
 import {
@@ -20,11 +14,6 @@ import {
   type BookingSalon,
   type BookingService,
 } from "@/server/booking/queries";
-
-/** Días que enseña la tira de días: dos semanas. */
-const DAYS_SHOWN = 14;
-/** Las horas antes de esta van en "mañana" y las demás en "tarde". */
-const AFTERNOON_FROM = Temporal.PlainTime.from("14:00");
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 type Params = Promise<{ slug: string }>;
@@ -64,7 +53,6 @@ export default async function BookingPage({
     dia: first(raw.dia),
     hora: first(raw.hora),
   });
-  const done = first(raw.paso) === "hecho";
 
   const service = salon.services.find((s) => s.id === step.servicio);
   const staffOptions = service ? staffForService(salon, service) : [];
@@ -79,9 +67,7 @@ export default async function BookingPage({
   return (
     <div className="booking">
       <SalonHeader salon={salon} />
-      {done && service && step.hora ? (
-        <Done salon={salon} service={service} staffId={step.profesional} startsAt={step.hora} />
-      ) : !service ? (
+      {!service ? (
         <ServiceStep salon={salon} totalSteps={4} />
       ) : !staffChoice ? (
         <StaffStep salon={salon} service={service} />
@@ -293,7 +279,6 @@ async function TimeOrDetails({
   startsAt?: string;
 }) {
   const t = await getTranslations("booking");
-  const locale = await getLocale();
   const totalSteps = skipStaff ? 3 : 4;
   const now = Temporal.Now.instant();
   const today = localDate(now, salon.timeZone);
@@ -340,10 +325,6 @@ async function TimeOrDetails({
     );
   }
 
-  const selected =
-    days.find((d) => d.date.toString() === day) ?? days.find((d) => d.slots.length > 0) ?? days[0];
-  const firstFree = days.find((d) => d.slots.length > 0);
-
   return (
     <>
       <StepTitle current={totalSteps - 1} total={totalSteps} title={t("timeTitle")} />
@@ -353,188 +334,15 @@ async function TimeOrDetails({
           {t("errors.slotGone")}
         </p>
       ) : null}
-      {!firstFree ? (
-        <p>{t("noSlotsAtAll")}</p>
-      ) : (
-        <>
-          <nav aria-label={t("days")}>
-            <ul className="day-strip">
-              {days.map((d) => (
-                <li key={d.date.toString()}>
-                  <Link
-                    className="day"
-                    data-empty={d.slots.length === 0 ? "true" : undefined}
-                    aria-current={d === selected ? "date" : undefined}
-                    href={hrefFor(salon, {
-                      servicio: service.id,
-                      profesional: staffChoice,
-                      dia: d.date.toString(),
-                    })}
-                  >
-                    <span>{dayName(d, today, locale, t("today"), t("tomorrow"))}</span>
-                    <span className="numeric">{d.date.day}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          {selected ? (
-            <DayTimes
-              salon={salon}
-              service={service}
-              staffChoice={staffChoice}
-              day={selected}
-              firstFree={firstFree}
-            />
-          ) : null}
-        </>
-      )}
+      <TimePicker
+        timeZone={salon.timeZone}
+        salonHours={salon.salonHours}
+        days={days}
+        day={day}
+        hrefFor={(query) =>
+          hrefFor(salon, { servicio: service.id, profesional: staffChoice, ...query })
+        }
+      />
     </>
-  );
-}
-
-function dayName(
-  d: DaySlots,
-  today: Temporal.PlainDate,
-  locale: string,
-  todayLabel: string,
-  tomorrowLabel: string,
-) {
-  if (d.date.equals(today)) return todayLabel;
-  if (d.date.equals(today.add({ days: 1 }))) return tomorrowLabel;
-  return shortWeekday(d.date, locale);
-}
-
-async function DayTimes({
-  salon,
-  service,
-  staffChoice,
-  day,
-  firstFree,
-}: {
-  salon: BookingSalon;
-  service: BookingService;
-  staffChoice: string;
-  day: DaySlots;
-  firstFree: DaySlots;
-}) {
-  const t = await getTranslations("booking");
-  const locale = await getLocale();
-  const comb = dayComb(day.date, salon.salonHours, salon.timeZone, day.slots);
-  const groups = [
-    {
-      label: t("morning"),
-      slots: day.slots.filter(
-        (s) =>
-          Temporal.PlainTime.compare(
-            s.start.toZonedDateTimeISO(salon.timeZone).toPlainTime(),
-            AFTERNOON_FROM,
-          ) < 0,
-      ),
-    },
-    {
-      label: t("afternoon"),
-      slots: day.slots.filter(
-        (s) =>
-          Temporal.PlainTime.compare(
-            s.start.toZonedDateTimeISO(salon.timeZone).toPlainTime(),
-            AFTERNOON_FROM,
-          ) >= 0,
-      ),
-    },
-  ].filter((g) => g.slots.length > 0);
-
-  return (
-    <section className="day-times" aria-labelledby="dia-elegido">
-      <h2 id="dia-elegido">{longDate(day.date, locale)}</h2>
-      {comb.length > 0 ? (
-        <Comb
-          teeth={comb.map((tooth) => ({
-            free: tooth.free,
-            label: timeLabel(tooth.start, salon.timeZone),
-          }))}
-          label={t("comb", { free: comb.filter((c) => c.free).length, total: comb.length })}
-        />
-      ) : null}
-      {day.slots.length === 0 ? (
-        <>
-          <p>{t("noSlotsDay")}</p>
-          <p>
-            <Link
-              className="button-secondary"
-              href={hrefFor(salon, {
-                servicio: service.id,
-                profesional: staffChoice,
-                dia: firstFree.date.toString(),
-              })}
-            >
-              {t("firstFreeDay")}
-            </Link>
-          </p>
-        </>
-      ) : (
-        groups.map((group) => (
-          <div key={group.label} className="time-group">
-            <h3>{group.label}</h3>
-            <ul className="times">
-              {group.slots.map((slot) => (
-                <li key={slot.start.toString()}>
-                  <Link
-                    className="time"
-                    href={hrefFor(salon, {
-                      servicio: service.id,
-                      profesional: staffChoice,
-                      dia: day.date.toString(),
-                      hora: slot.start.toString(),
-                    })}
-                  >
-                    {timeLabel(slot.start, salon.timeZone)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      )}
-    </section>
-  );
-}
-
-async function Done({
-  salon,
-  service,
-  staffId,
-  startsAt,
-}: {
-  salon: BookingSalon;
-  service: BookingService;
-  staffId?: string;
-  startsAt: string;
-}) {
-  const t = await getTranslations("booking");
-  const locale = await getLocale();
-  const start = Temporal.Instant.from(startsAt);
-  const staff = salon.staff.find((s) => s.id === staffId);
-  const values = {
-    date: longDate(localDate(start, salon.timeZone), locale),
-    time: timeLabel(start, salon.timeZone),
-  };
-  return (
-    <section className="booking-done" aria-labelledby="reservado">
-      <div className="done-tooth" aria-hidden="true" />
-      <h1 id="reservado">{t("doneTitle")}</h1>
-      <p className="done-service">{service.name}</p>
-      <p>{staff ? t("doneText", { ...values, staff: staff.name }) : t("doneTextAny", values)}</p>
-      {salon.address ? <p>{salon.address}</p> : null}
-      {salon.phone ? (
-        <p>
-          <a href={`tel:${salon.phone}`}>{salon.phone}</a>
-        </p>
-      ) : null}
-      <p className="hint">{t("doneScreenshot")}</p>
-      <p>
-        <Link href={hrefFor(salon, {})}>{t("doneAgain")}</Link>
-      </p>
-    </section>
   );
 }

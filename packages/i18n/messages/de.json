@@ -399,7 +399,6 @@
     "doneTitle": "Gebucht",
     "doneText": "Wir erwarten dich am {date} um {time} bei {staff}.",
     "doneTextAny": "Wir erwarten dich am {date} um {time}.",
-    "doneScreenshot": "Mach einen Screenshot, damit du es griffbereit hast.",
     "doneAgain": "Weiteren Termin buchen",
     "notFound": "Wir finden diesen Salon nicht. Prüfe den Link."
   },
@@ -428,5 +427,37 @@
     "with": "bei {staff}",
     "call": "{name} anrufen",
     "back": "Zurück zum Salon"
+  },
+  "manage": {
+    "metaTitle": "Dein Termin bei {salon}",
+    "title": "Dein Termin",
+    "keepLink": "Speichere diese Seite als Lesezeichen oder mach einen Screenshot: Hier kannst du den Termin ändern oder absagen.",
+    "change": "Tag oder Uhrzeit ändern",
+    "cancel": "Termin absagen",
+    "lockedHint": "Es ist weniger als {hours, plural, one {# Stunde} other {# Stunden}} bis zum Termin: Zum Ändern oder Absagen ruf den Salon an.",
+    "cancelTitle": "Termin absagen?",
+    "cancelConfirm": "Ja, absagen",
+    "cancelKeep": "Nein, behalten",
+    "cancelledTitle": "Termin abgesagt",
+    "cancelledText": "Der Platz ist jetzt für jemand anderen frei.",
+    "pastTitle": "Dieser Termin ist schon vorbei",
+    "changeTitle": "Wähle den neuen Tag und die Uhrzeit",
+    "changeConfirmTitle": "Termin ändern?",
+    "before": "Vorher",
+    "after": "Jetzt",
+    "changeSubmit": "Auf {time} Uhr ändern",
+    "changing": "Wird geändert…",
+    "backToAppointment": "Zurück zu meinem Termin",
+    "serviceGone": "Diese Leistung kann nicht mehr online gebucht werden. Ruf den Salon an, um den Termin zu ändern.",
+    "notice": {
+      "cambiada": "Termin geändert.",
+      "cancelada": "Du hast den Termin abgesagt.",
+      "tarde": "Der Termin kann online nicht mehr geändert oder abgesagt werden, weil er zu bald ist. Ruf den Salon an.",
+      "ocupado": "Diese Uhrzeit hat gerade jemand anderes genommen. Wähle eine andere.",
+      "error": "Die Änderung hat nicht geklappt. Versuch es noch einmal."
+    },
+    "cancelling": "Wird abgesagt…",
+    "when": "Am {date} um {time} bei {staff}.",
+    "whenAny": "Am {date} um {time}."
   }
 }

@@ -1,0 +1,162 @@
+import { MANAGE_NOTICE_MINUTES } from "@cortame/core";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { localDate, longDate, timeLabel } from "@/components/booking/format";
+import { SubmitButton } from "@/components/submit-button";
+import { Link } from "@/i18n/navigation";
+import { cancelAppointment } from "@/server/manage/actions";
+import { getManagedAppointment, type ManagedAppointment } from "@/server/manage/queries";
+
+type Params = Promise<{ token: string }>;
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
+const NOTICES = ["cambiada", "cancelada", "tarde", "ocupado", "error"] as const;
+type Notice = (typeof NOTICES)[number];
+
+function first(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function isNotice(value: string | undefined): value is Notice {
+  return NOTICES.some((n) => n === value);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { token } = await params;
+  const appointment = await getManagedAppointment(token);
+  const t = await getTranslations("manage");
+  // El enlace es privado: que ningún buscador lo guarde.
+  return {
+    title: appointment ? t("metaTitle", { salon: appointment.salon.name }) : t("title"),
+    robots: { index: false, follow: false },
+  };
+}
+
+/**
+ * Página del enlace de gestión (RF-35). Hace de confirmación justo después de reservar
+ * (?nueva=1) y de sitio para cambiar o cancelar después. Sin cuenta: el enlace es la llave.
+ */
+export default async function ManageAppointmentPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Search;
+}) {
+  const { token } = await params;
+  const appointment = await getManagedAppointment(token);
+  if (!appointment) notFound();
+
+  const raw = await searchParams;
+  const isNew = first(raw.nueva) === "1";
+  const aviso = first(raw.aviso);
+  const notice = isNotice(aviso) ? aviso : undefined;
+  const confirmCancel = first(raw.paso) === "cancelar" && appointment.state === "active";
+
+  const t = await getTranslations("manage");
+  const tb = await getTranslations("booking");
+
+  const title =
+    appointment.state === "cancelled"
+      ? t("cancelledTitle")
+      : appointment.state === "past"
+        ? t("pastTitle")
+        : confirmCancel
+          ? t("cancelTitle")
+          : isNew
+            ? tb("doneTitle")
+            : t("title");
+
+  return (
+    <div className="booking">
+      <div className="booking-salon">
+        <p className="booking-salon-name">{appointment.salon.name}</p>
+        {appointment.salon.address ? <p className="hint">{appointment.salon.address}</p> : null}
+      </div>
+
+      {notice === "cambiada" || notice === "cancelada" ? (
+        <p className="notice" role="status">
+          {t(`notice.${notice}`)}
+        </p>
+      ) : notice ? (
+        <p className="error" role="alert">
+          {t(`notice.${notice}`)}
+        </p>
+      ) : null}
+
+      <section
+        className={isNew && appointment.state === "active" ? "booking-done" : undefined}
+        aria-labelledby="cita"
+      >
+        {isNew && appointment.state === "active" ? (
+          <div className="done-tooth" aria-hidden="true" />
+        ) : null}
+        <h1 id="cita">{title}</h1>
+        <Details appointment={appointment} />
+        {appointment.state === "cancelled" ? <p>{t("cancelledText")}</p> : null}
+        {isNew && appointment.state === "active" ? <p className="hint">{t("keepLink")}</p> : null}
+      </section>
+
+      {confirmCancel ? (
+        <div className="manage-actions">
+          <form action={cancelAppointment}>
+            <input type="hidden" name="token" value={token} />
+            <SubmitButton label={t("cancelConfirm")} pendingLabel={t("cancelling")} />
+          </form>
+          <Link className="button-secondary" href={`/cita/${token}`}>
+            {t("cancelKeep")}
+          </Link>
+        </div>
+      ) : appointment.state === "active" ? (
+        <div className="manage-actions">
+          <Link className="button-primary" href={`/cita/${token}/cambiar`}>
+            {t("change")}
+          </Link>
+          <Link className="button-secondary" href={`/cita/${token}?paso=cancelar`}>
+            {t("cancel")}
+          </Link>
+        </div>
+      ) : appointment.state === "locked" ? (
+        <p>{t("lockedHint", { hours: Math.ceil(MANAGE_NOTICE_MINUTES / 60) })}</p>
+      ) : (
+        <p>
+          <Link href={`/s/${appointment.salon.slug}`}>{tb("doneAgain")}</Link>
+        </p>
+      )}
+
+      {appointment.salon.phone && appointment.state !== "cancelled" ? (
+        <p>
+          <a href={`tel:${appointment.salon.phone}`}>
+            {tb("callSalon", { phone: appointment.salon.phone })}
+          </a>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+async function Details({ appointment }: { appointment: ManagedAppointment }) {
+  const tb = await getTranslations("booking");
+  const t = await getTranslations("manage");
+  const locale = await getLocale();
+  const { timeZone } = appointment.salon;
+  const values = {
+    date: longDate(localDate(appointment.startsAt, timeZone), locale),
+    time: timeLabel(appointment.startsAt, timeZone),
+  };
+  return (
+    <>
+      <p className="done-service">{appointment.serviceName}</p>
+      <p>
+        {appointment.state === "active" || appointment.state === "locked"
+          ? appointment.staffName
+            ? tb("doneText", { ...values, staff: appointment.staffName })
+            : tb("doneTextAny", values)
+          : appointment.staffName
+            ? t("when", { ...values, staff: appointment.staffName })
+            : t("whenAny", values)}
+      </p>
+    </>
+  );
+}
