@@ -8,6 +8,8 @@ test.describe("cambio de idioma", () => {
     await expectTokensApplied(page);
 
     for (const locale of ["ca", "en", "de", "ar", "es"]) {
+      // El selector es un desplegable arriba a la derecha: primero se abre.
+      await page.getByRole("banner").locator(".language-menu summary").click();
       await page.locator(`a[hreflang=${locale}]`).first().click();
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expectTokensApplied(page);
@@ -25,6 +27,38 @@ test.describe("cambio de idioma", () => {
     );
   });
 
+  test("el idioma por defecto es el castellano aunque el navegador pida otro", async ({
+    browser,
+  }) => {
+    // ADR 0011: sin prefijo en la URL siempre es castellano, no se mira Accept-Language.
+    const context = await browser.newContext({ locale: "en-US" });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page).toHaveURL(/localhost:3000\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await context.close();
+  });
+
+  test("el selector de idioma es un desplegable que se cierra con Escape", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("banner").locator(".language-menu summary");
+    await expect(toggle).toHaveAccessibleName("Cambiar idioma: Español");
+    // Cerrado, la lista no se ve ni se puede pulsar.
+    await expect(page.getByRole("link", { name: "Català" })).toBeHidden();
+
+    await toggle.click();
+    await expect(page.getByRole("link", { name: "Català" })).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("link", { name: "Català" })).toBeHidden();
+    await expect(toggle).toBeFocused();
+
+    // Y se cierra al pulsar fuera.
+    await toggle.click();
+    await page.getByRole("heading", { level: 1 }).click();
+    await expect(page.getByRole("link", { name: "Català" })).toBeHidden();
+  });
+
   test("el castellano no lleva prefijo y el catalán sí", async ({ page }) => {
     await page.goto("/es");
     await expect(page).toHaveURL(/localhost:3000\/$/);
@@ -34,7 +68,7 @@ test.describe("cambio de idioma", () => {
 });
 
 test.describe("accesibilidad (axe, WCAG 2.2 AA)", () => {
-  for (const path of ["/", "/entrar", "/ca/entrar", "/ar/entrar"]) {
+  for (const path of ["/", "/entrar", "/ca/entrar", "/ar/entrar", "/ar"]) {
     test(`sin infracciones en ${path}`, async ({ page }) => {
       await page.goto(path);
       await expectNoA11yViolations(page);
@@ -45,5 +79,31 @@ test.describe("accesibilidad (axe, WCAG 2.2 AA)", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/entrar");
     await expectNoA11yViolations(page);
+  });
+
+  test("los controles del navegador siguen el modo oscuro", async ({ page }) => {
+    // Las opciones de un <select> salían blancas con texto claro en modo oscuro.
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    const scheme = await page.evaluate(
+      () => getComputedStyle(document.documentElement).colorScheme,
+    );
+    expect(scheme).toBe("light dark");
+    const colors = await page.evaluate(() => {
+      const select = document.createElement("select");
+      const option = document.createElement("option");
+      select.append(option);
+      document.body.append(select);
+      const result = {
+        background: getComputedStyle(option).backgroundColor,
+        color: getComputedStyle(option).color,
+        body: getComputedStyle(document.body).backgroundColor,
+        text: getComputedStyle(document.body).color,
+      };
+      select.remove();
+      return result;
+    });
+    expect(colors.background).toBe(colors.body);
+    expect(colors.color).toBe(colors.text);
   });
 });

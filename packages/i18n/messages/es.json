@@ -16,7 +16,10 @@
   "home": {
     "title": "Tu agenda, sin comisiones",
     "body": "Reservas online para tu peluquería o barbería, y tus clientes siguen siendo tuyos.",
-    "login": "Entrar en el panel"
+    "login": "Entrar en el panel",
+    "pointCommission": "Sin comisión por los clientes de tu salón.",
+    "pointBooking": "Tus clientes reservan a cualquier hora desde el móvil.",
+    "pointSimple": "Agenda, equipo y horarios en un solo sitio, fácil de usar."
   },
   "auth": {
     "login": {
@@ -37,7 +40,7 @@
     }
   },
   "panel": {
-    "title": "Panel",
+    "title": "Mis salones",
     "greeting": "Hola, {email}",
     "empty": "Aún no tienes ningún salón.",
     "signOut": "Cerrar sesión",
@@ -147,7 +150,9 @@
     "team": "Equipo",
     "hours": "Horario",
     "appointments": "Próximas citas",
-    "agenda": "Agenda"
+    "agenda": "Agenda",
+    "intro": "Elige en el menú qué quieres hacer. Lo primero: comparte tu página de reservas con tus clientes.",
+    "openPage": "Abrir mi página de reservas"
   },
   "services": {
     "title": "Servicios",
@@ -588,5 +593,13 @@
       "error": "No se ha podido guardar. Inténtalo de nuevo."
     },
     "minutes": "{minutes} min"
+  },
+  "nav": {
+    "main": "Principal",
+    "home": "Cortame, ir a la portada",
+    "account": "Tu cuenta",
+    "mySalons": "Mis salones",
+    "sections": "Secciones del salón",
+    "overview": "Inicio"
   }
 }
