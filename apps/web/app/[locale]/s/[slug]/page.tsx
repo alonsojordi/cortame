@@ -182,12 +182,14 @@ async function Summary({
   staffName,
   startsAt,
   staffChangeable,
+  staffChoice,
 }: {
   salon: BookingSalon;
   service: BookingService;
   staffName?: string;
   startsAt?: Temporal.Instant;
   staffChangeable: boolean;
+  staffChoice?: string;
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
@@ -223,7 +225,19 @@ async function Summary({
           <dt>{t("summaryTime")}</dt>
           <dd>
             {longDate(localDate(startsAt, salon.timeZone), locale)},{" "}
-            <span className="numeric">{timeLabel(startsAt, salon.timeZone)}</span>
+            <span className="numeric">{timeLabel(startsAt, salon.timeZone)}</span>{" "}
+            {staffChoice ? (
+              <Link
+                href={hrefFor(salon, {
+                  servicio: service.id,
+                  profesional: staffChoice,
+                  dia: localDate(startsAt, salon.timeZone).toString(),
+                })}
+                aria-label={`${t("change")}: ${t("summaryTime")}`}
+              >
+                {t("change")}
+              </Link>
+            ) : null}
           </dd>
         </div>
       ) : null}
@@ -310,18 +324,9 @@ async function TimeOrDetails({
           staffName={staffName}
           startsAt={chosen}
           staffChangeable={!skipStaff}
+          staffChoice={staffChoice}
         />
-        <p>
-          <Link
-            href={hrefFor(salon, {
-              servicio: service.id,
-              profesional: staffChoice,
-              dia: localDate(chosen, salon.timeZone).toString(),
-            })}
-          >
-            {`${t("change")}: ${t("summaryTime")}`}
-          </Link>
-        </p>
+
         <BookingForm
           slug={salon.slug}
           salonName={salon.name}
