@@ -18,7 +18,11 @@ test.describe("cambio de idioma", () => {
   test("el árabe se muestra de derecha a izquierda", async ({ page }) => {
     await page.goto("/ar");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.getByRole("note")).toBeVisible();
+    // Aviso de traducción automática, dentro del contenido. El de la cabecera es el del modo
+    // prueba (ADR 0010).
+    await expect(page.getByRole("main").getByRole("note")).toHaveText(
+      "ترجمة آلية. قد تحتوي على أخطاء.",
+    );
   });
 
   test("el castellano no lleva prefijo y el catalán sí", async ({ page }) => {
