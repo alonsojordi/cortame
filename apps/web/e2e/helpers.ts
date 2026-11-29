@@ -21,6 +21,9 @@ export async function expectTokensApplied(page: Page) {
 
 /** Analiza la página con axe contra WCAG 2.2 AA (RNF-60, RNF-61). */
 export async function expectNoA11yViolations(page: Page) {
+  // Next.js envía los metadatos en streaming en las páginas dinámicas: el <title> puede
+  // llegar justo después del contenido. Se exige que exista antes de analizar (WCAG 2.4.2).
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
