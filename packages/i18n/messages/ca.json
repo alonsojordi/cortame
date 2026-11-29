@@ -54,6 +54,31 @@
       "button": "Entrar a Cortame",
       "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
       "ignore": "Si no has demanat aquest enllaç, ignora aquest missatge. Ningú no pot entrar sense ell."
+    },
+    "booking": {
+      "confirmed": {
+        "subject": "Cita reservada a {salon}: {date}, {time}",
+        "title": "La teva cita està reservada",
+        "body": "T'adjuntem la cita perquè l'afegeixis al teu calendari. Si l'has de canviar o cancel·lar, fes-ho des d'aquest enllaç."
+      },
+      "changed": {
+        "subject": "Cita canviada a {salon}: {date}, {time}",
+        "title": "La teva cita ha canviat",
+        "body": "T'adjuntem la cita amb la nova hora perquè s'actualitzi al teu calendari."
+      },
+      "cancelled": {
+        "subject": "Cita cancel·lada a {salon}",
+        "title": "La teva cita està cancel·lada",
+        "body": "El forat ja queda lliure. Si vols, en pots reservar una altra."
+      },
+      "when": "{date} a les {time}",
+      "with": "Amb {staff}",
+      "manageButton": "Canviar o cancel·lar",
+      "bookAgain": "Reservar una altra cita",
+      "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
+      "footer": "T'escrivim perquè has reservat a {salon} amb Cortame.",
+      "calendarSummary": "{service} a {salon}",
+      "calendarDescription": "Canviar o cancel·lar: {url}"
     }
   },
   "salon": {

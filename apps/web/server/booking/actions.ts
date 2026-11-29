@@ -3,8 +3,10 @@
 import { bookingRequestSchema, nearestSlots, Temporal, type BookingRequest } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { localDate, timeLabel } from "../../components/booking/format";
 import type { PowChallenge } from "../../lib/proof-of-work";
+import { sendAppointmentEmail } from "../email/appointment-emails";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { managePath } from "../manage/paths";
 import { newManageToken } from "../manage/token";
@@ -172,6 +174,10 @@ async function book(
 
   if (error?.code === "23P01") return taken();
   if (error || !data) return { status: "error", challenge: await fresh() };
+
+  // Correo de confirmación con el .ics (RF-34), después de responder: no retrasa la reserva.
+  const appointmentId = data.appointment_id;
+  after(() => sendAppointmentEmail("confirmed", appointmentId, token));
 
   // La página del enlace hace de confirmación: así el cliente ya tiene a mano cómo
   // cambiar o cancelar, llegue o no el correo.

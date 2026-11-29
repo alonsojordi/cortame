@@ -15,6 +15,7 @@
   "dependencies": {
     "@cortame/core": "workspace:*",
     "@cortame/db": "workspace:*",
+    "@cortame/email": "workspace:*",
     "@cortame/i18n": "workspace:*",
     "@cortame/tokens": "workspace:*",
     "@supabase/ssr": "0.12.7",
