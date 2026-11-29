@@ -16,7 +16,10 @@
   "home": {
     "title": "Your calendar, commission-free",
     "body": "Online bookings for your salon or barbershop, and your clients stay yours.",
-    "login": "Go to your dashboard"
+    "login": "Go to your dashboard",
+    "pointCommission": "No commission on your salon's own clients.",
+    "pointBooking": "Your clients book at any time from their phone.",
+    "pointSimple": "Calendar, team and opening hours in one easy place."
   },
   "auth": {
     "login": {
@@ -37,7 +40,7 @@
     }
   },
   "panel": {
-    "title": "Dashboard",
+    "title": "My salons",
     "greeting": "Hello, {email}",
     "empty": "You don't have a salon yet.",
     "signOut": "Sign out",
@@ -147,7 +150,8 @@
     "team": "Team",
     "hours": "Opening hours",
     "appointments": "Upcoming appointments",
-    "agenda": "Agenda"
+    "agenda": "Agenda",
+    "intro": "Choose what you want to do in the menu. First step: share your booking page with your clients."
   },
   "services": {
     "title": "Services",
@@ -588,5 +592,13 @@
       "error": "It couldn't be saved. Please try again."
     },
     "minutes": "{minutes} min"
+  },
+  "nav": {
+    "main": "Main",
+    "home": "Cortame, go to the home page",
+    "account": "Your account",
+    "mySalons": "My salons",
+    "sections": "Salon sections",
+    "overview": "Overview"
   }
 }

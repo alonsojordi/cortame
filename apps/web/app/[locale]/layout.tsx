@@ -5,7 +5,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { AccountBar } from "@/components/nav/account-bar";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { Link } from "@/i18n/navigation";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
 import "@cortame/tokens/tokens.css";
 import "../globals.css";
@@ -37,6 +39,7 @@ export default async function LocaleLayout({
 
   const t = await getTranslations({ locale, namespace: "language" });
   const tc = await getTranslations({ locale, namespace: "common" });
+  const tn = await getTranslations({ locale, namespace: "nav" });
 
   return (
     <html lang={locale} dir={getDirection(locale)}>
@@ -45,14 +48,24 @@ export default async function LocaleLayout({
           {tc("skipToContent")}
         </a>
         <NextIntlClientProvider>
-          <header>
+          <header className="site-header">
             {isTestModeFromProcess() ? (
               // Aviso de versión de prueba (ADR 0010, RGPD art. 5.1.c y 25), en todas las páginas.
               <p className="test-banner" role="note">
                 {tc("testBanner")}
               </p>
             ) : null}
-            <LanguageSwitcher label={t("change")} />
+            <div className="site-bar">
+              <Link className="brand" href="/" aria-label={tn("home")}>
+                <span className="brand-name">{tc("appName")}</span>
+                {/* El peine al que le falta una púa: el hueco libre (05-diseno.md). */}
+                <span className="brand-comb" aria-hidden="true" />
+              </Link>
+              <div className="site-tools">
+                <AccountBar />
+                <LanguageSwitcher label={t("change")} />
+              </div>
+            </div>
           </header>
           <main id="contenido">
             {LOCALE_META[locale].quality === "machine" ? (
