@@ -151,7 +151,8 @@
     "hours": "Opening hours",
     "appointments": "Upcoming appointments",
     "agenda": "Agenda",
-    "intro": "Choose what you want to do in the menu. First step: share your booking page with your clients."
+    "intro": "Choose what you want to do in the menu. First step: share your booking page with your clients.",
+    "openPage": "Open my booking page"
   },
   "services": {
     "title": "Services",

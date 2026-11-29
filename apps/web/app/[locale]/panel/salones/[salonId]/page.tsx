@@ -31,10 +31,14 @@ export default async function SalonHomePage({ params }: { params: Promise<{ salo
         <section className="share" aria-labelledby="enlace">
           <h2 id="enlace">{tAppointments("link")}</h2>
           <p className="hint">{tAppointments("linkHint")}</p>
-          <p className="share-url">
-            <a href={publicUrl}>{publicUrl}</a>
+          {/* La dirección como texto, para copiarla; el enlace lleva un nombre claro. */}
+          <p className="share-url" dir="ltr">
+            {publicUrl}
           </p>
           <div className="share-actions">
+            <a className="button-primary" href={publicUrl}>
+              {t("openPage")}
+            </a>
             <CopyLink
               url={publicUrl}
               label={tAppointments("copy")}

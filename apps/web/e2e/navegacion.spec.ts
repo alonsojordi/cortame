@@ -17,6 +17,12 @@ test.describe("navegación del panel", () => {
     );
     // Lo primero que ve el salón: su página de reservas para compartirla.
     await expect(page.getByRole("region", { name: "Tu enlace de reservas" })).toBeVisible();
+    // La dirección no es el nombre del enlace: un slug como "barberia-servicios" no debe
+    // confundirse con la sección "Servicios" del menú.
+    await expect(page.getByRole("link", { name: "Abrir mi página de reservas" })).toHaveAttribute(
+      "href",
+      /\/s\/peluqueria-menu-/,
+    );
     await expectNoA11yViolations(page);
 
     // Cada sección queda marcada en el menú, también en sus subpáginas.

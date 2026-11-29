@@ -151,7 +151,8 @@
     "hours": "Öffnungszeiten",
     "appointments": "Nächste Termine",
     "agenda": "Kalender",
-    "intro": "Wähle im Menü, was du tun möchtest. Als Erstes: Teile deine Buchungsseite mit deinen Kunden."
+    "intro": "Wähle im Menü, was du tun möchtest. Als Erstes: Teile deine Buchungsseite mit deinen Kunden.",
+    "openPage": "Meine Buchungsseite öffnen"
   },
   "services": {
     "title": "Leistungen",
