@@ -324,13 +324,13 @@ isOneToOne: false
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
 "is_test_mode":
-{ Args: never; Returns: boolean
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "move_appointment":
 { Args: { "p_appointment_id": string,"p_staff_id": string,"p_starts_at": string }; Returns: undefined
                            },
 "owner_has_appointments":
-{ Args: never; Returns: boolean
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "reschedule_appointment_by_token":
 { Args: { "p_min_notice_minutes": number,"p_staff_ids": (string)[],"p_starts_at": string,"p_token_hash": string }; Returns: {
