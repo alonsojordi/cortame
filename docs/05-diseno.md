@@ -115,4 +115,5 @@ Revisar en cada pantalla antes de dar por buena:
 - [ ] Sin imágenes de stock ni ilustraciones genéricas.
 - [ ] Contraste AA verificado en claro y oscuro.
 - [ ] Usable con una mano y con el pulgar en un móvil de 6,1".
+- [ ] ¿La entendería a la primera alguien que no ha usado nunca la app? (premisa de sencillez, `01-producto.md` §3)
 - [ ] ¿Se reconocería esta pantalla como nuestra sin ver el logotipo?
