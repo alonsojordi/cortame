@@ -1,0 +1,181 @@
+"use server";
+
+import {
+  ANY_STAFF,
+  bookingRequestSchema,
+  nearestSlots,
+  Temporal,
+  type BookingRequest,
+} from "@cortame/core";
+import { getLocale } from "next-intl/server";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import type { PowChallenge } from "../../lib/proof-of-work";
+import { createSupabaseAdminClient } from "../supabase/admin";
+import { BOOKING_LIMITS } from "./limits";
+import { bookingPath } from "./paths";
+import { createPowChallenge, verifyPowSolution } from "./pow";
+import { getAvailability, getBookingSalon } from "./queries";
+import { bookingSecret, hmacHex } from "./secret";
+
+export type BookingField = "name" | "phone" | "email" | "privacy";
+
+export type BookingState =
+  | { status: "idle"; challenge: PowChallenge | null }
+  | { status: "invalid"; fields: BookingField[]; challenge: PowChallenge | null }
+  | { status: "taken"; alternatives: string[]; challenge: PowChallenge | null }
+  | { status: "rate" | "bot" | "error"; challenge: PowChallenge | null };
+
+function text(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
+}
+
+/** IP de quien reserva. En Vercel la pone la plataforma; nunca se guarda en claro. */
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  return (
+    h.get("x-real-ip") ??
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown"
+  );
+}
+
+function readChallenge(formData: FormData): PowChallenge {
+  return {
+    salt: text(formData, "powSalt"),
+    challenge: text(formData, "powChallenge"),
+    max: Number(text(formData, "powMax")),
+    signature: text(formData, "powSignature"),
+  };
+}
+
+/**
+ * Reserva pública sin cuenta (RF-31, RF-33, RF-37). Orden de las comprobaciones:
+ * campo trampa, datos (Zod, RNF-20), antibots (RNF-23), límite de tasa (RNF-22),
+ * huecos recalculados (RF-32) y, por último, la reserva en Postgres, donde la restricción
+ * de exclusión impide el solape aunque dos personas pulsen a la vez.
+ * No se registra ningún dato personal.
+ */
+export async function bookAppointment(
+  _prev: BookingState,
+  formData: FormData,
+): Promise<BookingState> {
+  const secret = bookingSecret();
+  const supabase = createSupabaseAdminClient();
+  if (!secret || !supabase) return { status: "error", challenge: null };
+  const fresh = () => createPowChallenge(secret);
+
+  // Campo trampa invisible: una persona nunca lo rellena.
+  if (text(formData, "website") !== "") return { status: "error", challenge: await fresh() };
+
+  const alternative = text(formData, "otherStartsAt");
+  const parsed = bookingRequestSchema.safeParse({
+    serviceId: text(formData, "serviceId"),
+    staffId: text(formData, "staffId"),
+    startsAt: alternative || text(formData, "startsAt"),
+    name: text(formData, "name"),
+    phone: text(formData, "phone"),
+    email: text(formData, "email"),
+    privacy: formData.get("privacy") ?? undefined,
+  });
+  if (!parsed.success) {
+    const fields = new Set<BookingField>();
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0];
+      if (key === "name" || key === "phone" || key === "email" || key === "privacy") fields.add(key);
+    }
+    // Un id o una hora manipulados no son culpa de la persona: error genérico.
+    if (fields.size === 0) return { status: "error", challenge: await fresh() };
+    return { status: "invalid", fields: [...fields], challenge: await fresh() };
+  }
+
+  const challenge = readChallenge(formData);
+  const solution = Number(text(formData, "powSolution"));
+  if (!(await verifyPowSolution(secret, challenge, solution))) {
+    return { status: "bot", challenge: await fresh() };
+  }
+
+  // Cada desafío vale una sola vez, y los intentos por IP y por salón tienen tope.
+  const salon = await getBookingSalon(text(formData, "slug"));
+  if (!salon) return { status: "error", challenge: await fresh() };
+  const ipKey = hmacHex(secret, await clientIp());
+  const checks = await Promise.all([
+    supabase.rpc("hit_rate_limit", {
+      p_key: `pow:${hmacHex(secret, challenge.salt)}`,
+      p_limit: 1,
+      p_window_seconds: 900,
+    }),
+    supabase.rpc("hit_rate_limit", {
+      p_key: `book:ip:${ipKey}`,
+      p_limit: BOOKING_LIMITS.perIp.limit,
+      p_window_seconds: BOOKING_LIMITS.perIp.windowSeconds,
+    }),
+    supabase.rpc("hit_rate_limit", {
+      p_key: `book:salon:${salon.id}`,
+      p_limit: BOOKING_LIMITS.perSalon.limit,
+      p_window_seconds: BOOKING_LIMITS.perSalon.windowSeconds,
+    }),
+  ]);
+  const [powOnce, perIp, perSalon] = checks.map((c) => c.error === null && c.data === true);
+  if (!powOnce) return { status: "bot", challenge: await fresh() };
+  if (!perIp || !perSalon) return { status: "rate", challenge: await fresh() };
+
+  return book(salon, parsed.data, fresh);
+}
+
+async function book(
+  salon: NonNullable<Awaited<ReturnType<typeof getBookingSalon>>>,
+  request: BookingRequest,
+  fresh: () => Promise<PowChallenge>,
+): Promise<BookingState> {
+  const supabase = createSupabaseAdminClient();
+  const service = salon.services.find((s) => s.id === request.serviceId);
+  if (!supabase || !service) return { status: "error", challenge: await fresh() };
+
+  const start = Temporal.Instant.from(request.startsAt);
+  const day = start.toZonedDateTimeISO(salon.timeZone).toPlainDate();
+  const nextWeek = day.add({ days: 7 });
+
+  // RF-32: la hora tiene que seguir libre con los datos de ahora mismo.
+  const days = await getAvailability(salon, service, request.staffId, day, nextWeek);
+  const slot = days
+    .flatMap((d) => d.slots)
+    .find((s) => s.start.epochNanoseconds === start.epochNanoseconds);
+
+  const taken = async (): Promise<BookingState> => {
+    const latest = await getAvailability(salon, service, request.staffId, day, nextWeek);
+    return {
+      status: "taken",
+      alternatives: nearestSlots(latest, start).map((s) => s.start.toString()),
+      challenge: await fresh(),
+    };
+  };
+  if (!slot) return taken();
+
+  const { data, error } = await supabase
+    .rpc("book_appointment", {
+      p_salon_id: salon.id,
+      p_service_id: service.id,
+      p_staff_ids: slot.staffIds,
+      p_starts_at: start.toString(),
+      p_client_name: request.name,
+      p_client_phone: request.phone,
+      p_client_email: request.email,
+      p_locale: await getLocale(),
+    })
+    .single();
+
+  if (error?.code === "23P01") return taken();
+  if (error || !data) return { status: "error", challenge: await fresh() };
+
+  const locale = await getLocale();
+  redirect(
+    bookingPath(locale, salon.slug, {
+      paso: "hecho",
+      servicio: service.id,
+      profesional: request.staffId === ANY_STAFF ? data.staff_id : request.staffId,
+      hora: start.toString(),
+    }),
+  );
+}

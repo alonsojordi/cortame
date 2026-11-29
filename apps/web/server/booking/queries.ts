@@ -1,0 +1,223 @@
+import "server-only";
+import {
+  ANY_STAFF,
+  findSlots,
+  parseTstzRange,
+  Temporal,
+  type BusyInterval,
+  type ClosedDays,
+  type DaySlots,
+  type StaffAvailability,
+  type Weekday,
+  type WeeklyRange,
+} from "@cortame/core";
+import { createSupabaseAdminClient } from "../supabase/admin";
+
+/**
+ * Datos públicos de la reserva (03-arquitectura.md §4). La página del cliente no tiene
+ * sesión y la RLS no deja a `anon` leer nada, así que se leen aquí, en el servidor, con la
+ * clave secreta. Por eso cada consulta filtra por el salón y elige solo columnas sin datos
+ * personales: de las citas solo se lee qué profesional está ocupado y cuándo.
+ */
+
+export interface BookingService {
+  id: string;
+  name: string;
+  priceCents: number | null;
+  priceFrom: boolean;
+  /** Minutos que ve el cliente: las fases sin el margen de limpieza. */
+  minutes: number;
+  /** Minutos que ocupa a cada profesional que lo hace (fases + ajuste + limpieza). */
+  occupiedByStaff: Map<string, number>;
+}
+
+export interface BookingStaff {
+  id: string;
+  name: string;
+}
+
+export interface BookingSalon {
+  id: string;
+  slug: string;
+  name: string;
+  address: string | null;
+  phone: string | null;
+  timeZone: string;
+  services: BookingService[];
+  staff: BookingStaff[];
+  /** Horario del salón, para dibujar el peine del día. */
+  salonHours: WeeklyRange[];
+  /** Horarios propios: solo los profesionales con horario distinto al del salón. */
+  staffHours: Map<string, WeeklyRange[]>;
+}
+
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function toWeeklyRange(row: { weekday: number; starts_at: string; ends_at: string }): WeeklyRange {
+  return {
+    weekday: row.weekday as Weekday,
+    startsAt: row.starts_at.slice(0, 5),
+    endsAt: row.ends_at.slice(0, 5),
+  };
+}
+
+/** El salón por su enlace público, con lo que se puede reservar online. null si no existe. */
+export async function getBookingSalon(slug: string): Promise<BookingSalon | null> {
+  if (slug.length < 3 || slug.length > 60 || !SLUG_RE.test(slug)) return null;
+  const supabase = createSupabaseAdminClient();
+  if (!supabase) return null;
+
+  const { data: salon } = await supabase
+    .from("salons")
+    .select("id, slug, name, address, phone, time_zone")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (!salon) return null;
+
+  const [servicesResult, staffResult, hoursResult] = await Promise.all([
+    supabase
+      .from("services")
+      .select("id, name, price_cents, price_from, buffer_minutes, service_phases(duration_minutes)")
+      .eq("salon_id", salon.id)
+      .eq("active", true)
+      .eq("online_bookable", true)
+      .order("sort_order")
+      .order("name"),
+    supabase
+      .from("staff")
+      .select("id, name, custom_hours, staff_services(service_id, extra_minutes)")
+      .eq("salon_id", salon.id)
+      .eq("active", true)
+      .order("sort_order")
+      .order("name"),
+    supabase
+      .from("working_hours")
+      .select("staff_id, weekday, starts_at, ends_at")
+      .eq("salon_id", salon.id),
+  ]);
+
+  const hours = hoursResult.data ?? [];
+  const salonHours = hours.filter((h) => h.staff_id === null).map(toWeeklyRange);
+  const staffRows = staffResult.data ?? [];
+  const staffHours = new Map<string, WeeklyRange[]>();
+  for (const member of staffRows) {
+    if (!member.custom_hours) continue;
+    staffHours.set(member.id, hours.filter((h) => h.staff_id === member.id).map(toWeeklyRange));
+  }
+
+  const services: BookingService[] = [];
+  for (const row of servicesResult.data ?? []) {
+    const minutes = row.service_phases.reduce((sum, p) => sum + p.duration_minutes, 0);
+    if (minutes <= 0) continue;
+    const occupiedByStaff = new Map<string, number>();
+    for (const member of staffRows) {
+      const link = member.staff_services.find((s) => s.service_id === row.id);
+      if (link) occupiedByStaff.set(member.id, minutes + link.extra_minutes + row.buffer_minutes);
+    }
+    // Un servicio que no hace nadie no se puede reservar: no se enseña.
+    if (occupiedByStaff.size === 0) continue;
+    services.push({
+      id: row.id,
+      name: row.name,
+      priceCents: row.price_cents,
+      priceFrom: row.price_from,
+      minutes,
+      occupiedByStaff,
+    });
+  }
+
+  return {
+    id: salon.id,
+    slug: salon.slug,
+    name: salon.name,
+    address: salon.address,
+    phone: salon.phone,
+    timeZone: salon.time_zone,
+    services,
+    staff: staffRows.map((s) => ({ id: s.id, name: s.name })),
+    salonHours,
+    staffHours,
+  };
+}
+
+/** Profesionales que hacen el servicio, en el orden del salón. */
+export function staffForService(salon: BookingSalon, service: BookingService): BookingStaff[] {
+  return salon.staff.filter((s) => service.occupiedByStaff.has(s.id));
+}
+
+function rangeLiteral(from: Temporal.Instant, to: Temporal.Instant): string {
+  return `[${from.toString()},${to.toString()})`;
+}
+
+/**
+ * Horas libres de un servicio entre dos días del calendario del salón (RF-32). Se calcula
+ * siempre con datos frescos: también justo antes de reservar.
+ */
+export async function getAvailability(
+  salon: BookingSalon,
+  service: BookingService,
+  staffChoice: string,
+  from: Temporal.PlainDate,
+  to: Temporal.PlainDate,
+  now: Temporal.Instant = Temporal.Now.instant(),
+): Promise<DaySlots[]> {
+  const supabase = createSupabaseAdminClient();
+  if (!supabase) return [];
+
+  const candidates = staffForService(salon, service).filter(
+    (s) => staffChoice === ANY_STAFF || s.id === staffChoice,
+  );
+  if (candidates.length === 0) return [];
+  const staffIds = candidates.map((s) => s.id);
+
+  // Un día de margen a cada lado cubre cualquier diferencia entre la zona del salón y UTC.
+  const windowStart = from.subtract({ days: 1 }).toZonedDateTime("UTC").toInstant();
+  const windowEnd = to.add({ days: 2 }).toZonedDateTime("UTC").toInstant();
+  const window = rangeLiteral(windowStart, windowEnd);
+
+  const [closuresResult, timeOffResult, segmentsResult] = await Promise.all([
+    supabase
+      .from("salon_closures")
+      .select("starts_on, ends_on")
+      .eq("salon_id", salon.id)
+      .lte("starts_on", to.toString())
+      .gte("ends_on", from.toString()),
+    supabase
+      .from("time_off")
+      .select("staff_id, during")
+      .eq("salon_id", salon.id)
+      .in("staff_id", staffIds)
+      .overlaps("during", window),
+    supabase
+      .from("appointment_segments")
+      .select("staff_id, during")
+      .eq("salon_id", salon.id)
+      .eq("kind", "active")
+      .eq("is_blocking", true)
+      .in("staff_id", staffIds)
+      .overlaps("during", window),
+  ]);
+
+  const closures: ClosedDays[] = (closuresResult.data ?? []).map((c) => ({
+    startsOn: Temporal.PlainDate.from(c.starts_on),
+    endsOn: Temporal.PlainDate.from(c.ends_on),
+  }));
+
+  const busyByStaff = new Map<string, BusyInterval[]>();
+  for (const row of [...(timeOffResult.data ?? []), ...(segmentsResult.data ?? [])]) {
+    const interval = typeof row.during === "string" ? parseTstzRange(row.during) : null;
+    if (!interval) continue;
+    const list = busyByStaff.get(row.staff_id) ?? [];
+    list.push(interval);
+    busyByStaff.set(row.staff_id, list);
+  }
+
+  const staff: StaffAvailability[] = candidates.map((s) => ({
+    staffId: s.id,
+    weeklyHours: salon.staffHours.get(s.id) ?? salon.salonHours,
+    durationMinutes: service.occupiedByStaff.get(s.id) ?? 0,
+    busy: busyByStaff.get(s.id) ?? [],
+  }));
+
+  return findSlots({ timeZone: salon.timeZone, from, to, now, closures, staff });
+}

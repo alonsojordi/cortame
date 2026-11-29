@@ -4,6 +4,7 @@ import {
   dayComb,
   findSlots,
   nearestSlots,
+  parseTstzRange,
   weeklyRangesOnDate,
   type SlotQuery,
   type StaffAvailability,
@@ -301,5 +302,19 @@ describe("dayComb", () => {
     );
     const comb = dayComb(date("2026-12-03"), salonHours, MADRID, must(day).slots);
     expect(comb.map((t) => t.free)).toEqual([false, true, true, false]);
+  });
+});
+
+describe("parseTstzRange", () => {
+  it("lee el formato de Postgres", () => {
+    const range = parseTstzRange('["2026-12-03 09:00:00+00","2026-12-03 09:45:00+00")');
+    expect(range?.start.toString()).toBe("2026-12-03T09:00:00Z");
+    expect(range?.end.toString()).toBe("2026-12-03T09:45:00Z");
+  });
+
+  it("rechaza rangos abiertos o mal formados", () => {
+    expect(parseTstzRange('["2026-12-03 09:00:00+00",)')).toBeNull();
+    expect(parseTstzRange("empty")).toBeNull();
+    expect(parseTstzRange('["x","y")')).toBeNull();
   });
 });

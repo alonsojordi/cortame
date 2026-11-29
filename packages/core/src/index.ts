@@ -6,3 +6,4 @@ export * from "./templates";
 export * from "./schemas/hours";
 export * from "./time";
 export * from "./slots";
+export * from "./schemas/booking";
