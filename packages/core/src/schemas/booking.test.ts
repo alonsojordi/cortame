@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { ANY_STAFF, bookingRequestSchema, bookingStepSchema } from "./booking";
+
+const valid = {
+  serviceId: "a5000000-0000-4000-8000-000000000001",
+  staffId: ANY_STAFF,
+  startsAt: "2026-12-03T09:45:00Z",
+  name: "  Ana López ",
+  phone: "600 11 22 33",
+  email: " Ana@Example.com ",
+  privacy: "on",
+};
+
+describe("bookingRequestSchema", () => {
+  it("normaliza nombre, móvil a E.164 y email", () => {
+    expect(bookingRequestSchema.parse(valid)).toMatchObject({
+      name: "Ana López",
+      phone: "+34600112233",
+      email: "ana@example.com",
+      staffId: "any",
+    });
+  });
+
+  it("acepta móviles de otros países con su prefijo", () => {
+    expect(bookingRequestSchema.parse({ ...valid, phone: "+33 6 12 34 56 78" }).phone).toBe(
+      "+33612345678",
+    );
+  });
+
+  it.each([
+    ["sin aceptar la privacidad", { privacy: undefined }],
+    ["con un móvil que no lo es", { phone: "12" }],
+    ["con un email mal escrito", { email: "ana@" }],
+    ["sin nombre", { name: "   " }],
+    ["con un nombre demasiado largo", { name: "a".repeat(81) }],
+    ["con una hora sin zona", { startsAt: "2026-12-03T10:45:00" }],
+    ["con un profesional que no es un id", { staffId: "toni" }],
+  ])("rechaza la reserva %s", (_, change) => {
+    expect(bookingRequestSchema.safeParse({ ...valid, ...change }).success).toBe(false);
+  });
+});
+
+describe("bookingStepSchema", () => {
+  it("ignora valores manipulados de la dirección en vez de fallar", () => {
+    expect(
+      bookingStepSchema.parse({ servicio: "x", profesional: "any", dia: "2026-02-30x" }),
+    ).toEqual({ servicio: undefined, profesional: "any", dia: undefined, hora: undefined });
+  });
+});

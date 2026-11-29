@@ -435,3 +435,301 @@ thead th {
 .week[hidden] {
   display: none;
 }
+
+/* Reserva pública (RF-31): móvil primero, una tarea por pantalla. */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.booking-salon {
+  margin-block-end: var(--space-4);
+}
+.booking-salon p {
+  margin: 0;
+}
+.booking-salon-name {
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  font-size: var(--font-size-2);
+}
+.booking-step {
+  margin: 0 0 var(--space-1);
+}
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--color-texto);
+}
+.choice-list li {
+  border-block-end: 1px solid var(--color-texto);
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-block-size: var(--min-target);
+  padding-block: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+.choice:hover .choice-name {
+  text-decoration: underline;
+}
+.choice-name {
+  font-weight: 700;
+  color: var(--color-acento);
+}
+.choice-meta {
+  display: flex;
+  gap: var(--space-4);
+}
+.booking-summary {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 2px solid var(--color-texto);
+  border-radius: var(--radius-pequeno);
+}
+.booking-summary div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+.booking-summary dt {
+  font-weight: 700;
+  min-inline-size: 5rem;
+}
+.booking-summary dd {
+  margin: 0;
+}
+.booking-summary a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+}
+
+/* Tira de días: se desliza con el dedo. */
+.day-strip {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0 0 var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: inline mandatory;
+}
+.day-strip li {
+  scroll-snap-align: start;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 3.5rem;
+  min-block-size: 4rem;
+  justify-content: center;
+  border: 2px solid var(--color-texto);
+  border-radius: var(--radius-pequeno);
+  color: inherit;
+  text-decoration: none;
+}
+.day .numeric {
+  font-size: var(--font-size-2);
+  line-height: 1;
+}
+.day[data-empty="true"] {
+  border-style: dashed;
+  text-decoration: line-through;
+}
+.day[aria-current="date"] {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+/* El peine del día (05-diseno.md §2). */
+.comb {
+  margin-block: var(--space-3) var(--space-4);
+}
+.comb-teeth,
+.comb-hours {
+  display: flex;
+  gap: 2px;
+}
+.comb-teeth {
+  align-items: flex-start;
+  block-size: 2.5rem;
+}
+.comb-tooth {
+  flex: 1 1 0;
+  block-size: 100%;
+  background: var(--color-desinfectante);
+}
+.comb-tooth[data-free="true"] {
+  block-size: 40%;
+  background: var(--color-hueco);
+  outline: 1px solid var(--color-texto);
+}
+.comb-hours span {
+  flex: 1 1 0;
+  overflow: visible;
+  white-space: nowrap;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size--1);
+}
+
+/* Horas en estilo pantalla de turno. */
+.time-group h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-size-0);
+}
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  border: 2px solid var(--color-texto);
+  border-radius: var(--radius-pequeno);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  font-size: var(--font-size-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.time:hover {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+.time-day {
+  font-family: var(--font-texto);
+  font-size: var(--font-size--1);
+  font-weight: 400;
+}
+.booking-submit {
+  align-self: stretch;
+  justify-content: center;
+  min-block-size: 3.5rem;
+  font-size: var(--font-size-1);
+}
+.alert-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--color-texto);
+  border-inline-start-width: 6px;
+  border-radius: var(--radius-pequeno);
+}
+.alert-box p {
+  margin: 0;
+}
+.privacy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.trap {
+  position: absolute;
+  inset-inline-start: -10000px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+/* Confirmación: la única pantalla centrada. */
+.booking-done {
+  text-align: center;
+}
+.booking-done .done-service {
+  font-weight: 700;
+}
+.done-tooth {
+  inline-size: 1rem;
+  block-size: 4rem;
+  margin: 0 auto var(--space-4);
+  background: var(--color-desinfectante);
+  transform-origin: bottom;
+  animation: tooth-fill 600ms ease-out;
+}
+@keyframes tooth-fill {
+  from {
+    transform: scaleY(0.4);
+    background: var(--color-hueco);
+  }
+}
+
+/* Próximas citas del panel */
+.share {
+  margin-block-end: var(--space-6);
+}
+.share p {
+  margin-block: var(--space-1);
+}
+.share-url {
+  word-break: break-all;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.appointment-day {
+  margin-block-end: var(--space-6);
+}
+.appointment-list {
+  padding: 0;
+  margin: var(--space-2) 0 0;
+  list-style: none;
+}
+.appointment {
+  display: flex;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-texto);
+}
+.appointment-time {
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  font-size: var(--font-size-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.appointment-body {
+  display: flex;
+  flex-direction: column;
+}
+.appointment-service {
+  font-weight: 700;
+}
+.appointment-body a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+}
+.legal section {
+  margin-block: var(--space-4);
+}
