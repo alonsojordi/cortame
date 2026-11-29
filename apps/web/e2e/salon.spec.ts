@@ -20,7 +20,7 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
     // RNF-01: al ser propietario, lo siguiente es activar la verificación en dos pasos.
     await expect(page).toHaveURL(/\/panel\/seguridad\/activar\?creado=1$/);
     await expect(page.getByRole("status")).toHaveText(
-      "Salón creado. Antes de entrar al panel, protege tu cuenta.",
+      "Salón creado. Ahora te recomendamos proteger tu cuenta.",
     );
     await enrollTotp(page);
     await expect(

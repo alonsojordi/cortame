@@ -39,7 +39,12 @@
     "title": "Tauler",
     "greeting": "Hola, {email}",
     "empty": "Encara no tens cap saló.",
-    "signOut": "Tancar la sessió"
+    "signOut": "Tancar la sessió",
+    "mfaReminder": {
+      "title": "Protegeix el teu compte",
+      "text": "Encara no has activat la verificació en dos passos. Triga un minut i protegeix les dades del teu saló i dels teus clients.",
+      "cta": "Activar ara"
+    }
   },
   "email": {
     "login": {
@@ -87,7 +92,7 @@
     "setup": {
       "title": "Activa la verificació en dos passos",
       "intro": "Com a responsable del saló, el teu compte protegeix les dades del teu saló i dels teus clients. A més de l'enllaç per correu, et demanarem un codi de 6 xifres d'una app d'autenticació.",
-      "created": "Saló creat. Abans d'entrar al tauler, protegeix el teu compte.",
+      "created": "Saló creat. Ara et recomanem protegir el teu compte.",
       "start": "Començar",
       "starting": "Preparant…",
       "scan": "Obre la teva app d'autenticació (per exemple, Google Authenticator, Microsoft Authenticator o Aegis) i escaneja aquest codi QR.",
@@ -95,7 +100,9 @@
       "manual": "Si no el pots escanejar, escriu aquesta clau a l'app:",
       "enter": "Després, escriu el codi de 6 xifres que mostra l'app.",
       "submit": "Activar",
-      "error": "No hem pogut començar. Torna-ho a provar."
+      "error": "No hem pogut començar. Torna-ho a provar.",
+      "later": "Configurar-ho més tard",
+      "laterHint": "Ja pots fer servir el teu saló. T'ho recordarem al tauler fins que l'activis."
     },
     "verify": {
       "title": "Verificació en dos passos",

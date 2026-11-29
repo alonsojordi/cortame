@@ -20,7 +20,10 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     await expect(page.getByRole("status")).toBeVisible();
     await page.goto(await getMagicLink(email));
 
-    // Sin salón propio, la MFA también es obligatoria para administrar.
+    // El panel deja aplazar la MFA (ADR 0007), pero la administración no se abre sin ella.
+    await expect(page).toHaveURL(/\/panel$/);
+    await page.getByRole("link", { name: "Administración de la plataforma" }).click();
+    await expect(page).toHaveURL(/\/panel\/seguridad\/activar$/);
     await enrollTotp(page);
     await page.getByRole("link", { name: "Administración de la plataforma" }).click();
     await expect(page).toHaveURL(/\/admin$/);

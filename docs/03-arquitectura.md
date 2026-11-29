@@ -151,7 +151,7 @@ Patrón outbox: la transacción de la cita inserta en `notification_outbox`; un 
 ## 5. Seguridad aplicada
 | Área | Decisión |
 |---|---|
-| Autenticación | Supabase Auth: enlace mágico (10 min, un solo uso) + MFA TOTP obligatoria para propietarios desde la iteración 1. Passkeys detrás de una bandera, porque en Supabase siguen en fase experimental (ADR 0002) |
+| Autenticación | Supabase Auth: enlace mágico (10 min, un solo uso) + MFA TOTP para propietarios desde la iteración 1, aplazable hasta que se activa (ADR 0007). Passkeys detrás de una bandera, porque en Supabase siguen en fase experimental (ADR 0002) |
 | Sesión web | Cookies HttpOnly, Secure, SameSite=Lax mediante `@supabase/ssr` |
 | Sesión móvil | Tokens en `expo-secure-store` (Keychain/Keystore), nunca en AsyncStorage |
 | Antibots | Desafío de prueba de trabajo autoalojado (p. ej. ALTCHA), sin terceros ni rompecabezas |

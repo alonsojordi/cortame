@@ -2,12 +2,16 @@
 -- respeta el límite por propietario y no deja otra vía de alta.
 begin;
 
-select plan(15);
+select plan(17);
 
 insert into auth.users (id, email, aud, role)
 values
   ('dddddddd-0000-4000-8000-000000000004', 'd@test.local', 'authenticated', 'authenticated'),
   ('eeeeeeee-0000-4000-8000-000000000005', 'e@test.local', 'authenticated', 'authenticated');
+
+-- D tiene la verificación en dos pasos activada; E aún no (ADR 0007).
+insert into auth.mfa_factors (id, user_id, factor_type, status, created_at, updated_at)
+values ('d0d0d0d0-0000-4000-8000-0000000000d0', 'dddddddd-0000-4000-8000-000000000004', 'totp', 'verified', now(), now());
 
 -- Permisos de la función
 select ok(
@@ -55,7 +59,7 @@ select throws_ok(
   $$ select public.create_salon('Segundo sin MFA', 'segundo-d') $$,
   '42501',
   'mfa required',
-  'quien ya es owner necesita aal2 para crear otro salón (RNF-01)'
+  'quien ya es owner y activó la MFA necesita aal2 para crear otro salón (RNF-01)'
 );
 
 -- D verifica el segundo factor
@@ -105,8 +109,16 @@ select throws_ok(
 -- Como usuario E: no ve los salones de D
 select set_config(
   'request.jwt.claims',
-  json_build_object('sub', 'eeeeeeee-0000-4000-8000-000000000005', 'role', 'authenticated')::text,
+  json_build_object('sub', 'eeeeeeee-0000-4000-8000-000000000005', 'role', 'authenticated', 'aal', 'aal1')::text,
   true
+);
+select lives_ok(
+  $$ select public.create_salon('Salón E1', 'salon-e1') $$,
+  'E crea su primer salón con aal1'
+);
+select lives_ok(
+  $$ select public.create_salon('Salón E2', 'salon-e2') $$,
+  'sin MFA activada, E crea otro salón con aal1 (MFA aplazada, ADR 0007)'
 );
 select is((select count(*)::int from public.salons where slug like '%d%'), 0, 'otro usuario no ve los salones de D');
 

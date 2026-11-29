@@ -14,7 +14,7 @@ export default async function VerifyMfaPage() {
   }
   const requirement = await ownerMfaRequirement(supabase, data.claims);
   if (requirement !== "verify") {
-    redirect({ href: requirement === "enroll" ? MFA_PATHS.enroll : "/panel", locale });
+    redirect({ href: requirement === "suggest" ? MFA_PATHS.enroll : "/panel", locale });
     return null;
   }
 

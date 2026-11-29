@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { EnrollForm } from "./enroll-form";
@@ -35,6 +35,13 @@ export default async function EnrollMfaPage({
       <h1>{t("title")}</h1>
       <p>{t("intro")}</p>
       <EnrollForm />
+      {/* La MFA se puede aplazar (ADR 0007): el panel lo recuerda hasta que se active. */}
+      <p className="later">
+        <Link className="button-secondary" href="/panel">
+          {t("later")}
+        </Link>
+      </p>
+      <p className="hint">{t("laterHint")}</p>
     </>
   );
 }
