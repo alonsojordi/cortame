@@ -208,7 +208,9 @@
     "servicesCount": "Servicios: {count}",
     "inactive": "Desactivado",
     "edit": "Editar {name}",
-    "readOnly": "Solo el propietario puede cambiar el equipo."
+    "readOnly": "Solo el propietario puede cambiar el equipo.",
+    "hoursLink": "Horario y ausencias",
+    "hoursLinkFor": "Horario y ausencias de {name}"
   },
   "staffForm": {
     "titleNew": "Nuevo profesional",
@@ -282,7 +284,13 @@
       "generic": "No hemos podido guardar el horario. Prueba de nuevo.",
       "order": "La hora de cierre tiene que ser posterior a la de apertura.",
       "overlap": "La tarde tiene que empezar después de cerrar a mediodía."
-    }
+    },
+    "inheritLegend": "¿Qué horario tiene?",
+    "inheritSalon": "El mismo que el salón",
+    "inheritOwn": "Otro horario",
+    "dayRange": "{from} a {to}",
+    "allClosed": "Cerrado todos los días",
+    "sameAsSalon": "El mismo que el salón: {hours}"
   },
   "closures": {
     "title": "Días de cierre",
@@ -304,6 +312,40 @@
       "tooLong": "Un cierre puede durar como mucho un año.",
       "limit": "Has llegado al máximo de días de cierre guardados.",
       "generic": "No hemos podido añadir el día de cierre. Prueba de nuevo."
+    }
+  },
+  "timeOff": {
+    "title": "Horario de {name}",
+    "listTitle": "Ausencias y bloqueos",
+    "hint": "Vacaciones, médico o cualquier rato en que no puede atender. Ese tiempo no se puede reservar con esta persona.",
+    "empty": "No hay ninguna ausencia próxima.",
+    "rangeDays": "Del {from} al {to}",
+    "rangeHours": "{day}, de {from} a {to}",
+    "remove": "Quitar la ausencia: {label}",
+    "addTitle": "Apuntar una ausencia",
+    "allDay": "Todo el día",
+    "startsOn": "Desde",
+    "day": "Día",
+    "endsOn": "Hasta",
+    "endsOnHint": "Déjalo vacío si es un solo día.",
+    "startsAt": "De",
+    "endsAt": "A",
+    "add": "Apuntar ausencia",
+    "saving": "Apuntando…",
+    "saved": {
+      "horario": "Horario guardado.",
+      "ausencia": "Ausencia apuntada.",
+      "quitada": "Ausencia quitada."
+    },
+    "errors": {
+      "startsOn": "Elige el día.",
+      "endsOn": "Elige el último día.",
+      "endsAt": "Elige las horas.",
+      "orderDays": "El último día no puede ser anterior al primero.",
+      "orderTimes": "La hora final tiene que ser posterior a la inicial.",
+      "tooLong": "Una ausencia puede durar como mucho un año.",
+      "limit": "Has llegado al máximo de ausencias guardadas.",
+      "generic": "No hemos podido apuntar la ausencia. Prueba de nuevo."
     }
   }
 }

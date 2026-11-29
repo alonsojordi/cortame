@@ -3,6 +3,9 @@ import {
   TIME_OPTIONS,
   Temporal,
   formatDate,
+  instantToLocal,
+  parseTstzRange,
+  previousDay,
   intervalMinutes,
   intervalsOnDate,
   localToInstant,
@@ -97,5 +100,23 @@ describe("lectura de horas y fechas", () => {
   it("formatea la fecha en el idioma de la persona", () => {
     expect(formatDate("2026-12-25", "es")).toMatch(/25.*dic.*2026/);
     expect(formatDate("2026-12-25", "ca")).toMatch(/25.*des.*2026/);
+  });
+});
+
+describe("rangos de Postgres", () => {
+  it("lee un tstzrange con el fin excluido", () => {
+    const interval = parseTstzRange('["2026-08-02 22:00:00+00","2026-08-05 22:00:00+00")');
+    expect(interval?.start.toString()).toBe("2026-08-02T22:00:00Z");
+    expect(interval && instantToLocal(interval.end, "Europe/Madrid")).toEqual({
+      date: "2026-08-06",
+      time: "00:00",
+    });
+    expect(previousDay("2026-03-01")).toBe("2026-02-28");
+  });
+
+  it("rechaza lo que no es un rango cerrado-abierto", () => {
+    expect(parseTstzRange("empty")).toBeNull();
+    expect(parseTstzRange('["2026-08-02 22:00:00+00",)')).toBeNull();
+    expect(parseTstzRange('["no","fecha")')).toBeNull();
   });
 });
