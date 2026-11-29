@@ -31,7 +31,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - las páginas llevan `noindex`;
 - la MFA de los propietarios se puede aplazar aunque el salón tenga citas.
 
-**Dónde lo prueban.** En `https://cortame-test.vercel.app`, que sirve la rama `prueba`. El workflow `rama-prueba.yml` copia esa rama de `main` en cada fusión. Es la única URL que se abre al público. En Vercel (plan Hobby, gratis) tiene esta configuración:
+**Dónde lo prueban.** En `https://cortame-test.vercel.app`, que sirve la rama `prueba`. En cada fusión, el workflow `rama-prueba.yml` añade a esa rama un commit con exactamente los mismos archivos que `main`. Tiene que ser un commit propio: si `prueba` apuntara al mismo commit que `main`, Vercel no crearía un despliegue para la rama, porque ese commit ya está desplegado como producción. Es la única URL que se abre al público. En Vercel (plan Hobby, gratis) tiene esta configuración:
 - **Settings → Domains:** `cortame-test.vercel.app`, asignado al entorno Preview y a la rama `prueba`. Los nombres `.vercel.app` se dan al primero que los pide ([Working with domains](https://vercel.com/docs/domains/working-with-domains)). Si Vercel no deja usarlo, la alternativa gratuita es la URL de la rama, `https://cortame-git-prueba-alonsojordis-projects.vercel.app`.
 - **Deployment Protection → Deployment Protection Exceptions:** solo ese dominio. Las demás previews siguen pidiendo iniciar sesión en Vercel.
 - **Variables de Preview:**
