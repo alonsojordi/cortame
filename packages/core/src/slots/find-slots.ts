@@ -211,17 +211,3 @@ export function dayComb(
   }
   return teeth;
 }
-
-/**
- * Lee un `tstzrange` tal como lo devuelve Postgres ('["2026-12-03 09:00:00+00","…")').
- * Devuelve null si no es un rango cerrado-abierto con los dos extremos.
- */
-export function parseTstzRange(value: string): BusyInterval | null {
-  const match = /^\[\s*"?([^",]+)"?\s*,\s*"?([^",)]+)"?\s*\)$/.exec(value.trim());
-  if (!match?.[1] || !match[2]) return null;
-  try {
-    return { start: Temporal.Instant.from(match[1]), end: Temporal.Instant.from(match[2]) };
-  } catch {
-    return null;
-  }
-}

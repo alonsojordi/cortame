@@ -68,6 +68,14 @@ export default async function TeamPage({
                 <span>{t("servicesCount", { count: person.services.length })}</span>
                 {!person.active ? <span>{t("inactive")}</span> : null}
               </p>
+              <p className="service-meta">
+                <Link
+                  href={`/panel/salones/${salon.id}/equipo/${person.id}/horario`}
+                  aria-label={t("hoursLinkFor", { name: person.name })}
+                >
+                  {t("hoursLink")}
+                </Link>
+              </p>
             </li>
           ))}
         </ul>

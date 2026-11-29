@@ -114,7 +114,11 @@ jobs:
         # son de pago, ver docs/06). Con PR apilados, un PR posterior puede haber aplicado ya
         # migraciones que esta rama aún no tiene. db push lo rechaza; aquí se distingue:
         #   - staging va por delante y ya tiene todas las de esta rama: no hay nada que aplicar;
-        #   - cada lado tiene migraciones que el otro no: historias divergentes, se para.
+        #   - cada lado tiene migraciones que el otro no: historias divergentes, se para;
+        #   - esta rama tiene todas las de staging y alguna más: se aplican las que faltan. Con
+        #     --include-all también las que son anteriores a la última de staging, que es lo
+        #     que pasa cuando un PR apilado encima de este ya aplicó las suyas.
+        #     https://supabase.com/docs/reference/cli/supabase-db-push
         if: steps.secretos.outputs.ok == 'true'
         run: |
           LIST=$(pnpm exec supabase migration list --remote --password "$SUPABASE_DB_PASSWORD" \
@@ -127,7 +131,7 @@ jobs:
           elif [ -n "$SOLO_REMOTO" ]; then
             echo "::notice::Staging ya tiene todas las migraciones de esta rama y otras posteriores ($SOLO_REMOTO), de un PR apilado. No se aplica nada."
           else
-            pnpm exec supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --workdir "$RUNNER_TEMP/staging" --yes
+            pnpm exec supabase db push --remote --include-all --password "$SUPABASE_DB_PASSWORD" --workdir "$RUNNER_TEMP/staging" --yes
           fi
       - name: Función send-email y sus secretos
         # Antes de config push, para que el hook nunca apunte a una función sin desplegar.

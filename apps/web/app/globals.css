@@ -432,3 +432,6 @@ thead th {
 .closure form {
   margin-block-start: var(--space-2);
 }
+.week[hidden] {
+  display: none;
+}
