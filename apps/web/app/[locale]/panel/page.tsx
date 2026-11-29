@@ -1,9 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { signOut } from "@/server/auth/actions";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
-export default async function PanelPage() {
+export default async function PanelPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { creado } = await searchParams;
   const supabase = await createSupabaseServerClient();
   // getClaims verifica la firma del JWT en servidor; no confiar en getSession aquí.
   const { data } = await supabase.auth.getClaims();
@@ -15,6 +20,7 @@ export default async function PanelPage() {
   }
 
   const t = await getTranslations("panel");
+  const tSalon = await getTranslations("salon");
   // RLS: solo devuelve los salones en los que la persona tiene membership.
   const { data: salons } = await supabase.from("salons").select("id, name").order("name");
 
@@ -22,6 +28,11 @@ export default async function PanelPage() {
     <>
       <h1>{t("title")}</h1>
       <p>{t("greeting", { email })}</p>
+      {creado === "1" ? (
+        <p className="notice" role="status">
+          {tSalon("created")}
+        </p>
+      ) : null}
       {salons && salons.length > 0 ? (
         <ul>
           {salons.map((salon) => (
@@ -31,6 +42,11 @@ export default async function PanelPage() {
       ) : (
         <p>{t("empty")}</p>
       )}
+      <p>
+        <Link className="button-primary" href="/panel/salon/nuevo">
+          {tSalon("panelCta")}
+        </Link>
+      </p>
       <form action={signOut}>
         <button className="button-secondary" type="submit">
           {t("signOut")}

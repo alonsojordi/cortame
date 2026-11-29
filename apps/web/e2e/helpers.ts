@@ -64,3 +64,13 @@ export async function getMagicLinkEmail(email: string): Promise<ReceivedEmail> {
   }
   throw new Error("No ha llegado el email con el enlace");
 }
+
+/** Entra con enlace mágico desde /entrar (castellano) y espera al panel. */
+export async function signIn(page: Page, email: string): Promise<void> {
+  await page.goto("/entrar");
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Enviarme el enlace" }).click();
+  await expect(page.getByRole("status")).toBeVisible();
+  await page.goto(await getMagicLink(email));
+  await expect(page).toHaveURL(/\/panel$/);
+}

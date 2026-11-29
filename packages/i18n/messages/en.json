@@ -33,7 +33,7 @@
   "panel": {
     "title": "Dashboard",
     "greeting": "Hello, {email}",
-    "empty": "You don't have a salon yet. You'll soon be able to create one from here.",
+    "empty": "You don't have a salon yet.",
     "signOut": "Sign out"
   },
   "email": {
@@ -45,5 +45,38 @@
       "fallback": "If the button doesn't work, copy this address into your browser:",
       "ignore": "If you didn't ask for this link, ignore this message. Nobody can sign in without it."
     }
+  },
+  "salon": {
+    "create": {
+      "title": "Create your salon",
+      "intro": "We use these details to set up your booking page. You can change them later.",
+      "name": "Salon name",
+      "slug": "Your page address (optional)",
+      "slugHint": "Lowercase letters, numbers and hyphens only. Leave it empty and we'll create it from the name.",
+      "timeZone": "Time zone",
+      "timeZones": {
+        "madrid": "Mainland Spain and Balearic Islands",
+        "canary": "Canary Islands",
+        "ceuta": "Ceuta and Melilla"
+      },
+      "defaultLocale": "Language for your clients",
+      "phone": "Phone (optional)",
+      "address": "Address (optional)",
+      "submit": "Create salon",
+      "saving": "Creating…",
+      "errors": {
+        "name": "Enter the salon name.",
+        "slug": "Use 3 to 60 lowercase letters, numbers or hyphens.",
+        "slugTaken": "Another salon already uses that address. Try a different one.",
+        "phone": "Check the phone number, for example 600 111 222.",
+        "address": "The address is too long.",
+        "limit": "You have reached the maximum of 5 salons.",
+        "generic": "We couldn't create the salon. Please try again.",
+        "review": "Check the highlighted fields.",
+        "slugAuto": "The name is too short to create the address: please type one."
+      }
+    },
+    "panelCta": "Create my salon",
+    "created": "Salon created."
   }
 }

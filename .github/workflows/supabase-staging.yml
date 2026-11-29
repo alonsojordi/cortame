@@ -110,8 +110,25 @@ jobs:
         if: steps.secretos.outputs.ok == 'true'
         run: pnpm exec supabase link --project-ref "$STAGING_PROJECT_REF" --workdir "$RUNNER_TEMP/staging" --yes
       - name: Migraciones
+        # Staging es una sola base de datos para todos los PR (las ramas por PR de Supabase
+        # son de pago, ver docs/06). Con PR apilados, un PR posterior puede haber aplicado ya
+        # migraciones que esta rama aún no tiene. db push lo rechaza; aquí se distingue:
+        #   - staging va por delante y ya tiene todas las de esta rama: no hay nada que aplicar;
+        #   - cada lado tiene migraciones que el otro no: historias divergentes, se para.
         if: steps.secretos.outputs.ok == 'true'
-        run: pnpm exec supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --workdir "$RUNNER_TEMP/staging" --yes
+        run: |
+          LIST=$(pnpm exec supabase migration list --remote --password "$SUPABASE_DB_PASSWORD" \
+            --workdir "$RUNNER_TEMP/staging" --output-format json | grep '^{')
+          SOLO_REMOTO=$(echo "$LIST" | jq -r '[.migrations[] | select((.local // "") == "") | .remote] | join(" ")')
+          SOLO_LOCAL=$(echo "$LIST" | jq -r '[.migrations[] | select((.remote // "") == "") | .local] | join(" ")')
+          if [ -n "$SOLO_REMOTO" ] && [ -n "$SOLO_LOCAL" ]; then
+            echo "::error::Staging y esta rama tienen migraciones distintas. Solo en staging: $SOLO_REMOTO. Solo en la rama: $SOLO_LOCAL."
+            exit 1
+          elif [ -n "$SOLO_REMOTO" ]; then
+            echo "::notice::Staging ya tiene todas las migraciones de esta rama y otras posteriores ($SOLO_REMOTO), de un PR apilado. No se aplica nada."
+          else
+            pnpm exec supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --workdir "$RUNNER_TEMP/staging" --yes
+          fi
       - name: Función send-email y sus secretos
         # Antes de config push, para que el hook nunca apunte a una función sin desplegar.
         # La función importa packages/email, i18n y tokens: se copian dentro de su carpeta.

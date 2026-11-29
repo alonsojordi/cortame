@@ -33,7 +33,7 @@
   "panel": {
     "title": "Panel",
     "greeting": "Hola, {email}",
-    "empty": "Aún no tienes ningún salón. Pronto podrás crearlo desde aquí.",
+    "empty": "Aún no tienes ningún salón.",
     "signOut": "Cerrar sesión"
   },
   "email": {
@@ -45,5 +45,38 @@
       "fallback": "Si el botón no funciona, copia esta dirección en tu navegador:",
       "ignore": "Si no has pedido este enlace, ignora este mensaje. Nadie puede entrar sin él."
     }
+  },
+  "salon": {
+    "create": {
+      "title": "Crea tu salón",
+      "intro": "Con estos datos preparamos tu página de reservas. Podrás cambiarlos después.",
+      "name": "Nombre del salón",
+      "slug": "Dirección de tu página (opcional)",
+      "slugHint": "Solo minúsculas, números y guiones. Si lo dejas vacío, la creamos a partir del nombre.",
+      "timeZone": "Zona horaria",
+      "timeZones": {
+        "madrid": "Península y Baleares",
+        "canary": "Canarias",
+        "ceuta": "Ceuta y Melilla"
+      },
+      "defaultLocale": "Idioma para tus clientes",
+      "phone": "Teléfono (opcional)",
+      "address": "Dirección (opcional)",
+      "submit": "Crear salón",
+      "saving": "Creando…",
+      "errors": {
+        "name": "Escribe el nombre del salón.",
+        "slug": "Usa entre 3 y 60 letras minúsculas, números o guiones.",
+        "slugTaken": "Esa dirección ya la usa otro salón. Prueba con otra.",
+        "phone": "Revisa el teléfono: por ejemplo, 600 111 222.",
+        "address": "La dirección es demasiado larga.",
+        "limit": "Has llegado al máximo de 5 salones.",
+        "generic": "No hemos podido crear el salón. Prueba de nuevo.",
+        "review": "Revisa los campos marcados.",
+        "slugAuto": "El nombre es demasiado corto para crear la dirección: escríbela tú."
+      }
+    },
+    "panelCta": "Crear mi salón",
+    "created": "Salón creado."
   }
 }

@@ -33,7 +33,7 @@
   "panel": {
     "title": "Dashboard",
     "greeting": "Hallo, {email}",
-    "empty": "Du hast noch keinen Salon. Bald kannst du ihn hier anlegen.",
+    "empty": "Du hast noch keinen Salon.",
     "signOut": "Abmelden"
   },
   "email": {
@@ -45,5 +45,38 @@
       "fallback": "Wenn der Button nicht funktioniert, kopiere diese Adresse in deinen Browser:",
       "ignore": "Wenn du diesen Link nicht angefordert hast, ignoriere diese Nachricht. Ohne ihn kann sich niemand anmelden."
     }
+  },
+  "salon": {
+    "create": {
+      "title": "Erstelle deinen Salon",
+      "intro": "Mit diesen Angaben richten wir deine Buchungsseite ein. Du kannst sie später ändern.",
+      "name": "Name des Salons",
+      "slug": "Adresse deiner Seite (optional)",
+      "slugHint": "Nur Kleinbuchstaben, Zahlen und Bindestriche. Lässt du sie leer, erstellen wir sie aus dem Namen.",
+      "timeZone": "Zeitzone",
+      "timeZones": {
+        "madrid": "Festland und Balearen",
+        "canary": "Kanarische Inseln",
+        "ceuta": "Ceuta und Melilla"
+      },
+      "defaultLocale": "Sprache für deine Kundschaft",
+      "phone": "Telefon (optional)",
+      "address": "Adresse (optional)",
+      "submit": "Salon erstellen",
+      "saving": "Wird erstellt…",
+      "errors": {
+        "name": "Gib den Namen des Salons ein.",
+        "slug": "Verwende 3 bis 60 Kleinbuchstaben, Zahlen oder Bindestriche.",
+        "slugTaken": "Diese Adresse nutzt bereits ein anderer Salon. Versuche eine andere.",
+        "phone": "Prüfe die Telefonnummer, zum Beispiel 600 111 222.",
+        "address": "Die Adresse ist zu lang.",
+        "limit": "Du hast das Maximum von 5 Salons erreicht.",
+        "generic": "Wir konnten den Salon nicht erstellen. Versuche es erneut.",
+        "review": "Prüfe die markierten Felder.",
+        "slugAuto": "Der Name ist zu kurz, um die Adresse zu erstellen: Gib sie selbst ein."
+      }
+    },
+    "panelCta": "Meinen Salon erstellen",
+    "created": "Salon erstellt."
   }
 }

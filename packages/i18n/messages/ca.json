@@ -33,7 +33,7 @@
   "panel": {
     "title": "Tauler",
     "greeting": "Hola, {email}",
-    "empty": "Encara no tens cap local. Aviat el podràs crear des d'aquí.",
+    "empty": "Encara no tens cap saló.",
     "signOut": "Tancar la sessió"
   },
   "email": {
@@ -45,5 +45,38 @@
       "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
       "ignore": "Si no has demanat aquest enllaç, ignora aquest missatge. Ningú no pot entrar sense ell."
     }
+  },
+  "salon": {
+    "create": {
+      "title": "Crea el teu saló",
+      "intro": "Amb aquestes dades preparem la teva pàgina de reserves. Les podràs canviar després.",
+      "name": "Nom del saló",
+      "slug": "Adreça de la teva pàgina (opcional)",
+      "slugHint": "Només minúscules, números i guions. Si la deixes buida, la creem a partir del nom.",
+      "timeZone": "Zona horària",
+      "timeZones": {
+        "madrid": "Península i Balears",
+        "canary": "Canàries",
+        "ceuta": "Ceuta i Melilla"
+      },
+      "defaultLocale": "Idioma per als teus clients",
+      "phone": "Telèfon (opcional)",
+      "address": "Adreça (opcional)",
+      "submit": "Crear el saló",
+      "saving": "Creant…",
+      "errors": {
+        "name": "Escriu el nom del saló.",
+        "slug": "Fes servir entre 3 i 60 lletres minúscules, números o guions.",
+        "slugTaken": "Aquesta adreça ja la fa servir un altre saló. Prova'n una altra.",
+        "phone": "Revisa el telèfon: per exemple, 600 111 222.",
+        "address": "L'adreça és massa llarga.",
+        "limit": "Has arribat al màxim de 5 salons.",
+        "generic": "No hem pogut crear el saló. Torna-ho a provar.",
+        "review": "Revisa els camps marcats.",
+        "slugAuto": "El nom és massa curt per crear l'adreça: escriu-la tu."
+      }
+    },
+    "panelCta": "Crear el meu saló",
+    "created": "Saló creat."
   }
 }

@@ -11,6 +11,7 @@ Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. 
 | Copias de seguridad de la base de datos | En el plan Free de Supabase no hay copias diarias automáticas ni PITR. | Supabase Pro antes de tener datos reales de salones. Mientras tanto, un `supabase db dump` periódico, como recomienda Supabase. | https://supabase.com/docs/guides/platform/backups |
 | Pausa por inactividad | Los proyectos Free de Supabase se pausan tras 1 semana sin actividad. Como máximo hay 2 proyectos gratuitos activos. | Supabase Pro para producción. | https://supabase.com/pricing |
 | Plan de Vercel | El plan Hobby es para uso personal y no tiene funciones de equipo. Las condiciones de uso comercial están en los términos de Vercel. | Revisar https://vercel.com/legal/terms antes de cobrar a salones y pasar a Pro si hace falta. | https://vercel.com/docs/plans/hobby |
+| Base de datos por PR | Staging es una sola base de datos para todos los PR. Con PR apilados, uno posterior aplica sus migraciones antes y el workflow de staging no vuelve a aplicarlas desde las ramas anteriores. | Supabase Branching: una base de datos por PR que se borra al fusionar. Solo existe en los planes de pago. | https://supabase.com/docs/guides/deployment/branching |
 | MFA de propietarios | El plan Free de Supabase incluye TOTP. La verificación de intentos de MFA con hooks solo existe en Teams y Enterprise. | No hace falta para la iteración 1: TOTP basta. | https://supabase.com/docs/guides/auth/auth-hooks |
 
 ## Del plan gratuito que ya usamos

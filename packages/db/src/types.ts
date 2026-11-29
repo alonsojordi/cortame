@@ -45,7 +45,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "create_salon":
+{ Args: { "p_address"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
+                           }
           }
           Enums: {
             "membership_role": "owner"|"staff"|"reception"
