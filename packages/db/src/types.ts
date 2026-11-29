@@ -65,14 +65,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "client_id": string,"created_at": string,"ends_at": string,"id": string,"privacy_accepted_at": string | null,"salon_id": string,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
+                    "cancelled_at": string | null,"client_id": string,"created_at": string,"ends_at": string,"id": string,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"salon_id": string,"sequence": number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"privacy_accepted_at"?: string | null,"salon_id": string,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "cancelled_at"?: string | null,"client_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id": string,"sequence"?: number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Update: {
-                    "client_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"privacy_accepted_at"?: string | null,"salon_id"?: string,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "cancelled_at"?: string | null,"client_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id"?: string,"sequence"?: number,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -302,8 +302,13 @@ isOneToOne: false
           }
           Functions: {
             "book_appointment":
-{ Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
+{ Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
               "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
+            }[]
+                           },
+"cancel_appointment_by_token":
+{ Args: { "p_min_notice_minutes": number,"p_token_hash": string }; Returns: {
+              "appointment_id": string,"starts_at": string
             }[]
                            },
 "create_salon":
@@ -311,6 +316,11 @@ isOneToOne: false
                            },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
+                           },
+"reschedule_appointment_by_token":
+{ Args: { "p_min_notice_minutes": number,"p_staff_ids": (string)[],"p_starts_at": string,"p_token_hash": string }; Returns: {
+              "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
+            }[]
                            },
 "save_salon_hours":
 { Args: { "p_hours": Json,"p_salon_id": string }; Returns: undefined

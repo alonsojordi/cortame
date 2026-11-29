@@ -1,0 +1,129 @@
+"use server";
+
+import {
+  MANAGE_NOTICE_MINUTES,
+  manageTokenSchema,
+  rescheduleRequestSchema,
+  Temporal,
+} from "@cortame/core";
+import { getLocale } from "next-intl/server";
+import { redirect } from "next/navigation";
+import { clientIp } from "../booking/ip";
+import { MANAGE_LIMITS } from "../booking/limits";
+import { getAvailability, getBookingSalon } from "../booking/queries";
+import { bookingSecret, hmacHex } from "../booking/secret";
+import { createSupabaseAdminClient } from "../supabase/admin";
+import { managePath } from "./paths";
+import { getManagedAppointment } from "./queries";
+import { hashManageToken } from "./token";
+
+function text(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
+}
+
+/** Un formulario con el token roto no viene de la página: se vuelve al inicio. */
+function homePath(locale: string): string {
+  return locale === "es" ? "/" : `/${locale}`;
+}
+
+/** Tope de cambios por IP. Sin secreto o sin base de datos, no se deja seguir. */
+async function withinLimit(): Promise<boolean> {
+  const secret = bookingSecret();
+  const supabase = createSupabaseAdminClient();
+  if (!secret || !supabase) return false;
+  const { data, error } = await supabase.rpc("hit_rate_limit", {
+    p_key: `manage:ip:${hmacHex(secret, await clientIp())}`,
+    p_limit: MANAGE_LIMITS.perIp.limit,
+    p_window_seconds: MANAGE_LIMITS.perIp.windowSeconds,
+  });
+  return error === null && data === true;
+}
+
+/**
+ * Cancelar desde el enlace (RF-35). La antelación mínima la comprueba Postgres; aquí solo se
+ * traduce el resultado en un aviso para la página. Sin datos personales en errores ni logs.
+ */
+export async function cancelAppointment(formData: FormData): Promise<void> {
+  const locale = await getLocale();
+  const token = text(formData, "token");
+  if (!manageTokenSchema.safeParse(token).success) redirect(homePath(locale));
+
+  const supabase = createSupabaseAdminClient();
+  if (!supabase || !(await withinLimit())) {
+    redirect(managePath(locale, token, "", { aviso: "error" }));
+  }
+
+  const { error } = await supabase.rpc("cancel_appointment_by_token", {
+    p_token_hash: hashManageToken(token),
+    p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
+  });
+  const aviso = !error ? "cancelada" : error.code === "22023" ? "tarde" : "error";
+  redirect(managePath(locale, token, "", { aviso }));
+}
+
+/**
+ * Cambiar de día u hora desde el enlace (RF-35, RF-37). Mismo servicio y mismo profesional.
+ * La hora se recalcula con datos frescos y, al final, Postgres impide el solape.
+ */
+export async function rescheduleAppointment(formData: FormData): Promise<void> {
+  const locale = await getLocale();
+  const parsed = rescheduleRequestSchema.safeParse({
+    token: text(formData, "token"),
+    startsAt: text(formData, "startsAt"),
+  });
+  if (!parsed.success) {
+    const token = text(formData, "token");
+    redirect(
+      manageTokenSchema.safeParse(token).success
+        ? managePath(locale, token, "", { aviso: "error" })
+        : homePath(locale),
+    );
+  }
+  const { token, startsAt } = parsed.data;
+
+  const supabase = createSupabaseAdminClient();
+  if (!supabase || !(await withinLimit())) {
+    redirect(managePath(locale, token, "", { aviso: "error" }));
+  }
+
+  const appointment = await getManagedAppointment(token);
+  if (!appointment) redirect(managePath(locale, token));
+  if (appointment.state === "locked") redirect(managePath(locale, token, "", { aviso: "tarde" }));
+  if (appointment.state !== "active") redirect(managePath(locale, token));
+
+  const salon = await getBookingSalon(appointment.salon.slug);
+  const service = salon?.services.find((s) => s.id === appointment.serviceId);
+  if (!salon || !service) redirect(managePath(locale, token, "", { aviso: "error" }));
+
+  const start = Temporal.Instant.from(startsAt);
+  const day = start.toZonedDateTimeISO(salon.timeZone).toPlainDate();
+  const occupied = () =>
+    redirect(managePath(locale, token, "/cambiar", { dia: day.toString(), aviso: "ocupado" }));
+
+  const days = await getAvailability(
+    salon,
+    service,
+    appointment.staffId,
+    day,
+    day,
+    undefined,
+    appointment.id,
+  );
+  const free = days
+    .flatMap((d) => d.slots)
+    .some((s) => s.start.epochNanoseconds === start.epochNanoseconds);
+  if (!free) occupied();
+
+  const { error } = await supabase.rpc("reschedule_appointment_by_token", {
+    p_token_hash: hashManageToken(token),
+    p_staff_ids: [appointment.staffId],
+    p_starts_at: start.toString(),
+    p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
+  });
+  if (error?.code === "23P01") occupied();
+  if (error) {
+    redirect(managePath(locale, token, "", { aviso: error.code === "22023" ? "tarde" : "error" }));
+  }
+  redirect(managePath(locale, token, "", { aviso: "cambiada" }));
+}

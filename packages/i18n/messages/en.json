@@ -399,7 +399,6 @@
     "doneTitle": "Booked",
     "doneText": "See you on {date} at {time} with {staff}.",
     "doneTextAny": "See you on {date} at {time}.",
-    "doneScreenshot": "Take a screenshot to keep it handy.",
     "doneAgain": "Book another appointment",
     "notFound": "We cannot find this salon. Check the link."
   },
@@ -428,5 +427,37 @@
     "with": "with {staff}",
     "call": "Call {name}",
     "back": "Back to the salon"
+  },
+  "manage": {
+    "metaTitle": "Your appointment at {salon}",
+    "title": "Your appointment",
+    "keepLink": "Bookmark this page or take a screenshot: you can change or cancel the appointment from here.",
+    "change": "Change day or time",
+    "cancel": "Cancel the appointment",
+    "lockedHint": "It is less than {hours, plural, one {# hour} other {# hours}} away: to change or cancel, call the salon.",
+    "cancelTitle": "Cancel the appointment?",
+    "cancelConfirm": "Yes, cancel",
+    "cancelKeep": "No, keep it",
+    "cancelledTitle": "Appointment cancelled",
+    "cancelledText": "The slot is now free for someone else.",
+    "pastTitle": "This appointment has already passed",
+    "changeTitle": "Choose the new day and time",
+    "changeConfirmTitle": "Change the appointment?",
+    "before": "Before",
+    "after": "Now",
+    "changeSubmit": "Change to {time}",
+    "changing": "Changing…",
+    "backToAppointment": "Back to my appointment",
+    "serviceGone": "This service can no longer be booked online. Call the salon to change the appointment.",
+    "notice": {
+      "cambiada": "Appointment changed.",
+      "cancelada": "You have cancelled the appointment.",
+      "tarde": "It can no longer be changed or cancelled online because it is too close. Call the salon.",
+      "ocupado": "Someone else has just taken that time. Choose another one.",
+      "error": "The change could not be made. Please try again."
+    },
+    "cancelling": "Cancelling…",
+    "when": "On {date} at {time} with {staff}.",
+    "whenAny": "On {date} at {time}."
   }
 }

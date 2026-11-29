@@ -53,9 +53,9 @@ select ok((select relrowsecurity from pg_catalog.pg_class where oid = 'public.ap
 select ok((select relrowsecurity from pg_catalog.pg_class where oid = 'public.appointment_segments'::regclass), 'RLS activada en appointment_segments');
 
 -- Ni anon ni authenticated pueden reservar ni tocar el límite de tasa
-select ok(not has_function_privilege('anon', 'public.book_appointment(uuid, uuid, uuid[], timestamptz, text, text, text, text)', 'execute'), 'anon no puede ejecutar book_appointment');
-select ok(not has_function_privilege('authenticated', 'public.book_appointment(uuid, uuid, uuid[], timestamptz, text, text, text, text)', 'execute'), 'authenticated no puede ejecutar book_appointment');
-select ok(has_function_privilege('service_role', 'public.book_appointment(uuid, uuid, uuid[], timestamptz, text, text, text, text)', 'execute'), 'service_role puede ejecutar book_appointment');
+select ok(not has_function_privilege('anon', 'public.book_appointment(uuid, uuid, uuid[], timestamptz, text, text, text, text, text)', 'execute'), 'anon no puede ejecutar book_appointment');
+select ok(not has_function_privilege('authenticated', 'public.book_appointment(uuid, uuid, uuid[], timestamptz, text, text, text, text, text)', 'execute'), 'authenticated no puede ejecutar book_appointment');
+select ok(has_function_privilege('service_role', 'public.book_appointment(uuid, uuid, uuid[], timestamptz, text, text, text, text, text)', 'execute'), 'service_role puede ejecutar book_appointment');
 select ok(not has_function_privilege('anon', 'public.hit_rate_limit(text, integer, integer)', 'execute'), 'anon no puede ejecutar hit_rate_limit');
 
 -- ---------------------------------------------------------------------------

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ANY_STAFF, bookingRequestSchema, bookingStepSchema } from "./booking";
+import {
+  ANY_STAFF,
+  bookingRequestSchema,
+  bookingStepSchema,
+  manageTokenSchema,
+  rescheduleRequestSchema,
+} from "./booking";
 
 const valid = {
   serviceId: "a5000000-0000-4000-8000-000000000001",
@@ -45,5 +51,33 @@ describe("bookingStepSchema", () => {
     expect(
       bookingStepSchema.parse({ servicio: "x", profesional: "any", dia: "2026-02-30x" }),
     ).toEqual({ servicio: undefined, profesional: "any", dia: undefined, hora: undefined });
+  });
+});
+
+describe("manageTokenSchema", () => {
+  it("acepta 32 bytes en base64url", () => {
+    expect(manageTokenSchema.safeParse("A".repeat(42) + "_").success).toBe(true);
+  });
+
+  it.each(["", "A".repeat(42), "A".repeat(44), "A".repeat(42) + "=", "A".repeat(42) + "/"])(
+    "rechaza %j",
+    (token) => {
+      expect(manageTokenSchema.safeParse(token).success).toBe(false);
+    },
+  );
+});
+
+describe("rescheduleRequestSchema", () => {
+  it("exige token válido y hora en UTC", () => {
+    const token = "b".repeat(43);
+    expect(
+      rescheduleRequestSchema.safeParse({ token, startsAt: "2026-12-03T09:45:00Z" }).success,
+    ).toBe(true);
+    expect(
+      rescheduleRequestSchema.safeParse({ token, startsAt: "2026-12-03T09:45:00+01:00" }).success,
+    ).toBe(false);
+    expect(
+      rescheduleRequestSchema.safeParse({ token: "x", startsAt: "2026-12-03T09:45:00Z" }).success,
+    ).toBe(false);
   });
 });

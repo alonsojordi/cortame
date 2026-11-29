@@ -733,3 +733,15 @@ thead th {
 .legal section {
   margin-block: var(--space-4);
 }
+
+/* Enlace de gestión de la cita: botones uno debajo de otro en móvil. */
+.manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+.manage-actions form {
+  margin: 0;
+}
