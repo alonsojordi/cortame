@@ -94,12 +94,56 @@ export function randomIp() {
 export async function fillDetails(page: Page, name: string, phone: string) {
   await page.getByLabel("Nombre").fill(name);
   await page.getByLabel("Móvil").fill(phone);
-  await page.getByLabel("Email").fill(
-    `${name
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "")
-      .toLowerCase()
-      .replace(/\s+/g, ".")}@example.com`,
-  );
+  await page.getByLabel("Email").fill(emailFor(name));
   await page.getByLabel("He leído la información de privacidad").check();
+}
+
+const MAILPIT = process.env["MAILPIT_URL"] ?? "http://127.0.0.1:54324";
+
+export interface AppointmentEmail {
+  subject: string;
+  text: string;
+  attachments: { fileName: string; contentType: string; content: string }[];
+}
+
+/** Espera en Mailpit el correo de la cita cuyo asunto empieza por `subject` (RF-34). */
+export async function waitForAppointmentEmail(
+  to: string,
+  subject: string,
+): Promise<AppointmentEmail> {
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const response = await fetch(
+      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,
+    );
+    const body = (await response.json()) as { messages?: { ID: string; Subject: string }[] };
+    const found = body.messages?.find((m) => m.Subject.startsWith(subject));
+    if (found) {
+      const message = (await (await fetch(`${MAILPIT}/api/v1/message/${found.ID}`)).json()) as {
+        Subject: string;
+        Text: string;
+        Attachments: { PartID: string; FileName: string; ContentType: string }[];
+      };
+      const attachments = await Promise.all(
+        message.Attachments.map(async (a) => ({
+          fileName: a.FileName,
+          contentType: a.ContentType,
+          content: await (
+            await fetch(`${MAILPIT}/api/v1/message/${found.ID}/part/${a.PartID}`)
+          ).text(),
+        })),
+      );
+      return { subject: message.Subject, text: message.Text, attachments };
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`No ha llegado el correo "${subject}"`);
+}
+
+/** La dirección que fillDetails pone a un nombre. */
+export function emailFor(name: string): string {
+  return `${name
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/\s+/g, ".")}@example.com`;
 }

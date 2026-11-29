@@ -44,6 +44,9 @@ importers:
       '@cortame/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@cortame/email':
+        specifier: workspace:*
+        version: link:../../packages/email
       '@cortame/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n

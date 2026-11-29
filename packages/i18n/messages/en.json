@@ -54,6 +54,31 @@
       "button": "Sign in to Cortame",
       "fallback": "If the button doesn't work, copy this address into your browser:",
       "ignore": "If you didn't ask for this link, ignore this message. Nobody can sign in without it."
+    },
+    "booking": {
+      "confirmed": {
+        "subject": "Appointment booked at {salon}: {date}, {time}",
+        "title": "Your appointment is booked",
+        "body": "The appointment is attached so you can add it to your calendar. If you need to change or cancel it, use this link."
+      },
+      "changed": {
+        "subject": "Appointment changed at {salon}: {date}, {time}",
+        "title": "Your appointment has changed",
+        "body": "The appointment with the new time is attached so your calendar updates."
+      },
+      "cancelled": {
+        "subject": "Appointment cancelled at {salon}",
+        "title": "Your appointment is cancelled",
+        "body": "The slot is now free. You can book another one if you like."
+      },
+      "when": "{date} at {time}",
+      "with": "With {staff}",
+      "manageButton": "Change or cancel",
+      "bookAgain": "Book another appointment",
+      "fallback": "If the button does not work, copy this address into your browser:",
+      "footer": "We are writing because you booked at {salon} with Cortame.",
+      "calendarSummary": "{service} at {salon}",
+      "calendarDescription": "Change or cancel: {url}"
     }
   },
   "salon": {

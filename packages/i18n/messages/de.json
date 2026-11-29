@@ -54,6 +54,31 @@
       "button": "Bei Cortame anmelden",
       "fallback": "Wenn der Button nicht funktioniert, kopiere diese Adresse in deinen Browser:",
       "ignore": "Wenn du diesen Link nicht angefordert hast, ignoriere diese Nachricht. Ohne ihn kann sich niemand anmelden."
+    },
+    "booking": {
+      "confirmed": {
+        "subject": "Termin gebucht bei {salon}: {date}, {time}",
+        "title": "Dein Termin ist gebucht",
+        "body": "Der Termin ist angehängt, damit du ihn in deinen Kalender eintragen kannst. Wenn du ihn ändern oder absagen musst, nutze diesen Link."
+      },
+      "changed": {
+        "subject": "Termin geändert bei {salon}: {date}, {time}",
+        "title": "Dein Termin wurde geändert",
+        "body": "Der Termin mit der neuen Uhrzeit ist angehängt, damit sich dein Kalender aktualisiert."
+      },
+      "cancelled": {
+        "subject": "Termin abgesagt bei {salon}",
+        "title": "Dein Termin ist abgesagt",
+        "body": "Der Platz ist jetzt frei. Wenn du möchtest, kannst du einen neuen Termin buchen."
+      },
+      "when": "{date} um {time}",
+      "with": "Bei {staff}",
+      "manageButton": "Ändern oder absagen",
+      "bookAgain": "Neuen Termin buchen",
+      "fallback": "Wenn der Button nicht funktioniert, kopiere diese Adresse in deinen Browser:",
+      "footer": "Wir schreiben dir, weil du bei {salon} über Cortame gebucht hast.",
+      "calendarSummary": "{service} bei {salon}",
+      "calendarDescription": "Ändern oder absagen: {url}"
     }
   },
   "salon": {

@@ -146,7 +146,9 @@ Cada tabla tiene políticas equivalentes y un test pgTAP que comprueba que un us
 La reserva genera un token aleatorio de 256 bits y guarda solo su SHA-256 en `appointments.manage_token_hash`. Después de reservar, el cliente llega a `/cita/<token>`, que hace de confirmación; el email lleva el mismo enlace. El servidor busca la cita por el hash. Hasta la antelación mínima permite cancelar (`public.cancel_appointment_by_token`) o cambiar de hora con el mismo servicio y profesional (`public.reschedule_appointment_by_token`, en una transacción con la misma restricción de exclusión). Las dos funciones solo las ejecuta `service_role`. Cuando la cita está cancelada o ya pasó, el enlace solo la muestra.
 
 ### Notificaciones
-Patrón outbox: la transacción de la cita inserta en `notification_outbox`; un proceso programado envía y reintenta. Si el proveedor de email falla, la reserva no se pierde.
+Hoy (RF-34): al reservar, cambiar o cancelar, la Server Action programa el correo al cliente con `after()`. Va en el idioma de la reserva y con el `.ics` (mismo UID, SEQUENCE creciente). Se envía con Resend, o con Mailpit en local y en la CI. Sin proveedor, no se envía nada.
+
+Objetivo (patrón outbox): la transacción de la cita inserta en `notification_outbox`; un proceso programado envía y reintenta. Si el proveedor de email falla, la reserva no se pierde.
 
 ## 5. Seguridad aplicada
 | Área | Decisión |

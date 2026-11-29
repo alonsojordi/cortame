@@ -1,5 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
-import { clientPage, fillDetails, randomIp, seedBookableSalon } from "./booking-helpers";
+import {
+  clientPage,
+  emailFor,
+  fillDetails,
+  randomIp,
+  seedBookableSalon,
+  waitForAppointmentEmail,
+} from "./booking-helpers";
 import { expectNoA11yViolations } from "./helpers";
 
 /**
@@ -29,10 +36,21 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
     });
     const client = await clientPage(browser, page, randomIp());
 
-    const time = await bookFirstSlot(client, slug, "Pau Gestió", "633 333 333");
+    // Un nombre por ejecución: así el buzón de Mailpit no mezcla correos de otras.
+    const clientName = `Pau Gestió ${stamp}`;
+    const time = await bookFirstSlot(client, slug, clientName, "633 333 333");
     await expect(client.getByText("desde aquí puedes cambiar o cancelar")).toBeVisible();
     await expectNoA11yViolations(client);
     const manageUrl = client.url().replace(/\?.*$/, "");
+
+    // Correo de confirmación (RF-34) con el mismo enlace y el archivo de calendario.
+    const confirmed = await waitForAppointmentEmail(emailFor(clientName), "Cita reservada en");
+    expect(confirmed.subject).toContain(time);
+    expect(confirmed.text).toContain(`Cambiar o cancelar: ${manageUrl}`);
+    const [ics] = confirmed.attachments;
+    expect(ics?.fileName).toBe("cita.ics");
+    expect(ics?.content).toContain("METHOD:PUBLISH");
+    expect(ics?.content).toContain("SEQUENCE:0");
 
     // Cambiar día u hora: mismo servicio y profesional, otra hora libre.
     await client.getByRole("link", { name: "Cambiar día u hora" }).click();
@@ -56,6 +74,9 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
     await expect(client.getByRole("status").filter({ hasText: "Cita cambiada." })).toBeVisible();
     await expect(client.getByRole("heading", { level: 1, name: "Tu cita" })).toBeVisible();
     await expect(client.getByText(`a las ${newTime} con Toni`)).toBeVisible();
+    const changed = await waitForAppointmentEmail(emailFor(clientName), "Cita cambiada en");
+    expect(changed.subject).toContain(newTime);
+    expect(changed.attachments[0]?.content).toContain("SEQUENCE:1");
 
     // Cancelar pide confirmación y se puede echar atrás.
     await client.getByRole("link", { name: "Cancelar la cita" }).click();
@@ -73,6 +94,8 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
       client.getByRole("status").filter({ hasText: "Has cancelado la cita." }),
     ).toBeVisible();
     await expect(client.getByRole("link", { name: "Cancelar la cita" })).toHaveCount(0);
+    const cancelled = await waitForAppointmentEmail(emailFor(clientName), "Cita cancelada en");
+    expect(cancelled.attachments[0]?.content).toContain("METHOD:CANCEL");
     await expectNoA11yViolations(client);
 
     // El enlace sigue mostrando la cita cancelada, sin poder cambiarla.

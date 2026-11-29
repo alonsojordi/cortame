@@ -8,10 +8,12 @@ import {
 } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { clientIp } from "../booking/ip";
 import { MANAGE_LIMITS } from "../booking/limits";
 import { getAvailability, getBookingSalon } from "../booking/queries";
 import { bookingSecret, hmacHex } from "../booking/secret";
+import { sendAppointmentEmail } from "../email/appointment-emails";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { managePath } from "./paths";
 import { getManagedAppointment } from "./queries";
@@ -54,10 +56,16 @@ export async function cancelAppointment(formData: FormData): Promise<void> {
     redirect(managePath(locale, token, "", { aviso: "error" }));
   }
 
-  const { error } = await supabase.rpc("cancel_appointment_by_token", {
-    p_token_hash: hashManageToken(token),
-    p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
-  });
+  const { data, error } = await supabase
+    .rpc("cancel_appointment_by_token", {
+      p_token_hash: hashManageToken(token),
+      p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
+    })
+    .maybeSingle();
+  if (!error && data) {
+    const appointmentId = data.appointment_id;
+    after(() => sendAppointmentEmail("cancelled", appointmentId, null));
+  }
   const aviso = !error ? "cancelada" : error.code === "22023" ? "tarde" : "error";
   redirect(managePath(locale, token, "", { aviso }));
 }
@@ -121,6 +129,7 @@ export async function rescheduleAppointment(formData: FormData): Promise<void> {
     p_starts_at: start.toString(),
     p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
   });
+  if (!error) after(() => sendAppointmentEmail("changed", appointment.id, token));
   if (error?.code === "23P01") occupied();
   if (error) {
     redirect(managePath(locale, token, "", { aviso: error.code === "22023" ? "tarde" : "error" }));

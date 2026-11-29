@@ -27,7 +27,9 @@ Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. 
 
 - **Límite de tasa de la reserva en Postgres** (ADR 0009). Basta para salones pequeños. Con mucho tráfico, pasar a un almacén en memoria (por ejemplo Upstash Redis, con plan gratuito limitado) sin cambiar la Server Action.
 - **Información de privacidad de la reserva:** borrador hasta la revisión legal de la iteración 5 (RGPD art. 13 y LOPDGDD art. 11).
-- **Confirmación por correo y `.ics`** de la reserva (RF-34): va en el PR siguiente. Mientras tanto, la confirmación es la página del enlace de gestión (`/cita/<token>`), que pide guardarla en favoritos o hacer una captura.
+- **Correos de las citas sin cola de reintentos** (RF-34): se envían justo después de responder (`after()` de Next.js). Si Resend falla, se registra solo el motivo y no se reintenta. La confirmación sigue en la página del enlace de gestión (`/cita/<token>`). La mejora es el patrón outbox de `03-arquitectura.md` §4, con un proceso programado. El cron de Vercel Hobby solo se ejecuta una vez al día, así que haría falta `pg_cron` en Supabase o un plan de pago.
+- **Sin `RESEND_API_KEY` no salen correos de citas.** La reserva funciona igual. Para enviar a cualquier dirección, Resend exige verificar un dominio propio (ADR 0004).
+- **El `.ics` termina con la limpieza incluida** (la hora en que el profesional queda libre), no con el fin del servicio.
 - **Antelación para cambiar o cancelar** (RF-35): es fija, 1 hora antes (`MANAGE_NOTICE_MINUTES`), la misma que para reservar. Será configurable por salón con RF-36.
 - **Cambiar la cita desde el enlace** mantiene el servicio y el profesional. Para cambiar de servicio o de profesional, se cancela y se reserva otra.
 

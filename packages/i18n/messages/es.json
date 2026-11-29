@@ -54,6 +54,31 @@
       "button": "Entrar en Cortame",
       "fallback": "Si el botón no funciona, copia esta dirección en tu navegador:",
       "ignore": "Si no has pedido este enlace, ignora este mensaje. Nadie puede entrar sin él."
+    },
+    "booking": {
+      "confirmed": {
+        "subject": "Cita reservada en {salon}: {date}, {time}",
+        "title": "Tu cita está reservada",
+        "body": "Te adjuntamos la cita para que la añadas a tu calendario. Si necesitas cambiarla o cancelarla, hazlo desde este enlace."
+      },
+      "changed": {
+        "subject": "Cita cambiada en {salon}: {date}, {time}",
+        "title": "Tu cita ha cambiado",
+        "body": "Te adjuntamos la cita con la nueva hora para que se actualice en tu calendario."
+      },
+      "cancelled": {
+        "subject": "Cita cancelada en {salon}",
+        "title": "Tu cita está cancelada",
+        "body": "El hueco ya queda libre. Si quieres, puedes reservar otra."
+      },
+      "when": "{date} a las {time}",
+      "with": "Con {staff}",
+      "manageButton": "Cambiar o cancelar",
+      "bookAgain": "Reservar otra cita",
+      "fallback": "Si el botón no funciona, copia esta dirección en tu navegador:",
+      "footer": "Te escribimos porque has reservado en {salon} con Cortame.",
+      "calendarSummary": "{service} en {salon}",
+      "calendarDescription": "Cambiar o cancelar: {url}"
     }
   },
   "salon": {
