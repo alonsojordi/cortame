@@ -143,7 +143,8 @@
     "back": "Zurück zum Dashboard",
     "team": "Team",
     "hours": "Öffnungszeiten",
-    "appointments": "Nächste Termine"
+    "appointments": "Nächste Termine",
+    "agenda": "Kalender"
   },
   "services": {
     "title": "Leistungen",
@@ -484,5 +485,49 @@
     "cancelling": "Wird abgesagt…",
     "when": "Am {date} um {time} bei {staff}.",
     "whenAny": "Am {date} um {time}."
+  },
+  "agenda": {
+    "title": "Kalender",
+    "weekTitle": "Wochenkalender",
+    "detailTitle": "Termin",
+    "viewNav": "Tag wechseln",
+    "prevDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "prevWeek": "Vorherige Woche",
+    "nextWeek": "Nächste Woche",
+    "today": "Heute",
+    "dayView": "Tag ansehen",
+    "weekView": "Woche ansehen",
+    "staffNav": "Team",
+    "allStaff": "Alle",
+    "closed": "Der Salon ist an diesem Tag geschlossen.",
+    "noStaff": "Es ist noch niemand im Team. Füge mindestens eine Person hinzu, um den Kalender zu nutzen.",
+    "addStaff": "Person hinzufügen",
+    "emptyDay": "Keine Termine.",
+    "emptyStaff": "Keine Termine.",
+    "count": "{count, plural, one {# Termin} other {# Termine}}",
+    "timeOff": "Abwesend",
+    "weekOf": "Vom {from} bis {to}",
+    "with": "Bei {staff}",
+    "back": "Zurück zum Kalender",
+    "summaryService": "Leistung",
+    "summaryStaff": "Bei",
+    "summaryTime": "Wann",
+    "summaryStatus": "Status",
+    "summarySource": "Wie gebucht",
+    "summaryEmail": "E-Mail",
+    "call": "{name} anrufen",
+    "status": {
+      "pending": "Wartet auf Bestätigung",
+      "confirmed": "Bestätigt",
+      "cancelled": "Abgesagt",
+      "completed": "Erledigt",
+      "no_show": "Nicht erschienen"
+    },
+    "source": {
+      "online": "Online gebucht",
+      "manual": "Im Salon eingetragen",
+      "walk_in": "Ohne Termin"
+    }
   }
 }

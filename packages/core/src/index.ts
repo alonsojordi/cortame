@@ -9,3 +9,4 @@ export * from "./schemas/time-off";
 export * from "./slots";
 export * from "./schemas/booking";
 export * from "./calendar/ics";
+export * from "./agenda/layout";

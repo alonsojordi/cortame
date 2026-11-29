@@ -143,7 +143,8 @@
     "back": "Volver al panel",
     "team": "Equipo",
     "hours": "Horario",
-    "appointments": "Próximas citas"
+    "appointments": "Próximas citas",
+    "agenda": "Agenda"
   },
   "services": {
     "title": "Servicios",
@@ -484,5 +485,49 @@
     "cancelling": "Cancelando…",
     "when": "El {date} a las {time} con {staff}.",
     "whenAny": "El {date} a las {time}."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "weekTitle": "Agenda de la semana",
+    "detailTitle": "Cita",
+    "viewNav": "Cambiar de día",
+    "prevDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente",
+    "today": "Hoy",
+    "dayView": "Ver el día",
+    "weekView": "Ver la semana",
+    "staffNav": "Profesionales",
+    "allStaff": "Todos",
+    "closed": "El salón está cerrado este día.",
+    "noStaff": "Aún no hay nadie en el equipo. Añade al menos un profesional para usar la agenda.",
+    "addStaff": "Añadir profesional",
+    "emptyDay": "Sin citas.",
+    "emptyStaff": "Sin citas.",
+    "count": "{count, plural, one {# cita} other {# citas}}",
+    "timeOff": "Ausencia",
+    "weekOf": "Del {from} al {to}",
+    "with": "Con {staff}",
+    "back": "Volver a la agenda",
+    "summaryService": "Servicio",
+    "summaryStaff": "Con",
+    "summaryTime": "Cuándo",
+    "summaryStatus": "Estado",
+    "summarySource": "Cómo se pidió",
+    "summaryEmail": "Email",
+    "call": "Llamar a {name}",
+    "status": {
+      "pending": "Pendiente de confirmar",
+      "confirmed": "Confirmada",
+      "cancelled": "Cancelada",
+      "completed": "Completada",
+      "no_show": "No se presentó"
+    },
+    "source": {
+      "online": "Reserva online",
+      "manual": "Apuntada en el salón",
+      "walk_in": "Sin cita, en el momento"
+    }
   }
 }
