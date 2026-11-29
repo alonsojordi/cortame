@@ -18,12 +18,15 @@ test("modo prueba: la MFA se puede aplazar aunque el salón tenga citas", async 
   await expect(page).toHaveURL(/\/panel$/);
   await expect(page.getByRole("region", { name: "Protege tu cuenta" })).toBeVisible();
 
-  // Y sigue pudiendo guardar cambios en su salón sin MFA.
-  await page.goto(`/panel/salones/${salonId}/servicios`);
-  await page.getByRole("button", { name: "Usar plantilla de peluquería" }).click();
-  await expect(page.getByRole("status")).toHaveText(
-    "Plantilla añadida. Revisa los precios y las duraciones.",
-  );
+  // Y sigue pudiendo guardar cambios en su salón sin MFA: la base de datos también lo deja.
+  await page.goto(`/panel/salones/${salonId}`);
+  await page.getByRole("link", { name: "Horario" }).click();
+  await page
+    .getByRole("group", { name: "Sábado" })
+    .getByLabel("Cierra", { exact: true })
+    .selectOption("14:00");
+  await page.getByRole("button", { name: "Guardar horario" }).click();
+  await expect(page.getByRole("status")).toHaveText("Horario guardado.");
 
   // La activación sigue ofreciendo "Configurar más tarde".
   await page.goto("/panel/seguridad/activar");
