@@ -17,6 +17,14 @@ Estado: borrador v0.2 · 2026-11-28 · Hipótesis a validar con salones reales.
 ## 3. Propuesta de valor
 Agenda online lista en 5 minutos, con enlace/QR de reserva propio, recordatorios automáticos y **cero comisión sobre tus propios clientes**.
 
+### Premisa: sencilla para todas las partes
+Cortame tiene que ser muy fácil de usar para quien lleva el salón, para cada profesional y para cada cliente. Cuanto más sencilla sea, más gente la usará. Es la premisa que decide cuando dos opciones chocan. En la práctica:
+- **Una tarea, una pantalla.** Cada pantalla sirve para una sola cosa y deja claro cuál es el siguiente paso.
+- **Pocas preguntas.** Solo se pide lo que hace falta ahora. El resto lleva un valor por defecto razonable y se puede cambiar después.
+- **Nada que aprender.** Las palabras son las del oficio y del día a día, sin jerga técnica. Si algo necesita un manual, hay que rediseñarlo.
+- **Errores que ayudan.** Cada error dice qué pasa y cómo arreglarlo, y nunca se pierde lo escrito.
+- **Menos es más.** Una función nueva tiene que ganarse su sitio. Si complica las tareas frecuentes, se deja para un ajuste avanzado o no se hace.
+
 ## 4. Diferenciación
 1. Sin comisión sobre clientes propios; cuota plana baja.
 2. Sin permanencia: exportación completa de datos en cualquier momento e importación desde otras agendas.

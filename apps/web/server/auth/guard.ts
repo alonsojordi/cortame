@@ -16,7 +16,7 @@ export async function requirePanelSession() {
   if (!data?.claims) {
     return redirect({ href: "/entrar", locale });
   }
-  const mfa = await ownerMfaRequirement(supabase, data.claims.sub);
+  const mfa = await ownerMfaRequirement(supabase, data.claims);
   if (mfa === "verify") {
     return redirect({ href: MFA_PATHS.verify, locale });
   }

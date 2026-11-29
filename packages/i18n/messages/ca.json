@@ -230,5 +230,22 @@
       "limit": "Has arribat al màxim de professionals d'un saló.",
       "generic": "No hem pogut desar el professional. Torna-ho a provar."
     }
+  },
+  "admin": {
+    "link": "Administració de la plataforma",
+    "title": "Administració",
+    "intro": "Resum de Cortame. Per protecció de dades, aquí no es mostren correus ni dades dels clients de cada saló.",
+    "accounts": "Comptes",
+    "salons": "Salons",
+    "tableCaption": "Salons donats d'alta, del més recent al més antic",
+    "colName": "Saló",
+    "colSlug": "Adreça",
+    "colCreated": "Alta",
+    "colMembers": "Persones amb accés",
+    "colStaff": "Professionals",
+    "colServices": "Serveis",
+    "empty": "Encara no hi ha salons.",
+    "notConfigured": "Falta la clau secreta de Supabase al servidor (SUPABASE_SECRET_KEY), així que no es poden mostrar les dades.",
+    "back": "Tornar al tauler"
   }
 }

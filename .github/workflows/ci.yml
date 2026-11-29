@@ -81,6 +81,8 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY"
             echo "SITE_URL=http://localhost:3000"
             echo "TEST_LOGIN_ENABLED=true"
+            # Administración de la plataforma (ADR 0006) con cuentas solo de los tests.
+            echo "PLATFORM_ADMIN_EMAILS=admin-movil@example.com,admin-escritorio@example.com"
             echo "SUPABASE_SECRET_KEY=$SECRET"
           } > apps/web/.env.local
       - run: pnpm --filter @cortame/web build

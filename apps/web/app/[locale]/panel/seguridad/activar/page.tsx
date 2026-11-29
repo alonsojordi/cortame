@@ -17,7 +17,7 @@ export default async function EnrollMfaPage({
     return null;
   }
   // Con un factor ya verificado, lo que toca es verificar, no activar otro.
-  const requirement = await ownerMfaRequirement(supabase, data.claims.sub);
+  const requirement = await ownerMfaRequirement(supabase, data.claims);
   if (requirement === "verify") {
     redirect({ href: MFA_PATHS.verify, locale });
     return null;

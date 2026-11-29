@@ -63,6 +63,7 @@ Documentación (léela cuando la tarea lo requiera; no la cargues entera por def
 - Textos de interfaz siempre desde `packages/i18n`, nunca literales en componentes.
 
 ## Diseño (resumen; detalle en `docs/05-diseno.md`)
+- Premisa principal: la app debe ser muy sencilla para propietarios, profesionales y clientes (`docs/01-producto.md` §3). Ante la duda, gana la opción más sencilla.
 - Tokens de `packages/tokens`; no inventes colores ni tamaños.
 - Tipografías: Barlow Condensed (horas, números) y Atkinson Hyperlegible Next (texto), autoalojadas.
 - Texto en minúscula de frase. Sin etiquetas en mayúsculas, sin flechas decorativas en botones, sin degradados ni sombras genéricas, sin animaciones de aparición al hacer scroll.
