@@ -5,7 +5,111 @@ export type Database = {
   
   "public": {
           Tables: {
-            "memberships": {
+            "appointment_items": {
+                  Row: {
+                    "appointment_id": string,"duration_minutes": number,"id": string,"position": number,"salon_id": string,"service_id": string | null,"service_name": string,"staff_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id": string,"duration_minutes": number,"id"?: string,"position"?: number,"salon_id": string,"service_id"?: string | null,"service_name": string,"staff_id": string
+                  }
+                  Update: {
+                    "appointment_id"?: string,"duration_minutes"?: number,"id"?: string,"position"?: number,"salon_id"?: string,"service_id"?: string | null,"service_name"?: string,"staff_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointment_items_appointment_fkey"
+      columns: ["appointment_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "appointment_items_service_fkey"
+      columns: ["service_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "appointment_items_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
+                },"appointment_segments": {
+                  Row: {
+                    "appointment_id": string,"during": unknown,"id": string,"is_blocking": boolean,"kind": Database["public"]['Enums']["service_phase_kind"],"salon_id": string,"staff_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id": string,"during": unknown,"id"?: string,"is_blocking"?: boolean,"kind"?: Database["public"]['Enums']["service_phase_kind"],"salon_id": string,"staff_id": string
+                  }
+                  Update: {
+                    "appointment_id"?: string,"during"?: unknown,"id"?: string,"is_blocking"?: boolean,"kind"?: Database["public"]['Enums']["service_phase_kind"],"salon_id"?: string,"staff_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointment_segments_appointment_fkey"
+      columns: ["appointment_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "appointment_segments_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
+                },"appointments": {
+                  Row: {
+                    "client_id": string,"created_at": string,"ends_at": string,"id": string,"privacy_accepted_at": string | null,"salon_id": string,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"privacy_accepted_at"?: string | null,"salon_id": string,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"privacy_accepted_at"?: string | null,"salon_id"?: string,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointments_client_fkey"
+      columns: ["client_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "appointments_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "created_at": string,"email": string | null,"id": string,"locale": string,"name": string,"phone": string,"salon_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name": string,"phone": string,"salon_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name"?: string,"phone"?: string,"salon_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"memberships": {
                   Row: {
                     "created_at": string,"id": string,"role": Database["public"]['Enums']["membership_role"],"salon_id": string,"user_id": string
                   }
@@ -177,8 +281,16 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "create_salon":
+            "book_appointment":
+{ Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
+              "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
+            }[]
+                           },
+"create_salon":
 { Args: { "p_address"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
+                           },
+"hit_rate_limit":
+{ Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
 "save_salon_hours":
 { Args: { "p_hours": Json,"p_salon_id": string }; Returns: undefined
@@ -191,7 +303,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "membership_role": "owner"|"staff"|"reception","service_phase_kind": "active"|"processing"
+            "appointment_source": "online"|"manual"|"walk_in","appointment_status": "pending"|"confirmed"|"cancelled"|"completed"|"no_show","membership_role": "owner"|"staff"|"reception","service_phase_kind": "active"|"processing"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -307,7 +419,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "membership_role": ["owner", "staff", "reception"],"service_phase_kind": ["active", "processing"]
+            "appointment_source": ["online", "manual", "walk_in"],"appointment_status": ["pending", "confirmed", "cancelled", "completed", "no_show"],"membership_role": ["owner", "staff", "reception"],"service_phase_kind": ["active", "processing"]
           }
         }
 } as const
