@@ -51,11 +51,8 @@ Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm test 
 
 Cada persona elige su idioma en la cabecera. El castellano va sin prefijo y el resto con prefijo (`/ca`, `/en`, `/de`, `/ar`). Cómo añadir un idioma: [`packages/i18n/README.md`](packages/i18n/README.md). Decisión: [ADR 0002](docs/decisiones/0002-autenticacion-e-idiomas.md).
 
-## Despliegue de preview (pendiente)
+## Previews y staging
 
-Necesita una cuenta de Vercel (o Cloudflare) y un proyecto Supabase de staging en región UE:
-
-1. Crear el proyecto Supabase de staging (Frankfurt) y aplicar las migraciones desde CI.
-2. Importar el repo en Vercel con raíz `apps/web` y región de funciones `fra1`.
-3. Definir `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `SITE_URL` en el entorno Preview.
-4. Añadir la URL de preview a las URL de redirección permitidas de Supabase Auth.
+- Cada PR genera una preview en Vercel (raíz `apps/web`, funciones en `fra1`). El enlace aparece en el comentario de Vercel en el PR.
+- Las previews usan el proyecto Supabase `cortame-staging` (Frankfurt). Variables en Vercel (entorno Preview): `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `SITE_URL` es opcional: si falta, se usa la URL de la rama.
+- El workflow `supabase-staging` aplica las migraciones y la configuración de Auth (URL permitidas, plantillas, caducidad del enlace) cuando cambia `supabase/`. Necesita los secretos de repositorio `SUPABASE_ACCESS_TOKEN` y `SUPABASE_DB_PASSWORD`.

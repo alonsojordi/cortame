@@ -1,0 +1,77 @@
+name: supabase-staging
+
+# Aplica las migraciones y la configuración de Auth al proyecto Supabase de staging
+# (cortame-staging, Frankfurt), que usan las previews de Vercel. Producción irá en otro
+# workflow, solo desde main (03-arquitectura §7, RNF-84).
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/**", ".github/workflows/supabase-staging.yml"]
+  pull_request:
+    paths: ["supabase/**", ".github/workflows/supabase-staging.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-staging
+  cancel-in-progress: false
+
+env:
+  STAGING_PROJECT_REF: hzjdostogfriunhdtcez
+  # URL de las previews de Vercel de este repositorio.
+  PREVIEW_SITE_URL: https://cortame-git-main-alonsojordis-projects.vercel.app
+  PREVIEW_REDIRECTS: '"https://cortame-git-*-alonsojordis-projects.vercel.app/auth/confirm", "https://cortame-*-alonsojordis-projects.vercel.app/auth/confirm", "http://localhost:3000/auth/confirm"'
+
+jobs:
+  desplegar:
+    name: migraciones y Auth en staging
+    # Los PR desde forks no tienen acceso a los secretos.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - name: Comprobar secretos
+        id: secretos
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "::warning::Faltan los secretos SUPABASE_ACCESS_TOKEN o SUPABASE_DB_PASSWORD del repositorio; no se despliega."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secretos.outputs.ok == 'true'
+        uses: actions/checkout@v5
+      - if: steps.secretos.outputs.ok == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.secretos.outputs.ok == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.secretos.outputs.ok == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Configuración de staging
+        if: steps.secretos.outputs.ok == 'true'
+        # Copia supabase/ y cambia solo las URL locales por las de las previews.
+        run: |
+          mkdir -p "$RUNNER_TEMP/staging"
+          cp -r supabase "$RUNNER_TEMP/staging/supabase"
+          CONFIG="$RUNNER_TEMP/staging/supabase/config.jsonc"
+          sed -i "s#\"site_url\": \"http://localhost:3000\"#\"site_url\": \"$PREVIEW_SITE_URL\"#" "$CONFIG"
+          sed -i "s#\"additional_redirect_urls\": \[\"http://localhost:3000/auth/confirm\"\]#\"additional_redirect_urls\": [$PREVIEW_REDIRECTS]#" "$CONFIG"
+          grep -q "$PREVIEW_SITE_URL" "$CONFIG"
+          grep -q "cortame-git-\*" "$CONFIG"
+      - name: Vincular el proyecto
+        if: steps.secretos.outputs.ok == 'true'
+        run: pnpm exec supabase link --project-ref "$STAGING_PROJECT_REF" --workdir "$RUNNER_TEMP/staging" --yes
+      - name: Migraciones
+        if: steps.secretos.outputs.ok == 'true'
+        run: pnpm exec supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --workdir "$RUNNER_TEMP/staging" --yes
+      - name: Configuración de Auth (URL, plantillas, caducidad)
+        if: steps.secretos.outputs.ok == 'true'
+        run: pnpm exec supabase config push --workdir "$RUNNER_TEMP/staging" --yes
