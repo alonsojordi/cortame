@@ -92,13 +92,19 @@ async function SalonHeader({ salon }: { salon: BookingSalon }) {
   const [demo, t] = await Promise.all([isDemoSalon(salon.id), getTranslations("demo")]);
   return (
     <div className="booking-salon">
-      <p className="booking-salon-name">{salon.name}</p>
-      {salon.address ? <p className="hint">{salon.address}</p> : null}
-      {demo ? (
-        <p className="notice" role="note">
-          {t("salonNotice")}
-        </p>
-      ) : null}
+      {/* Sin foto, la inicial del salón sobre desinfectante (05-diseno.md §7). Decorativa. */}
+      <span className="salon-initial" aria-hidden="true">
+        {initial(salon.name)}
+      </span>
+      <div className="booking-salon-text">
+        <p className="booking-salon-name">{salon.name}</p>
+        {salon.address ? <p className="hint">{salon.address}</p> : null}
+        {demo ? (
+          <p className="notice" role="note">
+            {t("salonNotice")}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -115,10 +121,23 @@ async function StepTitle({
   const t = await getTranslations("booking");
   return (
     <>
-      <p className="booking-step">{t("step", { current, total })}</p>
+      <p className="booking-step">
+        {/* Una púa por paso: llenas las hechas y la actual. Decorativo: el texto lo dice. */}
+        <span className="step-teeth" aria-hidden="true">
+          {Array.from({ length: total }, (_, i) => (
+            <span key={i} data-done={i < current ? "true" : undefined} />
+          ))}
+        </span>
+        {t("step", { current, total })}
+      </p>
       <h1>{title}</h1>
     </>
   );
+}
+
+/** Primera letra del nombre (sin partir un emoji ni una letra compuesta). */
+function initial(name: string): string {
+  return (Array.from(name.trim())[0] ?? "").toLocaleUpperCase();
 }
 
 function hrefFor(salon: BookingSalon, query: Record<string, string | undefined>) {

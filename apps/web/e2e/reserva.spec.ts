@@ -154,6 +154,32 @@ test.describe("reserva pública (RF-31)", () => {
     await client.context().close();
   });
 
+  test("la cabecera lleva la inicial del salón y el paso se ve como púas", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const { slug } = await seedBookableSalon({ name: `Salón Púas ${stamp}`, staff: ["Toni"] });
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto(`/s/${slug}`);
+
+    // Sin foto, la inicial sobre desinfectante (05-diseno.md §7). Es decorativa.
+    const initial = client.locator(".salon-initial");
+    await expect(initial).toHaveText("S");
+    await expect(initial).toHaveAttribute("aria-hidden", "true");
+
+    // Una púa por paso, llena la actual; el lector de pantalla solo oye el texto.
+    const teeth = client.locator(".step-teeth span");
+    await expect(teeth).toHaveCount(4);
+    await expect(client.locator('.step-teeth span[data-done="true"]')).toHaveCount(1);
+    await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4");
+
+    await expectNoA11yViolations(client);
+    await client.emulateMedia({ colorScheme: "dark" });
+    await expectNoA11yViolations(client);
+    await client.context().close();
+  });
+
   test("un enlace de salón que no existe da 404", async ({ page }) => {
     const response = await page.goto("/s/no-existe-este-salon");
     expect(response?.status()).toBe(404);
