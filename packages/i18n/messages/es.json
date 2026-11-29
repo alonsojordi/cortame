@@ -116,7 +116,8 @@
   "salonHome": {
     "services": "Servicios",
     "back": "Volver al panel",
-    "team": "Equipo"
+    "team": "Equipo",
+    "hours": "Horario"
   },
   "services": {
     "title": "Servicios",
@@ -247,5 +248,62 @@
     "empty": "Aún no hay salones.",
     "notConfigured": "Falta la clave secreta de Supabase en el servidor (SUPABASE_SECRET_KEY), así que no se pueden mostrar los datos.",
     "back": "Volver al panel"
+  },
+  "hours": {
+    "title": "Horario",
+    "weekTitle": "Cada semana",
+    "weekHint": "Marca los días que abres y a qué hora. Si cierras a mediodía, marca el descanso y pon la hora de la tarde.",
+    "readOnly": "Solo el propietario puede cambiar el horario.",
+    "weekdays": {
+      "1": "Lunes",
+      "2": "Martes",
+      "3": "Miércoles",
+      "4": "Jueves",
+      "5": "Viernes",
+      "6": "Sábado",
+      "7": "Domingo"
+    },
+    "open": "Abierto",
+    "closed": "Cerrado",
+    "opens": "Abre",
+    "closes": "Cierra",
+    "split": "Descanso a mediodía",
+    "opensAfternoon": "Abre por la tarde",
+    "closesAfternoon": "Cierra por la tarde",
+    "submit": "Guardar horario",
+    "saving": "Guardando…",
+    "saved": {
+      "horario": "Horario guardado.",
+      "cierre": "Día de cierre añadido.",
+      "quitado": "Día de cierre quitado."
+    },
+    "errors": {
+      "review": "Revisa los días marcados.",
+      "generic": "No hemos podido guardar el horario. Prueba de nuevo.",
+      "order": "La hora de cierre tiene que ser posterior a la de apertura.",
+      "overlap": "La tarde tiene que empezar después de cerrar a mediodía."
+    }
+  },
+  "closures": {
+    "title": "Días de cierre",
+    "hint": "Festivos y vacaciones. Esos días no se puede reservar con nadie.",
+    "empty": "No hay ningún día de cierre próximo.",
+    "range": "Del {from} al {to}",
+    "remove": "Quitar {name}",
+    "addTitle": "Añadir un día de cierre",
+    "startsOn": "Desde",
+    "endsOn": "Hasta",
+    "endsOnHint": "Déjalo vacío si es un solo día.",
+    "name": "Nombre (opcional)",
+    "add": "Añadir día de cierre",
+    "saving": "Añadiendo…",
+    "errors": {
+      "startsOn": "Elige el primer día.",
+      "endsOn": "Elige el último día.",
+      "order": "El último día no puede ser anterior al primero.",
+      "tooLong": "Un cierre puede durar como mucho un año.",
+      "limit": "Has llegado al máximo de días de cierre guardados.",
+      "generic": "No hemos podido añadir el día de cierre. Prueba de nuevo."
+    }
   }
 }

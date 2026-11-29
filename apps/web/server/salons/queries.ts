@@ -9,6 +9,8 @@ export interface SalonAccess {
   id: string;
   name: string;
   defaultLocale: string;
+  /** Zona horaria IANA del salón (ADR 0008). */
+  timeZone: string;
   role: MembershipRole;
 }
 
@@ -23,7 +25,7 @@ export async function getSalonAccess(
   if (!uuidSchema.safeParse(salonId).success) return null;
   const { data } = await session.supabase
     .from("memberships")
-    .select("role, salons!inner(id, name, default_locale)")
+    .select("role, salons!inner(id, name, default_locale, time_zone)")
     .eq("salon_id", salonId)
     .eq("user_id", session.userId)
     .maybeSingle();
@@ -32,6 +34,7 @@ export async function getSalonAccess(
     id: data.salons.id,
     name: data.salons.name,
     defaultLocale: data.salons.default_locale,
+    timeZone: data.salons.time_zone,
     role: data.role,
   };
 }

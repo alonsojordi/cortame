@@ -116,7 +116,8 @@
   "salonHome": {
     "services": "Services",
     "back": "Back to dashboard",
-    "team": "Team"
+    "team": "Team",
+    "hours": "Opening hours"
   },
   "services": {
     "title": "Services",
@@ -247,5 +248,62 @@
     "empty": "There are no salons yet.",
     "notConfigured": "The Supabase secret key (SUPABASE_SECRET_KEY) is missing on the server, so the data can't be shown.",
     "back": "Back to the dashboard"
+  },
+  "hours": {
+    "title": "Opening hours",
+    "weekTitle": "Every week",
+    "weekHint": "Tick the days you open and set the times. If you close at midday, tick the break and set the afternoon times.",
+    "readOnly": "Only the owner can change the opening hours.",
+    "weekdays": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "open": "Open",
+    "closed": "Closed",
+    "opens": "Opens",
+    "closes": "Closes",
+    "split": "Midday break",
+    "opensAfternoon": "Reopens in the afternoon",
+    "closesAfternoon": "Closes in the afternoon",
+    "submit": "Save opening hours",
+    "saving": "Saving…",
+    "saved": {
+      "horario": "Opening hours saved.",
+      "cierre": "Closure added.",
+      "quitado": "Closure removed."
+    },
+    "errors": {
+      "review": "Check the highlighted days.",
+      "generic": "We couldn't save the opening hours. Please try again.",
+      "order": "The closing time must be after the opening time.",
+      "overlap": "The afternoon must start after the midday closing time."
+    }
+  },
+  "closures": {
+    "title": "Closures",
+    "hint": "Public holidays and time off. Nobody can be booked on those days.",
+    "empty": "There are no upcoming closures.",
+    "range": "{from} to {to}",
+    "remove": "Remove {name}",
+    "addTitle": "Add a closure",
+    "startsOn": "From",
+    "endsOn": "To",
+    "endsOnHint": "Leave it empty for a single day.",
+    "name": "Name (optional)",
+    "add": "Add closure",
+    "saving": "Adding…",
+    "errors": {
+      "startsOn": "Choose the first day.",
+      "endsOn": "Choose the last day.",
+      "order": "The last day can't be before the first one.",
+      "tooLong": "A closure can last one year at most.",
+      "limit": "You've reached the maximum number of saved closures.",
+      "generic": "We couldn't add the closure. Please try again."
+    }
   }
 }

@@ -79,9 +79,9 @@ Todas las tablas de negocio llevan `salon_id` y tienen RLS activada.
 | `services` | nombre, categoría, precio o "desde", reservable online |
 | `service_phases` | fases ordenadas de un servicio: `kind` (active, processing), duración |
 | `staff_services` | qué profesional hace qué servicio y con qué duración propia |
-| `working_hours` | horario semanal por profesional (día, inicio, fin) |
+| `working_hours` | horario semanal en hora local: del salón (`staff_id` nulo) o de un profesional; día ISO 1-7, inicio y fin (`time`), hasta 2 tramos por día |
 | `time_off` | bloqueos y ausencias (`tstzrange`) |
-| `salon_closures` | festivos y cierres del salón |
+| `salon_closures` | festivos y cierres del salón, en días de su calendario (`date`, ambos incluidos) |
 | `clients` | por salón: nombre, teléfono E.164, email, idioma, notas privadas, ausencias |
 | `appointments` | cliente, estado, origen (online, manual, walk-in), notas |
 | `appointment_items` | servicios de una cita, en orden |

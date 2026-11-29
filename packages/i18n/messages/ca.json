@@ -116,7 +116,8 @@
   "salonHome": {
     "services": "Serveis",
     "back": "Tornar al tauler",
-    "team": "Equip"
+    "team": "Equip",
+    "hours": "Horari"
   },
   "services": {
     "title": "Serveis",
@@ -247,5 +248,62 @@
     "empty": "Encara no hi ha salons.",
     "notConfigured": "Falta la clau secreta de Supabase al servidor (SUPABASE_SECRET_KEY), així que no es poden mostrar les dades.",
     "back": "Tornar al tauler"
+  },
+  "hours": {
+    "title": "Horari",
+    "weekTitle": "Cada setmana",
+    "weekHint": "Marca els dies que obres i a quina hora. Si tanques al migdia, marca la pausa i posa l'hora de la tarda.",
+    "readOnly": "Només el propietari pot canviar l'horari.",
+    "weekdays": {
+      "1": "Dilluns",
+      "2": "Dimarts",
+      "3": "Dimecres",
+      "4": "Dijous",
+      "5": "Divendres",
+      "6": "Dissabte",
+      "7": "Diumenge"
+    },
+    "open": "Obert",
+    "closed": "Tancat",
+    "opens": "Obre",
+    "closes": "Tanca",
+    "split": "Pausa al migdia",
+    "opensAfternoon": "Obre a la tarda",
+    "closesAfternoon": "Tanca a la tarda",
+    "submit": "Desa l'horari",
+    "saving": "Desant…",
+    "saved": {
+      "horario": "Horari desat.",
+      "cierre": "Dia de tancament afegit.",
+      "quitado": "Dia de tancament tret."
+    },
+    "errors": {
+      "review": "Revisa els dies marcats.",
+      "generic": "No hem pogut desar l'horari. Torna-ho a provar.",
+      "order": "L'hora de tancar ha de ser posterior a la d'obrir.",
+      "overlap": "La tarda ha de començar després de tancar al migdia."
+    }
+  },
+  "closures": {
+    "title": "Dies de tancament",
+    "hint": "Festius i vacances. Aquests dies no es pot reservar amb ningú.",
+    "empty": "No hi ha cap dia de tancament proper.",
+    "range": "Del {from} al {to}",
+    "remove": "Treu {name}",
+    "addTitle": "Afegeix un dia de tancament",
+    "startsOn": "Des de",
+    "endsOn": "Fins a",
+    "endsOnHint": "Deixa-ho buit si és un sol dia.",
+    "name": "Nom (opcional)",
+    "add": "Afegeix el dia de tancament",
+    "saving": "Afegint…",
+    "errors": {
+      "startsOn": "Tria el primer dia.",
+      "endsOn": "Tria l'últim dia.",
+      "order": "L'últim dia no pot ser anterior al primer.",
+      "tooLong": "Un tancament pot durar com a màxim un any.",
+      "limit": "Has arribat al màxim de dies de tancament desats.",
+      "generic": "No hem pogut afegir el dia de tancament. Torna-ho a provar."
+    }
   }
 }

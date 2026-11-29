@@ -116,7 +116,8 @@
   "salonHome": {
     "services": "Leistungen",
     "back": "Zurück zum Dashboard",
-    "team": "Team"
+    "team": "Team",
+    "hours": "Öffnungszeiten"
   },
   "services": {
     "title": "Leistungen",
@@ -247,5 +248,62 @@
     "empty": "Noch keine Salons.",
     "notConfigured": "Auf dem Server fehlt der geheime Supabase-Schlüssel (SUPABASE_SECRET_KEY), daher können die Daten nicht angezeigt werden.",
     "back": "Zurück zum Dashboard"
+  },
+  "hours": {
+    "title": "Öffnungszeiten",
+    "weekTitle": "Jede Woche",
+    "weekHint": "Markiere die Tage, an denen du geöffnet hast, und die Uhrzeiten. Wenn du mittags schließt, markiere die Pause und trage die Nachmittagszeiten ein.",
+    "readOnly": "Nur der Inhaber kann die Öffnungszeiten ändern.",
+    "weekdays": {
+      "1": "Montag",
+      "2": "Dienstag",
+      "3": "Mittwoch",
+      "4": "Donnerstag",
+      "5": "Freitag",
+      "6": "Samstag",
+      "7": "Sonntag"
+    },
+    "open": "Geöffnet",
+    "closed": "Geschlossen",
+    "opens": "Öffnet",
+    "closes": "Schließt",
+    "split": "Mittagspause",
+    "opensAfternoon": "Öffnet am Nachmittag",
+    "closesAfternoon": "Schließt am Nachmittag",
+    "submit": "Öffnungszeiten speichern",
+    "saving": "Wird gespeichert…",
+    "saved": {
+      "horario": "Öffnungszeiten gespeichert.",
+      "cierre": "Schließtag hinzugefügt.",
+      "quitado": "Schließtag entfernt."
+    },
+    "errors": {
+      "review": "Prüfe die markierten Tage.",
+      "generic": "Die Öffnungszeiten konnten nicht gespeichert werden. Versuche es noch einmal.",
+      "order": "Die Schließzeit muss nach der Öffnungszeit liegen.",
+      "overlap": "Der Nachmittag muss nach der Mittagspause beginnen."
+    }
+  },
+  "closures": {
+    "title": "Schließtage",
+    "hint": "Feiertage und Urlaub. An diesen Tagen kann niemand gebucht werden.",
+    "empty": "Es gibt keine anstehenden Schließtage.",
+    "range": "{from} bis {to}",
+    "remove": "{name} entfernen",
+    "addTitle": "Schließtag hinzufügen",
+    "startsOn": "Von",
+    "endsOn": "Bis",
+    "endsOnHint": "Leer lassen, wenn es nur ein Tag ist.",
+    "name": "Name (optional)",
+    "add": "Schließtag hinzufügen",
+    "saving": "Wird hinzugefügt…",
+    "errors": {
+      "startsOn": "Wähle den ersten Tag.",
+      "endsOn": "Wähle den letzten Tag.",
+      "order": "Der letzte Tag darf nicht vor dem ersten liegen.",
+      "tooLong": "Eine Schließung darf höchstens ein Jahr dauern.",
+      "limit": "Du hast die maximale Anzahl gespeicherter Schließtage erreicht.",
+      "generic": "Der Schließtag konnte nicht hinzugefügt werden. Versuche es noch einmal."
+    }
   }
 }

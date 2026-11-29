@@ -25,6 +25,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"salon_closures": {
+                  Row: {
+                    "created_at": string,"ends_on": string,"id": string,"name": string | null,"salon_id": string,"starts_on": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"ends_on": string,"id"?: string,"name"?: string | null,"salon_id": string,"starts_on": string
+                  }
+                  Update: {
+                    "created_at"?: string,"ends_on"?: string,"id"?: string,"name"?: string | null,"salon_id"?: string,"starts_on"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salon_closures_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"salons": {
                   Row: {
                     "address": string | null,"created_at": string,"default_locale": string,"id": string,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
@@ -125,6 +145,32 @@ isOneToOne: false
       referencedColumns: ["id","salon_id"]
     }
                   ]
+                },"working_hours": {
+                  Row: {
+                    "created_at": string,"ends_at": string,"id": string,"salon_id": string,"staff_id": string | null,"starts_at": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"ends_at": string,"id"?: string,"salon_id": string,"staff_id"?: string | null,"starts_at": string,"weekday": number
+                  }
+                  Update: {
+                    "created_at"?: string,"ends_at"?: string,"id"?: string,"salon_id"?: string,"staff_id"?: string | null,"starts_at"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "working_hours_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "working_hours_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -133,6 +179,9 @@ isOneToOne: false
           Functions: {
             "create_salon":
 { Args: { "p_address"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
+                           },
+"save_salon_hours":
+{ Args: { "p_hours": Json,"p_salon_id": string }; Returns: undefined
                            },
 "save_service":
 { Args: { "p_active": boolean,"p_buffer_minutes": number,"p_category"?: string,"p_name": string,"p_online_bookable": boolean,"p_phases": Json,"p_price_cents"?: number,"p_price_from": boolean,"p_salon_id": string,"p_service_id"?: string }; Returns: string
