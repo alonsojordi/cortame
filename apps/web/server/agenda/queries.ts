@@ -211,3 +211,18 @@ export async function getAgendaAppointment(
     cancelledAt: data.cancelled_at ? Temporal.Instant.from(data.cancelled_at) : null,
   };
 }
+
+/** Equipo activo del salón y cuál es la persona que mira (RF-21: a quién puede apuntar). */
+export async function getAgendaTeam(
+  session: PanelSession,
+  salonId: string,
+): Promise<{ id: string; name: string; isMe: boolean }[]> {
+  const { data } = await session.supabase
+    .from("staff")
+    .select("id, name, user_id")
+    .eq("salon_id", salonId)
+    .eq("active", true)
+    .order("sort_order")
+    .order("created_at");
+  return (data ?? []).map((s) => ({ id: s.id, name: s.name, isMe: s.user_id === session.userId }));
+}

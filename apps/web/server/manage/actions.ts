@@ -109,15 +109,9 @@ export async function rescheduleAppointment(formData: FormData): Promise<void> {
   const occupied = () =>
     redirect(managePath(locale, token, "/cambiar", { dia: day.toString(), aviso: "ocupado" }));
 
-  const days = await getAvailability(
-    salon,
-    service,
-    appointment.staffId,
-    day,
-    day,
-    undefined,
-    appointment.id,
-  );
+  const days = await getAvailability(salon, service, appointment.staffId, day, day, {
+    ignoreAppointmentId: appointment.id,
+  });
   const free = days
     .flatMap((d) => d.slots)
     .some((s) => s.start.epochNanoseconds === start.epochNanoseconds);

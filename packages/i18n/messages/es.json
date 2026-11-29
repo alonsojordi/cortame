@@ -528,6 +528,51 @@
       "online": "Reserva online",
       "manual": "Apuntada en el salón",
       "walk_in": "Sin cita, en el momento"
-    }
+    },
+    "new": "Nueva cita",
+    "newTitle": "Nueva cita",
+    "newHint": "Para una cita por teléfono o para alguien que llega al salón.",
+    "chooseService": "¿Qué servicio?",
+    "chooseStaff": "¿Con quién?",
+    "chooseTime": "¿Qué día y a qué hora?",
+    "clientTitle": "¿Para quién?",
+    "changeChoice": "Cambiar",
+    "noServices": "Aún no hay servicios para apuntar. Añade un servicio y quién lo hace.",
+    "name": "Nombre del cliente",
+    "phone": "Móvil",
+    "phoneHint": "Si no es de España, con el prefijo, por ejemplo +33 6 12 34 56 78.",
+    "email": "Email (opcional)",
+    "walkIn": "El cliente ya está en el salón",
+    "submit": "Apuntar la cita a las {time}",
+    "submitting": "Apuntando…",
+    "move": "Cambiar día u hora",
+    "moveTitle": "Cambiar la cita",
+    "moveConfirmTitle": "¿Cambiar a esta hora?",
+    "moveSubmit": "Cambiar a las {time}",
+    "moving": "Cambiando…",
+    "before": "Antes",
+    "after": "Ahora",
+    "cancel": "Cancelar la cita",
+    "cancelTitle": "¿Cancelar esta cita?",
+    "cancelHint": "El hueco queda libre al momento. Si el cliente dio su email, le avisamos.",
+    "cancelSubmit": "Sí, cancelar",
+    "cancelling": "Cancelando…",
+    "keep": "No, volver a la cita",
+    "errors": {
+      "name": "Escribe el nombre del cliente.",
+      "phone": "Escribe un móvil válido.",
+      "email": "Revisa el email o déjalo en blanco.",
+      "taken": "Esa hora se acaba de ocupar. Elige otra.",
+      "forbidden": "No puedes cambiar la agenda de este profesional.",
+      "generic": "No se ha podido guardar. Inténtalo de nuevo."
+    },
+    "notice": {
+      "created": "Cita apuntada.",
+      "moved": "Cita cambiada.",
+      "cancelled": "Cita cancelada.",
+      "taken": "Esa hora se acaba de ocupar. Elige otra.",
+      "error": "No se ha podido guardar. Inténtalo de nuevo."
+    },
+    "minutes": "{minutes} min"
   }
 }

@@ -528,6 +528,51 @@
       "online": "Online booking",
       "manual": "Booked at the salon",
       "walk_in": "Walk-in"
-    }
+    },
+    "new": "New appointment",
+    "newTitle": "New appointment",
+    "newHint": "For a booking by phone or for someone who walks in.",
+    "chooseService": "Which service?",
+    "chooseStaff": "With whom?",
+    "chooseTime": "Which day and time?",
+    "clientTitle": "Who is it for?",
+    "changeChoice": "Change",
+    "noServices": "There are no services to book yet. Add a service and who does it.",
+    "name": "Client's name",
+    "phone": "Mobile",
+    "phoneHint": "If it isn't Spanish, include the country code, for example +33 6 12 34 56 78.",
+    "email": "Email (optional)",
+    "walkIn": "The client is already here",
+    "submit": "Book it for {time}",
+    "submitting": "Booking…",
+    "move": "Change day or time",
+    "moveTitle": "Change the appointment",
+    "moveConfirmTitle": "Change to this time?",
+    "moveSubmit": "Change to {time}",
+    "moving": "Changing…",
+    "before": "Before",
+    "after": "Now",
+    "cancel": "Cancel the appointment",
+    "cancelTitle": "Cancel this appointment?",
+    "cancelHint": "The slot is freed straight away. If the client gave an email, we let them know.",
+    "cancelSubmit": "Yes, cancel",
+    "cancelling": "Cancelling…",
+    "keep": "No, back to the appointment",
+    "errors": {
+      "name": "Enter the client's name.",
+      "phone": "Enter a valid mobile number.",
+      "email": "Check the email or leave it blank.",
+      "taken": "That time has just been taken. Pick another one.",
+      "forbidden": "You can't change this team member's diary.",
+      "generic": "It couldn't be saved. Please try again."
+    },
+    "notice": {
+      "created": "Appointment booked.",
+      "moved": "Appointment changed.",
+      "cancelled": "Appointment cancelled.",
+      "taken": "That time has just been taken. Pick another one.",
+      "error": "It couldn't be saved. Please try again."
+    },
+    "minutes": "{minutes} min"
   }
 }

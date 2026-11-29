@@ -64,23 +64,38 @@ function toWeeklyRange(row: { weekday: number; starts_at: string; ends_at: strin
 /** El salón por su enlace público, con lo que se puede reservar online. null si no existe. */
 export async function getBookingSalon(slug: string): Promise<BookingSalon | null> {
   if (slug.length < 3 || slug.length > 60 || !SLUG_RE.test(slug)) return null;
+  return loadSalon({ column: "slug", value: slug }, true);
+}
+
+/**
+ * El salón para apuntar citas desde la agenda (RF-21): también los servicios que no se
+ * reservan online. Quien llama ya ha comprobado que la persona es miembro del salón.
+ */
+export async function getAgendaBookingSalon(salonId: string): Promise<BookingSalon | null> {
+  return loadSalon({ column: "id", value: salonId }, false);
+}
+
+async function loadSalon(
+  by: { column: "slug" | "id"; value: string },
+  onlineOnly: boolean,
+): Promise<BookingSalon | null> {
   const supabase = createSupabaseAdminClient();
   if (!supabase) return null;
 
   const { data: salon } = await supabase
     .from("salons")
     .select("id, slug, name, address, phone, time_zone")
-    .eq("slug", slug)
+    .eq(by.column, by.value)
     .maybeSingle();
   if (!salon) return null;
 
+  const servicesQuery = supabase
+    .from("services")
+    .select("id, name, price_cents, price_from, buffer_minutes, service_phases(duration_minutes)")
+    .eq("salon_id", salon.id)
+    .eq("active", true);
   const [servicesResult, staffResult, hoursResult] = await Promise.all([
-    supabase
-      .from("services")
-      .select("id, name, price_cents, price_from, buffer_minutes, service_phases(duration_minutes)")
-      .eq("salon_id", salon.id)
-      .eq("active", true)
-      .eq("online_bookable", true)
+    (onlineOnly ? servicesQuery.eq("online_bookable", true) : servicesQuery)
       .order("sort_order")
       .order("name"),
     supabase
@@ -149,6 +164,14 @@ function rangeLiteral(from: Temporal.Instant, to: Temporal.Instant): string {
   return `[${from.toString()},${to.toString()})`;
 }
 
+export interface AvailabilityOptions {
+  now?: Temporal.Instant;
+  /** Al cambiar una cita de hora, su propio tiempo cuenta como libre. */
+  ignoreAppointmentId?: string;
+  /** Antelación mínima. La reserva online usa la de @cortame/core; el salón, 0. */
+  minLeadMinutes?: number;
+}
+
 /**
  * Horas libres de un servicio entre dos días del calendario del salón (RF-32). Se calcula
  * siempre con datos frescos: también justo antes de reservar.
@@ -159,10 +182,10 @@ export async function getAvailability(
   staffChoice: string,
   from: Temporal.PlainDate,
   to: Temporal.PlainDate,
-  now: Temporal.Instant = Temporal.Now.instant(),
-  /** Al cambiar una cita de hora, su propio tiempo cuenta como libre. */
-  ignoreAppointmentId?: string,
+  options: AvailabilityOptions = {},
 ): Promise<DaySlots[]> {
+  const now = options.now ?? Temporal.Now.instant();
+  const ignoreAppointmentId = options.ignoreAppointmentId;
   const supabase = createSupabaseAdminClient();
   if (!supabase) return [];
 
@@ -224,5 +247,13 @@ export async function getAvailability(
     busy: busyByStaff.get(s.id) ?? [],
   }));
 
-  return findSlots({ timeZone: salon.timeZone, from, to, now, closures, staff });
+  return findSlots({
+    timeZone: salon.timeZone,
+    from,
+    to,
+    now,
+    closures,
+    staff,
+    ...(options.minLeadMinutes === undefined ? {} : { minLeadMinutes: options.minLeadMinutes }),
+  });
 }

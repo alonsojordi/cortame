@@ -65,3 +65,42 @@ export const rescheduleRequestSchema = z.object({
   startsAt: instantSchema,
 });
 export type RescheduleRequest = z.output<typeof rescheduleRequestSchema>;
+
+/** Email opcional: vacío cuenta como que no se dio. */
+const optionalEmailSchema = z
+  .string()
+  .trim()
+  .transform((value) => (value === "" ? undefined : value))
+  .pipe(emailSchema.optional());
+
+/**
+ * Cita apuntada por el salón desde la agenda (RF-21, RF-28): por teléfono o en el mostrador.
+ * El cliente no reserva aquí, así que no hay casilla de privacidad ni antibots; el permiso
+ * lo comprueba Postgres (app.can_manage_agenda).
+ */
+export const manualAppointmentSchema = z.object({
+  salonId: z.uuid(),
+  serviceId: z.uuid(),
+  staffId: z.uuid(),
+  startsAt: instantSchema,
+  name: z.string().trim().min(1).max(80),
+  phone: phoneSchema,
+  email: optionalEmailSchema,
+  walkIn: z.literal("on").optional(),
+});
+export type ManualAppointment = z.output<typeof manualAppointmentSchema>;
+
+/** Mover una cita desde la agenda: otra hora y, si se quiere, otro profesional (RF-21). */
+export const moveAppointmentSchema = z.object({
+  salonId: z.uuid(),
+  appointmentId: z.uuid(),
+  staffId: z.uuid(),
+  startsAt: instantSchema,
+});
+export type MoveAppointment = z.output<typeof moveAppointmentSchema>;
+
+/** Cancelar una cita desde la agenda (RF-21). */
+export const cancelAppointmentSchema = z.object({
+  salonId: z.uuid(),
+  appointmentId: z.uuid(),
+});

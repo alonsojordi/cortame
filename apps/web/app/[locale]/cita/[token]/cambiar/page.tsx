@@ -72,8 +72,7 @@ export default async function ChangeAppointmentPage({
     appointment.staffId,
     today,
     today.add({ days: DAYS_SHOWN - 1 }),
-    now,
-    appointment.id,
+    { now, ignoreAppointmentId: appointment.id },
   );
   const chosen = step.hora ? Temporal.Instant.from(step.hora) : undefined;
   const chosenFree =

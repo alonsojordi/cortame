@@ -288,7 +288,7 @@ async function TimeOrDetails({
     staffChoice,
     today,
     today.add({ days: DAYS_SHOWN - 1 }),
-    now,
+    { now },
   );
   const staffName =
     staffChoice === ANY_STAFF ? t("anyStaff") : salon.staff.find((s) => s.id === staffChoice)?.name;

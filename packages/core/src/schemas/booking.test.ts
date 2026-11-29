@@ -3,7 +3,10 @@ import {
   ANY_STAFF,
   bookingRequestSchema,
   bookingStepSchema,
+  cancelAppointmentSchema,
   manageTokenSchema,
+  manualAppointmentSchema,
+  moveAppointmentSchema,
   rescheduleRequestSchema,
 } from "./booking";
 
@@ -78,6 +81,57 @@ describe("rescheduleRequestSchema", () => {
     ).toBe(false);
     expect(
       rescheduleRequestSchema.safeParse({ token: "x", startsAt: "2026-12-03T09:45:00Z" }).success,
+    ).toBe(false);
+  });
+});
+
+describe("manualAppointmentSchema", () => {
+  const manual = {
+    salonId: "a1000000-0000-4000-8000-000000000001",
+    serviceId: "a5000000-0000-4000-8000-000000000001",
+    staffId: "a6000000-0000-4000-8000-000000000001",
+    startsAt: "2026-12-03T09:45:00Z",
+    name: " Ana ",
+    phone: "600 11 22 33",
+    email: "",
+  };
+
+  it("el email es opcional y el vacío no cuenta", () => {
+    const parsed = manualAppointmentSchema.parse(manual);
+    expect(parsed).toMatchObject({ name: "Ana", phone: "+34600112233" });
+    expect(parsed.email).toBeUndefined();
+    expect(parsed.walkIn).toBeUndefined();
+  });
+
+  it("normaliza el email si se da y marca si el cliente ya está en el salón", () => {
+    expect(
+      manualAppointmentSchema.parse({ ...manual, email: " Ana@Example.com ", walkIn: "on" }),
+    ).toMatchObject({ email: "ana@example.com", walkIn: "on" });
+  });
+
+  it("rechaza un email mal escrito, un móvil roto y un profesional sin elegir", () => {
+    expect(manualAppointmentSchema.safeParse({ ...manual, email: "ana@" }).success).toBe(false);
+    expect(manualAppointmentSchema.safeParse({ ...manual, phone: "12" }).success).toBe(false);
+    expect(manualAppointmentSchema.safeParse({ ...manual, staffId: ANY_STAFF }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe("moveAppointmentSchema y cancelAppointmentSchema", () => {
+  it("piden ids válidos y una hora en UTC", () => {
+    const ids = {
+      salonId: "a1000000-0000-4000-8000-000000000001",
+      appointmentId: "a7000000-0000-4000-8000-000000000001",
+    };
+    expect(cancelAppointmentSchema.safeParse(ids).success).toBe(true);
+    expect(cancelAppointmentSchema.safeParse({ ...ids, appointmentId: "x" }).success).toBe(false);
+    const move = { ...ids, staffId: "a6000000-0000-4000-8000-000000000001" };
+    expect(
+      moveAppointmentSchema.safeParse({ ...move, startsAt: "2026-12-03T09:45:00Z" }).success,
+    ).toBe(true);
+    expect(
+      moveAppointmentSchema.safeParse({ ...move, startsAt: "2026-12-03T10:45:00+01:00" }).success,
     ).toBe(false);
   });
 });
