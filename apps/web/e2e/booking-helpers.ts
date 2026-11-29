@@ -7,6 +7,11 @@ import type { Browser, Page } from "@playwright/test";
 
 const API = process.env["E2E_SUPABASE_URL"] ?? "http://127.0.0.1:54321";
 
+/** Llama a una función de Postgres por PostgREST con la clave secreta del Supabase local. */
+export async function rpc<T>(name: string, body: Record<string, unknown>): Promise<T> {
+  return rest<T>(`rpc/${name}`, { method: "POST", body });
+}
+
 export async function rest<T>(
   path: string,
   init: { method?: string; body?: unknown } = {},
@@ -35,7 +40,7 @@ export async function seedBookableSalon(options: {
   salonId?: string;
   name: string;
   staff: string[];
-}): Promise<{ salonId: string; slug: string }> {
+}): Promise<{ salonId: string; slug: string; serviceId: string; staffIds: string[] }> {
   let salonId = options.salonId;
   if (!salonId) {
     const slug = options.name
@@ -74,7 +79,7 @@ export async function seedBookableSalon(options: {
     method: "POST",
     body: staff.map((s) => ({ staff_id: s.id, service_id: service?.id, salon_id: salonId })),
   });
-  return { salonId, slug };
+  return { salonId, slug, serviceId: service?.id ?? "", staffIds: staff.map((s) => s.id) };
 }
 
 /** Un navegador sin sesión, como el de un cliente, con su propia IP para el límite de tasa. */

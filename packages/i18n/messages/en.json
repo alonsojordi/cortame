@@ -143,7 +143,8 @@
     "back": "Back to dashboard",
     "team": "Team",
     "hours": "Opening hours",
-    "appointments": "Upcoming appointments"
+    "appointments": "Upcoming appointments",
+    "agenda": "Agenda"
   },
   "services": {
     "title": "Services",
@@ -484,5 +485,49 @@
     "cancelling": "Cancelling…",
     "when": "On {date} at {time} with {staff}.",
     "whenAny": "On {date} at {time}."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "weekTitle": "Week agenda",
+    "detailTitle": "Appointment",
+    "viewNav": "Change day",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "today": "Today",
+    "dayView": "See the day",
+    "weekView": "See the week",
+    "staffNav": "Team members",
+    "allStaff": "Everyone",
+    "closed": "The salon is closed on this day.",
+    "noStaff": "There is no one on the team yet. Add at least one team member to use the agenda.",
+    "addStaff": "Add team member",
+    "emptyDay": "No appointments.",
+    "emptyStaff": "No appointments.",
+    "count": "{count, plural, one {# appointment} other {# appointments}}",
+    "timeOff": "Time off",
+    "weekOf": "From {from} to {to}",
+    "with": "With {staff}",
+    "back": "Back to the agenda",
+    "summaryService": "Service",
+    "summaryStaff": "With",
+    "summaryTime": "When",
+    "summaryStatus": "Status",
+    "summarySource": "How it was booked",
+    "summaryEmail": "Email",
+    "call": "Call {name}",
+    "status": {
+      "pending": "Waiting for confirmation",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "no_show": "Did not show up"
+    },
+    "source": {
+      "online": "Online booking",
+      "manual": "Booked at the salon",
+      "walk_in": "Walk-in"
+    }
   }
 }

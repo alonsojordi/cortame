@@ -143,7 +143,8 @@
     "back": "العودة إلى لوحة التحكم",
     "team": "الفريق",
     "hours": "ساعات العمل",
-    "appointments": "المواعيد القادمة"
+    "appointments": "المواعيد القادمة",
+    "agenda": "جدول المواعيد"
   },
   "services": {
     "title": "الخدمات",
@@ -484,5 +485,49 @@
     "cancelling": "جارٍ الإلغاء…",
     "when": "يوم {date} الساعة {time} مع {staff}.",
     "whenAny": "يوم {date} الساعة {time}."
+  },
+  "agenda": {
+    "title": "جدول المواعيد",
+    "weekTitle": "مواعيد الأسبوع",
+    "detailTitle": "موعد",
+    "viewNav": "تغيير اليوم",
+    "prevDay": "اليوم السابق",
+    "nextDay": "اليوم التالي",
+    "prevWeek": "الأسبوع السابق",
+    "nextWeek": "الأسبوع التالي",
+    "today": "اليوم",
+    "dayView": "عرض اليوم",
+    "weekView": "عرض الأسبوع",
+    "staffNav": "الفريق",
+    "allStaff": "الكل",
+    "closed": "الصالون مغلق في هذا اليوم.",
+    "noStaff": "لا يوجد أحد في الفريق بعد. أضف شخصًا واحدًا على الأقل لاستخدام جدول المواعيد.",
+    "addStaff": "إضافة شخص",
+    "emptyDay": "لا توجد مواعيد.",
+    "emptyStaff": "لا توجد مواعيد.",
+    "count": "{count, plural, zero {لا مواعيد} one {موعد واحد} two {موعدان} few {# مواعيد} many {# موعدًا} other {# موعد}}",
+    "timeOff": "غياب",
+    "weekOf": "من {from} إلى {to}",
+    "with": "مع {staff}",
+    "back": "العودة إلى جدول المواعيد",
+    "summaryService": "الخدمة",
+    "summaryStaff": "مع",
+    "summaryTime": "متى",
+    "summaryStatus": "الحالة",
+    "summarySource": "طريقة الحجز",
+    "summaryEmail": "البريد الإلكتروني",
+    "call": "اتصل بـ {name}",
+    "status": {
+      "pending": "بانتظار التأكيد",
+      "confirmed": "مؤكد",
+      "cancelled": "ملغى",
+      "completed": "مكتمل",
+      "no_show": "لم يحضر"
+    },
+    "source": {
+      "online": "حجز عبر الإنترنت",
+      "manual": "مسجّل في الصالون",
+      "walk_in": "بدون موعد"
+    }
   }
 }

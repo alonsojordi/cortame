@@ -143,7 +143,8 @@
     "back": "Tornar al tauler",
     "team": "Equip",
     "hours": "Horari",
-    "appointments": "Properes cites"
+    "appointments": "Properes cites",
+    "agenda": "Agenda"
   },
   "services": {
     "title": "Serveis",
@@ -484,5 +485,49 @@
     "cancelling": "Cancel·lant…",
     "when": "El {date} a les {time} amb {staff}.",
     "whenAny": "El {date} a les {time}."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "weekTitle": "Agenda de la setmana",
+    "detailTitle": "Cita",
+    "viewNav": "Canviar de dia",
+    "prevDay": "Dia anterior",
+    "nextDay": "Dia següent",
+    "prevWeek": "Setmana anterior",
+    "nextWeek": "Setmana següent",
+    "today": "Avui",
+    "dayView": "Veure el dia",
+    "weekView": "Veure la setmana",
+    "staffNav": "Professionals",
+    "allStaff": "Tots",
+    "closed": "El saló està tancat aquest dia.",
+    "noStaff": "Encara no hi ha ningú a l'equip. Afegeix almenys un professional per fer servir l'agenda.",
+    "addStaff": "Afegir professional",
+    "emptyDay": "Sense cites.",
+    "emptyStaff": "Sense cites.",
+    "count": "{count, plural, one {# cita} other {# cites}}",
+    "timeOff": "Absència",
+    "weekOf": "Del {from} al {to}",
+    "with": "Amb {staff}",
+    "back": "Tornar a l'agenda",
+    "summaryService": "Servei",
+    "summaryStaff": "Amb",
+    "summaryTime": "Quan",
+    "summaryStatus": "Estat",
+    "summarySource": "Com es va demanar",
+    "summaryEmail": "Correu",
+    "call": "Trucar a {name}",
+    "status": {
+      "pending": "Pendent de confirmar",
+      "confirmed": "Confirmada",
+      "cancelled": "Cancel·lada",
+      "completed": "Completada",
+      "no_show": "No s'hi va presentar"
+    },
+    "source": {
+      "online": "Reserva en línia",
+      "manual": "Apuntada al saló",
+      "walk_in": "Sense cita, al moment"
+    }
   }
 }
