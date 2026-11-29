@@ -4,10 +4,11 @@ import { totpCodeSchema } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
+import { demoRoleOf } from "../demo/queries";
 import { createSupabaseServerClient } from "../supabase/server";
 
 export type EnrollState =
-  | { status: "idle" | "error" }
+  | { status: "idle" | "error" | "demo" }
   | { status: "ready"; factorId: string; qrCode: string; secret: string };
 
 export type VerifyState = { status: "idle" | "invalid" };
@@ -29,6 +30,8 @@ async function requireUser() {
  */
 export async function startTotpEnrollment(): Promise<EnrollState> {
   const supabase = await requireUser();
+  // En una cuenta demo compartida, activar la MFA dejaría fuera a todos los demás (ADR 0012).
+  if (await demoRoleOf(supabase)) return { status: "demo" };
   const { data: factors } = await supabase.auth.mfa.listFactors();
   for (const factor of factors?.all ?? []) {
     if (factor.factor_type === "totp" && factor.status === "unverified") {

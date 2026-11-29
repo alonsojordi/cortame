@@ -31,7 +31,8 @@
       "sent": "Si aquest correu té accés, en uns segons et arribarà un enllaç. Caduca d'aquí a 10 minuts.",
       "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
       "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
-      "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou."
+      "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou.",
+      "withEmail": "Amb el teu correu"
     },
     "testLogin": {
       "title": "Versió de prova",
@@ -133,7 +134,9 @@
       "error": "No hem pogut començar. Torna-ho a provar.",
       "later": "Configurar-ho més tard",
       "laterHint": "Ja pots fer servir el teu saló. T'ho recordarem al tauler fins que l'activis.",
-      "requiredHint": "El teu saló ja té cites amb dades de clients. Per continuar fent-lo servir, activa la verificació en dos passos."
+      "requiredHint": "El teu saló ja té cites amb dades de clients. Per continuar fent-lo servir, activa la verificació en dos passos.",
+      "demoUnavailable": "Al compte de demostració no es pot activar: és compartit, i qui l'activés deixaria fora tots els altres.",
+      "demoBack": "Tornar al tauler"
     },
     "verify": {
       "title": "Verificació en dos passos",
@@ -293,7 +296,8 @@
       "off": "Desactivat",
       "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
       "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
-    }
+    },
+    "demoNotice": "Ets a l'administració de demostració: només veus les perruqueries de demostració. Els salons i els comptes reals no hi apareixen."
   },
   "hours": {
     "title": "Horari",
@@ -601,5 +605,26 @@
     "mySalons": "Els meus salons",
     "sections": "Seccions del saló",
     "overview": "Inici"
+  },
+  "demo": {
+    "title": "Prova Cortame sense registrar-te",
+    "intro": "Tria com el vols provar. Totes les dades són inventades.",
+    "reset": "Els comptes de demostració són compartits i es restableixen cada nit. No hi escriguis dades reals.",
+    "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades.",
+    "client": {
+      "title": "Com a client",
+      "hint": "Reserva una cita sense compte, com ho faria la clientela d'un saló.",
+      "book": "Reservar a {salon}"
+    },
+    "manager": {
+      "title": "Com a gestor de perruqueria",
+      "hint": "Agenda, cites, equip, serveis i horaris de les dues perruqueries de demostració.",
+      "button": "Entrar com a gestor"
+    },
+    "admin": {
+      "title": "Com a administrador de Cortame",
+      "hint": "El resum de la plataforma. Només veuràs les perruqueries de demostració.",
+      "button": "Entrar com a administrador"
+    }
   }
 }

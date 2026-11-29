@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { signInAsTestUser } from "@/server/auth/actions";
 import { testLoginConfigFromProcess } from "@/server/auth/test-login-config";
+import { getDemoDirectory } from "@/server/demo/queries";
+import { DemoRoles } from "./demo-roles";
 import { LoginForm } from "./login-form";
 
 export default async function LoginPage({
@@ -13,6 +15,8 @@ export default async function LoginPage({
   const { error } = await searchParams;
   // Acceso de prueba (ADR 0005): nunca en producción; se comprueba en servidor.
   const testLogin = testLoginConfigFromProcess() !== null;
+  // Demo por rol (ADR 0012): solo con el modo prueba en la web y en la base de datos.
+  const demo = await getDemoDirectory();
 
   return (
     <>
@@ -22,6 +26,8 @@ export default async function LoginPage({
           {t("linkInvalid")}
         </p>
       ) : null}
+      {demo ? <DemoRoles directory={demo} /> : null}
+      {demo ? <h2>{t("withEmail")}</h2> : null}
       <p>{t("intro")}</p>
       <LoginForm />
       {testLogin ? (

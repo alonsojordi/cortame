@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
+import { demoRoleOf } from "@/server/demo/queries";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { EnrollForm } from "./enroll-form";
 
@@ -25,6 +26,21 @@ export default async function EnrollMfaPage({
 
   const t = await getTranslations("mfa.setup");
   const { creado } = await searchParams;
+
+  // Cuenta demo compartida (ADR 0012): no se puede activar, dejaría fuera a los demás.
+  if (await demoRoleOf(supabase)) {
+    return (
+      <>
+        <h1>{t("title")}</h1>
+        <p className="notice" role="note">
+          {t("demoUnavailable")}
+        </p>
+        <p>
+          <Link href="/panel">{t("demoBack")}</Link>
+        </p>
+      </>
+    );
+  }
   return (
     <>
       {creado === "1" ? (

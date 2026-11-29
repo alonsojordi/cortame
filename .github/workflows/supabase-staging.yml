@@ -153,6 +153,14 @@ jobs:
             "update app.environment set test_mode = true, updated_at = now() where id"
           pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --read-only \
             --output-format json "select test_mode from app.environment where id" | grep -q true
+      - name: Datos de demostración
+        # Demo por rol (ADR 0012): borra y vuelve a crear las cuentas demo y las dos
+        # peluquerías demo. app.demo_reset() se niega si el modo prueba está apagado, así que
+        # va después del paso anterior. También se ejecuta cada noche (demo-diaria.yml).
+        if: steps.secretos.outputs.ok == 'true'
+        run: |
+          pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --yes \
+            "select app.demo_reset()"
       - name: Función send-email y sus secretos
         # Antes de config push, para que el hook nunca apunte a una función sin desplegar.
         # La función importa packages/email, i18n y tokens: se copian dentro de su carpeta.

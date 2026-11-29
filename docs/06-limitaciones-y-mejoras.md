@@ -42,6 +42,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 **Limitaciones:**
 - **Correo.** Sin un dominio propio verificado en Resend, el enlace mágico solo llega al correo de Jordi. El correo de Supabase solo llega a los miembros del proyecto. Mientras no haya dominio, los amigos pueden reservar como clientes, pero no pueden entrar como propietarios. Un dominio cuesta dinero, así que queda pendiente.
 - **La URL `vercel.app` pública** no lleva la cabecera `X-Robots-Tag: noindex` de Vercel. La sustituye nuestra etiqueta `noindex`.
+- **Demo por rol (ADR 0012).** Sin correo, los amigos pueden probar como cliente, como gestor o como administrador con cuentas demo compartidas. Los datos demo se restablecen cada noche (`demo-diaria.yml`) y tras cada despliegue. Lo que escriban en la demo lo ven los demás: la página de reserva demo lo avisa.
 - **Base de datos compartida.** Staging es una sola base para todas las previews y para la rama `prueba`. Lo que escriben los amigos lo ven también las previews.
 - **No se usan:**
   - los *Sharable Links*, porque en Hobby hay uno solo por cuenta y va por despliegue;
@@ -57,7 +58,10 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
    El proyecto de producción nace ya apagado.
 4. Comprueba en `/admin` que la web y la base de datos dicen "Apagado".
 5. Avisa a los propietarios con citas que aún no tengan la MFA de que tendrán que activarla al entrar.
-6. Revisa las cuentas y los salones de los amigos y borra los datos de prueba (RGPD art. 5.1.e, limitación del plazo de conservación). Que nadie haya metido datos reales de otras personas no está garantizado: el aviso lo pide, pero no lo impide.
+6. Borra la demo (ADR 0012). Sin modo prueba ya no se ofrece ni se restablece, pero sus datos siguen ahí:
+   - borra el workflow `demo-diaria.yml` y el paso "Datos de demostración" de `supabase-staging.yml`;
+   - con `supabase db query --remote`, borra las citas y los salones demo y las dos cuentas de `app.demo_accounts`.
+7. Revisa las cuentas y los salones de los amigos y borra los datos de prueba (RGPD art. 5.1.e, limitación del plazo de conservación). Que nadie haya metido datos reales de otras personas no está garantizado: el aviso lo pide, pero no lo impide.
 
 ## Otras mejoras pendientes
 

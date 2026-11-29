@@ -84,7 +84,7 @@ select is(
 );
 select ok(
   (select privacy_accepted_at is not null and source = 'online' and status = 'confirmed'
-   from public.appointments limit 1),
+   from public.appointments where salon_id = 'a1000000-0000-4000-8000-00000000000a' limit 1),
   'la cita online queda confirmada y con la privacidad aceptada'
 );
 
@@ -97,12 +97,12 @@ select throws_ok(
   '23P01', 'slot taken', 'un hueco que se cruza con otra cita se rechaza'
 );
 select is(
-  (select count(*)::integer from public.appointments),
+  (select count(*)::integer from public.appointments where salon_id in ('a1000000-0000-4000-8000-00000000000a', 'b2000000-0000-4000-8000-00000000000b')),
   1,
   'el intento rechazado no deja ni cita ni cliente a medias'
 );
 select is(
-  (select count(*)::integer from public.clients),
+  (select count(*)::integer from public.clients where salon_id in ('a1000000-0000-4000-8000-00000000000a', 'b2000000-0000-4000-8000-00000000000b')),
   1,
   'tampoco deja el cliente del intento rechazado'
 );
