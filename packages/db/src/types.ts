@@ -205,14 +205,14 @@ isOneToOne: false
                   ]
                 },"staff": {
                   Row: {
-                    "active": boolean,"created_at": string,"id": string,"name": string,"salon_id": string,"sort_order": number,"updated_at": string,"user_id": string | null
+                    "active": boolean,"created_at": string,"custom_hours": boolean,"id": string,"name": string,"salon_id": string,"sort_order": number,"updated_at": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"created_at"?: string,"id"?: string,"name": string,"salon_id": string,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                    "active"?: boolean,"created_at"?: string,"custom_hours"?: boolean,"id"?: string,"name": string,"salon_id": string,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "active"?: boolean,"created_at"?: string,"id"?: string,"name"?: string,"salon_id"?: string,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                    "active"?: boolean,"created_at"?: string,"custom_hours"?: boolean,"id"?: string,"name"?: string,"salon_id"?: string,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -243,6 +243,26 @@ isOneToOne: false
       referencedColumns: ["id","salon_id"]
     },{
       foreignKeyName: "staff_services_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
+                },"time_off": {
+                  Row: {
+                    "all_day": boolean,"created_at": string,"during": unknown,"id": string,"salon_id": string,"staff_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "all_day"?: boolean,"created_at"?: string,"during": unknown,"id"?: string,"salon_id": string,"staff_id": string
+                  }
+                  Update: {
+                    "all_day"?: boolean,"created_at"?: string,"during"?: unknown,"id"?: string,"salon_id"?: string,"staff_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "time_off_staff_fkey"
       columns: ["staff_id","salon_id"]
 isOneToOne: false
       referencedRelation: "staff"
@@ -300,6 +320,9 @@ isOneToOne: false
                            },
 "save_staff":
 { Args: { "p_active": boolean,"p_name": string,"p_salon_id": string,"p_services": Json,"p_staff_id"?: string }; Returns: string
+                           },
+"save_staff_hours":
+{ Args: { "p_custom": boolean,"p_hours": Json,"p_salon_id": string,"p_staff_id": string }; Returns: undefined
                            }
           }
           Enums: {

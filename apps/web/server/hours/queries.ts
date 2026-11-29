@@ -1,5 +1,12 @@
 import "server-only";
-import { todayIn, type DayRanges } from "@cortame/core";
+import {
+  Temporal,
+  instantToLocal,
+  parseTstzRange,
+  previousDay,
+  todayIn,
+  type DayRanges,
+} from "@cortame/core";
 import type { PanelSession } from "../auth/guard";
 import { fromRows } from "./week-form";
 
@@ -38,4 +45,63 @@ export async function listUpcomingClosures(
     endsOn: c.ends_on,
     name: c.name,
   }));
+}
+
+/** Horario de un profesional: si usa el del salón y sus tramos propios. */
+export async function getStaffHours(
+  session: PanelSession,
+  salonId: string,
+  staffId: string,
+): Promise<{ custom: boolean; days: DayRanges[] } | null> {
+  const { data } = await session.supabase
+    .from("staff")
+    .select("custom_hours, working_hours(weekday, starts_at, ends_at)")
+    .eq("salon_id", salonId)
+    .eq("id", staffId)
+    .maybeSingle();
+  if (!data) return null;
+  return { custom: data.custom_hours, days: fromRows(data.working_hours) };
+}
+
+export interface TimeOffRow {
+  id: string;
+  allDay: boolean;
+  /** En el calendario del salón. */
+  startsOn: string;
+  endsOn: string;
+  startsAt: string;
+  endsAt: string;
+}
+
+/** Ausencias que aún no han terminado, ya pasadas a la hora local del salón. */
+export async function listUpcomingTimeOff(
+  session: PanelSession,
+  salonId: string,
+  staffId: string,
+  timeZone: string,
+): Promise<TimeOffRow[]> {
+  const { data } = await session.supabase
+    .from("time_off")
+    .select("id, during, all_day")
+    .eq("salon_id", salonId)
+    .eq("staff_id", staffId)
+    .order("during");
+  const now = Temporal.Now.instant();
+  return (data ?? []).flatMap((row) => {
+    const interval = typeof row.during === "string" ? parseTstzRange(row.during) : null;
+    if (!interval || Temporal.Instant.compare(interval.end, now) <= 0) return [];
+    const start = instantToLocal(interval.start, timeZone);
+    const end = instantToLocal(interval.end, timeZone);
+    return [
+      {
+        id: row.id,
+        allDay: row.all_day,
+        startsOn: start.date,
+        // Todo el día: el fin es la medianoche del día siguiente.
+        endsOn: row.all_day ? previousDay(end.date) : end.date,
+        startsAt: start.time,
+        endsAt: end.time,
+      },
+    ];
+  });
 }

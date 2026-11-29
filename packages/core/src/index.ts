@@ -5,4 +5,5 @@ export * from "./schemas/staff";
 export * from "./templates";
 export * from "./schemas/hours";
 export * from "./time";
+export * from "./schemas/time-off";
 export * from "./slots";
