@@ -15,6 +15,17 @@ export default async function PanelPage() {
     <>
       <h1>{t("title")}</h1>
       <p>{t("greeting", { email: session.email })}</p>
+      {session.mfaSuggested ? (
+        <section className="reminder" aria-labelledby="mfa-reminder-title">
+          <h2 id="mfa-reminder-title">{t("mfaReminder.title")}</h2>
+          <p>{t("mfaReminder.text")}</p>
+          <p>
+            <Link className="button-primary" href="/panel/seguridad/activar">
+              {t("mfaReminder.cta")}
+            </Link>
+          </p>
+        </section>
+      ) : null}
       {salons && salons.length > 0 ? (
         <ul>
           {salons.map((salon) => (

@@ -39,7 +39,12 @@
     "title": "Dashboard",
     "greeting": "Hello, {email}",
     "empty": "You don't have a salon yet.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "mfaReminder": {
+      "title": "Protect your account",
+      "text": "You haven't turned on two-step verification yet. It takes a minute and protects your salon's and your clients' data.",
+      "cta": "Turn on now"
+    }
   },
   "email": {
     "login": {
@@ -87,7 +92,7 @@
     "setup": {
       "title": "Turn on two-step verification",
       "intro": "As the person in charge of the salon, your account protects your salon's and your clients' data. Besides the email link, we'll ask for a 6-digit code from an authenticator app.",
-      "created": "Salon created. Before entering the dashboard, protect your account.",
+      "created": "Salon created. We now recommend protecting your account.",
       "start": "Get started",
       "starting": "Preparing…",
       "scan": "Open your authenticator app (for example Google Authenticator, Microsoft Authenticator or Aegis) and scan this QR code.",
@@ -95,7 +100,9 @@
       "manual": "If you can't scan it, type this key into the app:",
       "enter": "Then enter the 6-digit code the app shows.",
       "submit": "Turn on",
-      "error": "We couldn't get started. Please try again."
+      "error": "We couldn't get started. Please try again.",
+      "later": "Set up later",
+      "laterHint": "You can use your salon now. We'll remind you in the dashboard until you turn it on."
     },
     "verify": {
       "title": "Two-step verification",

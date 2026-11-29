@@ -10,6 +10,10 @@ values
   ('b2222222-0000-4000-8000-000000000002', 'sb@test.local', 'authenticated', 'authenticated'),
   ('c3333333-0000-4000-8000-000000000003', 'sc@test.local', 'authenticated', 'authenticated');
 
+-- El owner de A tiene la MFA activada (ADR 0007).
+insert into auth.mfa_factors (id, user_id, factor_type, status, created_at, updated_at)
+values ('a1a1a1a1-0000-4000-8000-0000000000a1', 'a1111111-0000-4000-8000-000000000001', 'totp', 'verified', now(), now());
+
 insert into public.salons (id, name, slug)
 values
   ('a1000000-0000-4000-8000-00000000000a', 'Servicios A', 'servicios-a'),
@@ -71,12 +75,12 @@ select throws_ok(
   '42501', null, 'el owner de A no crea servicios en B'
 );
 
--- Owner A sin MFA (aal1)
+-- Owner A con la MFA activada, pero sin verificarla en esta sesión (aal1)
 select set_config('request.jwt.claims', json_build_object(
   'sub', 'a1111111-0000-4000-8000-000000000001', 'role', 'authenticated', 'aal', 'aal1')::text, true);
 select throws_ok(
   $$ select public.save_service(p_salon_id => 'a1000000-0000-4000-8000-00000000000a', p_service_id => null, p_name => 'Sin MFA', p_category => null, p_price_cents => null, p_price_from => false, p_buffer_minutes => 0, p_online_bookable => true, p_active => true, p_phases => '[{"kind":"active","duration_minutes":30}]') $$,
-  '42501', null, 'sin MFA el owner no puede crear servicios'
+  '42501', null, 'sin verificar la MFA en esta sesión, el owner no puede crear servicios'
 );
 
 -- Staff de A

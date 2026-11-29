@@ -39,7 +39,12 @@
     "title": "Panel",
     "greeting": "Hola, {email}",
     "empty": "Aún no tienes ningún salón.",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "mfaReminder": {
+      "title": "Protege tu cuenta",
+      "text": "Aún no has activado la verificación en dos pasos. Tarda un minuto y protege los datos de tu salón y de tus clientes.",
+      "cta": "Activar ahora"
+    }
   },
   "email": {
     "login": {
@@ -87,7 +92,7 @@
     "setup": {
       "title": "Activa la verificación en dos pasos",
       "intro": "Como responsable del salón, tu cuenta protege los datos de tu salón y de tus clientes. Además del enlace por email, te pediremos un código de 6 cifras de una app de autenticación.",
-      "created": "Salón creado. Antes de entrar al panel, protege tu cuenta.",
+      "created": "Salón creado. Ahora te recomendamos proteger tu cuenta.",
       "start": "Empezar",
       "starting": "Preparando…",
       "scan": "Abre tu app de autenticación (por ejemplo, Google Authenticator, Microsoft Authenticator o Aegis) y escanea este código QR.",
@@ -95,7 +100,9 @@
       "manual": "Si no puedes escanearlo, escribe esta clave en la app:",
       "enter": "Después, escribe el código de 6 cifras que muestra la app.",
       "submit": "Activar",
-      "error": "No hemos podido empezar. Prueba de nuevo."
+      "error": "No hemos podido empezar. Prueba de nuevo.",
+      "later": "Configurar más tarde",
+      "laterHint": "Puedes usar tu salón ya. Te lo recordaremos en el panel hasta que la actives."
     },
     "verify": {
       "title": "Verificación en dos pasos",

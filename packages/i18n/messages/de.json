@@ -39,7 +39,12 @@
     "title": "Dashboard",
     "greeting": "Hallo, {email}",
     "empty": "Du hast noch keinen Salon.",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "mfaReminder": {
+      "title": "Schütze dein Konto",
+      "text": "Du hast die Bestätigung in zwei Schritten noch nicht aktiviert. Das dauert eine Minute und schützt die Daten deines Salons und deiner Kundschaft.",
+      "cta": "Jetzt aktivieren"
+    }
   },
   "email": {
     "login": {
@@ -87,7 +92,7 @@
     "setup": {
       "title": "Aktiviere die Zwei-Schritt-Verifizierung",
       "intro": "Da du für den Salon verantwortlich bist, schützt dein Konto die Daten deines Salons und deiner Kundschaft. Zusätzlich zum E-Mail-Link fragen wir nach einem 6-stelligen Code aus einer Authenticator-App.",
-      "created": "Salon erstellt. Schütze dein Konto, bevor du das Dashboard öffnest.",
+      "created": "Salon erstellt. Wir empfehlen dir jetzt, dein Konto zu schützen.",
       "start": "Loslegen",
       "starting": "Wird vorbereitet…",
       "scan": "Öffne deine Authenticator-App (zum Beispiel Google Authenticator, Microsoft Authenticator oder Aegis) und scanne diesen QR-Code.",
@@ -95,7 +100,9 @@
       "manual": "Wenn du ihn nicht scannen kannst, gib diesen Schlüssel in der App ein:",
       "enter": "Gib danach den 6-stelligen Code aus der App ein.",
       "submit": "Aktivieren",
-      "error": "Wir konnten nicht starten. Versuche es erneut."
+      "error": "Wir konnten nicht starten. Versuche es erneut.",
+      "later": "Später einrichten",
+      "laterHint": "Du kannst deinen Salon schon nutzen. Wir erinnern dich im Dashboard daran, bis du sie aktivierst."
     },
     "verify": {
       "title": "Zwei-Schritt-Verifizierung",

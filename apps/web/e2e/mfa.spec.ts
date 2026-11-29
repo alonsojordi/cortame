@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { adminMagicLink, enrollTotp, expectNoA11yViolations, signIn, totp } from "./helpers";
 
 test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
-  test("activa la MFA al crear el salón y la pide en el siguiente acceso", async ({
+  test("deja aplazar la MFA, la recuerda en el panel y la pide al volver cuando está activada", async ({
     page,
   }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
@@ -12,9 +12,26 @@ test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
     await page.getByLabel("Nombre del salón").fill(`Salón MFA ${stamp}`);
     await page.getByRole("button", { name: "Crear salón" }).click();
     await expect(page).toHaveURL(/\/panel\/seguridad\/activar\?creado=1$/);
+    await expectNoA11yViolations(page);
 
-    // Sin MFA, el panel no se abre: vuelve a la activación.
+    // ADR 0007: se puede configurar más tarde y usar el salón sin MFA.
+    await page.getByRole("link", { name: "Configurar más tarde" }).click();
+    await expect(page).toHaveURL(/\/panel$/);
+    const reminder = page.getByRole("region", { name: "Protege tu cuenta" });
+    await expect(reminder).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    // Sin MFA activada, el propietario ya puede guardar cambios en su salón.
+    await page.getByRole("link", { name: `Salón MFA ${stamp}` }).click();
+    await page.getByRole("link", { name: "Servicios" }).click();
+    await page.getByRole("button", { name: "Usar plantilla de peluquería" }).click();
+    await expect(page.getByRole("status")).toHaveText(
+      "Plantilla añadida. Revisa los precios y las duraciones.",
+    );
+
+    // El recordatorio lleva a la activación.
     await page.goto("/panel");
+    await reminder.getByRole("link", { name: "Activar ahora" }).click();
     await expect(page).toHaveURL(/\/panel\/seguridad\/activar$/);
 
     // Un código incorrecto no activa nada.
@@ -31,6 +48,8 @@ test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
     await page.reload();
     const secret = await enrollTotp(page);
     await expect(page.getByText(`Salón MFA ${stamp}`)).toBeVisible();
+    // Con la MFA activada, el recordatorio desaparece.
+    await expect(page.getByRole("region", { name: "Protege tu cuenta" })).toHaveCount(0);
 
     // Nuevo acceso: tras el enlace mágico, pide el código.
     await page.getByRole("button", { name: "Cerrar sesión" }).click();
