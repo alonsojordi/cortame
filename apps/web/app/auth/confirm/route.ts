@@ -4,26 +4,34 @@ import { serverEnv } from "@/server/env";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
 /**
- * Destino del enlace mágico (flujo token_hash de la guía oficial de Supabase SSR).
- * El token es de un solo uso y caduca a los 10 minutos (supabase/config.jsonc, RNF-02).
+ * Destino del enlace mágico. Acepta las dos formas que documenta Supabase SSR:
+ * - `token_hash` + `type`: nuestras plantillas propias (local y entornos con SMTP propio).
+ * - `code` (PKCE): la plantilla por defecto de Supabase, que pasa antes por /auth/v1/verify.
+ * El enlace es de un solo uso y caduca a los 10 minutos (supabase/config.jsonc, RNF-02).
  * Las redirecciones usan SITE_URL, nunca la cabecera Host de la petición.
  */
-const querySchema = z.object({
+const tokenHashSchema = z.object({
   token_hash: z.string().min(10).max(512),
   type: z.literal("email"),
 });
+const codeSchema = z.object({ code: z.string().min(10).max(512) });
 
 export async function GET(request: NextRequest) {
   const site = serverEnv().SITE_URL;
-  const parsed = querySchema.safeParse(Object.fromEntries(request.nextUrl.searchParams));
-  if (!parsed.success) {
-    return NextResponse.redirect(new URL("/entrar?error=enlace", site));
-  }
+  const params = Object.fromEntries(request.nextUrl.searchParams);
+  const failure = NextResponse.redirect(new URL("/entrar?error=enlace", site));
+
+  const byTokenHash = tokenHashSchema.safeParse(params);
+  const byCode = codeSchema.safeParse(params);
+  if (!byTokenHash.success && !byCode.success) return failure;
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.verifyOtp(parsed.data);
-  if (error) {
-    return NextResponse.redirect(new URL("/entrar?error=enlace", site));
-  }
+  const { error } = byTokenHash.success
+    ? await supabase.auth.verifyOtp(byTokenHash.data)
+    : byCode.success
+      ? await supabase.auth.exchangeCodeForSession(byCode.data.code)
+      : { error: new Error("sin parámetros") };
+  if (error) return failure;
+
   return NextResponse.redirect(new URL("/panel", site));
 }

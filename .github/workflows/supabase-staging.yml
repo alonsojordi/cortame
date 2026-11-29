@@ -57,15 +57,23 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Configuración de staging
         if: steps.secretos.outputs.ok == 'true'
-        # Copia supabase/ y cambia solo las URL locales por las de las previews.
+        # Copia supabase/, la pasa a TOML y cambia solo lo que difiere de local:
+        # - las URL de las previews en lugar de localhost;
+        # - sin plantillas de email propias: el plan gratuito de Supabase no permite
+        #   cambiarlas sin un SMTP propio, así que staging usa las de Supabase.
         run: |
-          mkdir -p "$RUNNER_TEMP/staging"
-          cp -r supabase "$RUNNER_TEMP/staging/supabase"
-          CONFIG="$RUNNER_TEMP/staging/supabase/config.jsonc"
-          sed -i "s#\"site_url\": \"http://localhost:3000\"#\"site_url\": \"$PREVIEW_SITE_URL\"#" "$CONFIG"
-          sed -i "s#\"additional_redirect_urls\": \[\"http://localhost:3000/auth/confirm\"\]#\"additional_redirect_urls\": [$PREVIEW_REDIRECTS]#" "$CONFIG"
-          grep -q "$PREVIEW_SITE_URL" "$CONFIG"
+          STAGING="$RUNNER_TEMP/staging"
+          mkdir -p "$STAGING"
+          cp -r supabase "$STAGING/supabase"
+          pnpm exec supabase config convert --to toml --workdir "$STAGING"
+          rm -f "$STAGING/supabase/config.jsonc.bak"
+          CONFIG="$STAGING/supabase/config.toml"
+          sed -i "s#^site_url = .*#site_url = \"$PREVIEW_SITE_URL\"#" "$CONFIG"
+          sed -i "s#^additional_redirect_urls = .*#additional_redirect_urls = [$PREVIEW_REDIRECTS]#" "$CONFIG"
+          awk '/^\[/{skip = ($0 ~ /^\[auth\.email\.template/)} !skip' "$CONFIG" > "$CONFIG.tmp" && mv "$CONFIG.tmp" "$CONFIG"
+          grep -q "^site_url = \"$PREVIEW_SITE_URL\"" "$CONFIG"
           grep -q "cortame-git-\*" "$CONFIG"
+          if grep -q "auth.email.template" "$CONFIG"; then exit 1; fi
       - name: Vincular el proyecto
         if: steps.secretos.outputs.ok == 'true'
         run: pnpm exec supabase link --project-ref "$STAGING_PROJECT_REF" --workdir "$RUNNER_TEMP/staging" --yes
