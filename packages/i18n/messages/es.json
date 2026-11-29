@@ -28,6 +28,11 @@
       "invalidEmail": "Revisa el email: parece que falta algo.",
       "error": "No hemos podido enviar el enlace. Prueba de nuevo en un minuto.",
       "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo."
+    },
+    "testLogin": {
+      "title": "Versión de prueba",
+      "hint": "Solo en las versiones de prueba: entra al momento con una cuenta de prueba, sin esperar ningún correo.",
+      "button": "Entrar como cuenta de prueba"
     }
   },
   "panel": {

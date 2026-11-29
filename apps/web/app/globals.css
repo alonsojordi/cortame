@@ -376,3 +376,10 @@ td {
 thead th {
   white-space: nowrap;
 }
+
+/* Acceso de prueba (ADR 0005): separado del acceso normal con una línea. */
+.test-login {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 2px dashed var(--color-texto);
+}
