@@ -1,6 +1,6 @@
 # ADR 0008 · Librería de fechas y zonas horarias
 
-Fecha: 2026-11-29 · Estado: propuesta · Afecta a: RF-05, RF-12, RNF-81 y la regla de negocio 6
+Fecha: 2026-11-29 · Estado: aceptada · Afecta a: RF-05, RF-12, RNF-81 y la regla de negocio 6
 
 ## Contexto
 Los horarios (RF-05, RF-12) y, después, el motor de huecos (RNF-81) trabajan con tres tipos de dato distintos:
