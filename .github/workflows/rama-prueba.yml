@@ -1,0 +1,29 @@
+name: rama-prueba
+
+# Rama `prueba` (ADR 0010): la versión que prueban los amigos, en una URL fija de Vercel
+# (https://cortame-git-prueba-alonsojordis-projects.vercel.app). Este workflow la pone igual
+# que `main` después de cada fusión. Nadie trabaja ni hace push a mano en ella.
+# Sin --force: si alguien hubiera escrito en `prueba`, el push falla en lugar de borrarlo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rama-prueba
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    name: copiar main a prueba
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Actualizar la rama prueba
+        run: git push origin "${GITHUB_SHA}:refs/heads/prueba"

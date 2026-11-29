@@ -461,6 +461,8 @@
     "secrets": {
       "SEND_EMAIL_HOOK_SECRET": "v1,whsec_Y29ydGFtZS1sb2NhbC1vbmx5LWhvb2stc2VjcmV0LW5vdC1mb3ItcHJvZA==",
       "MAILPIT_URL": "http://supabase_inbucket_cortame:8025",
+      // Modo prueba (ADR 0010): en local y en la CI, como en staging.
+      "CORTAME_TEST_MODE": "true",
     },
   },
 

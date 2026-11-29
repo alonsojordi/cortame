@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { isTestModeFromProcess } from "@/server/env/test-mode";
 import "@cortame/tokens/tokens.css";
 import "../globals.css";
 
@@ -13,7 +14,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  return {
+    title: t("title"),
+    description: t("description"),
+    // Modo prueba (ADR 0010): que ningún buscador indexe la versión de prueba.
+    ...(isTestModeFromProcess() ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 export default async function LocaleLayout({
@@ -40,6 +46,12 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <header>
+            {isTestModeFromProcess() ? (
+              // Aviso de versión de prueba (ADR 0010, RGPD art. 5.1.c y 25), en todas las páginas.
+              <p className="test-banner" role="note">
+                {tc("testBanner")}
+              </p>
+            ) : null}
             <LanguageSwitcher label={t("change")} />
           </header>
           <main id="contenido">

@@ -107,3 +107,20 @@ describe("renderLoginEmail", () => {
     );
   });
 });
+
+describe("modo prueba en el correo de acceso (ADR 0010)", () => {
+  it("con testMode, el asunto lleva el prefijo en el idioma del correo", () => {
+    const result = buildAuthEmail(payload({}), { testMode: true });
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.email.subject).toBe("[Prova] El teu enllaç per entrar a Cortame");
+    expect(renderLoginEmail("es", "https://cortame.test", { testMode: true }).subject).toBe(
+      "[Prueba] Tu enlace para entrar en Cortame",
+    );
+  });
+
+  it("sin testMode, el asunto no cambia", () => {
+    expect(renderLoginEmail("es", "https://cortame.test").subject).toBe(
+      "Tu enlace para entrar en Cortame",
+    );
+  });
+});

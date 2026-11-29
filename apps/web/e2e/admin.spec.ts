@@ -31,6 +31,10 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     // barberia-toni viene del seed (supabase/seed.sql).
     await expect(page.getByRole("row").filter({ hasText: "barberia-toni" })).toBeVisible();
     await expect(page.getByText(email)).toHaveCount(0);
+    // Estado del modo prueba (ADR 0010), solo para consultarlo: la CI lo enciende en los dos.
+    const testMode = page.getByRole("region", { name: "Modo prueba" });
+    await expect(testMode.getByRole("definition")).toHaveText(["Encendido", "Encendido"]);
+    await expect(testMode.getByRole("button")).toHaveCount(0);
     await expectNoA11yViolations(page);
   });
 

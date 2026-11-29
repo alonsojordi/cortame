@@ -9,6 +9,7 @@ import { DEFAULT_LOCALE, isLocale } from "@cortame/i18n/locales";
 import { localDate, longDate, timeLabel } from "../../components/booking/format";
 import { bookingPath } from "../booking/paths";
 import { serverEnv } from "../env";
+import { isTestModeFromProcess } from "../env/test-mode";
 import { managePath } from "../manage/paths";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { sendEmail, type SendResult } from "./send";
@@ -84,7 +85,7 @@ export async function sendAppointmentEmail(
   });
 
   const result = await sendEmail(
-    { to, ...renderBookingEmail(locale, emailData) },
+    { to, ...renderBookingEmail(locale, emailData, { testMode: isTestModeFromProcess() }) },
     {
       idempotencyKey: `cita-${data.id}-${kind}-${data.sequence}`,
       attachments: [

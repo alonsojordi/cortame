@@ -5,7 +5,8 @@
   },
   "common": {
     "appName": "Cortame",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "testBanner": "Versión de prueba: no uses datos reales de otras personas."
   },
   "language": {
     "label": "Idioma",
@@ -79,7 +80,8 @@
       "footer": "Te escribimos porque has reservado en {salon} con Cortame.",
       "calendarSummary": "{service} en {salon}",
       "calendarDescription": "Cambiar o cancelar: {url}"
-    }
+    },
+    "testPrefix": "[Prueba]"
   },
   "salon": {
     "create": {
@@ -277,7 +279,16 @@
     "colServices": "Servicios",
     "empty": "Aún no hay salones.",
     "notConfigured": "Falta la clave secreta de Supabase en el servidor (SUPABASE_SECRET_KEY), así que no se pueden mostrar los datos.",
-    "back": "Volver al panel"
+    "back": "Volver al panel",
+    "testMode": {
+      "title": "Modo prueba",
+      "web": "Web",
+      "database": "Base de datos",
+      "on": "Encendido",
+      "off": "Apagado",
+      "mismatch": "La web y la base de datos no coinciden. Mientras tanto, la verificación en dos pasos sigue la regla más estricta.",
+      "hint": "Se cambia con la variable CORTAME_TEST_MODE de Vercel y con el workflow de Supabase, no desde aquí."
+    }
   },
   "hours": {
     "title": "Horario",
@@ -427,7 +438,8 @@
     "doneText": "Te esperamos el {date} a las {time} con {staff}.",
     "doneTextAny": "Te esperamos el {date} a las {time}.",
     "doneAgain": "Reservar otra cita",
-    "notFound": "No encontramos este salón. Revisa el enlace."
+    "notFound": "No encontramos este salón. Revisa el enlace.",
+    "privacyTest": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas."
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",
@@ -442,7 +454,8 @@
     "timeText": "Mientras seas cliente del salón y, después, el tiempo que exija la ley.",
     "rights": "Tus derechos",
     "rightsText": "Puedes pedir al salón ver, corregir o borrar tus datos, limitar su uso u oponerte a él, y llevártelos. Si no te atienden, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
-    "back": "Volver a la reserva"
+    "back": "Volver a la reserva",
+    "testNotice": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas."
   },
   "appointments": {
     "title": "Próximas citas",

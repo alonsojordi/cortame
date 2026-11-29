@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getBookingSalon } from "@/server/booking/queries";
+import { isTestModeFromProcess } from "@/server/env/test-mode";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("privacy");
@@ -31,6 +32,11 @@ export default async function BookingPrivacyPage({
       <p className="notice" role="note">
         {t("draft")}
       </p>
+      {isTestModeFromProcess() ? (
+        <p className="notice" role="note">
+          {t("testNotice")}
+        </p>
+      ) : null}
       <p>
         <strong>{salon.name}</strong>
         {salon.address ? `, ${salon.address}` : ""}

@@ -48,7 +48,8 @@ test.describe("acceso con enlace mágico", () => {
     await expect(page.getByRole("status")).toBeVisible();
 
     const received = await getMagicLinkEmail(email);
-    expect(received.subject).toBe("El teu enllaç per entrar a Cortame");
+    // Modo prueba (ADR 0010): el asunto lleva el prefijo en el idioma del correo.
+    expect(received.subject).toBe("[Prova] El teu enllaç per entrar a Cortame");
     expect(received.html).toContain('lang="ca"');
     expect(new URL(received.link).searchParams.get("locale")).toBe("ca");
 

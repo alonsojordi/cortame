@@ -2,20 +2,56 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { requirePlatformAdmin } from "@/server/admin/guard";
 import { getAdminOverview } from "@/server/admin/queries";
+import { isTestModeFromProcess } from "@/server/env/test-mode";
+import { createSupabaseServerClient } from "@/server/supabase/server";
+
+/**
+ * Modo prueba de la base de datos (ADR 0010), con la sesión del administrador. Si la
+ * consulta falla, se muestra apagado, como lo trata la regla de la MFA (fallo seguro).
+ */
+async function databaseTestMode(): Promise<boolean> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("is_test_mode");
+  return !error && data === true;
+}
 
 export default async function AdminPage() {
   // Sesión, correo de administración y MFA (ADR 0006). Si no, 404 o a la MFA.
   await requirePlatformAdmin();
-  const [t, format, overview] = await Promise.all([
+  const [t, format, overview, dbTestMode] = await Promise.all([
     getTranslations("admin"),
     getFormatter(),
     getAdminOverview(),
+    databaseTestMode(),
   ]);
+  const webTestMode = isTestModeFromProcess();
+  const state = (on: boolean) => (on ? t("testMode.on") : t("testMode.off"));
 
   return (
     <>
       <h1>{t("title")}</h1>
       <p>{t("intro")}</p>
+
+      {/* Solo para consultar: se cambia en Vercel y en el workflow de Supabase (ADR 0010). */}
+      <section aria-labelledby="test-mode-title">
+        <h2 id="test-mode-title">{t("testMode.title")}</h2>
+        <dl className="stats">
+          <div>
+            <dt>{t("testMode.web")}</dt>
+            <dd>{state(webTestMode)}</dd>
+          </div>
+          <div>
+            <dt>{t("testMode.database")}</dt>
+            <dd>{state(dbTestMode)}</dd>
+          </div>
+        </dl>
+        {dbTestMode !== webTestMode ? (
+          <p className="notice" role="note">
+            {t("testMode.mismatch")}
+          </p>
+        ) : null}
+        <p className="hint">{t("testMode.hint")}</p>
+      </section>
 
       {overview === null ? (
         <p className="error" role="alert">

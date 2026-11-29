@@ -54,6 +54,12 @@ test.describe("reserva pública (RF-31)", () => {
     // No se pierde lo escrito.
     await expect(client.getByLabel("Nombre")).toHaveValue("Ana López");
     await expectNoA11yViolations(client);
+    // Modo prueba (ADR 0010): la información de privacidad avisa de que es una prueba.
+    await expect(
+      client.getByText(
+        "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas.",
+      ),
+    ).toBeVisible();
 
     await fillDetails(client, "Ana López", "600 11 22 33");
     await client.getByRole("button", { name: `Reservar a las ${time}` }).click();

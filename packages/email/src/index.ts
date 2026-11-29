@@ -4,7 +4,7 @@ import {
   pickEmailLocale,
   parseSendEmailHookPayload,
 } from "./auth-hook.ts";
-import { renderLoginEmail, type RenderedEmail } from "./render.ts";
+import { renderLoginEmail, type EmailOptions, type RenderedEmail } from "./render.ts";
 
 export * from "./auth-hook.ts";
 export * from "./render.ts";
@@ -22,7 +22,7 @@ export type BuildResult =
  * Convierte la carga del Send Email Hook en el correo que hay que enviar.
  * Es lógica pura: la firma se comprueba antes y el envío lo hace quien llama.
  */
-export function buildAuthEmail(payload: unknown): BuildResult {
+export function buildAuthEmail(payload: unknown, options: EmailOptions = {}): BuildResult {
   const parsed = parseSendEmailHookPayload(payload);
   if (!parsed) return { ok: false, reason: "invalid_payload" };
   if (!isLoginAction(parsed.email_data.email_action_type)) {
@@ -31,5 +31,5 @@ export function buildAuthEmail(payload: unknown): BuildResult {
   const link = buildLoginLink(parsed);
   if (!link) return { ok: false, reason: "invalid_link" };
   const locale = pickEmailLocale(parsed);
-  return { ok: true, email: { to: parsed.user.email, ...renderLoginEmail(locale, link) } };
+  return { ok: true, email: { to: parsed.user.email, ...renderLoginEmail(locale, link, options) } };
 }
