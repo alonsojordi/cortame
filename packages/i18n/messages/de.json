@@ -16,7 +16,10 @@
   "home": {
     "title": "Dein Kalender, ohne Provision",
     "body": "Online-Buchungen für deinen Salon oder Barbershop, und deine Kunden bleiben deine.",
-    "login": "Zum Dashboard"
+    "login": "Zum Dashboard",
+    "pointCommission": "Keine Provision für die eigenen Kunden deines Salons.",
+    "pointBooking": "Deine Kunden buchen jederzeit mit dem Handy.",
+    "pointSimple": "Kalender, Team und Öffnungszeiten an einem Ort, einfach zu bedienen."
   },
   "auth": {
     "login": {
@@ -37,7 +40,7 @@
     }
   },
   "panel": {
-    "title": "Dashboard",
+    "title": "Meine Salons",
     "greeting": "Hallo, {email}",
     "empty": "Du hast noch keinen Salon.",
     "signOut": "Abmelden",
@@ -147,7 +150,9 @@
     "team": "Team",
     "hours": "Öffnungszeiten",
     "appointments": "Nächste Termine",
-    "agenda": "Kalender"
+    "agenda": "Kalender",
+    "intro": "Wähle im Menü, was du tun möchtest. Als Erstes: Teile deine Buchungsseite mit deinen Kunden.",
+    "openPage": "Meine Buchungsseite öffnen"
   },
   "services": {
     "title": "Leistungen",
@@ -588,5 +593,13 @@
       "error": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
     },
     "minutes": "{minutes} Min."
+  },
+  "nav": {
+    "main": "Hauptmenü",
+    "home": "Cortame, zur Startseite",
+    "account": "Dein Konto",
+    "mySalons": "Meine Salons",
+    "sections": "Bereiche des Salons",
+    "overview": "Übersicht"
   }
 }
