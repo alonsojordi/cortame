@@ -132,3 +132,20 @@ export async function adminMagicLink(email: string): Promise<string> {
   if (!response.ok || !body.hashed_token) throw new Error(`generate_link: ${response.status}`);
   return `/auth/confirm?token_hash=${body.hashed_token}&type=email`;
 }
+
+/**
+ * Crea un salón con una cuenta nueva, activa la MFA (RNF-01) y abre la página del salón.
+ * Devuelve el id del salón.
+ */
+export async function createOwnedSalon(page: Page, email: string, name: string): Promise<string> {
+  await signIn(page, email);
+  await page.goto("/panel/salon/nuevo");
+  await page.getByLabel("Nombre del salón").fill(name);
+  await page.getByRole("button", { name: "Crear salón" }).click();
+  await enrollTotp(page);
+  await page.getByRole("link", { name }).click();
+  await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  const id = new URL(page.url()).pathname.split("/").at(-1) ?? "";
+  expect(id).toMatch(/^[0-9a-f-]{36}$/);
+  return id;
+}
