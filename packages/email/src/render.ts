@@ -16,6 +16,16 @@ export interface RenderedEmail {
   text: string;
 }
 
+export interface EmailOptions {
+  /** Modo prueba (ADR 0010): el asunto empieza por "[Prueba]" en el idioma del correo. */
+  testMode?: boolean;
+}
+
+/** Asunto del correo, con el prefijo de prueba si hace falta. */
+export function emailSubject(locale: Locale, subject: string, options: EmailOptions = {}): string {
+  return options.testMode ? `${MESSAGES[locale].email.testPrefix} ${subject}` : subject;
+}
+
 export function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -30,9 +40,14 @@ export function escapeHtml(value: string): string {
  * HTML de tablas con estilos en línea, como exigen los clientes de correo; colores de @cortame/tokens.
  * Sin imágenes ni recursos remotos: nada que rastree la apertura (RGPD).
  */
-export function renderLoginEmail(locale: Locale, link: string): RenderedEmail {
+export function renderLoginEmail(
+  locale: Locale,
+  link: string,
+  options: EmailOptions = {},
+): RenderedEmail {
   const m = MESSAGES[locale];
   const t = m.email.login;
+  const subject = emailSubject(locale, t.subject, options);
   const dir = getDirection(locale);
   const align = dir === "rtl" ? "right" : "left";
   const machine = LOCALE_META[locale].quality === "machine" ? m.language.machineNotice : null;
@@ -45,7 +60,7 @@ export function renderLoginEmail(locale: Locale, link: string): RenderedEmail {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>${escapeHtml(t.subject)}</title>
+<title>${escapeHtml(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background-color:${colors.toalla};color:${colors.acero};font-family:${font};">
 <div style="display:none;max-height:0;overflow:hidden;">${escapeHtml(t.preheader)}</div>
@@ -77,5 +92,5 @@ ${machine ? `<tr><td style="font-size:14px;line-height:20px;padding-bottom:16px;
     "",
   ].join("\n");
 
-  return { subject: t.subject, html, text };
+  return { subject, html, text };
 }

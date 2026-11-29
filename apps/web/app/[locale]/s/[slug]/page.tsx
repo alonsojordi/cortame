@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/booking/booking-form";
+import { isTestModeFromProcess } from "@/server/env/test-mode";
 import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking/format";
 import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
@@ -320,6 +321,7 @@ async function TimeOrDetails({
           startsAt={chosen.toString()}
           time={timeLabel(chosen, salon.timeZone)}
           challenge={challenge}
+          testMode={isTestModeFromProcess()}
         />
       </>
     );

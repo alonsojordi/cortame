@@ -12,6 +12,9 @@ const hookSecret = Deno.env.get("SEND_EMAIL_HOOK_SECRET") ?? "";
 const resendKey = Deno.env.get("RESEND_API_KEY");
 const mailpitUrl = Deno.env.get("MAILPIT_URL");
 const from = Deno.env.get("EMAIL_FROM") ?? "Cortame <onboarding@resend.dev>";
+// Modo prueba del entorno (ADR 0010): solo con exactamente "true". El workflow de staging lo
+// guarda como secreto de la función; producción no lo tendrá.
+const testMode = Deno.env.get("CORTAME_TEST_MODE") === "true";
 
 function failure(httpCode: number, message: string): Response {
   console.error(`send-email: ${message}`);
@@ -73,7 +76,7 @@ Deno.serve(async (req) => {
   const payload = await verifyWebhook(hookSecret, headers, body);
   if (payload === null) return failure(401, "invalid_signature");
 
-  const result = buildAuthEmail(payload);
+  const result = buildAuthEmail(payload, { testMode });
   if (!result.ok) return failure(400, result.reason);
 
   const sent = await deliver(result.email, headers["webhook-id"] ?? crypto.randomUUID());

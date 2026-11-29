@@ -7,6 +7,8 @@ import { bookAppointment, type BookingField, type BookingState } from "@/server/
 import { Link } from "@/i18n/navigation";
 
 interface Props {
+  /** Modo prueba (ADR 0010): la información de privacidad avisa de que es una prueba. */
+  testMode: boolean;
   slug: string;
   salonName: string;
   serviceId: string;
@@ -170,6 +172,7 @@ export function BookingForm(props: Props) {
           <Link href={`/s/${props.slug}/privacidad`} target="_blank">
             {t("privacyLink")}
           </Link>
+          {props.testMode ? <> {t("privacyTest")}</> : null}
         </p>
         <div className="check">
           <input

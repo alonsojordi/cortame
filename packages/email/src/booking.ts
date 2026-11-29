@@ -5,7 +5,7 @@ import de from "@cortame/i18n/messages/de" with { type: "json" };
 import en from "@cortame/i18n/messages/en" with { type: "json" };
 import es from "@cortame/i18n/messages/es" with { type: "json" };
 import { colors, minTarget } from "@cortame/tokens";
-import { escapeHtml, type RenderedEmail } from "./render.ts";
+import { emailSubject, escapeHtml, type EmailOptions, type RenderedEmail } from "./render.ts";
 
 type Messages = typeof es;
 const MESSAGES: Record<Locale, Messages> = { es, ca, en, de, ar };
@@ -56,7 +56,11 @@ export function bookingCalendarTexts(
  * cancelada. Mismo estilo que el de acceso: tablas con estilos en línea y colores de
  * @cortame/tokens, sin imágenes ni recursos remotos (RGPD: nada rastrea la apertura).
  */
-export function renderBookingEmail(locale: Locale, data: BookingEmailData): RenderedEmail {
+export function renderBookingEmail(
+  locale: Locale,
+  data: BookingEmailData,
+  options: EmailOptions = {},
+): RenderedEmail {
   const m = MESSAGES[locale];
   const t = m.email.booking;
   const kind = t[data.kind];
@@ -65,7 +69,7 @@ export function renderBookingEmail(locale: Locale, data: BookingEmailData): Rend
   const machine = LOCALE_META[locale].quality === "machine" ? m.language.machineNotice : null;
   const font = "Arial, Helvetica, sans-serif";
   const values = { salon: data.salonName, date: data.dateLabel, time: data.timeLabel };
-  const subject = oneLine(fillTemplate(kind.subject, values));
+  const subject = emailSubject(locale, oneLine(fillTemplate(kind.subject, values)), options);
   const when = fillTemplate(t.when, values);
   const withStaff = data.staffName ? fillTemplate(t.with, { staff: data.staffName }) : null;
   const button = data.kind === "cancelled" ? t.bookAgain : t.manageButton;

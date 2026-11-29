@@ -23,6 +23,42 @@ Decisión de Jordi (2026-11-29): por ahora no se contrata ningún plan de pago. 
 | Correo por defecto de Supabase | Si falta `RESEND_API_KEY`, el correo llega en inglés, solo a miembros del proyecto y con un máximo de 2 por hora. | Mantener `RESEND_API_KEY` en los secretos del repositorio. |
 | Producción sin Supabase | `cortame.vercel.app` no tiene variables de Supabase y el acceso no funciona allí. Las pruebas se hacen en las previews. | Crear el proyecto de producción (segundo proyecto gratuito o Pro) y su workflow solo desde `main` (RNF-84). |
 
+## Modo prueba con amigos (ADR 0010)
+
+Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto significa que:
+- todas las páginas muestran el aviso "Versión de prueba";
+- los asuntos de los correos empiezan por "[Prueba]";
+- las páginas llevan `noindex`;
+- la MFA de los propietarios se puede aplazar aunque el salón tenga citas.
+
+**Dónde lo prueban.** En `https://cortame-test.vercel.app`, que sirve la rama `prueba`. El workflow `rama-prueba.yml` copia esa rama de `main` en cada fusión. Es la única URL que se abre al público. En Vercel (plan Hobby, gratis) tiene esta configuración:
+- **Settings → Domains:** `cortame-test.vercel.app`, asignado al entorno Preview y a la rama `prueba`. Los nombres `.vercel.app` se dan al primero que los pide ([Working with domains](https://vercel.com/docs/domains/working-with-domains)). Si Vercel no deja usarlo, la alternativa gratuita es la URL de la rama, `https://cortame-git-prueba-alonsojordis-projects.vercel.app`.
+- **Deployment Protection → Deployment Protection Exceptions:** solo ese dominio. Las demás previews siguen pidiendo iniciar sesión en Vercel.
+- **Variables de Preview:**
+  - `CORTAME_TEST_MODE=true`, tipo Config, para todo Preview;
+  - solo para la rama `prueba`, `TEST_LOGIN_ENABLED=false`, tipo Config, para que no aparezca el botón de la cuenta compartida;
+  - solo para la rama `prueba`, `SITE_URL=https://cortame-test.vercel.app`, tipo Config, para que el enlace mágico lleve a ese dominio. Supabase de staging ya lo admite como redirección (`supabase-staging.yml`).
+
+**Limitaciones:**
+- **Correo.** Sin un dominio propio verificado en Resend, el enlace mágico solo llega al correo de Jordi. El correo de Supabase solo llega a los miembros del proyecto. Mientras no haya dominio, los amigos pueden reservar como clientes, pero no pueden entrar como propietarios. Un dominio cuesta dinero, así que queda pendiente.
+- **La URL `vercel.app` pública** no lleva la cabecera `X-Robots-Tag: noindex` de Vercel. La sustituye nuestra etiqueta `noindex`.
+- **Base de datos compartida.** Staging es una sola base para todas las previews y para la rama `prueba`. Lo que escriben los amigos lo ven también las previews.
+- **No se usan:**
+  - los *Sharable Links*, porque en Hobby hay uno solo por cuenta y va por despliegue;
+  - los *Custom Environments* y la protección con contraseña, porque son de pago.
+
+### Qué hacer al salir del modo prueba
+1. En Vercel, borra `CORTAME_TEST_MODE` de Preview. Producción no debe tenerla nunca, y además el servidor la ignora con `VERCEL_ENV=production`.
+2. En Vercel, quita `cortame-test.vercel.app` de *Deployment Protection Exceptions* y de *Domains*. Después, borra el workflow `rama-prueba.yml` y la rama `prueba`, y quita ese dominio de `PREVIEW_REDIRECTS` en `supabase-staging.yml`.
+3. En la base de datos del entorno, deja `app.environment.test_mode` en `false`:
+   - quita el paso "Modo prueba de staging" de `supabase-staging.yml` y el secreto `CORTAME_TEST_MODE` de la función `send-email`;
+   - ejecuta una vez `update app.environment set test_mode = false where id` con `supabase db query --remote`.
+
+   El proyecto de producción nace ya apagado.
+4. Comprueba en `/admin` que la web y la base de datos dicen "Apagado".
+5. Avisa a los propietarios con citas que aún no tengan la MFA de que tendrán que activarla al entrar.
+6. Revisa las cuentas y los salones de los amigos y borra los datos de prueba (RGPD art. 5.1.e, limitación del plazo de conservación). Que nadie haya metido datos reales de otras personas no está garantizado: el aviso lo pide, pero no lo impide.
+
 ## Otras mejoras pendientes
 
 - **Límite de tasa de la reserva en Postgres** (ADR 0009). Basta para salones pequeños. Con mucho tráfico, pasar a un almacén en memoria (por ejemplo Upstash Redis, con plan gratuito limitado) sin cambiar la Server Action.

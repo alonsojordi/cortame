@@ -104,3 +104,18 @@ describe("fillTemplate", () => {
     expect(fillTemplate("{a} y {b}", { a: "1" })).toBe("1 y {b}");
   });
 });
+
+describe("modo prueba (ADR 0010)", () => {
+  it('el asunto empieza por "[Prueba]" en el idioma del correo', () => {
+    const normal = renderBookingEmail("es", data);
+    const test = renderBookingEmail("es", data, { testMode: true });
+    expect(test.subject).toBe(`[Prueba] ${normal.subject}`);
+    expect(renderBookingEmail("ca", data, { testMode: true }).subject.startsWith("[Prova] ")).toBe(
+      true,
+    );
+  });
+
+  it("sin modo prueba, el asunto no lleva prefijo", () => {
+    expect(renderBookingEmail("es", data, { testMode: false }).subject).not.toContain("[Prueba]");
+  });
+});

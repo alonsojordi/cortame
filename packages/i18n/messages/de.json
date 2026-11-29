@@ -5,7 +5,8 @@
   },
   "common": {
     "appName": "Cortame",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "testBanner": "Testversion: Verwende keine echten Daten anderer Personen."
   },
   "language": {
     "label": "Sprache",
@@ -79,7 +80,8 @@
       "footer": "Wir schreiben dir, weil du bei {salon} über Cortame gebucht hast.",
       "calendarSummary": "{service} bei {salon}",
       "calendarDescription": "Ändern oder absagen: {url}"
-    }
+    },
+    "testPrefix": "[Test]"
   },
   "salon": {
     "create": {
@@ -277,7 +279,16 @@
     "colServices": "Leistungen",
     "empty": "Noch keine Salons.",
     "notConfigured": "Auf dem Server fehlt der geheime Supabase-Schlüssel (SUPABASE_SECRET_KEY), daher können die Daten nicht angezeigt werden.",
-    "back": "Zurück zum Dashboard"
+    "back": "Zurück zum Dashboard",
+    "testMode": {
+      "title": "Testmodus",
+      "web": "Website",
+      "database": "Datenbank",
+      "on": "An",
+      "off": "Aus",
+      "mismatch": "Website und Datenbank stimmen nicht überein. Bis dahin gilt für die Zwei-Schritt-Verifizierung die strengere Regel.",
+      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier."
+    }
   },
   "hours": {
     "title": "Öffnungszeiten",
@@ -427,7 +438,8 @@
     "doneText": "Wir erwarten dich am {date} um {time} bei {staff}.",
     "doneTextAny": "Wir erwarten dich am {date} um {time}.",
     "doneAgain": "Weiteren Termin buchen",
-    "notFound": "Wir finden diesen Salon nicht. Prüfe den Link."
+    "notFound": "Wir finden diesen Salon nicht. Prüfe den Link.",
+    "privacyTest": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
   },
   "privacy": {
     "title": "Datenschutzhinweise für Buchungen",
@@ -442,7 +454,8 @@
     "timeText": "Solange du Kundin oder Kunde des Salons bist und danach so lange, wie es das Gesetz verlangt.",
     "rights": "Deine Rechte",
     "rightsText": "Du kannst vom Salon verlangen, deine Daten einzusehen, zu berichtigen oder zu löschen, ihre Nutzung einzuschränken oder ihr zu widersprechen und sie mitzunehmen. Wenn er nicht reagiert, kannst du dich bei der spanischen Datenschutzbehörde beschweren (aepd.es).",
-    "back": "Zurück zur Buchung"
+    "back": "Zurück zur Buchung",
+    "testNotice": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
   },
   "appointments": {
     "title": "Nächste Termine",

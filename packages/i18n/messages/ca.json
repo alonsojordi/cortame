@@ -5,7 +5,8 @@
   },
   "common": {
     "appName": "Cortame",
-    "skipToContent": "Saltar al contingut"
+    "skipToContent": "Saltar al contingut",
+    "testBanner": "Versió de prova: no facis servir dades reals d'altres persones."
   },
   "language": {
     "label": "Idioma",
@@ -79,7 +80,8 @@
       "footer": "T'escrivim perquè has reservat a {salon} amb Cortame.",
       "calendarSummary": "{service} a {salon}",
       "calendarDescription": "Canviar o cancel·lar: {url}"
-    }
+    },
+    "testPrefix": "[Prova]"
   },
   "salon": {
     "create": {
@@ -277,7 +279,16 @@
     "colServices": "Serveis",
     "empty": "Encara no hi ha salons.",
     "notConfigured": "Falta la clau secreta de Supabase al servidor (SUPABASE_SECRET_KEY), així que no es poden mostrar les dades.",
-    "back": "Tornar al tauler"
+    "back": "Tornar al tauler",
+    "testMode": {
+      "title": "Mode prova",
+      "web": "Web",
+      "database": "Base de dades",
+      "on": "Activat",
+      "off": "Desactivat",
+      "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
+      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
+    }
   },
   "hours": {
     "title": "Horari",
@@ -427,7 +438,8 @@
     "doneText": "T'esperem el {date} a les {time} amb {staff}.",
     "doneTextAny": "T'esperem el {date} a les {time}.",
     "doneAgain": "Reservar una altra cita",
-    "notFound": "No trobem aquest saló. Revisa l'enllaç."
+    "notFound": "No trobem aquest saló. Revisa l'enllaç.",
+    "privacyTest": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones."
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",
@@ -442,7 +454,8 @@
     "timeText": "Mentre siguis client del saló i, després, el temps que exigeixi la llei.",
     "rights": "Els teus drets",
     "rightsText": "Pots demanar al saló veure, corregir o esborrar les teves dades, limitar-ne l'ús o oposar-t'hi, i endur-te-les. Si no t'atenen, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
-    "back": "Tornar a la reserva"
+    "back": "Tornar a la reserva",
+    "testNotice": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones."
   },
   "appointments": {
     "title": "Properes cites",

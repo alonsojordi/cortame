@@ -5,7 +5,8 @@
   },
   "common": {
     "appName": "Cortame",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "testBanner": "Test version: don't use real data about other people."
   },
   "language": {
     "label": "Language",
@@ -79,7 +80,8 @@
       "footer": "We are writing because you booked at {salon} with Cortame.",
       "calendarSummary": "{service} at {salon}",
       "calendarDescription": "Change or cancel: {url}"
-    }
+    },
+    "testPrefix": "[Test]"
   },
   "salon": {
     "create": {
@@ -277,7 +279,16 @@
     "colServices": "Services",
     "empty": "There are no salons yet.",
     "notConfigured": "The Supabase secret key (SUPABASE_SECRET_KEY) is missing on the server, so the data can't be shown.",
-    "back": "Back to the dashboard"
+    "back": "Back to the dashboard",
+    "testMode": {
+      "title": "Test mode",
+      "web": "Website",
+      "database": "Database",
+      "on": "On",
+      "off": "Off",
+      "mismatch": "The website and the database don't match. Until they do, two-step verification follows the stricter rule.",
+      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here."
+    }
   },
   "hours": {
     "title": "Opening hours",
@@ -427,7 +438,8 @@
     "doneText": "See you on {date} at {time} with {staff}.",
     "doneTextAny": "See you on {date} at {time}.",
     "doneAgain": "Book another appointment",
-    "notFound": "We cannot find this salon. Check the link."
+    "notFound": "We cannot find this salon. Check the link.",
+    "privacyTest": "This is a test version of Cortame. Don't enter real data about other people."
   },
   "privacy": {
     "title": "Privacy information for bookings",
@@ -442,7 +454,8 @@
     "timeText": "While you are a client of the salon and, afterwards, for as long as the law requires.",
     "rights": "Your rights",
     "rightsText": "You can ask the salon to see, correct or delete your data, restrict or object to its use, and take it with you. If they do not respond, you can complain to the Spanish Data Protection Agency (aepd.es).",
-    "back": "Back to the booking"
+    "back": "Back to the booking",
+    "testNotice": "This is a test version of Cortame. Don't enter real data about other people."
   },
   "appointments": {
     "title": "Upcoming appointments",

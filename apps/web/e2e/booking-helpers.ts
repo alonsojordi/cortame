@@ -111,7 +111,16 @@ export interface AppointmentEmail {
   attachments: { fileName: string; contentType: string; content: string }[];
 }
 
-/** Espera en Mailpit el correo de la cita cuyo asunto empieza por `subject` (RF-34). */
+/**
+ * Prefijo del asunto en modo prueba (ADR 0010). La web principal de los e2e lo tiene
+ * encendido, como las previews.
+ */
+export const TEST_SUBJECT_PREFIX = "[Prueba] ";
+
+/**
+ * Espera en Mailpit el correo de la cita cuyo asunto empieza por `subject` (RF-34), tras el
+ * prefijo de prueba.
+ */
 export async function waitForAppointmentEmail(
   to: string,
   subject: string,
@@ -121,7 +130,9 @@ export async function waitForAppointmentEmail(
       `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,
     );
     const body = (await response.json()) as { messages?: { ID: string; Subject: string }[] };
-    const found = body.messages?.find((m) => m.Subject.startsWith(subject));
+    const found = body.messages?.find((m) =>
+      m.Subject.startsWith(`${TEST_SUBJECT_PREFIX}${subject}`),
+    );
     if (found) {
       const message = (await (await fetch(`${MAILPIT}/api/v1/message/${found.ID}`)).json()) as {
         Subject: string;

@@ -33,7 +33,8 @@ env:
   # URL de las previews de Vercel de este repositorio.
   PREVIEW_SITE_URL: https://cortame-git-main-alonsojordis-projects.vercel.app
   FUNCTIONS_URL: https://hzjdostogfriunhdtcez.supabase.co/functions/v1
-  PREVIEW_REDIRECTS: '"https://cortame-git-*-alonsojordis-projects.vercel.app/auth/confirm", "https://cortame-*-alonsojordis-projects.vercel.app/auth/confirm", "http://localhost:3000/auth/confirm"'
+  # cortame-test.vercel.app: el dominio de la rama `prueba`, la que usan los amigos (ADR 0010).
+  PREVIEW_REDIRECTS: '"https://cortame-test.vercel.app/auth/confirm", "https://cortame-git-*-alonsojordis-projects.vercel.app/auth/confirm", "https://cortame-*-alonsojordis-projects.vercel.app/auth/confirm", "http://localhost:3000/auth/confirm"'
 
 jobs:
   desplegar:
@@ -93,7 +94,8 @@ jobs:
             sed -i "s#^uri = \"http://host.docker.internal:54321/functions/v1/send-email\"#uri = \"$FUNCTIONS_URL/send-email\"#" "$CONFIG"
             sed -i "s#^secrets = \"v1,whsec_.*#secrets = \"$HOOK_SECRET\"#" "$CONFIG"
             umask 077
-            printf 'SEND_EMAIL_HOOK_SECRET=%s\nRESEND_API_KEY=%s\nEMAIL_FROM=%s\n' "$HOOK_SECRET" "$RESEND_API_KEY" "$EMAIL_FROM" > "$RUNNER_TEMP/function-secrets.env"
+            # CORTAME_TEST_MODE: staging es el entorno de pruebas (ADR 0010); el asunto lleva "[Prueba]".
+            printf 'SEND_EMAIL_HOOK_SECRET=%s\nRESEND_API_KEY=%s\nEMAIL_FROM=%s\nCORTAME_TEST_MODE=true\n' "$HOOK_SECRET" "$RESEND_API_KEY" "$EMAIL_FROM" > "$RUNNER_TEMP/function-secrets.env"
             grep -q "^uri = \"$FUNCTIONS_URL/send-email\"" "$CONFIG"
           else
             echo "::warning::Sin el secreto RESEND_API_KEY: el correo de acceso de staging será el de Supabase, en inglés."
