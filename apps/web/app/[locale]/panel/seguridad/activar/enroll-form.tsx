@@ -27,6 +27,12 @@ export function EnrollForm() {
             {t("setup.error")}
           </p>
         ) : null}
+        {current.status === "demo" ? (
+          // Cuenta demo compartida (ADR 0012): se enseña el paso, pero no se activa.
+          <p className="notice" role="status">
+            {t("setup.demoUnavailable")}
+          </p>
+        ) : null}
         <button
           className="button-primary"
           type="button"

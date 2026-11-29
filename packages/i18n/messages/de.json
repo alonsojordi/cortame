@@ -136,8 +136,7 @@
       "later": "Später einrichten",
       "laterHint": "Du kannst deinen Salon schon nutzen. Wir erinnern dich im Dashboard daran, bis du sie aktivierst.",
       "requiredHint": "Dein Salon hat bereits Termine mit Kundendaten. Um ihn weiter zu nutzen, aktiviere die Zwei-Schritt-Verifizierung.",
-      "demoUnavailable": "Für das Demo-Konto lässt sie sich nicht aktivieren: Es ist geteilt, und wer sie aktiviert, würde alle anderen aussperren.",
-      "demoBack": "Zurück zum Dashboard"
+      "demoUnavailable": "In einem echten Konto würdest du jetzt einen QR-Code für deine Authentifizierungs-App sehen. In der Demo wird sie nicht aktiviert, weil das Konto geteilt ist und du alle anderen aussperren würdest. Tippe auf „Später einrichten“, um weiter auszuprobieren."
     },
     "verify": {
       "title": "Zwei-Schritt-Verifizierung",
