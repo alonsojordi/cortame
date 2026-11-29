@@ -127,7 +127,8 @@
       "submit": "Activar",
       "error": "No hemos podido empezar. Prueba de nuevo.",
       "later": "Configurar más tarde",
-      "laterHint": "Puedes usar tu salón ya. Te lo recordaremos en el panel hasta que la actives."
+      "laterHint": "Puedes usar tu salón ya. Te lo recordaremos en el panel hasta que la actives.",
+      "requiredHint": "Tu salón ya tiene citas con datos de clientes. Para seguir usándolo, activa la verificación en dos pasos."
     },
     "verify": {
       "title": "Verificación en dos pasos",

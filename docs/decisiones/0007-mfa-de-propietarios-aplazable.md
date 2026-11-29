@@ -1,6 +1,6 @@
 # ADR 0007 · MFA de propietarios aplazable
 
-Fecha: 2026-11-29 · Estado: aceptada · Cambia: RNF-01 (ADR 0002)
+Fecha: 2026-11-29 · Estado: aceptada, actualizada por el ADR 0010 · Cambia: RNF-01 (ADR 0002)
 
 ## Contexto
 Hasta ahora, la verificación en dos pasos (MFA, TOTP) era obligatoria para entrar al panel en cuanto alguien creaba un salón. Jordi quiere que la gente pruebe Cortame sin que la MFA le cause problemas. Lo pide la premisa de sencillez (`01-producto.md` §3): instalar una app de autenticación es un paso que muchas personas no esperan al probar algo.
@@ -17,6 +17,8 @@ Mientras un propietario no active la MFA, su cuenta queda protegida solo por el 
 - todavía no hay datos de clientes reales (la agenda y las reservas llegan en las siguientes iteraciones).
 
 Antes de abrir las reservas al público, hay que revisar esta decisión. Por ejemplo, se puede volver a hacer obligatoria la MFA cuando el salón tenga su primera cita o su primer cliente.
+
+**Revisada en el ADR 0010:** fuera del modo prueba, la MFA es obligatoria desde la primera cita del salón.
 
 ## Alternativas descartadas
 - **Recordar el aplazamiento en una cookie y volver a pedirla.** Repetiría la misma pantalla en cada acceso y sería más molesto, sin proteger más.

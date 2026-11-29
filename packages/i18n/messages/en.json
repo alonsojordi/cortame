@@ -127,7 +127,8 @@
       "submit": "Turn on",
       "error": "We couldn't get started. Please try again.",
       "later": "Set up later",
-      "laterHint": "You can use your salon now. We'll remind you in the dashboard until you turn it on."
+      "laterHint": "You can use your salon now. We'll remind you in the dashboard until you turn it on.",
+      "requiredHint": "Your salon already has appointments with client data. To keep using it, turn on two-step verification."
     },
     "verify": {
       "title": "Two-step verification",

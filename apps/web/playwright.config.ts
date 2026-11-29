@@ -6,6 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
  * PW_CHROMIUM_PATH permite usar un Chromium ya instalado en lugar del de Playwright.
  */
 const executablePath = process.env.PW_CHROMIUM_PATH;
+const SIN_MODO_PRUEBA = /sin-modo-prueba\//;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -20,14 +21,37 @@ export default defineConfig({
     locale: "es-ES",
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
+  // Dos webs con la misma build y la misma base de datos local (ADR 0010):
+  // - la principal (3000), con el modo prueba de .env.local, como las previews;
+  // - otra (3001) sin modo prueba, como será producción, solo para e2e/sin-modo-prueba/.
   projects: [
-    { name: "movil", use: { ...devices["Pixel 7"] } },
-    { name: "escritorio", use: { ...devices["Desktop Chrome"] } },
+    { name: "movil", use: { ...devices["Pixel 7"] }, testIgnore: SIN_MODO_PRUEBA },
+    { name: "escritorio", use: { ...devices["Desktop Chrome"] }, testIgnore: SIN_MODO_PRUEBA },
+    {
+      name: "movil-sin-modo-prueba",
+      testMatch: SIN_MODO_PRUEBA,
+      use: { ...devices["Pixel 7"], baseURL: "http://localhost:3001" },
+    },
+    {
+      name: "escritorio-sin-modo-prueba",
+      testMatch: SIN_MODO_PRUEBA,
+      use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
+    },
   ],
-  webServer: {
-    command: "pnpm start",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: "pnpm start",
+      url: "http://localhost:3000",
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+    {
+      // Las variables del proceso ganan a las de .env.local en Next.js.
+      command: "pnpm exec next start --port 3001",
+      url: "http://localhost:3001",
+      env: { CORTAME_TEST_MODE: "false" },
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+  ],
 });

@@ -35,13 +35,20 @@ export default async function EnrollMfaPage({
       <h1>{t("title")}</h1>
       <p>{t("intro")}</p>
       <EnrollForm />
-      {/* La MFA se puede aplazar (ADR 0007): el panel lo recuerda hasta que se active. */}
-      <p className="later">
-        <Link className="button-secondary" href="/panel">
-          {t("later")}
-        </Link>
-      </p>
-      <p className="hint">{t("laterHint")}</p>
+      {requirement === "enroll" ? (
+        // Su salón ya tiene citas y no es una versión de prueba: no se puede aplazar (ADR 0010).
+        <p className="hint">{t("requiredHint")}</p>
+      ) : (
+        <>
+          {/* La MFA se puede aplazar (ADR 0007): el panel lo recuerda hasta que se active. */}
+          <p className="later">
+            <Link className="button-secondary" href="/panel">
+              {t("later")}
+            </Link>
+          </p>
+          <p className="hint">{t("laterHint")}</p>
+        </>
+      )}
     </>
   );
 }

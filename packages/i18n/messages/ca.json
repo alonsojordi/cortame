@@ -127,7 +127,8 @@
       "submit": "Activar",
       "error": "No hem pogut començar. Torna-ho a provar.",
       "later": "Configurar-ho més tard",
-      "laterHint": "Ja pots fer servir el teu saló. T'ho recordarem al tauler fins que l'activis."
+      "laterHint": "Ja pots fer servir el teu saló. T'ho recordarem al tauler fins que l'activis.",
+      "requiredHint": "El teu saló ja té cites amb dades de clients. Per continuar fent-lo servir, activa la verificació en dos passos."
     },
     "verify": {
       "title": "Verificació en dos passos",
