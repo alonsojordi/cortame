@@ -13,7 +13,7 @@ En la página de acceso aparece un botón "Entrar como cuenta de prueba". Entra 
   - `VERCEL_ENV` no es `production`;
   - existe `SUPABASE_SECRET_KEY`.
 - **Cómo entra.** Una Server Action usa la clave secreta (solo en el servidor) para crear la cuenta de prueba si no existe y generar un enlace de acceso con la API de administración de Supabase. Ese enlace se verifica en el propio servidor, así que no sale ningún correo.
-- **Dónde se configura.** En Vercel, las dos variables se añaden solo al entorno Preview, y la clave como tipo Secret. Producción no las tiene. Aunque las tuviera, el servidor rechaza el acceso por `VERCEL_ENV`.
+- **Dónde se configura.** En Vercel, las dos variables se añaden solo al entorno Preview: `TEST_LOGIN_ENABLED` como tipo Config y `SUPABASE_SECRET_KEY` como tipo Secret. Producción no las tiene. Aunque las tuviera, el servidor rechaza el acceso por `VERCEL_ENV`.
 - **Capa extra.** Las previews de Vercel ya piden iniciar sesión en Vercel para abrirlas.
 - La cuenta de prueba sigue las mismas reglas que cualquier otra. Si crea un salón, se le pide la verificación en dos pasos (RNF-01).
 
