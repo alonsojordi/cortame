@@ -103,7 +103,8 @@
   },
   "salonHome": {
     "services": "Services",
-    "back": "Back to dashboard"
+    "back": "Back to dashboard",
+    "team": "Team"
   },
   "services": {
     "title": "Services",
@@ -184,6 +185,38 @@
       "arregloBarba": "Beard trim",
       "afeitado": "Straight razor shave",
       "corteInfantil": "Kids' cut"
+    }
+  },
+  "staff": {
+    "title": "Team",
+    "new": "Add team member",
+    "empty": "There's no one on the team yet. Add each person who serves clients, including you.",
+    "saved": "Team member saved.",
+    "servicesCount": "Services: {count}",
+    "inactive": "Inactive",
+    "edit": "Edit {name}",
+    "readOnly": "Only the owner can change the team."
+  },
+  "staffForm": {
+    "titleNew": "New team member",
+    "titleEdit": "Edit team member",
+    "name": "Name",
+    "active": "Active (shown in the calendar and in bookings)",
+    "services": "Services they do",
+    "servicesHint": "Tick this person's services. If they take more or less time than listed, adjust it: only the hands-on time changes, not the processing time.",
+    "noServices": "There are no services yet. You can assign them once you create them.",
+    "extra": "Time adjustment for {name}",
+    "extraSame": "Same as the service",
+    "extraMore": "{minutes} min more",
+    "extraLess": "{minutes} min less",
+    "submit": "Save team member",
+    "saving": "Saving…",
+    "cancel": "Back to the team",
+    "errors": {
+      "name": "Enter the name.",
+      "review": "Check the highlighted fields.",
+      "limit": "You've reached the maximum number of team members for a salon.",
+      "generic": "We couldn't save the team member. Please try again."
     }
   }
 }

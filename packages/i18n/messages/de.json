@@ -103,7 +103,8 @@
   },
   "salonHome": {
     "services": "Leistungen",
-    "back": "Zurück zum Dashboard"
+    "back": "Zurück zum Dashboard",
+    "team": "Team"
   },
   "services": {
     "title": "Leistungen",
@@ -184,6 +185,38 @@
       "arregloBarba": "Bartpflege",
       "afeitado": "Nassrasur",
       "corteInfantil": "Kinderhaarschnitt"
+    }
+  },
+  "staff": {
+    "title": "Team",
+    "new": "Teammitglied hinzufügen",
+    "empty": "Noch niemand im Team. Füge jede Person hinzu, die Kundschaft bedient, auch dich.",
+    "saved": "Teammitglied gespeichert.",
+    "servicesCount": "Leistungen: {count}",
+    "inactive": "Deaktiviert",
+    "edit": "{name} bearbeiten",
+    "readOnly": "Nur die Inhaberin oder der Inhaber kann das Team ändern."
+  },
+  "staffForm": {
+    "titleNew": "Neues Teammitglied",
+    "titleEdit": "Teammitglied bearbeiten",
+    "name": "Name",
+    "active": "Aktiv (erscheint im Kalender und bei Buchungen)",
+    "services": "Leistungen dieser Person",
+    "servicesHint": "Wähle die Leistungen dieser Person. Braucht sie mehr oder weniger Zeit als angegeben, passe es an: Nur die Zeit mit dir ändert sich, die Einwirkzeit nicht.",
+    "noServices": "Noch keine Leistungen. Du kannst sie zuweisen, sobald du sie anlegst.",
+    "extra": "Zeitanpassung für {name}",
+    "extraSame": "Wie die Leistung",
+    "extraMore": "{minutes} Min. mehr",
+    "extraLess": "{minutes} Min. weniger",
+    "submit": "Teammitglied speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Zurück zum Team",
+    "errors": {
+      "name": "Gib den Namen ein.",
+      "review": "Prüfe die markierten Felder.",
+      "limit": "Du hast die Höchstzahl an Teammitgliedern für einen Salon erreicht.",
+      "generic": "Das Teammitglied konnte nicht gespeichert werden. Bitte versuche es erneut."
     }
   }
 }

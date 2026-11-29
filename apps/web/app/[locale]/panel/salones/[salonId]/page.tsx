@@ -19,6 +19,9 @@ export default async function SalonHomePage({ params }: { params: Promise<{ salo
         <li>
           <Link href={`/panel/salones/${salon.id}/servicios`}>{t("services")}</Link>
         </li>
+        <li>
+          <Link href={`/panel/salones/${salon.id}/equipo`}>{t("team")}</Link>
+        </li>
       </ul>
       <p>
         <Link href="/panel">{t("back")}</Link>
