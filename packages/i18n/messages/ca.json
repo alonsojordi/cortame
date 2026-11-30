@@ -14,12 +14,14 @@
     "machineNotice": "Traducció automàtica. Pot contenir errors."
   },
   "home": {
-    "title": "La teva agenda, sense comissions",
+    "title": "Tens una perruqueria?",
     "body": "Reserves en línia per a la teva perruqueria o barberia, i els teus clients continuen sent teus.",
     "login": "Entrar al tauler",
     "pointCommission": "Sense comissió pels clients del teu saló.",
     "pointBooking": "Els teus clients reserven a qualsevol hora des del mòbil.",
-    "pointSimple": "Agenda, equip i horaris en un sol lloc, fàcil d'usar."
+    "pointSimple": "Agenda, equip i horaris en un sol lloc, fàcil d'usar.",
+    "clientsTitle": "Reserva el teu tall en un minut",
+    "clientsBody": "Busca la teva perruqueria o barberia i tria dia i hora des del mòbil, sense crear cap compte."
   },
   "auth": {
     "login": {
@@ -155,7 +157,17 @@
     "appointments": "Properes cites",
     "agenda": "Agenda",
     "intro": "Tria al menú què vols fer. El primer: comparteix la teva pàgina de reserves amb els teus clients.",
-    "openPage": "Obrir la meva pàgina de reserves"
+    "openPage": "Obrir la meva pàgina de reserves",
+    "listedTitle": "Cercador de Cortame",
+    "listedOn": "El teu saló surt al cercador. Els clients el troben pel nom o per la població.",
+    "listedOff": "El teu saló no surt al cercador. Només reserven els qui tenen el teu enllaç.",
+    "listedHint": "Es mostren el nom, l'adreça i la teva pàgina de reserves. Res més.",
+    "listedShow": "Aparèixer al cercador",
+    "listedHide": "Deixar d'aparèixer",
+    "listedSaving": "Desant…",
+    "listedSavedOn": "Fet: el teu saló ja surt al cercador.",
+    "listedSavedOff": "Fet: el teu saló ja no surt al cercador.",
+    "listedError": "No s'ha pogut desar. Torna-ho a provar."
   },
   "services": {
     "title": "Serveis",
@@ -633,5 +645,17 @@
       "hint": "El resum de la plataforma. Només veuràs les perruqueries de demostració.",
       "button": "Entrar com a administrador"
     }
+  },
+  "directory": {
+    "metaTitle": "Busca la teva perruqueria",
+    "title": "Busca la teva perruqueria",
+    "label": "Nom del saló o població",
+    "hint": "Per exemple: Barberia Toni o Lleida.",
+    "submit": "Cercar",
+    "results": "Resultats",
+    "tooShort": "Escriu almenys 2 lletres per cercar.",
+    "none": "No hem trobat cap saló amb «{query}».",
+    "noneHint": "Només hi surten els salons que han triat aparèixer-hi. Si la teva perruqueria fa servir Cortame, demana-li l'enllaç de reserves.",
+    "count": "{count, plural, one {# saló trobat} other {# salons trobats}}"
   }
 }
