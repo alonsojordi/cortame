@@ -79,3 +79,5 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
 - Una fuente árabe autoalojada.
 - Que las traducciones automáticas (en, de, ar) las revise una persona nativa.
+- **Contraseñas filtradas** (ADR 0015). Supabase puede rechazar las contraseñas que aparecen en filtraciones conocidas (HaveIBeenPwned), pero solo en el plan Pro. Mientras tanto, se exigen al menos 8 caracteres con letras y números, y los dueños tienen la MFA (RNF-01).
+- **Entrar con Google** (ADR 0015). Está pendiente de que Jordi cree una credencial OAuth gratuita en Google Cloud y la ponga en Supabase.

@@ -1233,3 +1233,16 @@ main:has(.salon-shell) {
 .test-access .test-login {
   margin-block-start: var(--space-4);
 }
+
+/* ---- Entrar: una puerta para clientes y otra para peluquerías (ADR 0015) ---- */
+.login-door + .login-door {
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-texto);
+}
+.login-door > .button-secondary {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

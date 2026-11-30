@@ -36,7 +36,8 @@ export function escapeHtml(value: string): string {
 }
 
 /**
- * Correo del enlace mágico en el idioma de la persona (RF-01, RF-52).
+ * Correo del enlace mágico, o del enlace para crear una contraseña nueva (ADR 0015), en el
+ * idioma de la persona (RF-01, RF-52).
  * HTML de tablas con estilos en línea, como exigen los clientes de correo; colores de @cortame/tokens.
  * Sin imágenes ni recursos remotos: nada que rastree la apertura (RGPD).
  */
@@ -44,9 +45,10 @@ export function renderLoginEmail(
   locale: Locale,
   link: string,
   options: EmailOptions = {},
+  kind: "login" | "recovery" = "login",
 ): RenderedEmail {
   const m = MESSAGES[locale];
-  const t = m.email.login;
+  const t = m.email[kind];
   const subject = emailSubject(locale, t.subject, options);
   const dir = getDirection(locale);
   const align = dir === "rtl" ? "right" : "left";
