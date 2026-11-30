@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 import { expectNoA11yViolations, getMagicLinkEmail } from "./helpers";
 
 /**
- * Entrar como cliente o como peluquería, y acceso con contraseña (ADR 0013, ADR 0014).
+ * Entrar como cliente o como peluquería, y acceso con contraseña (ADR 0013, ADR 0015).
  * Los correos (confirmación y contraseña nueva) llegan a Mailpit por el Send Email Hook.
  */
 
@@ -39,7 +39,7 @@ async function signInWithPassword(page: Page, email: string, password: string) {
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
 }
 
-test.describe("entrar como cliente o como peluquería (ADR 0014)", () => {
+test.describe("entrar como cliente o como peluquería (ADR 0015)", () => {
   test("/entrar ofrece las dos puertas; el cliente va al buscador sin cuenta", async ({ page }) => {
     await page.goto("/entrar");
     await expect(page.getByRole("heading", { level: 1, name: "Entrar" })).toBeVisible();
@@ -71,7 +71,7 @@ test.describe("entrar como cliente o como peluquería (ADR 0014)", () => {
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Contraseña").fill("corta");
     await page.getByRole("button", { name: "Crear cuenta" }).click();
-    await expect(page.getByRole("alert")).toHaveText(
+    await expect(page.getByRole("main").getByRole("alert")).toHaveText(
       "La contraseña es débil: usa al menos 8 caracteres, con letras y números.",
     );
     await expect(page.getByLabel("Contraseña")).toHaveAttribute("aria-invalid", "true");
@@ -85,7 +85,9 @@ test.describe("entrar como cliente o como peluquería (ADR 0014)", () => {
     // Sin confirmar el email, aún no entra.
     const other = await freshPage(browser, page);
     await signInWithPassword(other, email, password);
-    await expect(other.getByRole("alert")).toContainText("Primero confirma tu email");
+    await expect(other.getByRole("main").getByRole("alert")).toContainText(
+      "Primero confirma tu email",
+    );
 
     const { link } = await getMagicLinkEmail(email);
     await page.goto(link);
@@ -93,10 +95,14 @@ test.describe("entrar como cliente o como peluquería (ADR 0014)", () => {
 
     // Con la contraseña equivocada, mismo mensaje que si la cuenta no existiera.
     await signInWithPassword(other, email, "otra2026x");
-    await expect(other.getByRole("alert")).toHaveText("El email o la contraseña no son correctos.");
+    await expect(other.getByRole("main").getByRole("alert")).toHaveText(
+      "El email o la contraseña no son correctos.",
+    );
     await expectNoA11yViolations(other);
     await signInWithPassword(other, `nadie-${email}`, password);
-    await expect(other.getByRole("alert")).toHaveText("El email o la contraseña no son correctos.");
+    await expect(other.getByRole("main").getByRole("alert")).toHaveText(
+      "El email o la contraseña no son correctos.",
+    );
 
     await signInWithPassword(other, email, password);
     await expect(other).toHaveURL(/\/panel$/);

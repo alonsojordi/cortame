@@ -78,7 +78,7 @@ function NewPasswordField({ state, errorId }: { state: PasswordFormState; errorI
   );
 }
 
-/** Entrar con email y contraseña (ADR 0014). */
+/** Entrar con email y contraseña (ADR 0015). */
 export function PasswordSignInForm() {
   const t = useTranslations("auth.password");
   const [state, action, pending] = useActionState(signInWithPassword, idle);

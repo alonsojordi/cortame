@@ -36,7 +36,7 @@ export function escapeHtml(value: string): string {
 }
 
 /**
- * Correo del enlace mágico, o del enlace para crear una contraseña nueva (ADR 0014), en el
+ * Correo del enlace mágico, o del enlace para crear una contraseña nueva (ADR 0015), en el
  * idioma de la persona (RF-01, RF-52).
  * HTML de tablas con estilos en línea, como exigen los clientes de correo; colores de @cortame/tokens.
  * Sin imágenes ni recursos remotos: nada que rastree la apertura (RGPD).

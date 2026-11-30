@@ -1,4 +1,4 @@
-# ADR 0014 · Entrar como cliente o como peluquería, con contraseña opcional
+# ADR 0015 · Entrar como cliente o como peluquería, con contraseña opcional
 
 Fecha: 2026-11-30 · Estado: aceptada · Relacionada: ADR 0002, 0004, 0006, 0007, 0013 · Requisitos: RF-01, RF-33, RNF-01, RNF-02, RNF-20, RNF-41
 

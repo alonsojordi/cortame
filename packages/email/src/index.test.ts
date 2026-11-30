@@ -79,7 +79,7 @@ describe("buildAuthEmail", () => {
     expect(buildAuthEmail(payload({ action: "signup" })).ok).toBe(true);
   });
 
-  it("recovery: correo para crear una contraseña nueva, con type=recovery (ADR 0014)", () => {
+  it("recovery: correo para crear una contraseña nueva, con type=recovery (ADR 0015)", () => {
     const email = built(payload({ action: "recovery" }));
     expect(email.subject).toBe("Crea una contrasenya nova per a Cortame");
     const url = new URL(email.text.match(/https:\S+/)?.[0] ?? "");

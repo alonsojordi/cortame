@@ -1234,7 +1234,7 @@ main:has(.salon-shell) {
   margin-block-start: var(--space-4);
 }
 
-/* ---- Entrar: una puerta para clientes y otra para peluquerías (ADR 0014) ---- */
+/* ---- Entrar: una puerta para clientes y otra para peluquerías (ADR 0015) ---- */
 .login-door + .login-door {
   margin-block-start: var(--space-6);
   padding-block-start: var(--space-6);

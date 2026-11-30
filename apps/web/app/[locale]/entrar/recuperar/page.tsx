@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("resetTitle") };
 }
 
-/** Pedir un enlace para crear una contraseña nueva (ADR 0014). */
+/** Pedir un enlace para crear una contraseña nueva (ADR 0015). */
 export default async function ResetPasswordPage() {
   const t = await getTranslations("auth.password");
   return (

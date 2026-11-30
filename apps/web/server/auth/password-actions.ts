@@ -13,7 +13,7 @@ import { serverEnv } from "../env";
 import { createSupabaseServerClient } from "../supabase/server";
 
 /**
- * Acceso con email y contraseña para peluquerías (ADR 0014). Supabase Auth guarda la
+ * Acceso con email y contraseña para peluquerías (ADR 0015). Supabase Auth guarda la
  * contraseña con bcrypt y aplica el mínimo de fuerza (supabase/config.jsonc); aquí se repite
  * la validación con los esquemas de @cortame/core (RNF-20). Nada de lo escrito va a los logs
  * (RNF-41) ni vuelve a la página: la contraseña nunca se devuelve en el estado.

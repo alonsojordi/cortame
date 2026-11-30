@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("signInTitle") };
 }
 
-/** Entrar con email y contraseña (ADR 0014). */
+/** Entrar con email y contraseña (ADR 0015). */
 export default async function PasswordSignInPage() {
   const t = await getTranslations("auth.password");
   return (

@@ -59,7 +59,7 @@ export function isLoginAction(action: string): boolean {
   return LOGIN_ACTIONS.has(action);
 }
 
-/** Correo para crear una contraseña nueva (ADR 0014). */
+/** Correo para crear una contraseña nueva (ADR 0015). */
 export function isRecoveryAction(action: string): boolean {
   return action === "recovery";
 }

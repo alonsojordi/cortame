@@ -11,7 +11,7 @@ import { createSupabaseServerClient } from "@/server/supabase/server";
  * - `code` (PKCE): la plantilla por defecto de Supabase, que pasa antes por /auth/v1/verify.
  * `locale` es el idioma que la persona tenía elegido al pedir el enlace: se vuelve a él.
  * `type=recovery` (o `next=contrasena` con PKCE) es el enlace para crear una contraseña
- * nueva (ADR 0014): tras canjearlo se va a /panel/contrasena. `next` solo admite destinos
+ * nueva (ADR 0015): tras canjearlo se va a /panel/contrasena. `next` solo admite destinos
  * de una lista cerrada, para que no sirva de redirección abierta.
  * El enlace es de un solo uso y caduca a los 10 minutos (supabase/config.jsonc, RNF-02).
  * Las redirecciones usan SITE_URL, nunca la cabecera Host de la petición.

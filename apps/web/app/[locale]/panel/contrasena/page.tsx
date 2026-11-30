@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Elegir o cambiar la contraseña (ADR 0014). Llega aquí el enlace de "He olvidado la
+ * Elegir o cambiar la contraseña (ADR 0015). Llega aquí el enlace de "He olvidado la
  * contraseña". Exige sesión y, al owner con MFA, haberla verificado (RNF-01).
  */
 export default async function ChangePasswordPage() {

@@ -7,7 +7,7 @@ import { DemoRoles } from "./demo-roles";
 import { LoginForm } from "./login-form";
 
 /**
- * Entrar (ADR 0013, ADR 0014). El cliente no necesita cuenta: va al buscador y reserva.
+ * Entrar (ADR 0013, ADR 0015). El cliente no necesita cuenta: va al buscador y reserva.
  * La peluquería (dueño y profesionales) entra con un enlace por email o con contraseña.
  * La administración no aparece: entra con su cuenta y va a /admin (ADR 0006).
  */

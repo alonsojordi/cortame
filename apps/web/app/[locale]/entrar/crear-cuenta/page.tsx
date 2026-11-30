@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("signUpTitle") };
 }
 
-/** Crear una cuenta de peluquería con contraseña (ADR 0014). */
+/** Crear una cuenta de peluquería con contraseña (ADR 0015). */
 export default async function SignUpPage() {
   const t = await getTranslations("auth.password");
   return (

@@ -37,7 +37,7 @@ export const totpCodeSchema = z
   .pipe(z.string().regex(/^\d{6}$/));
 
 /**
- * Contraseña de una cuenta de peluquería (ADR 0014). Al menos 8 caracteres, con alguna letra
+ * Contraseña de una cuenta de peluquería (ADR 0015). Al menos 8 caracteres, con alguna letra
  * (a-z o A-Z) y alguna cifra: lo mismo que exige Supabase Auth con `letters_digits`
  * (supabase/config.jsonc). Como mucho 72: bcrypt,
  * que usa Supabase, no tiene en cuenta lo que pase de 72 bytes.
