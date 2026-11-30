@@ -95,7 +95,13 @@
       "title": "Schütze dein Konto",
       "text": "Du hast die Bestätigung in zwei Schritten noch nicht aktiviert. Das dauert eine Minute und schützt die Daten deines Salons und deiner Kundschaft.",
       "cta": "Jetzt aktivieren"
-    }
+    },
+    "invitesTitle": "Du wurdest eingeladen",
+    "invite": "{salon} lädt dich als {staff} in sein Team ein.",
+    "accept": "Annehmen",
+    "accepting": "Wird angenommen…",
+    "accepted": "Einladung angenommen. Du gehörst jetzt zum Team.",
+    "acceptError": "Diese Einladung gilt nicht mehr. Bitte den Salon, dich erneut einzuladen."
   },
   "email": {
     "login": {
@@ -139,6 +145,14 @@
       "button": "Passwort erstellen",
       "fallback": "Wenn die Schaltfläche nicht funktioniert, kopiere diese Adresse in deinen Browser:",
       "ignore": "Wenn du diesen Link nicht angefordert hast, ignoriere diese Nachricht. Dein Passwort ändert sich nicht."
+    },
+    "staffInvite": {
+      "subject": "{salon} lädt dich zu Cortame ein",
+      "body": "{salon} hat dich als {staff} in sein Team bei Cortame eingeladen. So siehst du deinen Kalender und deine Termine auf dem Handy.",
+      "how": "Zum Annehmen melde dich mit dieser E-Mail-Adresse ({email}) bei Cortame an und tippe in deinem Dashboard auf „Annehmen“. Wenn du noch kein Konto hast, erstellst du es bei der Anmeldung.",
+      "button": "Bei Cortame anmelden",
+      "fallback": "Wenn die Schaltfläche nicht funktioniert, kopiere diese Adresse in deinen Browser:",
+      "ignore": "Wenn du diese Einladung nicht erwartet hast, ignoriere diese Nachricht. Die Einladung läuft in 7 Tagen ab."
     }
   },
   "salon": {
@@ -708,5 +722,26 @@
     "none": "Wir haben keinen Salon mit „{query}“ gefunden.",
     "noneHint": "Es erscheinen nur Salons, die das gewählt haben. Wenn dein Salon Cortame nutzt, frag nach dem Buchungslink.",
     "count": "{count, plural, one {# Salon gefunden} other {# Salons gefunden}}"
+  },
+  "staffAccess": {
+    "title": "Zugang zu Cortame",
+    "none": "Diese Person meldet sich noch nicht mit einem eigenen Konto an. Lade sie per E-Mail ein, dann sieht sie ihren Kalender und ihre Termine.",
+    "emailLabel": "Ihre E-Mail",
+    "invite": "Einladen",
+    "inviting": "Wird gesendet…",
+    "pending": "Einladung an {email} gesendet. Sie läuft nach 7 Tagen ab.",
+    "cancel": "Einladung zurückziehen",
+    "linked": "Meldet sich mit eigenem Konto an und sieht den eigenen Kalender.",
+    "revoke": "Zugang entziehen",
+    "working": "Einen Moment…",
+    "invalidEmail": "Prüfe die E-Mail-Adresse: Es scheint etwas zu fehlen.",
+    "notices": {
+      "invitado": "Einladung gesendet.",
+      "sinCorreo": "Einladung gespeichert, aber die E-Mail wurde nicht verschickt. Sag der Person, dass sie sich mit dieser E-Mail bei Cortame anmelden soll.",
+      "anulada": "Einladung zurückgezogen.",
+      "quitado": "Zugang entzogen. Die Person kann den Salon nicht mehr öffnen.",
+      "error": "Das hat nicht geklappt. Bitte versuche es erneut.",
+      "limite": "Du hast heute viele Einladungen gesendet. Versuche es morgen noch einmal."
+    }
   }
 }
