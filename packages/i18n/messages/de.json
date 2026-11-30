@@ -779,5 +779,21 @@
     "online": "Online gebucht",
     "newAppointment": "Neuer Termin",
     "agenda": "Kalender ansehen"
+  },
+  "attendance": {
+    "actions": {
+      "arrived": "Ist da",
+      "no_show": "Nicht gekommen",
+      "undo": "Rückgängig"
+    },
+    "saving": "Wird gespeichert…",
+    "arrivedAt": "Angekommen um {time}",
+    "notice": {
+      "llegada": "Notiert: Kund:in ist da.",
+      "noVino": "Notiert: Kund:in ist nicht gekommen.",
+      "deshecho": "Rückgängig gemacht. Der Termin ist wieder bestätigt.",
+      "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
+      "error": "Konnte nicht gespeichert werden. Versuche es erneut."
+    }
   }
 }

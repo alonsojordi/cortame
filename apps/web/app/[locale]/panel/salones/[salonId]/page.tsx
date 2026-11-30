@@ -21,6 +21,15 @@ const LISTED_NOTICES = {
   oculto: "listedSavedOff",
 } as const;
 
+/** Avisos tras marcar la asistencia desde "Hoy" (RF-26). */
+const ATTENDANCE_NOTICES = {
+  llegada: { key: "notice.llegada", error: false },
+  noVino: { key: "notice.noVino", error: false },
+  deshecho: { key: "notice.deshecho", error: false },
+  forbidden: { key: "notice.forbidden", error: true },
+  error: { key: "notice.error", error: true },
+} as const;
+
 export default async function SalonHomePage({
   params,
   searchParams,
@@ -33,9 +42,10 @@ export default async function SalonHomePage({
   // Sin membership, 404: no se revela si el salón existe.
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
-  const [t, tAppointments, slug, listed, query, day] = await Promise.all([
+  const [t, tAppointments, tAttendance, slug, listed, query, day] = await Promise.all([
     getTranslations("salonHome"),
     getTranslations("appointments"),
+    getTranslations("attendance"),
     getSalonSlug(session, salon.id),
     getSalonListed(session, salon.id),
     searchParams,
@@ -48,6 +58,11 @@ export default async function SalonHomePage({
     query.buscador === "visible" || query.buscador === "oculto"
       ? LISTED_NOTICES[query.buscador]
       : null;
+  const aviso = Array.isArray(query.aviso) ? query.aviso[0] : query.aviso;
+  const attendanceNotice =
+    aviso && aviso in ATTENDANCE_NOTICES
+      ? ATTENDANCE_NOTICES[aviso as keyof typeof ATTENDANCE_NOTICES]
+      : null;
   const publicUrl = slug
     ? new URL(bookingPath(salon.defaultLocale, slug), serverEnv().SITE_URL).toString()
     : null;
@@ -57,6 +72,14 @@ export default async function SalonHomePage({
       {listedNotice ? (
         <p className="notice" role="status">
           {t(listedNotice)}
+        </p>
+      ) : null}
+      {attendanceNotice ? (
+        <p
+          className={attendanceNotice.error ? "notice error" : "notice"}
+          role={attendanceNotice.error ? "alert" : "status"}
+        >
+          {tAttendance(attendanceNotice.key)}
         </p>
       ) : null}
       {query.buscador === "error" ? (

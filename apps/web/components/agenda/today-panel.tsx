@@ -1,7 +1,9 @@
 import { Temporal } from "@cortame/core";
 import { getLocale, getTranslations } from "next-intl/server";
+import { AttendanceButtons } from "@/components/agenda/attendance-buttons";
 import { longDate, timeLabel } from "@/components/booking/format";
 import { Link } from "@/i18n/navigation";
+import { attendanceActions } from "@/server/agenda/permissions";
 import type { AgendaAppointment, AgendaStaff } from "@/server/agenda/queries";
 import { todaySummary } from "@/server/agenda/today";
 
@@ -23,7 +25,11 @@ export async function TodayPanel({
   appointments: AgendaAppointment[];
   canBook: boolean;
 }) {
-  const [t, locale] = await Promise.all([getTranslations("today"), getLocale()]);
+  const [t, tAttendance, locale] = await Promise.all([
+    getTranslations("today"),
+    getTranslations("attendance"),
+    getLocale(),
+  ]);
   const now = Temporal.Now.instant();
   const today = now.toZonedDateTimeISO(timeZone).toPlainDate();
   const summary = todaySummary(appointments, staff, now);
@@ -40,6 +46,17 @@ export async function TodayPanel({
           <p className="today-time">{timeLabel(a.start, timeZone)}</p>
           <p className="today-client">{a.clientName}</p>
           <p>{t("until", { service: a.serviceName, time: timeLabel(a.end, timeZone) })}</p>
+          {a.arrivedAt ? (
+            <p className="attendance-badge">
+              {tAttendance("arrivedAt", { time: timeLabel(a.arrivedAt, timeZone) })}
+            </p>
+          ) : null}
+          <AttendanceButtons
+            salonId={salonId}
+            appointmentId={a.id}
+            actions={attendanceActions(a, now)}
+            back="hoy"
+          />
           <div className="today-actions">
             <Link className="button-primary" href={citaHref(a)}>
               {t("open")}
@@ -63,6 +80,17 @@ export async function TodayPanel({
             </Link>{" "}
             · {summary.next.serviceName}
           </p>
+          {summary.next.arrivedAt ? (
+            <p className="attendance-badge">
+              {tAttendance("arrivedAt", { time: timeLabel(summary.next.arrivedAt, timeZone) })}
+            </p>
+          ) : null}
+          <AttendanceButtons
+            salonId={salonId}
+            appointmentId={summary.next.id}
+            actions={attendanceActions(summary.next, now)}
+            back="hoy"
+          />
         </article>
       ) : summary.now.length === 0 ? (
         <p className="today-empty">{t("nothingLeft")}</p>

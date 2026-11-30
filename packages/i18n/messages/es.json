@@ -779,5 +779,21 @@
     "online": "Reservadas online",
     "newAppointment": "Nueva cita",
     "agenda": "Ver la agenda"
+  },
+  "attendance": {
+    "actions": {
+      "arrived": "Ha llegado",
+      "no_show": "No ha venido",
+      "undo": "Deshacer"
+    },
+    "saving": "Guardando…",
+    "arrivedAt": "Ha llegado a las {time}",
+    "notice": {
+      "llegada": "Apuntado: ha llegado.",
+      "noVino": "Apuntado: no ha venido.",
+      "deshecho": "Deshecho. La cita vuelve a estar confirmada.",
+      "forbidden": "No puedes cambiar la agenda de este profesional.",
+      "error": "No se ha podido guardar. Inténtalo de nuevo."
+    }
   }
 }

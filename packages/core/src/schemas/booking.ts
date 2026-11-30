@@ -104,3 +104,14 @@ export const cancelAppointmentSchema = z.object({
   salonId: z.uuid(),
   appointmentId: z.uuid(),
 });
+
+/** Ha llegado, no ha venido o deshacer (RF-26), y adónde volver después. */
+export const ATTENDANCE_ACTIONS = ["arrived", "no_show", "undo"] as const;
+export type AttendanceAction = (typeof ATTENDANCE_ACTIONS)[number];
+
+export const attendanceSchema = z.object({
+  salonId: z.uuid(),
+  appointmentId: z.uuid(),
+  action: z.enum(ATTENDANCE_ACTIONS),
+  back: z.enum(["hoy", "cita"]),
+});

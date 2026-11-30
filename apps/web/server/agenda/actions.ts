@@ -1,6 +1,7 @@
 "use server";
 
 import {
+  attendanceSchema,
   cancelAppointmentSchema,
   manualAppointmentSchema,
   moveAppointmentSchema,
@@ -143,4 +144,36 @@ export async function cancelAgendaAppointment(formData: FormData): Promise<void>
   // Si el cliente dio su email, le llega la cancelación con el .ics (RF-34).
   after(() => sendAppointmentEmail("cancelled", appointmentId, null));
   return redirect({ href: { pathname: detail, query: { aviso: "cancelada" } }, locale });
+}
+
+/** Avisos de asistencia (?aviso=…) en la ficha de la cita y en el inicio del salón. */
+const ATTENDANCE_NOTICES = { arrived: "llegada", no_show: "noVino", undo: "deshecho" } as const;
+
+/** Ha llegado, no ha venido o deshacer (RF-26). Postgres comprueba el permiso y la hora. */
+export async function setAttendance(formData: FormData): Promise<void> {
+  const session = await requirePanelSession();
+  const locale = await getLocale();
+  const parsed = attendanceSchema.safeParse({
+    salonId: text(formData, "salonId"),
+    appointmentId: text(formData, "appointmentId"),
+    action: text(formData, "action"),
+    back: text(formData, "back"),
+  });
+  if (!parsed.success) return redirect({ href: "/panel", locale });
+  const { salonId, appointmentId, action, back } = parsed.data;
+  const pathname =
+    back === "hoy"
+      ? `/panel/salones/${salonId}`
+      : `/panel/salones/${salonId}/agenda/cita/${appointmentId}`;
+
+  const { error } = await session.supabase.rpc("set_appointment_attendance", {
+    p_appointment_id: appointmentId,
+    p_action: action,
+  });
+  const aviso = error
+    ? error.code === "42501"
+      ? "forbidden"
+      : "error"
+    : ATTENDANCE_NOTICES[action];
+  return redirect({ href: { pathname, query: { aviso } }, locale });
 }
