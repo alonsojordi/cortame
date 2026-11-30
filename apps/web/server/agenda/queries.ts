@@ -29,6 +29,8 @@ export interface AgendaAppointment {
   serviceName: string;
   clientName: string;
   clientPhone: string;
+  /** Idioma del cliente en la cita: los avisos le llegan en su idioma. */
+  locale: string;
 }
 
 export interface AgendaStaff {
@@ -73,7 +75,7 @@ async function appointmentsBetween(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, starts_at, ends_at, arrived_at, clients(name, phone), appointment_items(position, service_name, staff_id)",
+      "id, status, source, locale, starts_at, ends_at, arrived_at, clients(name, phone), appointment_items(position, service_name, staff_id)",
     )
     .eq("salon_id", salonId)
     .neq("status", "cancelled")
@@ -97,6 +99,7 @@ async function appointmentsBetween(
         serviceName: item.service_name,
         clientName: row.clients?.name ?? "",
         clientPhone: row.clients?.phone ?? "",
+        locale: row.locale,
       },
     ];
   });
@@ -190,7 +193,7 @@ export async function getAgendaAppointment(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, starts_at, ends_at, arrived_at, cancelled_at, clients(name, phone, email), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, clients(name, phone, email), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("salon_id", salonId)
     .eq("id", appointmentId)
@@ -211,6 +214,7 @@ export async function getAgendaAppointment(
     serviceName: item.service_name,
     clientName: data.clients?.name ?? "",
     clientPhone: data.clients?.phone ?? "",
+    locale: data.locale,
     clientEmail: data.clients?.email ?? null,
     cancelledAt: data.cancelled_at ? Temporal.Instant.from(data.cancelled_at) : null,
   };

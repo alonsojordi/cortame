@@ -21,6 +21,7 @@ function appointment(
     serviceName: "Corte",
     clientName: "Cliente",
     clientPhone: "+34600000000",
+    locale: "es",
     ...extra,
   };
 }
