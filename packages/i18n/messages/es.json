@@ -677,5 +677,21 @@
     "none": "No hemos encontrado ningún salón con «{query}».",
     "noneHint": "Solo salen los salones que han elegido aparecer. Si tu peluquería usa Cortame, pídele su enlace de reservas.",
     "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}"
+  },
+  "today": {
+    "title": "Hoy, {date}",
+    "nowLabel": "Cita de ahora",
+    "now": "Ahora · con {staff}",
+    "until": "{service} · hasta las {time}",
+    "open": "Ver la cita",
+    "call": "Llamar a {name}",
+    "nextLabel": "Siguiente cita",
+    "next": "Siguiente · con {staff}",
+    "nothingLeft": "No quedan citas hoy.",
+    "total": "Citas hoy",
+    "pending": "Quedan",
+    "online": "Reservadas online",
+    "newAppointment": "Nueva cita",
+    "agenda": "Ver la agenda"
   }
 }

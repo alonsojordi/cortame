@@ -1,0 +1,98 @@
+import { Temporal } from "@cortame/core";
+import { getLocale, getTranslations } from "next-intl/server";
+import { longDate, timeLabel } from "@/components/booking/format";
+import { Link } from "@/i18n/navigation";
+import type { AgendaAppointment, AgendaStaff } from "@/server/agenda/queries";
+import { todaySummary } from "@/server/agenda/today";
+
+/**
+ * "Hoy" en el inicio del salón (propuesta C2, RF-26): la cita de ahora en grande, la
+ * siguiente, tres cifras del día y los atajos para apuntar una cita o abrir la agenda.
+ */
+export async function TodayPanel({
+  salonId,
+  timeZone,
+  staff,
+  appointments,
+  canBook,
+}: {
+  salonId: string;
+  timeZone: string;
+  /** Profesionales cuya agenda se enseña (todos, o solo la propia). */
+  staff: AgendaStaff[];
+  appointments: AgendaAppointment[];
+  canBook: boolean;
+}) {
+  const [t, locale] = await Promise.all([getTranslations("today"), getLocale()]);
+  const now = Temporal.Now.instant();
+  const today = now.toZonedDateTimeISO(timeZone).toPlainDate();
+  const summary = todaySummary(appointments, staff, now);
+  const staffName = (id: string) => staff.find((s) => s.id === id)?.name ?? "";
+  const citaHref = (a: AgendaAppointment) => `/panel/salones/${salonId}/agenda/cita/${a.id}`;
+
+  return (
+    <section className="today" aria-labelledby="hoy">
+      <h2 id="hoy">{t("title", { date: longDate(today, locale) })}</h2>
+
+      {summary.now.map((a) => (
+        <article key={a.id} className="today-now" aria-label={t("nowLabel")}>
+          <p className="today-kicker">{t("now", { staff: staffName(a.staffId) })}</p>
+          <p className="today-time">{timeLabel(a.start, timeZone)}</p>
+          <p className="today-client">{a.clientName}</p>
+          <p>{t("until", { service: a.serviceName, time: timeLabel(a.end, timeZone) })}</p>
+          <div className="today-actions">
+            <Link className="button-primary" href={citaHref(a)}>
+              {t("open")}
+            </Link>
+            {a.clientPhone ? (
+              <a className="button-secondary" href={`tel:${a.clientPhone}`}>
+                {t("call", { name: a.clientName })}
+              </a>
+            ) : null}
+          </div>
+        </article>
+      ))}
+
+      {summary.next ? (
+        <article className="today-next" aria-label={t("nextLabel")}>
+          <p className="today-kicker">{t("next", { staff: staffName(summary.next.staffId) })}</p>
+          <p className="today-time">{timeLabel(summary.next.start, timeZone)}</p>
+          <p>
+            <Link href={citaHref(summary.next)}>
+              <strong>{summary.next.clientName}</strong>
+            </Link>{" "}
+            · {summary.next.serviceName}
+          </p>
+        </article>
+      ) : summary.now.length === 0 ? (
+        <p className="today-empty">{t("nothingLeft")}</p>
+      ) : null}
+
+      <dl className="today-figures">
+        <div>
+          <dt>{t("total")}</dt>
+          <dd>{summary.total}</dd>
+        </div>
+        <div>
+          <dt>{t("pending")}</dt>
+          <dd>{summary.pending}</dd>
+        </div>
+        <div>
+          <dt>{t("online")}</dt>
+          <dd>{summary.online}</dd>
+        </div>
+      </dl>
+
+      <div className="today-quick">
+        {canBook ? (
+          <Link className="button-primary" href={`/panel/salones/${salonId}/agenda/nueva`}>
+            {t("newAppointment")}
+          </Link>
+        ) : null}
+        <Link className="button-secondary" href={`/panel/salones/${salonId}/agenda`}>
+          {t("agenda")}
+        </Link>
+      </div>
+    </section>
+  );
+}

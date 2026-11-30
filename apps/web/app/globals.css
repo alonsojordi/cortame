@@ -1659,3 +1659,81 @@ main:has(.salon-shell) {
 .test-access .test-login {
   margin-block-start: var(--space-4);
 }
+
+/* Hoy en el inicio del salón (propuesta C2): la cita de ahora, grande y a mano. */
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block: var(--space-4) var(--space-8);
+}
+.today h2 {
+  margin: 0;
+}
+.today p {
+  margin: 0;
+}
+.today-now,
+.today-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-pequeno);
+}
+.today-now {
+  border: 2px solid var(--color-acento);
+  background: var(--color-acento-suave);
+}
+.today-next {
+  border: 1px solid var(--color-linea);
+  background: var(--color-superficie);
+}
+.today-kicker {
+  font-size: var(--font-size--1);
+  font-weight: 700;
+}
+.today-time {
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.today-next .today-time {
+  font-size: var(--font-size-3);
+}
+.today-client {
+  font-size: var(--font-size-2);
+  font-weight: 700;
+}
+.today-actions,
+.today-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+.today-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+.today-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
+}
+.today-figures dt {
+  font-size: var(--font-size--1);
+}
+.today-figures dd {
+  margin: 0;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-4);
+  font-weight: 600;
+  line-height: 1;
+}

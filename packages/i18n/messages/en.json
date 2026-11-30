@@ -677,5 +677,21 @@
     "none": "We could not find any salon matching “{query}”.",
     "noneHint": "Only salons that chose to appear are shown. If your salon uses Cortame, ask them for their booking link.",
     "count": "{count, plural, one {# salon found} other {# salons found}}"
+  },
+  "today": {
+    "title": "Today, {date}",
+    "nowLabel": "Current appointment",
+    "now": "Now · with {staff}",
+    "until": "{service} · until {time}",
+    "open": "See appointment",
+    "call": "Call {name}",
+    "nextLabel": "Next appointment",
+    "next": "Next · with {staff}",
+    "nothingLeft": "No more appointments today.",
+    "total": "Appointments today",
+    "pending": "Still to come",
+    "online": "Booked online",
+    "newAppointment": "New appointment",
+    "agenda": "See the agenda"
   }
 }

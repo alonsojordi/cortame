@@ -677,5 +677,21 @@
     "none": "No hem trobat cap saló amb «{query}».",
     "noneHint": "Només hi surten els salons que han triat aparèixer-hi. Si la teva perruqueria fa servir Cortame, demana-li l'enllaç de reserves.",
     "count": "{count, plural, one {# saló trobat} other {# salons trobats}}"
+  },
+  "today": {
+    "title": "Avui, {date}",
+    "nowLabel": "Cita d'ara",
+    "now": "Ara · amb {staff}",
+    "until": "{service} · fins a les {time}",
+    "open": "Veure la cita",
+    "call": "Trucar a {name}",
+    "nextLabel": "Cita següent",
+    "next": "Següent · amb {staff}",
+    "nothingLeft": "Avui no queden cites.",
+    "total": "Cites avui",
+    "pending": "En queden",
+    "online": "Reservades en línia",
+    "newAppointment": "Nova cita",
+    "agenda": "Veure l'agenda"
   }
 }
