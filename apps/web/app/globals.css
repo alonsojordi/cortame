@@ -1778,3 +1778,36 @@ main:has(.salon-shell) {
   color: var(--color-fondo);
   font-weight: 700;
 }
+
+/* Aviso de retraso (RF-27). */
+.delay-minutes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.delay-minutes .time[aria-current] {
+  border-color: var(--color-acento);
+  background: var(--color-acento-suave);
+  color: var(--color-acento);
+}
+.delay-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.delay-list li {
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-linea);
+}
+.delay-who {
+  margin: 0;
+}
+.delay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
