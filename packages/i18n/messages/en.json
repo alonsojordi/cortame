@@ -25,8 +25,8 @@
   },
   "auth": {
     "login": {
-      "title": "Sign in to your dashboard",
-      "intro": "We email you a link. No passwords.",
+      "title": "Sign in",
+      "intro": "We email you a link to sign in, no password needed.",
       "emailLabel": "Email",
       "submit": "Email me the link",
       "sending": "Sending…",
@@ -34,13 +34,56 @@
       "invalidEmail": "Check the email: something seems to be missing.",
       "error": "We couldn't send the link. Try again in a minute.",
       "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one.",
-      "withEmail": "With your email"
+      "withEmail": "With your email",
+      "clientTitle": "I'm a client",
+      "clientBody": "You don't need an account or password to book: find your salon and pick a day and time.",
+      "clientButton": "Find my salon",
+      "salonTitle": "I'm a salon",
+      "salonBody": "For whoever runs the salon and for each professional on the team.",
+      "otherWays": "Other ways to sign in",
+      "withPassword": "Sign in with a password",
+      "createAccount": "Create an account with a password"
     },
     "testLogin": {
       "title": "Test version",
       "hint": "Test versions only: sign in straight away with a test account, without waiting for an email.",
       "button": "Sign in with the test account",
       "toggle": "Turn on test mode"
+    },
+    "password": {
+      "signInTitle": "Sign in with a password",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "wrong": "The email or password is not correct.",
+      "notConfirmed": "First confirm your email: tap the link in the email we sent when you created the account.",
+      "error": "We couldn't sign you in. Try again in a minute.",
+      "forgot": "I forgot my password",
+      "noAccount": "Create an account",
+      "withLink": "I'd rather get a link by email",
+      "signUpTitle": "Create your account",
+      "signUpIntro": "For people who run or work in a salon. If you already sign in with an email link, get a password from “I forgot my password”.",
+      "newPasswordLabel": "Password",
+      "passwordHint": "At least 8 characters, with letters and numbers.",
+      "weak": "The password is weak: use at least 8 characters, with letters and numbers.",
+      "invalidEmail": "Check the email: something seems to be missing.",
+      "signUpSubmit": "Create account",
+      "signUpSubmitting": "Creating…",
+      "signUpSent": "We've sent you an email. Tap the link to confirm your email and sign in.",
+      "haveAccount": "I already have an account",
+      "resetTitle": "Create a new password",
+      "resetIntro": "We email you a link. From there you choose the new password.",
+      "resetSubmit": "Email me the link",
+      "resetSubmitting": "Sending…",
+      "resetSent": "If that email has an account, a link will arrive in a few seconds. It expires in 10 minutes.",
+      "changeTitle": "Your password",
+      "changeIntro": "Type the new password. You'll use it with your email to sign in.",
+      "changeSubmit": "Save password",
+      "changeSubmitting": "Saving…",
+      "changed": "Password saved. From now on you can sign in with it.",
+      "changeError": "We couldn't save it. If some time has passed, request the link again.",
+      "samePassword": "That's the password you already had: choose another one."
     }
   },
   "panel": {
@@ -95,6 +138,14 @@
       "calendarDescription": "Change or cancel: {url}"
     },
     "testPrefix": "[Test]",
+    "recovery": {
+      "subject": "Create a new password for Cortame",
+      "preheader": "The link expires in 10 minutes and works only once.",
+      "body": "Tap the button to choose a new password. The link expires in 10 minutes and works only once.",
+      "button": "Create password",
+      "fallback": "If the button doesn't work, copy this address into your browser:",
+      "ignore": "If you didn't request this link, ignore this message. Your password doesn't change."
+    },
     "staffInvite": {
       "subject": "{salon} invites you to Cortame",
       "body": "{salon} has invited you to their team on Cortame as {staff}. You will see your schedule and appointments on your phone.",

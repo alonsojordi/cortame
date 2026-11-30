@@ -25,8 +25,8 @@
   },
   "auth": {
     "login": {
-      "title": "Entra en tu panel",
-      "intro": "Te enviamos un enlace a tu email. Sin contraseñas.",
+      "title": "Entrar",
+      "intro": "Te enviamos un enlace a tu email para entrar, sin contraseña.",
       "emailLabel": "Email",
       "submit": "Enviarme el enlace",
       "sending": "Enviando…",
@@ -34,13 +34,56 @@
       "invalidEmail": "Revisa el email: parece que falta algo.",
       "error": "No hemos podido enviar el enlace. Prueba de nuevo en un minuto.",
       "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo.",
-      "withEmail": "Con tu email"
+      "withEmail": "Con tu email",
+      "clientTitle": "Soy cliente",
+      "clientBody": "Para reservar no necesitas cuenta ni contraseña: busca tu peluquería y elige día y hora.",
+      "clientButton": "Buscar mi peluquería",
+      "salonTitle": "Soy peluquería",
+      "salonBody": "Para quien lleva el salón y para cada profesional del equipo.",
+      "otherWays": "Otras formas de entrar",
+      "withPassword": "Entrar con contraseña",
+      "createAccount": "Crear una cuenta con contraseña"
     },
     "testLogin": {
       "title": "Versión de prueba",
       "hint": "Solo en las versiones de prueba: entra al momento con una cuenta de prueba, sin esperar ningún correo.",
       "button": "Entrar como cuenta de prueba",
       "toggle": "Activar modo test"
+    },
+    "password": {
+      "signInTitle": "Entrar con contraseña",
+      "emailLabel": "Email",
+      "passwordLabel": "Contraseña",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "wrong": "El email o la contraseña no son correctos.",
+      "notConfirmed": "Primero confirma tu email: pulsa el enlace del correo que te enviamos al crear la cuenta.",
+      "error": "No hemos podido entrar. Prueba de nuevo en un minuto.",
+      "forgot": "He olvidado la contraseña",
+      "noAccount": "Crear una cuenta",
+      "withLink": "Prefiero un enlace por email",
+      "signUpTitle": "Crea tu cuenta",
+      "signUpIntro": "Para quien lleva una peluquería o trabaja en una. Si ya entras con un enlace por email, pide una contraseña en «He olvidado la contraseña».",
+      "newPasswordLabel": "Contraseña",
+      "passwordHint": "Al menos 8 caracteres, con letras y números.",
+      "weak": "La contraseña es débil: usa al menos 8 caracteres, con letras y números.",
+      "invalidEmail": "Revisa el email: parece que falta algo.",
+      "signUpSubmit": "Crear cuenta",
+      "signUpSubmitting": "Creando…",
+      "signUpSent": "Te hemos enviado un correo. Pulsa el enlace para confirmar tu email y entrar.",
+      "haveAccount": "Ya tengo cuenta",
+      "resetTitle": "Crea una contraseña nueva",
+      "resetIntro": "Te enviamos un enlace a tu email. Desde él eliges la contraseña nueva.",
+      "resetSubmit": "Enviarme el enlace",
+      "resetSubmitting": "Enviando…",
+      "resetSent": "Si ese email tiene cuenta, te llegará un enlace en unos segundos. Caduca en 10 minutos.",
+      "changeTitle": "Tu contraseña",
+      "changeIntro": "Escribe la contraseña nueva. La usarás junto a tu email para entrar.",
+      "changeSubmit": "Guardar contraseña",
+      "changeSubmitting": "Guardando…",
+      "changed": "Contraseña guardada. A partir de ahora puedes entrar con ella.",
+      "changeError": "No hemos podido guardarla. Si ha pasado un rato, vuelve a pedir el enlace.",
+      "samePassword": "Es la misma contraseña que ya tenías: elige otra."
     }
   },
   "panel": {
@@ -95,6 +138,14 @@
       "calendarDescription": "Cambiar o cancelar: {url}"
     },
     "testPrefix": "[Prueba]",
+    "recovery": {
+      "subject": "Crea una contraseña nueva para Cortame",
+      "preheader": "El enlace caduca en 10 minutos y solo sirve una vez.",
+      "body": "Pulsa el botón para elegir una contraseña nueva. El enlace caduca en 10 minutos y solo sirve una vez.",
+      "button": "Crear contraseña",
+      "fallback": "Si el botón no funciona, copia esta dirección en tu navegador:",
+      "ignore": "Si no has pedido este enlace, ignora este mensaje. Tu contraseña no cambia."
+    },
     "staffInvite": {
       "subject": "{salon} te invita a Cortame",
       "body": "{salon} te ha invitado a su equipo en Cortame como {staff}. Así verás tu agenda y tus citas desde el móvil.",
