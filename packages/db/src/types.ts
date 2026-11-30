@@ -223,6 +223,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"staff_invitations": {
+                  Row: {
+                    "created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"salon_id": string,"staff_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"expires_at"?: string,"id"?: string,"invited_by"?: string | null,"salon_id": string,"staff_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"expires_at"?: string,"id"?: string,"invited_by"?: string | null,"salon_id"?: string,"staff_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_invitations_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_invitations_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
                 },"staff_services": {
                   Row: {
                     "extra_minutes": number,"salon_id": string,"service_id": string,"staff_id": string
@@ -301,7 +327,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "book_appointment":
+            "accept_staff_invitation":
+{ Args: { "p_invitation_id": string }; Returns: string
+                           },
+"book_appointment":
 { Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
               "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
             }[]
@@ -341,6 +370,11 @@ isOneToOne: false
 "move_appointment":
 { Args: { "p_appointment_id": string,"p_staff_id": string,"p_starts_at": string }; Returns: undefined
                            },
+"my_staff_invitations":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "id": string,"salon_name": string,"staff_name": string
+            }[]
+                           },
 "owner_has_appointments":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -348,6 +382,9 @@ isOneToOne: false
 { Args: { "p_min_notice_minutes": number,"p_staff_ids": (string)[],"p_starts_at": string,"p_token_hash": string }; Returns: {
               "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
             }[]
+                           },
+"revoke_staff_access":
+{ Args: { "p_salon_id": string,"p_staff_id": string }; Returns: undefined
                            },
 "save_salon_hours":
 { Args: { "p_hours": Json,"p_salon_id": string }; Returns: undefined

@@ -52,7 +52,13 @@
       "title": "Protege tu cuenta",
       "text": "Aún no has activado la verificación en dos pasos. Tarda un minuto y protege los datos de tu salón y de tus clientes.",
       "cta": "Activar ahora"
-    }
+    },
+    "invitesTitle": "Te han invitado",
+    "invite": "{salon} te invita a su equipo como {staff}.",
+    "accept": "Aceptar",
+    "accepting": "Aceptando…",
+    "accepted": "Invitación aceptada. Ya formas parte del equipo.",
+    "acceptError": "Esta invitación ya no sirve. Pide al salón que te invite de nuevo."
   },
   "email": {
     "login": {
@@ -88,7 +94,15 @@
       "calendarSummary": "{service} en {salon}",
       "calendarDescription": "Cambiar o cancelar: {url}"
     },
-    "testPrefix": "[Prueba]"
+    "testPrefix": "[Prueba]",
+    "staffInvite": {
+      "subject": "{salon} te invita a Cortame",
+      "body": "{salon} te ha invitado a su equipo en Cortame como {staff}. Así verás tu agenda y tus citas desde el móvil.",
+      "how": "Para aceptar, entra en Cortame con este email ({email}) y pulsa «Aceptar» en tu panel. Si aún no tienes cuenta, la creas al entrar.",
+      "button": "Entrar en Cortame",
+      "fallback": "Si el botón no funciona, copia esta dirección en tu navegador:",
+      "ignore": "Si no esperabas esta invitación, ignora este mensaje. La invitación caduca en 7 días."
+    }
   },
   "salon": {
     "create": {
@@ -657,5 +671,26 @@
     "none": "No hemos encontrado ningún salón con «{query}».",
     "noneHint": "Solo salen los salones que han elegido aparecer. Si tu peluquería usa Cortame, pídele su enlace de reservas.",
     "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}"
+  },
+  "staffAccess": {
+    "title": "Acceso a Cortame",
+    "none": "Aún no entra con su propia cuenta. Invítale con su email y verá su agenda y sus citas.",
+    "emailLabel": "Su email",
+    "invite": "Invitar",
+    "inviting": "Enviando…",
+    "pending": "Invitación enviada a {email}. Caduca a los 7 días.",
+    "cancel": "Anular invitación",
+    "linked": "Entra con su propia cuenta y ve su agenda.",
+    "revoke": "Quitar acceso",
+    "working": "Un momento…",
+    "invalidEmail": "Revisa el email: parece que falta algo.",
+    "notices": {
+      "invitado": "Invitación enviada.",
+      "sinCorreo": "Invitación guardada, pero el correo no ha salido. Dile que entre en Cortame con ese email.",
+      "anulada": "Invitación anulada.",
+      "quitado": "Acceso quitado. Ya no puede entrar en el salón.",
+      "error": "No se ha podido hacer. Vuelve a intentarlo.",
+      "limite": "Has enviado muchas invitaciones hoy. Prueba otra vez mañana."
+    }
   }
 }

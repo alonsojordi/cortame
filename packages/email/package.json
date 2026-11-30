@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./booking": "./src/booking.ts"
+    "./booking": "./src/booking.ts",
+    "./staff-invite": "./src/staff-invite.ts"
   },
   "scripts": {
     "lint": "eslint .",

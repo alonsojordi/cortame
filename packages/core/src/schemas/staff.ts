@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { emailSchema } from "./auth";
 import { DURATION_STEP, type ServicePhase } from "./service";
 
 /** Ajuste de duración por profesional (RF-11): de -60 a +120 minutos, de 5 en 5. */
@@ -63,3 +64,10 @@ export function phasesForStaff(
   }
   return result;
 }
+
+/** Invitar a un profesional con su email (RF-06, ADR 0016). */
+export const staffInviteSchema = z.object({
+  salonId: z.uuid(),
+  staffId: z.uuid(),
+  email: emailSchema,
+});

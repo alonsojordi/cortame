@@ -52,7 +52,13 @@
       "title": "Protect your account",
       "text": "You haven't turned on two-step verification yet. It takes a minute and protects your salon's and your clients' data.",
       "cta": "Turn on now"
-    }
+    },
+    "invitesTitle": "You've been invited",
+    "invite": "{salon} invites you to their team as {staff}.",
+    "accept": "Accept",
+    "accepting": "Accepting…",
+    "accepted": "Invitation accepted. You're now part of the team.",
+    "acceptError": "This invitation no longer works. Ask the salon to invite you again."
   },
   "email": {
     "login": {
@@ -88,7 +94,15 @@
       "calendarSummary": "{service} at {salon}",
       "calendarDescription": "Change or cancel: {url}"
     },
-    "testPrefix": "[Test]"
+    "testPrefix": "[Test]",
+    "staffInvite": {
+      "subject": "{salon} invites you to Cortame",
+      "body": "{salon} has invited you to their team on Cortame as {staff}. You will see your schedule and appointments on your phone.",
+      "how": "To accept, sign in to Cortame with this email ({email}) and tap “Accept” in your dashboard. If you don’t have an account yet, you create it when signing in.",
+      "button": "Sign in to Cortame",
+      "fallback": "If the button doesn't work, copy this address into your browser:",
+      "ignore": "If you weren't expecting this invitation, ignore this message. The invitation expires in 7 days."
+    }
   },
   "salon": {
     "create": {
@@ -657,5 +671,26 @@
     "none": "We could not find any salon matching “{query}”.",
     "noneHint": "Only salons that chose to appear are shown. If your salon uses Cortame, ask them for their booking link.",
     "count": "{count, plural, one {# salon found} other {# salons found}}"
+  },
+  "staffAccess": {
+    "title": "Access to Cortame",
+    "none": "They don't sign in with their own account yet. Invite them by email and they'll see their schedule and appointments.",
+    "emailLabel": "Their email",
+    "invite": "Invite",
+    "inviting": "Sending…",
+    "pending": "Invitation sent to {email}. It expires after 7 days.",
+    "cancel": "Cancel invitation",
+    "linked": "They sign in with their own account and see their schedule.",
+    "revoke": "Remove access",
+    "working": "One moment…",
+    "invalidEmail": "Check the email: something seems to be missing.",
+    "notices": {
+      "invitado": "Invitation sent.",
+      "sinCorreo": "Invitation saved, but the email didn't go out. Tell them to sign in to Cortame with that email.",
+      "anulada": "Invitation cancelled.",
+      "quitado": "Access removed. They can no longer enter the salon.",
+      "error": "That didn't work. Please try again.",
+      "limite": "You have sent a lot of invitations today. Please try again tomorrow."
+    }
   }
 }
