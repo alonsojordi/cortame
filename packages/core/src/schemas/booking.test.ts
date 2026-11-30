@@ -3,6 +3,7 @@ import {
   ANY_STAFF,
   bookingRequestSchema,
   bookingStepSchema,
+  attendanceSchema,
   cancelAppointmentSchema,
   manageTokenSchema,
   manualAppointmentSchema,
@@ -132,6 +133,29 @@ describe("moveAppointmentSchema y cancelAppointmentSchema", () => {
     ).toBe(true);
     expect(
       moveAppointmentSchema.safeParse({ ...move, startsAt: "2026-12-03T10:45:00+01:00" }).success,
+    ).toBe(false);
+  });
+});
+
+describe("attendanceSchema", () => {
+  const ids = {
+    salonId: "a1000000-0000-4000-8000-00000000000a",
+    appointmentId: "a8000000-0000-4000-8000-0000000000a1",
+  };
+  it("acepta las tres acciones y las dos vueltas", () => {
+    for (const action of ["arrived", "no_show", "undo"]) {
+      expect(attendanceSchema.safeParse({ ...ids, action, back: "hoy" }).success).toBe(true);
+    }
+    expect(attendanceSchema.safeParse({ ...ids, action: "undo", back: "cita" }).success).toBe(true);
+  });
+  it("rechaza otras acciones, otras vueltas e ids no válidos", () => {
+    expect(attendanceSchema.safeParse({ ...ids, action: "late", back: "hoy" }).success).toBe(false);
+    expect(attendanceSchema.safeParse({ ...ids, action: "arrived", back: "/x" }).success).toBe(
+      false,
+    );
+    expect(
+      attendanceSchema.safeParse({ ...ids, appointmentId: "1", action: "arrived", back: "hoy" })
+        .success,
     ).toBe(false);
   });
 });

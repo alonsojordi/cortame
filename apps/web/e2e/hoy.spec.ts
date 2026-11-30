@@ -4,8 +4,8 @@ import { rest, rpc, seedBookableSalon } from "./booking-helpers";
 import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
- * "Hoy" en el inicio del salón (propuesta C2, RF-26): la cita de ahora en grande, las
- * cifras del día y el atajo para apuntar una cita.
+ * "Hoy" en el inicio del salón (propuesta C2, RF-26): la cita de ahora en grande con los
+ * botones de ha llegado / no ha venido, las cifras del día y el atajo para apuntar una cita.
  */
 test("el inicio del salón enseña la cita de ahora y las cifras de hoy", async ({
   page,
@@ -51,6 +51,21 @@ test("el inicio del salón enseña la cita de ahora y las cifras de hoy", async 
   );
   await expect(today.getByRole("definition").first()).toHaveText("1");
   await expectNoA11yViolations(page);
+
+  // Modo silla (RF-26): ha llegado, deshacer y no ha venido, con un toque cada uno.
+  await current.getByRole("button", { name: "Ha llegado" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Apuntado: ha llegado." })).toBeVisible();
+  await expect(current).toContainText(/Ha llegado a las \d{2}:\d{2}/);
+  await expectNoA11yViolations(page);
+  await current.getByRole("button", { name: "Deshacer" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Deshecho. La cita vuelve a estar confirmada." }),
+  ).toBeVisible();
+  await current.getByRole("button", { name: "No ha venido" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Apuntado: no ha venido." }),
+  ).toBeVisible();
+  await expect(today.getByRole("article", { name: "Cita de ahora" })).toHaveCount(0);
 
   await today.getByRole("link", { name: "Nueva cita" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Nueva cita" })).toBeVisible();

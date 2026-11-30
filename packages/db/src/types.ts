@@ -65,14 +65,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "cancelled_at": string | null,"client_id": string,"created_at": string,"ends_at": string,"id": string,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"salon_id": string,"sequence": number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
+                    "arrived_at": string | null,"cancelled_at": string | null,"client_id": string,"created_at": string,"ends_at": string,"id": string,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"salon_id": string,"sequence": number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancelled_at"?: string | null,"client_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id": string,"sequence"?: number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id": string,"sequence"?: number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Update: {
-                    "cancelled_at"?: string | null,"client_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id"?: string,"sequence"?: number,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id"?: string,"sequence"?: number,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -402,6 +402,9 @@ isOneToOne: false
 { Args: { "p_include_demo"?: boolean,"p_query": string }; Returns: {
               "address": string,"name": string,"slug": string
             }[]
+                           },
+"set_appointment_attendance":
+{ Args: { "p_action": string,"p_appointment_id": string }; Returns: undefined
                            }
           }
           Enums: {
