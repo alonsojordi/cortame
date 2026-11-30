@@ -94,7 +94,10 @@ test.describe("buscador de salones (RF-3D)", () => {
     await expect(section).toContainText("Tu salón no sale en el buscador.");
     await expectNoA11yViolations(page);
     await section.getByRole("button", { name: "Aparecer en el buscador" }).click();
-    await expect(page.getByRole("status")).toHaveText("Listo: tu salón ya sale en el buscador.");
+    // La página tiene otro aviso, el de "copiado" (vacío): se busca el de guardado.
+    await expect(page.getByRole("status").filter({ hasText: "Listo:" })).toHaveText(
+      "Listo: tu salón ya sale en el buscador.",
+    );
     await expect(section).toContainText("Tu salón sale en el buscador.");
 
     await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
@@ -103,7 +106,10 @@ test.describe("buscador de salones (RF-3D)", () => {
     await page.goBack();
     await page.reload();
     await section.getByRole("button", { name: "Dejar de aparecer" }).click();
-    await expect(page.getByRole("status")).toHaveText("Listo: tu salón ya no sale en el buscador.");
+    // La página tiene otro aviso, el de "copiado" (vacío): se busca el de guardado.
+    await expect(page.getByRole("status").filter({ hasText: "Listo:" })).toHaveText(
+      "Listo: tu salón ya no sale en el buscador.",
+    );
     await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
     await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(0);
   });
