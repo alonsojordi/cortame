@@ -1,4 +1,4 @@
-import { Temporal, type CombTooth, type Slot } from "@cortame/core";
+import { Temporal, type DayCell, type Slot } from "@cortame/core";
 
 /** Las horas antes de esta van en "mañana" y las demás en "tarde". */
 export const AFTERNOON_FROM = Temporal.PlainTime.from("14:00");
@@ -25,19 +25,19 @@ export interface GridPart {
 /**
  * Reparte las franjas del día en filas de una hora con cuatro cuartos (propuesta B3): las
  * libres se pueden pulsar y las ocupadas se ven en gris. Las horas libres que no caen en
- * el peine del salón (no debería pasar) se añaden igualmente, para no esconder ninguna.
+ * las horas del salón (no debería pasar) se añaden igualmente, para no esconder ninguna.
  */
 export function hourGrid(
-  teeth: readonly CombTooth[],
+  cells: readonly DayCell[],
   slots: readonly Slot[],
   timeZone: string,
 ): GridPart[] {
-  const cells = new Map<bigint, { start: Temporal.Instant; free: boolean }>();
-  for (const tooth of teeth) cells.set(tooth.start.epochNanoseconds, tooth);
+  const byStart = new Map<bigint, { start: Temporal.Instant; free: boolean }>();
+  for (const cell of cells) byStart.set(cell.start.epochNanoseconds, cell);
   for (const slot of slots)
-    cells.set(slot.start.epochNanoseconds, { start: slot.start, free: true });
+    byStart.set(slot.start.epochNanoseconds, { start: slot.start, free: true });
 
-  const sorted = [...cells.values()].sort((a, b) => Temporal.Instant.compare(a.start, b.start));
+  const sorted = [...byStart.values()].sort((a, b) => Temporal.Instant.compare(a.start, b.start));
   const parts: GridPart[] = [
     { part: "morning", rows: [], free: 0 },
     { part: "afternoon", rows: [], free: 0 },

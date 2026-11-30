@@ -177,12 +177,12 @@ test.describe("reserva pública (RF-31)", () => {
     await client.context().close();
   });
 
-  test("la cabecera lleva la inicial del salón y el paso se ve como púas", async ({
+  test("la cabecera lleva la inicial del salón y el paso se dice con texto", async ({
     page,
     browser,
   }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
-    const { slug } = await seedBookableSalon({ name: `Salón Púas ${stamp}`, staff: ["Toni"] });
+    const { slug } = await seedBookableSalon({ name: `Salón Horas ${stamp}`, staff: ["Toni"] });
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`/s/${slug}`);
 
@@ -191,10 +191,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(initial).toHaveText("S");
     await expect(initial).toHaveAttribute("aria-hidden", "true");
 
-    // Una púa por paso, llena la actual; el lector de pantalla solo oye el texto.
-    const teeth = client.locator(".step-teeth span");
-    await expect(teeth).toHaveCount(4);
-    await expect(client.locator('.step-teeth span[data-done="true"]')).toHaveCount(1);
+    // El paso es solo texto: sin adornos que el lector de pantalla tenga que saltar.
     await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4");
 
     await expectNoA11yViolations(client);

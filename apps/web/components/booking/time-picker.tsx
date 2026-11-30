@@ -1,4 +1,4 @@
-import { dayComb, type DaySlots, type Temporal, type WeeklyRange } from "@cortame/core";
+import { dayCells, type DaySlots, type Temporal, type WeeklyRange } from "@cortame/core";
 import { getLocale, getTranslations } from "next-intl/server";
 import { longDate, shortWeekday, timeLabel } from "@/components/booking/format";
 import { hourGrid } from "@/components/booking/hour-grid";
@@ -66,7 +66,7 @@ export async function TimePicker({
       <nav aria-label={t("days")}>
         <ul className="day-strip">
           {days.map((d) => {
-            const closed = dayComb(d.date, salonHours, timeZone, []).length === 0;
+            const closed = dayCells(d.date, salonHours, timeZone, []).length === 0;
             const free = d.slots.length;
             return (
               <li key={d.date.toString()}>
@@ -128,7 +128,7 @@ async function DayTimes({
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
-  const parts = hourGrid(dayComb(day.date, salonHours, timeZone, day.slots), day.slots, timeZone);
+  const parts = hourGrid(dayCells(day.date, salonHours, timeZone, day.slots), day.slots, timeZone);
 
   return (
     <section className="day-times" aria-labelledby="dia-elegido">
@@ -188,10 +188,12 @@ async function DayTimes({
                       ) : (
                         <span
                           key={cell.column}
-                          className="time-busy"
+                          className="time-busy hour hour-busy"
                           data-col={cell.column}
                           aria-hidden="true"
-                        />
+                        >
+                          {timeLabel(cell.start, timeZone)}
+                        </span>
                       ),
                     )}
                   </div>

@@ -1,33 +1,30 @@
 # 05 · Dirección de diseño
 
-Estado: propuesta v0.2 · 2026-11-29 · Marca: **Cortame**.
+Estado: propuesta v0.3 · 2026-12-01 (ADR 0017) · Marca: **Cortame**.
 
-**Logotipo (dirección):** la palabra "Cortame" en Barlow Condensed con una franja de peine bajo ella a la que le falta una púa: el hueco libre. La misma púa ausente sirve de icono de la app.
+**Logotipo:** la palabra "Cortame" en Barlow Condensed, sola, sin ningún dibujo. El icono de la app será una hora (por ejemplo 12:15) sobre el color de acento; la opción concreta la elige Jordi.
 
 ## 1. Punto de partida
 La mayoría de agendas de belleza se parecen entre sí: fondo blanco o crema, rosa o malva, tarjetas redondeadas idénticas con sombra suave, iconos de línea genéricos e ilustraciones de personas sin rostro. Las páginas generadas con IA repiten además otros tics: etiquetas en mayúsculas sobre cada título, una palabra del titular en otro color, flechas al final de cada botón, numeraciones 01/02/03 decorativas y animaciones de aparición en cada bloque.
 
 Nuestro diseño sale del **mundo real de la peluquería de barrio en España**, no de una plantilla SaaS.
 
-## 2. Idea central: el peine del día
-El elemento memorable de toda la marca es **el peine**: una representación de un día de trabajo como las púas de un peine.
+## 2. Idea central: las horas
+El elemento memorable de la marca son **las horas tal como las ve el cliente al reservar**. Una hora es el dato más importante de la app y se dibuja siempre igual, en tres estados:
 
-- Cada púa es una franja de 15 minutos.
-- Púa llena = ocupado. Hueco entre púas = **hueco libre**, literalmente.
-- Aparece en la página pública (los huecos libres se ven de un vistazo antes de elegir hora), en el resumen del día del salón y como base del logotipo.
-- Es información, no decoración: el cliente entiende la disponibilidad sin leer una lista de horas.
+| Estado | Cómo se ve |
+|---|---|
+| Hora libre | Borde y texto del color de acento (`desinfectante-texto` en claro, el acento en oscuro) |
+| Hora ocupada | Borde discontinuo y texto tachado |
+| Hora elegida | Fondo amarillo `hueco`, con borde y texto `acero` |
 
-```
-Mañana jueves
-|||||||| | ||||   ||||||||  |||  ||||||||
-9h        11h          13h          16h      20h
-          ^ hueco      ^ huecos libres
-```
+- Aparece en el selector de hora, en la portada (tres horas de ejemplo), en la confirmación (la hora reservada, grande) y en «Hoy» (la cita de ahora).
+- Siempre en Barlow Condensed con cifras tabulares.
+- Es información, no decoración: el estado se entiende por la forma del borde y el tachado, no solo por el color (WCAG 1.4.1).
+- No hay animaciones de marca. La confirmación no se anima.
 
-Momento de movimiento único: al confirmar una reserva, la púa correspondiente se rellena. Es la única animación no solicitada de la app y se desactiva con `prefers-reduced-motion`.
-
-## 3. Segunda idea: la pantalla de turno
-Las horas se muestran como en las pantallas de "su turno" de las carnicerías y los mercados españoles: números grandes, condensados y de alto contraste. Una hora es el dato más importante de la app, así que se trata como un número protagonista y no como texto pequeño dentro de un botón.
+## 3. La pantalla de turno
+Las horas, además de sus tres estados, se muestran como en las pantallas de "su turno" de las carnicerías y los mercados españoles: números grandes, condensados y de alto contraste. Una hora es el dato más importante de la app, así que se trata como un número protagonista y no como texto pequeño dentro de un botón.
 
 ```
 ┌───────────────┐
@@ -38,13 +35,13 @@ Las horas se muestran como en las pantallas de "su turno" de las carnicerías y 
 ```
 
 ## 4. Color
-Inspirado en materiales reales del oficio: el azul verdoso del desinfectante de peines de las barberías, el acero de las tijeras y las toallas blancas.
+Inspirado en materiales reales del oficio: el azul verdoso del desinfectante de las barberías, el acero de las tijeras y las toallas blancas.
 
 | Token | Hex | Uso |
 |---|---|---|
 | `toalla` | `#F3F5F4` | Fondo claro (blanco frío, no crema) |
 | `acero` | `#1D2B36` | Texto principal y fondo del modo oscuro elevado |
-| `desinfectante` | `#1C9A9A` | Acento de marca: púas, estados activos, superficies grandes |
+| `desinfectante` | `#1C9A9A` | Acento de marca: horas libres, estados activos, superficies grandes |
 | `desinfectante-texto` | `#0F6E6E` | Acento cuando es texto o borde fino (contraste AA sobre `toalla`) |
 | `hueco` | `#F2B84B` | Huecos libres y última hora; nunca como texto sobre claro |
 | `alerta` | `#B3261E` | Errores, no presentado, borrar |
@@ -59,7 +56,7 @@ La variable `--color-error` vale `alerta` en claro y `#F2B8B5` en oscuro: los er
 | `acero` sobre `toalla` | 13,2:1 | Todo el texto |
 | `desinfectante-texto` sobre `toalla` | 5,5:1 | Enlaces, texto de acento, bordes |
 | Blanco sobre `desinfectante-texto` | 6,0:1 | **Botón principal** (relleno `desinfectante-texto`, texto blanco) |
-| `desinfectante` sobre `toalla` | 3,1:1 | Solo gráficos y púas (mínimo 3:1 para elementos no textuales); nunca texto |
+| `desinfectante` sobre `toalla` | 3,1:1 | Solo gráficos (mínimo 3:1 para elementos no textuales); nunca texto |
 | Blanco sobre `desinfectante` | 3,4:1 | Solo texto grande (≥ 24 px, o ≥ 19 px en negrita) |
 | `acero` sobre `hueco` | 8,1:1 | Etiquetas de hueco libre y última hora |
 | `hueco` sobre `toalla` | 1,6:1 | **Prohibido** como gráfico aislado: el hueco siempre lleva borde `acero` o texto encima |
@@ -81,7 +78,7 @@ Dos familias claramente distintas, ambas con licencia abierta y **servidas desde
 Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las horas. Texto en minúsculas de frase; sin mayúsculas sostenidas en etiquetas.
 
 ## 6. Forma y estructura
-- **Radios con jerarquía**, no uno igual para todo: botones de acción principal con extremos redondos (como el mango de unas tijeras), contenedores con radio pequeño, el peine con púas rectas.
+- **Radios con jerarquía**, no uno igual para todo: botones de acción principal con extremos redondos (como el mango de unas tijeras), contenedores y horas con radio pequeño.
 - **Sin rejillas de tarjetas idénticas.** Las listas son listas; las agendas son rejillas de tiempo reales.
 - **Sombras casi inexistentes.** La profundidad se marca con color de fondo, no con sombras grises genéricas.
 - Alineación a la izquierda en todo el texto. Centrado solo en la pantalla de confirmación.
@@ -90,8 +87,8 @@ Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las ho
 ## 7. Fotografía e ilustración
 - Nada de ilustraciones genéricas ni imágenes generadas.
 - Cada salón sube fotos reales de su local y su trabajo; el asistente da consejos breves para hacerlas con el móvil.
-- Si no hay foto, se usa la inicial del salón sobre `desinfectante` con un peine de fondo.
-- Iconos: un set propio y reducido (unos 20) con trazo coherente con las púas.
+- Si no hay foto, se usa la inicial del salón sobre `desinfectante` y nada más.
+- Iconos: un set propio y reducido (unos 20), de trazo recto y grosor constante.
 
 ## 8. Voz y textos
 - Tuteo, frases cortas, verbos claros. Como habla un buen peluquero de barrio, sin jerga de startup.
@@ -101,9 +98,9 @@ Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las ho
 - Castellano y catalán escritos de forma nativa, no traducidos palabra por palabra.
 
 ## 9. Pantallas clave
-1. **Página pública del salón:** nombre y foto real, peine de hoy y mañana, servicios más pedidos, botón de reserva fijo abajo para usar con el pulgar.
-2. **Selector de hora** (propuesta B3, elegida por Jordi el 2026-11-30, porque el peine costaba de leer): arriba el hueco más próximo con un botón; después los días con cuántas horas libres quedan ("8 libres", "completo", "cerrado"); y, para el día elegido, una rejilla por horas partida en mañana y tarde, con cada hora en una fila de cuatro cuartos: libre en `hueco` con borde `acero` y la hora escrita, ocupado en gris.
-3. **Confirmación:** la púa se rellena; botón "Añadir al calendario".
+1. **Página pública del salón:** nombre y foto real, hueco más próximo, servicios más pedidos, botón de reserva fijo abajo para usar con el pulgar.
+2. **Selector de hora** (propuesta B3, elegida por Jordi el 2026-11-30): arriba el hueco más próximo con un botón; después los días con cuántas horas libres quedan ("8 libres", "completo", "cerrado"); y, para el día elegido, una rejilla por horas partida en mañana y tarde, con cada hora en una fila de cuatro cuartos: libre con borde y texto de acento, ocupada con borde discontinuo y tachada, y la hora elegida con fondo `hueco`.
+3. **Confirmación:** la hora reservada, grande y como hora elegida; botón "Añadir al calendario".
 4. **Modo silla:** "Ahora" y "Siguiente" a pantalla completa, botones de llegada, fin, no presentado y retraso, todos a una mano.
 5. **Agenda semanal:** rejilla por profesional con su color; las fases de exposición se ven rayadas (el profesional queda libre).
 
