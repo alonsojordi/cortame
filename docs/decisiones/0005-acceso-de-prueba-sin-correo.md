@@ -1,5 +1,7 @@
 # ADR 0005 · Acceso de prueba sin correo en las previews
 
+> **Sustituida por el ADR 0017:** el botón de la cuenta compartida y `TEST_LOGIN_ENABLED` se han quitado. En la web de prueba se entra con `test`/`test`.
+
 Fecha: 2026-11-29 · Estado: aceptada
 
 ## Contexto

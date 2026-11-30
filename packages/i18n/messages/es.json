@@ -34,7 +34,6 @@
       "invalidEmail": "Revisa el email: parece que falta algo.",
       "error": "No hemos podido enviar el enlace. Prueba de nuevo en un minuto.",
       "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo.",
-      "withEmail": "Con tu email",
       "clientTitle": "Soy cliente",
       "clientBody": "Para reservar no necesitas cuenta ni contraseña: busca tu peluquería y elige día y hora.",
       "clientButton": "Buscar mi peluquería",
@@ -43,12 +42,6 @@
       "otherWays": "Otras formas de entrar",
       "withPassword": "Entrar con contraseña",
       "createAccount": "Crear una cuenta con contraseña"
-    },
-    "testLogin": {
-      "title": "Versión de prueba",
-      "hint": "Solo en las versiones de prueba: entra al momento con una cuenta de prueba, sin esperar ningún correo.",
-      "button": "Entrar como cuenta de prueba",
-      "toggle": "Activar modo test"
     },
     "password": {
       "signInTitle": "Entrar con contraseña",
@@ -83,7 +76,8 @@
       "changeSubmitting": "Guardando…",
       "changed": "Contraseña guardada. A partir de ahora puedes entrar con ella.",
       "changeError": "No hemos podido guardarla. Si ha pasado un rato, vuelve a pedir el enlace.",
-      "samePassword": "Es la misma contraseña que ya tenías: elige otra."
+      "samePassword": "Es la misma contraseña que ya tenías: elige otra.",
+      "testHint": "En la versión de prueba: usuario test, contraseña test."
     }
   },
   "panel": {
@@ -372,16 +366,8 @@
       "on": "Encendido",
       "off": "Apagado",
       "mismatch": "La web y la base de datos no coinciden. Mientras tanto, la verificación en dos pasos sigue la regla más estricta.",
-      "hint": "Se cambia con la variable CORTAME_TEST_MODE de Vercel y con el workflow de Supabase, no desde aquí.",
-      "demo": "Demo por rol",
-      "demoStatus": {
-        "available": "Disponible",
-        "webOff": "Apagada: la web no está en modo prueba",
-        "noKey": "Apagada: falta SUPABASE_SECRET_KEY en el servidor",
-        "notLoaded": "Apagada: la base de datos no tiene la demo cargada"
-      }
-    },
-    "demoNotice": "Estás en la administración demo: solo ves las peluquerías demo. Los salones y las cuentas reales no aparecen aquí."
+      "hint": "Se cambia con la variable CORTAME_TEST_MODE de Vercel y con el workflow de Supabase, no desde aquí."
+    }
   },
   "hours": {
     "title": "Horario",
@@ -711,25 +697,7 @@
     "overview": "Inicio"
   },
   "demo": {
-    "title": "Prueba Cortame sin registrarte",
-    "intro": "Elige cómo quieres probarlo. Todo son datos inventados.",
-    "reset": "Las cuentas demo son compartidas y se restablecen cada noche. No escribas datos reales.",
-    "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados.",
-    "client": {
-      "title": "Como cliente",
-      "hint": "Reserva una cita sin cuenta, como lo haría la clientela de un salón.",
-      "book": "Reservar en {salon}"
-    },
-    "manager": {
-      "title": "Como gestor de peluquería",
-      "hint": "Agenda, citas, equipo, servicios y horarios de las dos peluquerías demo.",
-      "button": "Entrar como gestor"
-    },
-    "admin": {
-      "title": "Como administrador de Cortame",
-      "hint": "El resumen de la plataforma. Solo verás las peluquerías demo.",
-      "button": "Entrar como administrador"
-    }
+    "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados."
   },
   "directory": {
     "metaTitle": "Busca tu peluquería",

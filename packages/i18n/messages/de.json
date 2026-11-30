@@ -34,7 +34,6 @@
       "invalidEmail": "Prüfe die E-Mail-Adresse: Es scheint etwas zu fehlen.",
       "error": "Wir konnten den Link nicht senden. Versuche es in einer Minute erneut.",
       "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
-      "withEmail": "Mit deiner E-Mail",
       "clientTitle": "Ich bin Kunde",
       "clientBody": "Zum Buchen brauchst du weder Konto noch Passwort: Finde deinen Salon und wähle Tag und Uhrzeit.",
       "clientButton": "Meinen Salon finden",
@@ -43,12 +42,6 @@
       "otherWays": "Andere Wege zur Anmeldung",
       "withPassword": "Mit Passwort anmelden",
       "createAccount": "Konto mit Passwort erstellen"
-    },
-    "testLogin": {
-      "title": "Testversion",
-      "hint": "Nur in Testversionen: Melde dich sofort mit einem Testkonto an, ohne auf eine E-Mail zu warten.",
-      "button": "Mit dem Testkonto anmelden",
-      "toggle": "Testmodus aktivieren"
     },
     "password": {
       "signInTitle": "Mit Passwort anmelden",
@@ -83,7 +76,8 @@
       "changeSubmitting": "Wird gespeichert…",
       "changed": "Passwort gespeichert. Ab jetzt kannst du dich damit anmelden.",
       "changeError": "Es konnte nicht gespeichert werden. Wenn etwas Zeit vergangen ist, fordere den Link erneut an.",
-      "samePassword": "Das ist dein bisheriges Passwort: Wähle ein anderes."
+      "samePassword": "Das ist dein bisheriges Passwort: Wähle ein anderes.",
+      "testHint": "In der Testversion: Benutzername test, Passwort test."
     }
   },
   "panel": {
@@ -372,16 +366,8 @@
       "on": "An",
       "off": "Aus",
       "mismatch": "Website und Datenbank stimmen nicht überein. Bis dahin gilt für die Zwei-Schritt-Verifizierung die strengere Regel.",
-      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier.",
-      "demo": "Rollen-Demo",
-      "demoStatus": {
-        "available": "Verfügbar",
-        "webOff": "Aus: Die Website ist nicht im Testmodus",
-        "noKey": "Aus: SUPABASE_SECRET_KEY fehlt auf dem Server",
-        "notLoaded": "Aus: Die Datenbank hat die Demo nicht geladen"
-      }
-    },
-    "demoNotice": "Du bist in der Demo-Verwaltung: Du siehst nur die Demo-Salons. Echte Salons und Konten erscheinen hier nicht."
+      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier."
+    }
   },
   "hours": {
     "title": "Öffnungszeiten",
@@ -711,25 +697,7 @@
     "overview": "Übersicht"
   },
   "demo": {
-    "title": "Cortame ohne Registrierung ausprobieren",
-    "intro": "Wähle, wie du es ausprobieren möchtest. Alle Daten sind erfunden.",
-    "reset": "Die Demo-Konten sind geteilt und werden jede Nacht zurückgesetzt. Gib keine echten Daten ein.",
-    "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten.",
-    "client": {
-      "title": "Als Kundin oder Kunde",
-      "hint": "Buche einen Termin ohne Konto, so wie die Kundschaft eines Salons.",
-      "book": "Bei {salon} buchen"
-    },
-    "manager": {
-      "title": "Als Salonleitung",
-      "hint": "Kalender, Termine, Team, Leistungen und Öffnungszeiten der zwei Demo-Salons.",
-      "button": "Als Salonleitung anmelden"
-    },
-    "admin": {
-      "title": "Als Cortame-Administration",
-      "hint": "Die Übersicht der Plattform. Du siehst nur die Demo-Salons.",
-      "button": "Als Administration anmelden"
-    }
+    "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten."
   },
   "directory": {
     "metaTitle": "Finde deinen Salon",
