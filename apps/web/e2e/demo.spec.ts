@@ -55,8 +55,8 @@ test.describe("probar Cortame por rol (ADR 0012)", () => {
     const main = page.getByRole("main");
     await expect(main.getByRole("link", { name: "Barbería Toni (demo)" })).toBeVisible();
     await expect(main.getByRole("link", { name: "Perruqueria Montse (demo)" })).toBeVisible();
-    // Sin recordatorio de MFA: la cuenta es compartida.
-    await expect(page.getByRole("link", { name: /verificación en dos pasos/i })).toHaveCount(0);
+    // El recordatorio de MFA sale como en una cuenta real, para enseñar el flujo.
+    await expect(page.getByRole("region", { name: "Protege tu cuenta" })).toBeVisible();
     await expectNoA11yViolations(page);
 
     await main.getByRole("link", { name: "Barbería Toni (demo)" }).click();
@@ -70,14 +70,35 @@ test.describe("probar Cortame por rol (ADR 0012)", () => {
         page.getByRole("main").getByRole("link", { name: `Editar ${name}` }),
       ).toBeVisible();
     }
+  });
 
-    // No se puede activar la MFA en la cuenta compartida.
-    await page.goto("/panel/seguridad/activar");
+  test("como gestor: la MFA se ve como configurable, pero en la demo no se activa", async ({
+    page,
+  }) => {
+    await page.goto("/entrar");
+    await page.getByText("Activar modo test").click();
+    await page.getByRole("button", { name: "Entrar como gestor" }).click();
+    await expect(page).toHaveURL(/\/panel$/);
+    await page
+      .getByRole("region", { name: "Protege tu cuenta" })
+      .getByRole("link", { name: "Activar ahora" })
+      .click();
+    await expect(page).toHaveURL(/\/panel\/seguridad\/activar$/);
     await expect(
-      page.getByText("En la cuenta demo no se puede activar", { exact: false }),
+      page.getByRole("heading", { level: 1, name: "Activa la verificación en dos pasos" }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Empezar" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Configurar más tarde" })).toBeVisible();
     await expectNoA11yViolations(page);
+
+    // "Empezar" explica que en la demo no se activa: ni QR ni clave (la cuenta es compartida).
+    await page.getByRole("button", { name: "Empezar" }).click();
+    await expect(page.getByText("En la demo no se activa", { exact: false })).toBeVisible();
+    await expect(page.getByTestId("totp-secret")).toHaveCount(0);
+    await expect(page.getByRole("img", { name: /Código QR/ })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.getByRole("link", { name: "Configurar más tarde" }).click();
+    await expect(page).toHaveURL(/\/panel$/);
   });
 
   test("como administrador: entra sin MFA y solo ve los salones demo", async ({ page }) => {

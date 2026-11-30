@@ -42,7 +42,8 @@ Las tres formas son estas:
 No hace falta ninguna variable nueva en Vercel: se usan `CORTAME_TEST_MODE` y `SUPABASE_SECRET_KEY`, que ya están en Preview.
 
 ### Cuentas compartidas y MFA
-- Nadie tendría el segundo factor de una cuenta compartida. Por eso a las cuentas demo no se les pide ni se les propone la MFA, y no la pueden activar: si alguien la activara, dejaría fuera a los demás. La web lo bloquea en `startTotpEnrollment` y en la página de activación.
+- Nadie tendría el segundo factor de una cuenta compartida. Por eso a las cuentas demo nunca se les exige la MFA, y no la pueden activar: si alguien la activara, dejaría fuera a los demás.
+- Sí se les propone, como a una cuenta real, para que la demo enseñe el flujo completo (petición de Jordi, 2026-11-29). El panel muestra el recordatorio y la página de activación es la normal, con "Configurar más tarde". Al pulsar "Empezar", `startTotpEnrollment` devuelve `demo` sin crear ningún factor en Supabase, y la página explica que en la demo no se activa.
 - Si alguien la activara directamente contra la API de Auth, el siguiente restablecimiento borra la cuenta y la vuelve a crear, con sus factores y sesiones.
 - La base de datos ya lo permite sin cambios: con el modo prueba encendido y sin factor, `app.owner_mfa_ok()` es verdadera (ADR 0010).
 - Fuera del modo prueba, `public.demo_account_kind()` devuelve `null`: la cuenta demo de administración no entra en `/admin`, y la de gestor necesitaría la MFA como cualquier otra.
@@ -59,6 +60,6 @@ No hace falta ninguna variable nueva en Vercel: se usan `CORTAME_TEST_MODE` y `S
   - el fallo seguro sin modo prueba;
   - que nunca se borra un salón con alguien real y que se quita la MFA de la cuenta compartida;
   - el acceso cruzado entre la demo y una cuenta real.
-- Los e2e son `e2e/demo.spec.ts` (los tres roles, en móvil y escritorio, con axe) y `e2e/sin-modo-prueba/sin-demo.spec.ts`.
+- Los e2e son `e2e/demo.spec.ts` (los tres roles y la MFA que se ve pero no se activa, en móvil y escritorio, con axe) y `e2e/sin-modo-prueba/sin-demo.spec.ts`.
 - El seed carga la demo. Los tests que contaban todas las citas de la base de datos ahora cuentan solo las de sus salones.
 - Al salir del modo prueba, la demo deja de ofrecerse sola. Hay que borrar sus datos y los workflows (docs/06).
