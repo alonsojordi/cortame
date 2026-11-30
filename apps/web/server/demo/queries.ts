@@ -1,4 +1,5 @@
 import "server-only";
+import { isTestModeFromProcess } from "../env/test-mode";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import type { createSupabaseServerClient } from "../supabase/server";
 import { isDemoEnabledFromProcess, type DemoRole } from "./config";
@@ -17,6 +18,18 @@ export async function getDemoDirectory(): Promise<DemoDirectory | null> {
   const { data, error } = await admin.rpc("demo_directory");
   if (error) return null;
   return parseDemoDirectory(data);
+}
+
+export type DemoStatus = "available" | "webOff" | "noKey" | "notLoaded";
+
+/**
+ * Por qué se ofrece o no la demo en /entrar, para la administración (ADR 0012). Así, si en la
+ * web de prueba no aparecen las entradas por rol, se ve enseguida qué falta.
+ */
+export async function getDemoStatus(): Promise<DemoStatus> {
+  if (!isTestModeFromProcess()) return "webOff";
+  if (!createSupabaseAdminClient()) return "noKey";
+  return (await getDemoDirectory()) ? "available" : "notLoaded";
 }
 
 /** ¿La sesión es de una cuenta demo? La base de datos responde null sin su modo prueba. */
