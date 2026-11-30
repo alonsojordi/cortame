@@ -35,3 +35,44 @@ export const totpCodeSchema = z
   .string()
   .transform((value) => value.replace(/\s/g, ""))
   .pipe(z.string().regex(/^\d{6}$/));
+
+/**
+ * Contraseña de una cuenta de peluquería (ADR 0015). Al menos 8 caracteres, con alguna letra
+ * (a-z o A-Z) y alguna cifra: lo mismo que exige Supabase Auth con `letters_digits`
+ * (supabase/config.jsonc). Como mucho 72: bcrypt,
+ * que usa Supabase, no tiene en cuenta lo que pase de 72 bytes.
+ */
+export const PASSWORD_MIN = 8;
+
+/** Bytes en UTF-8, sin depender de TextEncoder (core no lleva las librerías del navegador). */
+function utf8Length(value: string): number {
+  let bytes = 0;
+  for (const char of value) {
+    const code = char.codePointAt(0) ?? 0;
+    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+  }
+  return bytes;
+}
+
+export const PASSWORD_MAX = 72;
+export const passwordSchema = z
+  .string()
+  .min(PASSWORD_MIN)
+  .refine((value) => utf8Length(value) <= PASSWORD_MAX)
+  .refine((value) => /[A-Za-z]/.test(value) && /[0-9]/.test(value));
+
+/** Entrar con email y contraseña. Aquí no se comprueba la fuerza: eso es al crearla. */
+export const passwordSignInSchema = z.object({
+  email: emailSchema,
+  password: z.string().min(1).max(1024),
+});
+
+/** Crear una cuenta con contraseña. */
+export const passwordSignUpSchema = z.object({
+  email: emailSchema,
+  password: passwordSchema,
+});
+
+/** Destinos permitidos tras canjear un enlace del correo en /auth/confirm. */
+export const AUTH_NEXT = ["contrasena"] as const;
+export const authNextSchema = z.enum(AUTH_NEXT);
