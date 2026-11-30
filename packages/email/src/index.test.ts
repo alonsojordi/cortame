@@ -65,7 +65,7 @@ describe("buildAuthEmail", () => {
 
   it("rechaza cargas no válidas, tipos no soportados y URL imposibles", () => {
     expect(buildAuthEmail({})).toEqual({ ok: false, reason: "invalid_payload" });
-    expect(buildAuthEmail(payload({ action: "recovery" }))).toEqual({
+    expect(buildAuthEmail(payload({ action: "email_change" }))).toEqual({
       ok: false,
       reason: "unsupported_action",
     });
@@ -77,6 +77,18 @@ describe("buildAuthEmail", () => {
 
   it("acepta signup (primer acceso) igual que magiclink", () => {
     expect(buildAuthEmail(payload({ action: "signup" })).ok).toBe(true);
+  });
+
+  it("recovery: correo para crear una contraseña nueva, con type=recovery (ADR 0014)", () => {
+    const email = built(payload({ action: "recovery" }));
+    expect(email.subject).toBe("Crea una contrasenya nova per a Cortame");
+    const url = new URL(email.text.match(/https:\S+/)?.[0] ?? "");
+    expect(url.searchParams.get("type")).toBe("recovery");
+    expect(url.searchParams.get("locale")).toBe("ca");
+    expect(
+      built(payload({ action: "recovery", redirect_to: "https://cortame.test/auth/confirm" }))
+        .subject,
+    ).toBe("Crea una contraseña nueva para Cortame");
   });
 });
 

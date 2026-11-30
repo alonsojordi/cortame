@@ -25,8 +25,8 @@
   },
   "auth": {
     "login": {
-      "title": "Entra al teu tauler",
-      "intro": "T'enviem un enllaç al correu. Sense contrasenyes.",
+      "title": "Entrar",
+      "intro": "T'enviem un enllaç al correu per entrar, sense contrasenya.",
       "emailLabel": "Correu electrònic",
       "submit": "Envia'm l'enllaç",
       "sending": "Enviant…",
@@ -34,13 +34,56 @@
       "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
       "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
       "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou.",
-      "withEmail": "Amb el teu correu"
+      "withEmail": "Amb el teu correu",
+      "clientTitle": "Soc client",
+      "clientBody": "Per reservar no necessites cap compte ni contrasenya: busca la teva perruqueria i tria dia i hora.",
+      "clientButton": "Buscar la meva perruqueria",
+      "salonTitle": "Soc perruqueria",
+      "salonBody": "Per a qui porta el saló i per a cada professional de l'equip.",
+      "otherWays": "Altres maneres d'entrar",
+      "withPassword": "Entrar amb contrasenya",
+      "createAccount": "Crear un compte amb contrasenya"
     },
     "testLogin": {
       "title": "Versió de prova",
       "hint": "Només a les versions de prova: entra a l'instant amb un compte de prova, sense esperar cap correu.",
       "button": "Entrar amb el compte de prova",
       "toggle": "Activar el mode de prova"
+    },
+    "password": {
+      "signInTitle": "Entrar amb contrasenya",
+      "emailLabel": "Correu electrònic",
+      "passwordLabel": "Contrasenya",
+      "submit": "Entrar",
+      "submitting": "Entrant…",
+      "wrong": "El correu o la contrasenya no són correctes.",
+      "notConfirmed": "Primer confirma el teu correu: prem l'enllaç del correu que et vam enviar en crear el compte.",
+      "error": "No hem pogut entrar. Torna-ho a provar d'aquí a un minut.",
+      "forgot": "He oblidat la contrasenya",
+      "noAccount": "Crear un compte",
+      "withLink": "Prefereixo un enllaç pel correu",
+      "signUpTitle": "Crea el teu compte",
+      "signUpIntro": "Per a qui porta una perruqueria o hi treballa. Si ja entres amb un enllaç pel correu, demana una contrasenya a «He oblidat la contrasenya».",
+      "newPasswordLabel": "Contrasenya",
+      "passwordHint": "Almenys 8 caràcters, amb lletres i números.",
+      "weak": "La contrasenya és feble: fes servir almenys 8 caràcters, amb lletres i números.",
+      "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
+      "signUpSubmit": "Crear compte",
+      "signUpSubmitting": "Creant…",
+      "signUpSent": "T'hem enviat un correu. Prem l'enllaç per confirmar el teu correu i entrar.",
+      "haveAccount": "Ja tinc compte",
+      "resetTitle": "Crea una contrasenya nova",
+      "resetIntro": "T'enviem un enllaç al correu. Des d'allà tries la contrasenya nova.",
+      "resetSubmit": "Envia'm l'enllaç",
+      "resetSubmitting": "Enviant…",
+      "resetSent": "Si aquest correu té compte, en uns segons et arribarà un enllaç. Caduca d'aquí a 10 minuts.",
+      "changeTitle": "La teva contrasenya",
+      "changeIntro": "Escriu la contrasenya nova. La faràs servir amb el teu correu per entrar.",
+      "changeSubmit": "Desar la contrasenya",
+      "changeSubmitting": "Desant…",
+      "changed": "Contrasenya desada. A partir d'ara pots entrar amb ella.",
+      "changeError": "No l'hem pogut desar. Si ha passat una estona, torna a demanar l'enllaç.",
+      "samePassword": "És la mateixa contrasenya que ja tenies: tria'n una altra."
     }
   },
   "panel": {
@@ -88,7 +131,15 @@
       "calendarSummary": "{service} a {salon}",
       "calendarDescription": "Canviar o cancel·lar: {url}"
     },
-    "testPrefix": "[Prova]"
+    "testPrefix": "[Prova]",
+    "recovery": {
+      "subject": "Crea una contrasenya nova per a Cortame",
+      "preheader": "L'enllaç caduca d'aquí a 10 minuts i només serveix una vegada.",
+      "body": "Prem el botó per triar una contrasenya nova. L'enllaç caduca d'aquí a 10 minuts i només serveix una vegada.",
+      "button": "Crear contrasenya",
+      "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
+      "ignore": "Si no has demanat aquest enllaç, ignora aquest missatge. La teva contrasenya no canvia."
+    }
   },
   "salon": {
     "create": {

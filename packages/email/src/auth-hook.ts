@@ -59,6 +59,11 @@ export function isLoginAction(action: string): boolean {
   return LOGIN_ACTIONS.has(action);
 }
 
+/** Correo para crear una contraseña nueva (ADR 0014). */
+export function isRecoveryAction(action: string): boolean {
+  return action === "recovery";
+}
+
 function parseHttpUrl(value: string): URL | null {
   try {
     const url = new URL(value);
@@ -81,11 +86,15 @@ export function pickEmailLocale(payload: SendEmailHookPayload): Locale {
 }
 
 /**
- * Enlace del correo: apunta a /auth/confirm de la propia app con token_hash y type=email,
- * que la ruta canjea con verifyOtp (flujo de servidor recomendado por Supabase para SSR).
+ * Enlace del correo: apunta a /auth/confirm de la propia app con token_hash y type (email, o
+ * recovery para crear una contraseña nueva), que la ruta canjea con verifyOtp (flujo de
+ * servidor recomendado por Supabase para SSR).
  * Si redirect_to falta o no es http(s), se usa site_url + /auth/confirm.
  */
-export function buildLoginLink(payload: SendEmailHookPayload): string | null {
+export function buildLoginLink(
+  payload: SendEmailHookPayload,
+  type: "email" | "recovery" = "email",
+): string | null {
   const base =
     parseHttpUrl(payload.email_data.redirect_to) ??
     (() => {
@@ -94,6 +103,6 @@ export function buildLoginLink(payload: SendEmailHookPayload): string | null {
     })();
   if (!base) return null;
   base.searchParams.set("token_hash", payload.email_data.token_hash);
-  base.searchParams.set("type", "email");
+  base.searchParams.set("type", type);
   return base.toString();
 }

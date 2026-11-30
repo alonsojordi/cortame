@@ -1,6 +1,7 @@
 import {
   buildLoginLink,
   isLoginAction,
+  isRecoveryAction,
   pickEmailLocale,
   parseSendEmailHookPayload,
 } from "./auth-hook.ts";
@@ -25,11 +26,14 @@ export type BuildResult =
 export function buildAuthEmail(payload: unknown, options: EmailOptions = {}): BuildResult {
   const parsed = parseSendEmailHookPayload(payload);
   if (!parsed) return { ok: false, reason: "invalid_payload" };
-  if (!isLoginAction(parsed.email_data.email_action_type)) {
-    return { ok: false, reason: "unsupported_action" };
-  }
-  const link = buildLoginLink(parsed);
+  const action = parsed.email_data.email_action_type;
+  const kind = isLoginAction(action) ? "login" : isRecoveryAction(action) ? "recovery" : null;
+  if (!kind) return { ok: false, reason: "unsupported_action" };
+  const link = buildLoginLink(parsed, kind === "recovery" ? "recovery" : "email");
   if (!link) return { ok: false, reason: "invalid_link" };
   const locale = pickEmailLocale(parsed);
-  return { ok: true, email: { to: parsed.user.email, ...renderLoginEmail(locale, link, options) } };
+  return {
+    ok: true,
+    email: { to: parsed.user.email, ...renderLoginEmail(locale, link, options, kind) },
+  };
 }
