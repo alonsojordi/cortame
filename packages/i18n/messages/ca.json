@@ -448,7 +448,8 @@
       "rate": "Has fet molts intents seguits. Espera uns minuts i torna-ho a provar.",
       "bot": "No hem pogut comprovar la reserva. Torna a prémer el botó.",
       "generic": "No s'ha pogut reservar. Torna-ho a provar d'aquí a un moment.",
-      "slotGone": "Aquesta hora ja no està lliure. Tria'n una altra."
+      "slotGone": "Aquesta hora ja no està lliure. Tria'n una altra.",
+      "review": "Revisa els camps marcats."
     },
     "doneTitle": "Reservat",
     "doneText": "T'esperem el {date} a les {time} amb {staff}.",
@@ -594,7 +595,8 @@
       "email": "Revisa el correu o deixa'l en blanc.",
       "taken": "Aquesta hora s'acaba d'ocupar. Tria'n una altra.",
       "forbidden": "No pots canviar l'agenda d'aquest professional.",
-      "generic": "No s'ha pogut desar. Torna-ho a provar."
+      "generic": "No s'ha pogut desar. Torna-ho a provar.",
+      "review": "Revisa els camps marcats."
     },
     "notice": {
       "created": "Cita apuntada.",

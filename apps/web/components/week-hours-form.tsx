@@ -3,6 +3,7 @@
 import { TIME_OPTIONS, WEEKDAYS, type Weekday } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { ErrorSummary } from "@/components/form/error-summary";
 import type { WeekFormState } from "@/server/hours/actions";
 import type { WeekFormValues } from "@/server/hours/week-form";
 
@@ -80,9 +81,21 @@ export function WeekHoursForm({
   return (
     <form action={formAction} onSubmit={onSubmit} className="stack" noValidate>
       {summary ? (
-        <p className="error" role="alert">
-          {t(`errors.${summary}`)}
-        </p>
+        <ErrorSummary
+          title={t(`errors.${summary}`)}
+          items={WEEKDAYS.flatMap((day) => {
+            const error = state.errors[day];
+            return error
+              ? [
+                  {
+                    target: `start-${day}-1`,
+                    message: `${t(`weekdays.${day}`)}: ${t(`errors.${error}`)}`,
+                  },
+                ]
+              : [];
+          })}
+          focusKey={state}
+        />
       ) : null}
       {Object.entries(hidden).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />

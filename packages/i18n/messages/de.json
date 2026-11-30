@@ -448,7 +448,8 @@
       "rate": "Du hast viele Versuche hintereinander gemacht. Warte ein paar Minuten und versuche es erneut.",
       "bot": "Wir konnten die Buchung nicht prüfen. Drücke den Knopf noch einmal.",
       "generic": "Die Buchung hat nicht geklappt. Versuche es gleich noch einmal.",
-      "slotGone": "Diese Uhrzeit ist nicht mehr frei. Wähle eine andere."
+      "slotGone": "Diese Uhrzeit ist nicht mehr frei. Wähle eine andere.",
+      "review": "Prüfe die markierten Felder."
     },
     "doneTitle": "Gebucht",
     "doneText": "Wir erwarten dich am {date} um {time} bei {staff}.",
@@ -594,7 +595,8 @@
       "email": "Prüfe die E-Mail oder lass sie leer.",
       "taken": "Diese Uhrzeit wurde gerade vergeben. Wähle eine andere.",
       "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
-      "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
+      "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "review": "Prüfe die markierten Felder."
     },
     "notice": {
       "created": "Termin eingetragen.",

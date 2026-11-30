@@ -49,8 +49,21 @@ test.describe("reserva pública (RF-31)", () => {
     await expectNoA11yViolations(client);
     await client.getByLabel("Nombre").fill("Ana López");
     await client.getByRole("button", { name: `Reservar a las ${time}` }).click();
-    await expect(client.getByText("Revisa el móvil", { exact: false })).toBeVisible();
-    await expect(client.getByText("Marca la casilla para poder reservar.")).toBeVisible();
+    // Propuesta A1: resumen arriba, con el foco, y un enlace a cada campo marcado.
+    const summary = client.locator(".error-summary");
+    await expect(summary.getByRole("alert")).toHaveText("Revisa los campos marcados.");
+    await expect(summary).toBeFocused();
+    await expect(summary.getByRole("link")).toHaveText([
+      /^Revisa el móvil/,
+      "Revisa el email: falta algo, como la @.",
+      "Marca la casilla para poder reservar.",
+    ]);
+    await expect(client.getByLabel("Móvil")).toHaveAccessibleDescription(/Revisa el móvil/);
+    await expect(
+      client.getByLabel("He leído la información de privacidad"),
+    ).toHaveAccessibleDescription(/Marca la casilla para poder reservar\./);
+    await summary.getByRole("link", { name: /^Revisa el móvil/ }).click();
+    await expect(client.getByLabel("Móvil")).toBeFocused();
     // No se pierde lo escrito.
     await expect(client.getByLabel("Nombre")).toHaveValue("Ana López");
     await expectNoA11yViolations(client);

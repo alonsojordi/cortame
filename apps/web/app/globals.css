@@ -300,11 +300,6 @@ input:hover,
 select:hover {
   border-color: var(--color-texto);
 }
-input[aria-invalid="true"],
-select[aria-invalid="true"] {
-  border-color: var(--color-texto);
-  border-inline-start-width: 6px;
-}
 option {
   background: var(--color-fondo);
   color: var(--color-texto);
@@ -355,7 +350,7 @@ a.button-secondary {
 }
 
 .error {
-  color: var(--color-alerta);
+  color: var(--color-error);
 }
 
 .field {
@@ -370,24 +365,95 @@ a.button-secondary {
   color: color-mix(in srgb, var(--color-texto) 80%, var(--color-fondo));
 }
 
-.field-error {
+/* Errores de formulario (propuesta A1, patrón de GOV.UK): un resumen arriba con enlaces y
+   cada campo con error marcado con una barra roja, la etiqueta en rojo y el mensaje encima
+   del campo. El rojo no es la única pista: hay barra, icono y texto (WCAG 1.4.1). */
+.error-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 3px solid var(--color-error);
+  border-radius: var(--radius-pequeno);
+  background: color-mix(in srgb, var(--color-error) 10%, var(--color-fondo));
+}
+.error-summary:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 3px;
+}
+.error-summary-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
+  font-weight: 700;
+  font-size: var(--font-size-1);
+}
+.error-summary-title::before,
+.field-error::before {
+  content: "!" / "";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: var(--radius-pildora);
+  background: var(--color-error);
+  color: var(--color-fondo);
+  font-weight: 700;
+  line-height: 1;
+}
+.field-error::before {
+  font-size: var(--font-size--1);
+}
+.error-summary ul {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+.error-summary li + li {
+  margin-block-start: var(--space-1);
+}
+.error-summary a {
+  color: var(--color-error);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 700;
+}
+.check input[aria-invalid="true"] {
+  outline: 3px solid var(--color-error);
+  outline-offset: 2px;
+}
+:is(.field, .privacy, .phase, fieldset):has(> .field-error) {
+  border-inline-start: 5px solid var(--color-error);
+  padding-inline-start: var(--space-3);
+}
+.field:has(> .field-error) > label {
+  color: var(--color-error);
+  font-weight: 700;
+}
+/* El mensaje se ve encima del campo, como en GOV.UK; en el DOM sigue enlazado con
+   aria-describedby, así que el lector de pantalla lo lee al llegar al campo. */
+.field:has(> .field-error) > :is(input, select, textarea) {
+  order: 1;
+}
+:is(input, select, textarea)[aria-invalid="true"],
+:is(input, select, textarea)[aria-invalid="true"]:hover {
+  border: 3px solid var(--color-error);
 }
 
 footer {
   max-width: 40rem;
   margin-inline: auto;
   padding: var(--space-4);
-}
-
-/* 05-diseno.md no define un rojo para modo oscuro y alerta sobre fondo oscuro no llega a 3:1:
-   en oscuro el error usa el color de texto con un borde. Pendiente de token propio. */
-@media (prefers-color-scheme: dark) {
-  .error {
-    color: var(--color-texto);
-    border-inline-start: 4px solid currentColor;
-    padding-inline-start: var(--space-2);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,6 +4,7 @@ import { EXTRA_MINUTES_OPTIONS } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
+import { ErrorSummary } from "@/components/form/error-summary";
 import { saveStaff, type StaffFormState, type StaffFormValues } from "@/server/staff/actions";
 
 export function StaffForm({
@@ -56,9 +57,11 @@ export function StaffForm({
   return (
     <form action={formAction} onSubmit={onSubmit} className="stack" noValidate>
       {summary ? (
-        <p className="error" role="alert">
-          {t(`errors.${summary}`)}
-        </p>
+        <ErrorSummary
+          title={t(`errors.${summary}`)}
+          items={nameError ? [{ target: "name", message: t("errors.name") }] : []}
+          focusKey={state}
+        />
       ) : null}
       <input type="hidden" name="salonId" value={salonId} />
       {staffId ? <input type="hidden" name="staffId" value={staffId} /> : null}

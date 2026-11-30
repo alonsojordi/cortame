@@ -448,7 +448,8 @@
       "rate": "You have made many attempts in a row. Wait a few minutes and try again.",
       "bot": "We could not verify the booking. Press the button again.",
       "generic": "The booking could not be made. Try again in a moment.",
-      "slotGone": "That time is no longer free. Choose another one."
+      "slotGone": "That time is no longer free. Choose another one.",
+      "review": "Check the highlighted fields."
     },
     "doneTitle": "Booked",
     "doneText": "See you on {date} at {time} with {staff}.",
@@ -594,7 +595,8 @@
       "email": "Check the email or leave it blank.",
       "taken": "That time has just been taken. Pick another one.",
       "forbidden": "You can't change this team member's diary.",
-      "generic": "It couldn't be saved. Please try again."
+      "generic": "It couldn't be saved. Please try again.",
+      "review": "Check the highlighted fields."
     },
     "notice": {
       "created": "Appointment booked.",

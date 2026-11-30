@@ -448,7 +448,8 @@
       "rate": "Has hecho muchos intentos seguidos. Espera unos minutos y vuelve a probar.",
       "bot": "No hemos podido comprobar la reserva. Pulsa otra vez el botón.",
       "generic": "No se ha podido reservar. Inténtalo de nuevo en un momento.",
-      "slotGone": "Esa hora ya no está libre. Elige otra."
+      "slotGone": "Esa hora ya no está libre. Elige otra.",
+      "review": "Revisa los campos marcados."
     },
     "doneTitle": "Reservado",
     "doneText": "Te esperamos el {date} a las {time} con {staff}.",
@@ -594,7 +595,8 @@
       "email": "Revisa el email o déjalo en blanco.",
       "taken": "Esa hora se acaba de ocupar. Elige otra.",
       "forbidden": "No puedes cambiar la agenda de este profesional.",
-      "generic": "No se ha podido guardar. Inténtalo de nuevo."
+      "generic": "No se ha podido guardar. Inténtalo de nuevo.",
+      "review": "Revisa los campos marcados."
     },
     "notice": {
       "created": "Cita apuntada.",
