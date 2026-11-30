@@ -37,7 +37,8 @@
     "testLogin": {
       "title": "Versió de prova",
       "hint": "Només a les versions de prova: entra a l'instant amb un compte de prova, sense esperar cap correu.",
-      "button": "Entrar amb el compte de prova"
+      "button": "Entrar amb el compte de prova",
+      "toggle": "Activar el mode de prova"
     }
   },
   "panel": {
@@ -135,8 +136,7 @@
       "later": "Configurar-ho més tard",
       "laterHint": "Ja pots fer servir el teu saló. T'ho recordarem al tauler fins que l'activis.",
       "requiredHint": "El teu saló ja té cites amb dades de clients. Per continuar fent-lo servir, activa la verificació en dos passos.",
-      "demoUnavailable": "Al compte de demostració no es pot activar: és compartit, i qui l'activés deixaria fora tots els altres.",
-      "demoBack": "Tornar al tauler"
+      "demoUnavailable": "En un compte de debò, ara veuries un codi QR per a la teva app d'autenticació. A la demo no s'activa, perquè el compte és compartit i deixaries fora els altres. Prem «Configurar-ho més tard» per continuar provant."
     },
     "verify": {
       "title": "Verificació en dos passos",
@@ -295,7 +295,14 @@
       "on": "Activat",
       "off": "Desactivat",
       "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
-      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
+      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí.",
+      "demo": "Demo per rol",
+      "demoStatus": {
+        "available": "Disponible",
+        "webOff": "Apagada: el web no és en mode de prova",
+        "noKey": "Apagada: falta SUPABASE_SECRET_KEY al servidor",
+        "notLoaded": "Apagada: la base de dades no té la demo carregada"
+      }
     },
     "demoNotice": "Ets a l'administració de demostració: només veus les perruqueries de demostració. Els salons i els comptes reals no hi apareixen."
   },

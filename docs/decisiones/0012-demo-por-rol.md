@@ -32,6 +32,8 @@ En `/entrar` aparece "Prueba Cortame sin registrarte" solo si se cumplen todas e
 - existe la clave secreta de Supabase en el servidor;
 - la base de datos, también en modo prueba, anuncia la demo (`public.demo_directory()`, solo para `service_role`).
 
+Están detrás de un botón "Activar modo test", debajo del acceso con email. Es un `<details>`: funciona sin JavaScript y el lector de pantalla anuncia si está abierto. Dentro también está la cuenta de prueba del ADR 0005, si `TEST_LOGIN_ENABLED` está encendido. En `/admin`, el bloque "Modo prueba" indica si la demo está disponible y, si no, qué falta: el modo prueba de la web, la clave secreta o los datos en la base de datos.
+
 Las tres formas son estas:
 - **Como cliente:** un enlace a la reserva pública de cada peluquería demo. El cliente no tiene cuenta, como en la app real (RF-31). La página del salón demo avisa: "lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados".
 - **Como gestor de peluquería:** una Server Action genera un enlace de acceso con la API de administración de Supabase y lo verifica en el servidor, como el ADR 0005. No sale ningún correo. Entra como propietario de las dos peluquerías demo. Como la cuenta es compartida y Supabase guarda un solo enlace por cuenta, si dos personas entran a la vez se reintenta.
@@ -40,7 +42,8 @@ Las tres formas son estas:
 No hace falta ninguna variable nueva en Vercel: se usan `CORTAME_TEST_MODE` y `SUPABASE_SECRET_KEY`, que ya están en Preview.
 
 ### Cuentas compartidas y MFA
-- Nadie tendría el segundo factor de una cuenta compartida. Por eso a las cuentas demo no se les pide ni se les propone la MFA, y no la pueden activar: si alguien la activara, dejaría fuera a los demás. La web lo bloquea en `startTotpEnrollment` y en la página de activación.
+- Nadie tendría el segundo factor de una cuenta compartida. Por eso a las cuentas demo nunca se les exige la MFA, y no la pueden activar: si alguien la activara, dejaría fuera a los demás.
+- Sí se les propone, como a una cuenta real, para que la demo enseñe el flujo completo (petición de Jordi, 2026-11-29). El panel muestra el recordatorio y la página de activación es la normal, con "Configurar más tarde". Al pulsar "Empezar", `startTotpEnrollment` devuelve `demo` sin crear ningún factor en Supabase, y la página explica que en la demo no se activa.
 - Si alguien la activara directamente contra la API de Auth, el siguiente restablecimiento borra la cuenta y la vuelve a crear, con sus factores y sesiones.
 - La base de datos ya lo permite sin cambios: con el modo prueba encendido y sin factor, `app.owner_mfa_ok()` es verdadera (ADR 0010).
 - Fuera del modo prueba, `public.demo_account_kind()` devuelve `null`: la cuenta demo de administración no entra en `/admin`, y la de gestor necesitaría la MFA como cualquier otra.
@@ -57,6 +60,6 @@ No hace falta ninguna variable nueva en Vercel: se usan `CORTAME_TEST_MODE` y `S
   - el fallo seguro sin modo prueba;
   - que nunca se borra un salón con alguien real y que se quita la MFA de la cuenta compartida;
   - el acceso cruzado entre la demo y una cuenta real.
-- Los e2e son `e2e/demo.spec.ts` (los tres roles, en móvil y escritorio, con axe) y `e2e/sin-modo-prueba/sin-demo.spec.ts`.
+- Los e2e son `e2e/demo.spec.ts` (los tres roles y la MFA que se ve pero no se activa, en móvil y escritorio, con axe) y `e2e/sin-modo-prueba/sin-demo.spec.ts`.
 - El seed carga la demo. Los tests que contaban todas las citas de la base de datos ahora cuentan solo las de sus salones.
 - Al salir del modo prueba, la demo deja de ofrecerse sola. Hay que borrar sus datos y los workflows (docs/06).

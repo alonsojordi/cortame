@@ -30,9 +30,11 @@ export async function ownerMfaRequirement(
     needsMfa = Boolean(owned && owned.length > 0);
   }
   if (!needsMfa) return "none";
-  // Cuentas demo compartidas (ADR 0012): nadie tendría su segundo factor, así que no se pide
-  // ni se propone. La base de datos lo permite porque están en modo prueba y sin factor.
-  if (await demoRoleOf(supabase)) return "none";
+  // Cuentas demo compartidas (ADR 0012): nadie tendría su segundo factor, así que nunca se
+  // exige. Se propone igual que a una cuenta real, para que la demo muestre el flujo completo,
+  // pero la activación se queda en un aviso (mfa-actions.ts). La base de datos lo permite
+  // porque están en modo prueba y sin factor.
+  if (await demoRoleOf(supabase)) return "suggest";
 
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   return decideMfaRequirement({

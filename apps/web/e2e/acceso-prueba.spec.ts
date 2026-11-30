@@ -6,6 +6,8 @@ import { expectNoA11yViolations } from "./helpers";
 test.describe("acceso de prueba sin correo (ADR 0005)", () => {
   test("entra al panel con la cuenta de prueba sin esperar ningún correo", async ({ page }) => {
     await page.goto("/entrar");
+    // Está dentro del botón "Activar modo test" (ADR 0012).
+    await page.getByText("Activar modo test").click();
     const button = page.getByRole("button", { name: "Entrar como cuenta de prueba" });
     await expect(button).toBeVisible();
     await expectNoA11yViolations(page);
@@ -17,6 +19,7 @@ test.describe("acceso de prueba sin correo (ADR 0005)", () => {
 
   test("funciona también en catalán y vuelve al panel en ese idioma", async ({ page }) => {
     await page.goto("/ca/entrar");
+    await page.getByText("Activar el mode de prova").click();
     await page.getByRole("button", { name: "Entrar amb el compte de prova" }).click();
     await expect(page).toHaveURL(/\/ca\/panel$/);
   });
