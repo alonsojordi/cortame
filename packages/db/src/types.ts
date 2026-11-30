@@ -355,9 +355,6 @@ isOneToOne: false
 "demo_directory":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
-"demo_salon_ids":
-{ Args: Record<PropertyKey, never>; Returns: string[]
-                           },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
