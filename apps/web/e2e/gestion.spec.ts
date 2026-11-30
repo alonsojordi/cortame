@@ -1,3 +1,4 @@
+import { Temporal } from "@cortame/core";
 import { expect, test, type Page } from "@playwright/test";
 import {
   clientPage,
@@ -13,6 +14,15 @@ import { expectNoA11yViolations } from "./helpers";
  * Gestionar la cita sin cuenta con el enlace secreto (RF-35): la página de confirmación
  * deja cambiar de hora y cancelar, y el hueco se libera al cancelar.
  */
+
+const TZ = "Europe/Madrid";
+
+/** El próximo día laborable (lunes a sábado) a partir de pasado mañana: siempre tiene horas libres. */
+function nextWorkingDay(): Temporal.PlainDate {
+  let day = Temporal.Now.plainDateISO(TZ).add({ days: 2 });
+  while (day.dayOfWeek === 7) day = day.add({ days: 1 });
+  return day;
+}
 
 /** Reserva la primera hora libre y devuelve la hora reservada. Queda en la confirmación. */
 async function bookFirstSlot(client: Page, slug: string, name: string, phone: string) {
@@ -60,9 +70,13 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
     await expectNoA11yViolations(client);
     // Su propia hora sigue apareciendo como libre: es suya.
     await expect(client.locator(".times a").filter({ hasText: time }).first()).toBeVisible();
+    // Se cambia a un día futuro fijo: si se usara hoy, a última hora del día no quedarían
+    // tres horas libres y el test dependería de la hora a la que se ejecuta.
+    const newDay = nextWorkingDay().toString();
+    await client.locator(`a.day[href*="dia=${newDay}"]`).click();
+    await expect(client.locator(`a.day[aria-current="date"][href*="dia=${newDay}"]`)).toBeVisible();
     const other = client.locator(".times a").nth(2);
     const newTime = (await other.textContent())?.trim() ?? "";
-    expect(newTime).not.toBe(time);
     await other.click();
 
     await expect(
