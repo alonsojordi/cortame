@@ -16,6 +16,7 @@ function appointment(
     start: at(start),
     end: at(end),
     status: "confirmed",
+    arrivedAt: null,
     source: "manual",
     serviceName: "Corte",
     clientName: "Cliente",

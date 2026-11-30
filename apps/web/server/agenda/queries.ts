@@ -23,6 +23,8 @@ export interface AgendaAppointment {
   start: Temporal.Instant;
   end: Temporal.Instant;
   status: AgendaStatus;
+  /** Cuándo marcó el salón que el cliente ha llegado (RF-26). */
+  arrivedAt: Temporal.Instant | null;
   source: "online" | "manual" | "walk_in";
   serviceName: string;
   clientName: string;
@@ -71,7 +73,7 @@ async function appointmentsBetween(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, starts_at, ends_at, clients(name, phone), appointment_items(position, service_name, staff_id)",
+      "id, status, source, starts_at, ends_at, arrived_at, clients(name, phone), appointment_items(position, service_name, staff_id)",
     )
     .eq("salon_id", salonId)
     .neq("status", "cancelled")
@@ -90,6 +92,7 @@ async function appointmentsBetween(
         start: Temporal.Instant.from(row.starts_at),
         end: Temporal.Instant.from(row.ends_at),
         status: row.status,
+        arrivedAt: row.arrived_at ? Temporal.Instant.from(row.arrived_at) : null,
         source: row.source,
         serviceName: item.service_name,
         clientName: row.clients?.name ?? "",
@@ -187,7 +190,7 @@ export async function getAgendaAppointment(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, starts_at, ends_at, cancelled_at, clients(name, phone, email), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, source, starts_at, ends_at, arrived_at, cancelled_at, clients(name, phone, email), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("salon_id", salonId)
     .eq("id", appointmentId)
@@ -203,6 +206,7 @@ export async function getAgendaAppointment(
     start: Temporal.Instant.from(data.starts_at),
     end: Temporal.Instant.from(data.ends_at),
     status: data.status,
+    arrivedAt: data.arrived_at ? Temporal.Instant.from(data.arrived_at) : null,
     source: data.source,
     serviceName: item.service_name,
     clientName: data.clients?.name ?? "",

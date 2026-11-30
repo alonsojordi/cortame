@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { localDate, longDate, timeLabel } from "@/components/booking/format";
+import { AttendanceButtons } from "@/components/agenda/attendance-buttons";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { cancelAgendaAppointment } from "@/server/agenda/actions";
-import { isChangeable, manageableStaff } from "@/server/agenda/permissions";
+import { attendanceActions, isChangeable, manageableStaff } from "@/server/agenda/permissions";
 import { getAgendaAppointment, getAgendaTeam } from "@/server/agenda/queries";
 import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
@@ -20,12 +21,15 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-/** Avisos tras mover o cancelar (?aviso=…), con su clave de texto. */
+/** Avisos tras mover, cancelar o marcar la asistencia (?aviso=…), con su clave de texto. */
 const NOTICES = {
-  movida: { key: "notice.moved", error: false },
-  cancelada: { key: "notice.cancelled", error: false },
-  forbidden: { key: "errors.forbidden", error: true },
-  error: { key: "notice.error", error: true },
+  movida: { ns: "agenda", key: "notice.moved", error: false },
+  cancelada: { ns: "agenda", key: "notice.cancelled", error: false },
+  llegada: { ns: "attendance", key: "notice.llegada", error: false },
+  noVino: { ns: "attendance", key: "notice.noVino", error: false },
+  deshecho: { ns: "attendance", key: "notice.deshecho", error: false },
+  forbidden: { ns: "agenda", key: "errors.forbidden", error: true },
+  error: { ns: "agenda", key: "notice.error", error: true },
 } as const;
 
 /**
@@ -47,18 +51,19 @@ export default async function AgendaAppointmentPage({
   const appointment = await getAgendaAppointment(session, salon.id, appointmentId);
   if (!appointment) notFound();
 
-  const [t, locale, team, raw] = await Promise.all([
+  const [t, tAttendance, locale, team, raw] = await Promise.all([
     getTranslations("agenda"),
+    getTranslations("attendance"),
     getLocale(),
     getAgendaTeam(session, salon.id),
     searchParams,
   ]);
+  const now = Temporal.Now.instant();
+  const manages = manageableStaff(salon.role, team).some((s) => s.id === appointment.staffId);
   const changeable =
-    isChangeable(
-      appointment.status,
-      appointment.end.epochMilliseconds,
-      Temporal.Now.instant().epochMilliseconds,
-    ) && manageableStaff(salon.role, team).some((s) => s.id === appointment.staffId);
+    isChangeable(appointment.status, appointment.end.epochMilliseconds, now.epochMilliseconds) &&
+    manages;
+  const attendance = manages ? attendanceActions(appointment, now) : [];
   const confirmCancel = changeable && first(raw.paso) === "cancelar";
   const avisoKey = first(raw.aviso);
   const notice = avisoKey && avisoKey in NOTICES ? NOTICES[avisoKey as keyof typeof NOTICES] : null;
@@ -76,7 +81,7 @@ export default async function AgendaAppointmentPage({
       </p>
       {notice ? (
         <p className={notice.error ? "error" : "notice"} role={notice.error ? "alert" : "status"}>
-          {t(notice.key)}
+          {notice.ns === "attendance" ? tAttendance(notice.key) : t(notice.key)}
         </p>
       ) : null}
       <h1>{confirmCancel ? t("cancelTitle") : appointment.clientName}</h1>
@@ -101,7 +106,13 @@ export default async function AgendaAppointmentPage({
         </div>
         <div>
           <dt>{t("summaryStatus")}</dt>
-          <dd>{t(`status.${appointment.status}`)}</dd>
+          <dd>
+            {appointment.arrivedAt
+              ? tAttendance("arrivedAt", {
+                  time: timeLabel(appointment.arrivedAt, salon.timeZone),
+                })
+              : t(`status.${appointment.status}`)}
+          </dd>
         </div>
         <div>
           <dt>{t("summarySource")}</dt>
@@ -130,6 +141,12 @@ export default async function AgendaAppointmentPage({
         </>
       ) : (
         <>
+          <AttendanceButtons
+            salonId={salon.id}
+            appointmentId={appointment.id}
+            actions={attendance}
+            back="cita"
+          />
           <p>
             <a className="button-primary" href={`tel:${appointment.clientPhone}`}>
               {t("call", { name: appointment.clientName })}

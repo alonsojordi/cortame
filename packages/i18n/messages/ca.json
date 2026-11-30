@@ -779,5 +779,21 @@
     "online": "Reservades en línia",
     "newAppointment": "Nova cita",
     "agenda": "Veure l'agenda"
+  },
+  "attendance": {
+    "actions": {
+      "arrived": "Ha arribat",
+      "no_show": "No ha vingut",
+      "undo": "Desfer"
+    },
+    "saving": "Desant…",
+    "arrivedAt": "Ha arribat a les {time}",
+    "notice": {
+      "llegada": "Apuntat: ha arribat.",
+      "noVino": "Apuntat: no ha vingut.",
+      "deshecho": "Desfet. La cita torna a estar confirmada.",
+      "forbidden": "No pots canviar l'agenda d'aquest professional.",
+      "error": "No s'ha pogut desar. Torna-ho a provar."
+    }
   }
 }

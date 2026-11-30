@@ -779,5 +779,21 @@
     "online": "Booked online",
     "newAppointment": "New appointment",
     "agenda": "See the agenda"
+  },
+  "attendance": {
+    "actions": {
+      "arrived": "Has arrived",
+      "no_show": "Didn't come",
+      "undo": "Undo"
+    },
+    "saving": "Saving…",
+    "arrivedAt": "Arrived at {time}",
+    "notice": {
+      "llegada": "Noted: the client has arrived.",
+      "noVino": "Noted: the client didn't come.",
+      "deshecho": "Undone. The appointment is confirmed again.",
+      "forbidden": "You can't change this stylist's agenda.",
+      "error": "It couldn't be saved. Try again."
+    }
   }
 }
