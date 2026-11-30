@@ -37,7 +37,8 @@
     "testLogin": {
       "title": "Versió de prova",
       "hint": "Només a les versions de prova: entra a l'instant amb un compte de prova, sense esperar cap correu.",
-      "button": "Entrar amb el compte de prova"
+      "button": "Entrar amb el compte de prova",
+      "toggle": "Activar el mode de prova"
     }
   },
   "panel": {
@@ -295,7 +296,14 @@
       "on": "Activat",
       "off": "Desactivat",
       "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
-      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
+      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí.",
+      "demo": "Demo per rol",
+      "demoStatus": {
+        "available": "Disponible",
+        "webOff": "Apagada: el web no és en mode de prova",
+        "noKey": "Apagada: falta SUPABASE_SECRET_KEY al servidor",
+        "notLoaded": "Apagada: la base de dades no té la demo carregada"
+      }
     },
     "demoNotice": "Ets a l'administració de demostració: només veus les perruqueries de demostració. Els salons i els comptes reals no hi apareixen."
   },

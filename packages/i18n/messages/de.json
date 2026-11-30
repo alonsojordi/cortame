@@ -37,7 +37,8 @@
     "testLogin": {
       "title": "Testversion",
       "hint": "Nur in Testversionen: Melde dich sofort mit einem Testkonto an, ohne auf eine E-Mail zu warten.",
-      "button": "Mit dem Testkonto anmelden"
+      "button": "Mit dem Testkonto anmelden",
+      "toggle": "Testmodus aktivieren"
     }
   },
   "panel": {
@@ -295,7 +296,14 @@
       "on": "An",
       "off": "Aus",
       "mismatch": "Website und Datenbank stimmen nicht überein. Bis dahin gilt für die Zwei-Schritt-Verifizierung die strengere Regel.",
-      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier."
+      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier.",
+      "demo": "Rollen-Demo",
+      "demoStatus": {
+        "available": "Verfügbar",
+        "webOff": "Aus: Die Website ist nicht im Testmodus",
+        "noKey": "Aus: SUPABASE_SECRET_KEY fehlt auf dem Server",
+        "notLoaded": "Aus: Die Datenbank hat die Demo nicht geladen"
+      }
     },
     "demoNotice": "Du bist in der Demo-Verwaltung: Du siehst nur die Demo-Salons. Echte Salons und Konten erscheinen hier nicht."
   },

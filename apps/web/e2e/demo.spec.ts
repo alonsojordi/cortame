@@ -7,8 +7,13 @@ import { expectNoA11yViolations } from "./helpers";
  * modo prueba no aparezca lo cubre e2e/sin-modo-prueba/sin-demo.spec.ts.
  */
 test.describe("probar Cortame por rol (ADR 0012)", () => {
-  test("la página de entrar ofrece las tres formas de probar", async ({ page }) => {
+  test("el botón «Activar modo test» despliega las tres formas de probar", async ({ page }) => {
     await page.goto("/entrar");
+    // Cerrado al llegar: primero se ve el acceso con email.
+    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entrar como gestor" })).toBeHidden();
+    await expectNoA11yViolations(page);
+    await page.getByText("Activar modo test").click();
     const demo = page.getByRole("region", { name: "Prueba Cortame sin registrarte" });
     await expect(demo).toBeVisible();
     await expect(demo.getByRole("heading", { level: 3 })).toHaveText([
@@ -28,6 +33,7 @@ test.describe("probar Cortame por rol (ADR 0012)", () => {
     page,
   }) => {
     await page.goto("/entrar");
+    await page.getByText("Activar modo test").click();
     await page.getByRole("link", { name: "Reservar en Perruqueria Montse (demo)" }).click();
     await expect(page).toHaveURL(/\/s\/demo-perruqueria-montse$/);
     await expect(page.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
@@ -43,6 +49,7 @@ test.describe("probar Cortame por rol (ADR 0012)", () => {
 
   test("como gestor: entra sin correo, ve las dos peluquerías y su agenda", async ({ page }) => {
     await page.goto("/entrar");
+    await page.getByText("Activar modo test").click();
     await page.getByRole("button", { name: "Entrar como gestor" }).click();
     await expect(page).toHaveURL(/\/panel$/);
     const main = page.getByRole("main");
@@ -75,6 +82,7 @@ test.describe("probar Cortame por rol (ADR 0012)", () => {
 
   test("como administrador: entra sin MFA y solo ve los salones demo", async ({ page }) => {
     await page.goto("/entrar");
+    await page.getByText("Activar modo test").click();
     await page.getByRole("button", { name: "Entrar como administrador" }).click();
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole("heading", { level: 1, name: "Administración" })).toBeVisible();
@@ -93,6 +101,7 @@ test.describe("probar Cortame por rol (ADR 0012)", () => {
 
   test("también en catalán", async ({ page }) => {
     await page.goto("/ca/entrar");
+    await page.getByText("Activar el mode de prova").click();
     await page.getByRole("button", { name: "Entrar com a gestor" }).click();
     await expect(page).toHaveURL(/\/ca\/panel$/);
   });
