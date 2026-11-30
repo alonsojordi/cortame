@@ -73,7 +73,7 @@ Documentación (léela cuando la tarea lo requiera; no la cargues entera por def
 - Premisa principal: la app debe ser muy sencilla para propietarios, profesionales y clientes (`docs/01-producto.md` §3). Ante la duda, gana la opción más sencilla.
 - Tokens de `packages/tokens`; no inventes colores ni tamaños.
 - Tipografías: Barlow Condensed (horas, números) y Atkinson Hyperlegible Next (texto), autoalojadas.
-- Motivo de marca: las horas de la reserva (ADR 0017). Libre = borde y texto de acento; ocupada = borde discontinuo y tachada; elegida = fondo `hueco`. Logotipo: la palabra Cortame en Barlow Condensed, sin dibujos.
+- Motivo de marca: las horas de la reserva (ADR 0018). Libre = borde y texto de acento; ocupada = borde discontinuo y tachada; elegida = fondo `hueco`. Logotipo: la palabra Cortame en Barlow Condensed, sin dibujos.
 - Texto en minúscula de frase. Sin etiquetas en mayúsculas, sin flechas decorativas en botones, sin degradados ni sombras genéricas, sin animaciones de aparición al hacer scroll.
 - WCAG 2.2 AA: objetivos táctiles ≥ 44 px, foco visible, `prefers-reduced-motion`.
 - Antes de dar por buena una pantalla, repasa la lista anti-plantilla de `docs/05-diseno.md`.

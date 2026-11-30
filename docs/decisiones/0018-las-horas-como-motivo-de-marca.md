@@ -1,4 +1,4 @@
-# ADR 0017 · Las horas como motivo de marca
+# ADR 0018 · Las horas como motivo de marca
 
 Fecha: 2026-12-01 · Estado: aceptada · Sustituye la idea central de `docs/05-diseno.md` (v0.2) · Relacionada: ADR 0011
 
