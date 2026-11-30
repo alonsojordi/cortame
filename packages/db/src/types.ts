@@ -151,14 +151,14 @@ isOneToOne: false
                   ]
                 },"salons": {
                   Row: {
-                    "address": string | null,"created_at": string,"default_locale": string,"id": string,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
+                    "address": string | null,"created_at": string,"default_locale": string,"id": string,"listed": boolean,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
+                    "address"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"listed"?: boolean,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "address"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
+                    "address"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"listed"?: boolean,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -360,6 +360,11 @@ isOneToOne: false
                            },
 "save_staff_hours":
 { Args: { "p_custom": boolean,"p_hours": Json,"p_salon_id": string,"p_staff_id": string }; Returns: undefined
+                           },
+"search_salons":
+{ Args: { "p_include_demo"?: boolean,"p_query": string }; Returns: {
+              "address": string,"name": string,"slug": string
+            }[]
                            }
           }
           Enums: {
