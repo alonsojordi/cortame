@@ -40,6 +40,13 @@ Documentación (léela cuando la tarea lo requiera; no la cargues entera por def
 - Si una decisión de arquitectura cambia, crea un ADR en `docs/decisiones/`.
 - Si algo del requisito es ambiguo, pregunta antes de inventar.
 
+## Modelos y consumo (ADR 0014)
+- El proyecto usa `opusplan` con esfuerzo `medium` (`.claude/settings.json`): Opus en modo plan, Sonnet al ejecutar. Para una tarea concreta que lo necesite: `/model opus`.
+- Planifica en modo plan antes de cualquier cambio no trivial.
+- Antes de dar una tarea por terminada, usa el subagente `verificador` en lugar de lanzar los comandos en la conversación principal.
+- Si el cambio toca `supabase/migrations/`, `supabase/functions/` o `apps/web/server/{auth,booking,manage,admin}/`, pasa el subagente `revisor-seguridad` antes del PR.
+- No lances más subagentes de los necesarios ni agentes en paralelo sin que Jordi lo pida.
+
 ## Seguridad (obligatorio, no negociable)
 - RLS activada en toda tabla de `public`. Nunca desactivarla para "que funcione".
 - La clave `service_role` y cualquier secreto solo en código de servidor (`apps/web/server/`, nunca en componentes cliente ni en `apps/mobile`).
