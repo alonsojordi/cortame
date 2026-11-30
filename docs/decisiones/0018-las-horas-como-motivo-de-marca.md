@@ -28,4 +28,4 @@ Se usan en el selector de hora, la portada (tres horas de ejemplo), la confirmac
 
 ## Consecuencias
 - Hay que revisar cada pantalla que muestre horas con la lista anti-plantilla.
-- Los iconos de la app y la imagen para compartir se generan cuando Jordi elija la opción.
+- El icono de la app es la opción A (12:15 en blanco sobre `desinfectante-texto`), en `apps/web/app/icon.svg` y `apple-icon.png`; la imagen para compartir queda pendiente.
