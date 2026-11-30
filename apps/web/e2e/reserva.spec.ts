@@ -91,6 +91,9 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toBeVisible();
     await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}\?nueva=1$/);
     await expect(client.getByText(new RegExp(`a las ${time} con (Toni|Marta)`))).toBeVisible();
+    // La hora reservada se ve grande, como hora elegida (ADR 0017), y es decorativa.
+    await expect(client.locator(".hour-chosen")).toHaveText(time);
+    await expect(client.locator(".hour-chosen")).toHaveAttribute("aria-hidden", "true");
     await expectNoA11yViolations(client);
     await client.context().close();
 
