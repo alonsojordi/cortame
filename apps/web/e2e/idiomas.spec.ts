@@ -63,7 +63,7 @@ test.describe("cambio de idioma", () => {
     await page.goto("/es");
     await expect(page).toHaveURL(/localhost:3000\/$/);
     await page.goto("/ca/entrar");
-    await expect(page.locator("h1")).toHaveText("Entra al teu tauler");
+    await expect(page.getByRole("heading", { level: 2, name: "Soc perruqueria" })).toBeVisible();
   });
 });
 

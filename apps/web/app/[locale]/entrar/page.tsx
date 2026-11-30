@@ -1,10 +1,16 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { signInAsTestUser } from "@/server/auth/actions";
 import { testLoginConfigFromProcess } from "@/server/auth/test-login-config";
 import { getDemoDirectory } from "@/server/demo/queries";
 import { DemoRoles } from "./demo-roles";
 import { LoginForm } from "./login-form";
 
+/**
+ * Entrar (ADR 0013, ADR 0015). El cliente no necesita cuenta: va al buscador y reserva.
+ * La peluquería (dueño y profesionales) entra con un enlace por email o con contraseña.
+ * La administración no aparece: entra con su cuenta y va a /admin (ADR 0006).
+ */
 export default async function LoginPage({
   searchParams,
 }: {
@@ -26,8 +32,28 @@ export default async function LoginPage({
           {t("linkInvalid")}
         </p>
       ) : null}
-      <p>{t("intro")}</p>
-      <LoginForm />
+      <section aria-labelledby="entrar-cliente" className="stack login-door">
+        <h2 id="entrar-cliente">{t("clientTitle")}</h2>
+        <p>{t("clientBody")}</p>
+        <Link className="button-secondary" href="/buscar">
+          {t("clientButton")}
+        </Link>
+      </section>
+      <section aria-labelledby="entrar-salon" className="stack login-door">
+        <h2 id="entrar-salon">{t("salonTitle")}</h2>
+        <p>{t("salonBody")}</p>
+        <p>{t("intro")}</p>
+        <LoginForm />
+        <h3>{t("otherWays")}</h3>
+        <ul className="link-list">
+          <li>
+            <Link href="/entrar/contrasena">{t("withPassword")}</Link>
+          </li>
+          <li>
+            <Link href="/entrar/crear-cuenta">{t("createAccount")}</Link>
+          </li>
+        </ul>
+      </section>
       {demo || testLogin ? (
         // Web de prueba: un botón despliega las demás formas de entrar (ADR 0012). Con
         // <details> funciona sin JavaScript y el lector de pantalla anuncia si está abierto.
