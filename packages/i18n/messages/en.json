@@ -39,7 +39,8 @@
     "testLogin": {
       "title": "Test version",
       "hint": "Test versions only: sign in straight away with a test account, without waiting for an email.",
-      "button": "Sign in with the test account"
+      "button": "Sign in with the test account",
+      "toggle": "Turn on test mode"
     }
   },
   "panel": {
@@ -137,8 +138,7 @@
       "later": "Set up later",
       "laterHint": "You can use your salon now. We'll remind you in the dashboard until you turn it on.",
       "requiredHint": "Your salon already has appointments with client data. To keep using it, turn on two-step verification.",
-      "demoUnavailable": "It can't be turned on for the demo account: it is shared, and whoever turned it on would lock everyone else out.",
-      "demoBack": "Back to the dashboard"
+      "demoUnavailable": "In a real account, you would now see a QR code for your authenticator app. It isn't turned on in the demo, because the account is shared and you would lock everyone else out. Press “Set up later” to keep trying Cortame."
     },
     "verify": {
       "title": "Two-step verification",
@@ -307,7 +307,14 @@
       "on": "On",
       "off": "Off",
       "mismatch": "The website and the database don't match. Until they do, two-step verification follows the stricter rule.",
-      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here."
+      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here.",
+      "demo": "Role demo",
+      "demoStatus": {
+        "available": "Available",
+        "webOff": "Off: the website is not in test mode",
+        "noKey": "Off: SUPABASE_SECRET_KEY is missing on the server",
+        "notLoaded": "Off: the database does not have the demo loaded"
+      }
     },
     "demoNotice": "You are in the demo administration: you only see the demo salons. Real salons and accounts do not appear here."
   },

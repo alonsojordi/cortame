@@ -1208,3 +1208,28 @@ main:has(.salon-shell) {
 .stack > .button-secondary {
   align-self: flex-start;
 }
+
+/* Botón "Activar modo test" (ADR 0012): despliega las formas de entrar de la web de prueba. */
+.test-access {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 2px dashed var(--color-texto);
+}
+.test-access > summary {
+  display: inline-flex;
+  align-items: center;
+  list-style: none;
+}
+.test-access > summary::-webkit-details-marker {
+  display: none;
+}
+.test-access[open] > summary {
+  margin-block-end: var(--space-4);
+}
+.test-access .demo {
+  margin-block-end: 0;
+  border-block-end: 0;
+}
+.test-access .test-login {
+  margin-block-start: var(--space-4);
+}

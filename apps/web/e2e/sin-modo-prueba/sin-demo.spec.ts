@@ -8,6 +8,10 @@ import { expectNoA11yViolations } from "../helpers";
 test("sin modo prueba no se ofrece la demo", async ({ page }) => {
   await page.goto("/entrar");
   await expect(page.getByLabel("Email")).toBeVisible();
+  // La CI tiene TEST_LOGIN_ENABLED también en esta web (ADR 0005): el botón aparece por la
+  // cuenta de prueba, pero dentro no está la demo.
+  await page.getByText("Activar modo test").click();
+  await expect(page.getByRole("button", { name: "Entrar como cuenta de prueba" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Prueba Cortame sin registrarte" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Entrar como gestor" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Entrar como administrador" })).toHaveCount(0);
