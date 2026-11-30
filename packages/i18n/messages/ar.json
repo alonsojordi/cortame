@@ -426,7 +426,6 @@
     "noSlotsAtAll": "لا توجد مواعيد متاحة في الأسابيع القادمة. اتصل بالصالون.",
     "morning": "الصباح",
     "afternoon": "المساء",
-    "comb": "توفر اليوم: {free} من {total} فترة متاحة",
     "today": "اليوم",
     "tomorrow": "غدًا",
     "name": "الاسم",
@@ -456,7 +455,17 @@
     "doneTextAny": "ننتظرك يوم {date} الساعة {time}.",
     "doneAgain": "احجز موعدًا آخر",
     "notFound": "لم نجد هذا الصالون. تحقق من الرابط.",
-    "privacyTest": "هذه نسخة تجريبية من Cortame. لا تكتب بيانات حقيقية لأشخاص آخرين."
+    "privacyTest": "هذه نسخة تجريبية من Cortame. لا تكتب بيانات حقيقية لأشخاص آخرين.",
+    "soonest": "في أقرب وقت ممكن",
+    "soonestWhen": "{day}، {time}",
+    "choose": "اختر",
+    "otherDay": "أو اختر يومًا آخر",
+    "freeCount": "{count, plural, one {# متاح} other {# متاحة}}",
+    "full": "ممتلئ",
+    "closed": "مغلق",
+    "dayParts": "فترات اليوم",
+    "legendFree": "متاح: اضغط للحجز",
+    "legendBusy": "محجوز"
   },
   "privacy": {
     "title": "معلومات الخصوصية للحجوزات",

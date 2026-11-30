@@ -426,7 +426,6 @@
     "noSlotsAtAll": "No queden forats les properes setmanes. Truca al saló.",
     "morning": "Matí",
     "afternoon": "Tarda",
-    "comb": "Disponibilitat del dia: {free} de {total} franges lliures",
     "today": "avui",
     "tomorrow": "demà",
     "name": "Nom",
@@ -456,7 +455,17 @@
     "doneTextAny": "T'esperem el {date} a les {time}.",
     "doneAgain": "Reservar una altra cita",
     "notFound": "No trobem aquest saló. Revisa l'enllaç.",
-    "privacyTest": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones."
+    "privacyTest": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones.",
+    "soonest": "El més aviat possible",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Triar",
+    "otherDay": "O tria un altre dia",
+    "freeCount": "{count, plural, one {# lliure} other {# lliures}}",
+    "full": "ple",
+    "closed": "tancat",
+    "dayParts": "Parts del dia",
+    "legendFree": "Lliure: prem per reservar",
+    "legendBusy": "Ocupat"
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",

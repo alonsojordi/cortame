@@ -1,20 +1,23 @@
-import { dayComb, Temporal, type DaySlots, type WeeklyRange } from "@cortame/core";
+import { dayComb, type DaySlots, type Temporal, type WeeklyRange } from "@cortame/core";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Comb } from "@/components/booking/comb";
 import { longDate, shortWeekday, timeLabel } from "@/components/booking/format";
+import { hourGrid } from "@/components/booking/hour-grid";
 import { Link } from "@/i18n/navigation";
 
 /** Días que enseña la tira de días: dos semanas. */
 export const DAYS_SHOWN = 14;
 
-/** Las horas antes de esta van en "mañana" y las demás en "tarde". */
-const AFTERNOON_FROM = Temporal.PlainTime.from("14:00");
+/** Con estas horas libres o menos, el día se marca como "quedan pocas". */
+const FEW_FREE = 3;
 
 export type PickerHref = { pathname: string; query: Record<string, string> };
 
 /**
- * Tira de días, peine del día y horas libres (RF-32). La usan la reserva y el cambio de
- * hora desde el enlace de gestión; cada una decide adónde lleva cada día y cada hora.
+ * Elegir día y hora (RF-32), con el diseño B3 que eligió Jordi: arriba el hueco más
+ * próximo, después los días con cuántas horas libres quedan y, para el día elegido, una
+ * rejilla por horas (libre en amarillo, ocupado en gris) partida en mañana y tarde. La
+ * usan la reserva, el cambio de hora desde el enlace de gestión y la agenda del salón;
+ * cada una decide adónde lleva cada día y cada hora.
  */
 export async function TimePicker({
   timeZone,
@@ -36,26 +39,53 @@ export async function TimePicker({
   const selected =
     days.find((d) => d.date.toString() === day) ?? days.find((d) => d.slots.length > 0) ?? days[0];
   const firstFree = days.find((d) => d.slots.length > 0);
+  const soonest = firstFree?.slots[0];
 
-  if (!firstFree || !today) return <p>{t("noSlotsAtAll")}</p>;
+  if (!firstFree || !soonest || !today) return <p>{t("noSlotsAtAll")}</p>;
+
+  const name = (d: DaySlots) => dayName(d, today, locale, t("today"), t("tomorrow"));
 
   return (
     <>
+      <Link
+        className="soonest"
+        href={hrefFor({ dia: firstFree.date.toString(), hora: soonest.start.toString() })}
+      >
+        <span>
+          <span className="soonest-label">{t("soonest")}</span>
+          <strong className="soonest-time">
+            {t("soonestWhen", { day: name(firstFree), time: timeLabel(soonest.start, timeZone) })}
+          </strong>
+        </span>
+        <span className="soonest-action" aria-hidden="true">
+          {t("choose")}
+        </span>
+      </Link>
+
+      <h2 className="picker-heading">{t("otherDay")}</h2>
       <nav aria-label={t("days")}>
         <ul className="day-strip">
-          {days.map((d) => (
-            <li key={d.date.toString()}>
-              <Link
-                className="day"
-                data-empty={d.slots.length === 0 ? "true" : undefined}
-                aria-current={d === selected ? "date" : undefined}
-                href={hrefFor({ dia: d.date.toString() })}
-              >
-                <span>{dayName(d, today, locale, t("today"), t("tomorrow"))}</span>
-                <span className="numeric">{d.date.day}</span>
-              </Link>
-            </li>
-          ))}
+          {days.map((d) => {
+            const closed = dayComb(d.date, salonHours, timeZone, []).length === 0;
+            const free = d.slots.length;
+            return (
+              <li key={d.date.toString()}>
+                <Link
+                  className="day"
+                  data-empty={free === 0 ? "true" : undefined}
+                  data-few={free > 0 && free <= FEW_FREE ? "true" : undefined}
+                  aria-current={d === selected ? "date" : undefined}
+                  href={hrefFor({ dia: d.date.toString() })}
+                >
+                  <span>{name(d)}</span>
+                  <span className="numeric">{d.date.day}</span>
+                  <span className="day-free">
+                    {free > 0 ? t("freeCount", { count: free }) : closed ? t("closed") : t("full")}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
       {selected ? (
@@ -98,27 +128,11 @@ async function DayTimes({
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
-  const comb = dayComb(day.date, salonHours, timeZone, day.slots);
-  const isMorning = (s: DaySlots["slots"][number]) =>
-    Temporal.PlainTime.compare(s.start.toZonedDateTimeISO(timeZone).toPlainTime(), AFTERNOON_FROM) <
-    0;
-  const groups = [
-    { label: t("morning"), slots: day.slots.filter(isMorning) },
-    { label: t("afternoon"), slots: day.slots.filter((s) => !isMorning(s)) },
-  ].filter((g) => g.slots.length > 0);
+  const parts = hourGrid(dayComb(day.date, salonHours, timeZone, day.slots), day.slots, timeZone);
 
   return (
     <section className="day-times" aria-labelledby="dia-elegido">
       <h2 id="dia-elegido">{longDate(day.date, locale)}</h2>
-      {comb.length > 0 ? (
-        <Comb
-          teeth={comb.map((tooth) => ({
-            free: tooth.free,
-            label: timeLabel(tooth.start, timeZone),
-          }))}
-          label={t("comb", { free: comb.filter((c) => c.free).length, total: comb.length })}
-        />
-      ) : null}
       {day.slots.length === 0 ? (
         <>
           <p>{t("noSlotsDay")}</p>
@@ -129,23 +143,63 @@ async function DayTimes({
           </p>
         </>
       ) : (
-        groups.map((group) => (
-          <div key={group.label} className="time-group">
-            <h3>{group.label}</h3>
-            <ul className="times">
-              {group.slots.map((slot) => (
-                <li key={slot.start.toString()}>
-                  <Link
-                    className="time"
-                    href={hrefFor({ dia: day.date.toString(), hora: slot.start.toString() })}
-                  >
-                    {timeLabel(slot.start, timeZone)}
-                  </Link>
-                </li>
+        <>
+          {parts.length > 1 ? (
+            <nav className="day-parts" aria-label={t("dayParts")}>
+              {parts.map((part) => (
+                <a key={part.part} href={`#franja-${part.part}`}>
+                  {t(part.part)}
+                  <small> · {t("freeCount", { count: part.free })}</small>
+                </a>
               ))}
-            </ul>
-          </div>
-        ))
+            </nav>
+          ) : null}
+          <p className="grid-legend">
+            <span>
+              <i className="swatch" data-free="true" aria-hidden="true" />
+              {t("legendFree")}
+            </span>
+            <span>
+              <i className="swatch" aria-hidden="true" />
+              {t("legendBusy")}
+            </span>
+          </p>
+          {parts.map((part) => (
+            <div key={part.part} className="time-group" id={`franja-${part.part}`}>
+              <h3>
+                {t(part.part)} <small>· {t("freeCount", { count: part.free })}</small>
+              </h3>
+              <div className="times hour-grid">
+                {part.rows.map((row) => (
+                  <div key={row.hour} className="hour-row">
+                    <span className="hour-label" aria-hidden="true">
+                      {row.hour}
+                    </span>
+                    {row.cells.map((cell) =>
+                      cell.free ? (
+                        <Link
+                          key={cell.column}
+                          className="time"
+                          data-col={cell.column}
+                          href={hrefFor({ dia: day.date.toString(), hora: cell.start.toString() })}
+                        >
+                          {timeLabel(cell.start, timeZone)}
+                        </Link>
+                      ) : (
+                        <span
+                          key={cell.column}
+                          className="time-busy"
+                          data-col={cell.column}
+                          aria-hidden="true"
+                        />
+                      ),
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </>
       )}
     </section>
   );

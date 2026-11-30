@@ -102,7 +102,7 @@ Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las ho
 
 ## 9. Pantallas clave
 1. **Página pública del salón:** nombre y foto real, peine de hoy y mañana, servicios más pedidos, botón de reserva fijo abajo para usar con el pulgar.
-2. **Selector de hora:** peine del día elegido + horas libres en formato pantalla de turno.
+2. **Selector de hora** (propuesta B3, elegida por Jordi el 2026-11-30, porque el peine costaba de leer): arriba el hueco más próximo con un botón; después los días con cuántas horas libres quedan ("8 libres", "completo", "cerrado"); y, para el día elegido, una rejilla por horas partida en mañana y tarde, con cada hora en una fila de cuatro cuartos: libre en `hueco` con borde `acero` y la hora escrita, ocupado en gris.
 3. **Confirmación:** la púa se rellena; botón "Añadir al calendario".
 4. **Modo silla:** "Ahora" y "Siguiente" a pantalla completa, botones de llegada, fin, no presentado y retraso, todos a una mano.
 5. **Agenda semanal:** rejilla por profesional con su color; las fases de exposición se ven rayadas (el profesional queda libre).

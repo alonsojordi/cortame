@@ -35,13 +35,18 @@ test.describe("reserva pública (RF-31)", () => {
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Me da igual/ }).click();
 
-    // Paso 3: día y hora, con el peine del día
+    // Paso 3: día y hora (propuesta B3): el hueco más próximo arriba, los días con cuántas
+    // horas libres quedan y la rejilla por horas del día.
     await expect(client.getByRole("heading", { level: 1, name: "Elige día y hora" })).toBeVisible();
-    await expect(client.getByRole("img", { name: /Disponibilidad del día/ })).toBeVisible();
+    await expect(client.getByText("Libre: pulsa para reservar")).toBeVisible();
+    await expect(
+      client.getByRole("navigation", { name: "Días" }).getByRole("link").first(),
+    ).toContainText(/libres?|completo|cerrado/);
     await expectNoA11yViolations(client);
     const firstTime = client.locator(".times a").first();
     const time = (await firstTime.textContent())?.trim() ?? "";
     expect(time).toMatch(/^\d{2}:\d{2}$/);
+    await expect(client.getByRole("link", { name: /^Lo antes posible/ })).toContainText(time);
     await firstTime.click();
 
     // Paso 4: datos. Enviar vacío marca los errores junto a cada campo.

@@ -426,7 +426,6 @@
     "noSlotsAtAll": "No quedan huecos en las próximas semanas. Llama al salón.",
     "morning": "Mañana",
     "afternoon": "Tarde",
-    "comb": "Disponibilidad del día: {free} de {total} franjas libres",
     "today": "hoy",
     "tomorrow": "mañana",
     "name": "Nombre",
@@ -456,7 +455,17 @@
     "doneTextAny": "Te esperamos el {date} a las {time}.",
     "doneAgain": "Reservar otra cita",
     "notFound": "No encontramos este salón. Revisa el enlace.",
-    "privacyTest": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas."
+    "privacyTest": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas.",
+    "soonest": "Lo antes posible",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Elegir",
+    "otherDay": "O elige otro día",
+    "freeCount": "{count, plural, one {# libre} other {# libres}}",
+    "full": "completo",
+    "closed": "cerrado",
+    "dayParts": "Partes del día",
+    "legendFree": "Libre: pulsa para reservar",
+    "legendBusy": "Ocupado"
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",

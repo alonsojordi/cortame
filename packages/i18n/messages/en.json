@@ -426,7 +426,6 @@
     "noSlotsAtAll": "There are no free slots in the coming weeks. Please call the salon.",
     "morning": "Morning",
     "afternoon": "Afternoon",
-    "comb": "Availability for the day: {free} of {total} slots free",
     "today": "today",
     "tomorrow": "tomorrow",
     "name": "Name",
@@ -456,7 +455,17 @@
     "doneTextAny": "See you on {date} at {time}.",
     "doneAgain": "Book another appointment",
     "notFound": "We cannot find this salon. Check the link.",
-    "privacyTest": "This is a test version of Cortame. Don't enter real data about other people."
+    "privacyTest": "This is a test version of Cortame. Don't enter real data about other people.",
+    "soonest": "As soon as possible",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Choose",
+    "otherDay": "Or pick another day",
+    "freeCount": "{count, plural, one {# free} other {# free}}",
+    "full": "full",
+    "closed": "closed",
+    "dayParts": "Parts of the day",
+    "legendFree": "Free: tap to book",
+    "legendBusy": "Taken"
   },
   "privacy": {
     "title": "Privacy information for bookings",

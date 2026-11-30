@@ -426,7 +426,6 @@
     "noSlotsAtAll": "In den nächsten Wochen gibt es keine freien Termine. Ruf bitte im Salon an.",
     "morning": "Vormittag",
     "afternoon": "Nachmittag",
-    "comb": "Verfügbarkeit des Tages: {free} von {total} Zeitfenstern frei",
     "today": "heute",
     "tomorrow": "morgen",
     "name": "Name",
@@ -456,7 +455,17 @@
     "doneTextAny": "Wir erwarten dich am {date} um {time}.",
     "doneAgain": "Weiteren Termin buchen",
     "notFound": "Wir finden diesen Salon nicht. Prüfe den Link.",
-    "privacyTest": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
+    "privacyTest": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein.",
+    "soonest": "So bald wie möglich",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Wählen",
+    "otherDay": "Oder wähle einen anderen Tag",
+    "freeCount": "{count, plural, one {# frei} other {# frei}}",
+    "full": "ausgebucht",
+    "closed": "geschlossen",
+    "dayParts": "Tageszeiten",
+    "legendFree": "Frei: zum Buchen tippen",
+    "legendBusy": "Belegt"
   },
   "privacy": {
     "title": "Datenschutzhinweise für Buchungen",
