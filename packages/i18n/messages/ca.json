@@ -95,7 +95,13 @@
       "title": "Protegeix el teu compte",
       "text": "Encara no has activat la verificació en dos passos. Triga un minut i protegeix les dades del teu saló i dels teus clients.",
       "cta": "Activar ara"
-    }
+    },
+    "invitesTitle": "T'han convidat",
+    "invite": "{salon} et convida al seu equip com a {staff}.",
+    "accept": "Acceptar",
+    "accepting": "Acceptant…",
+    "accepted": "Invitació acceptada. Ja formes part de l'equip.",
+    "acceptError": "Aquesta invitació ja no serveix. Demana al saló que et torni a convidar."
   },
   "email": {
     "login": {
@@ -139,6 +145,14 @@
       "button": "Crear contrasenya",
       "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
       "ignore": "Si no has demanat aquest enllaç, ignora aquest missatge. La teva contrasenya no canvia."
+    },
+    "staffInvite": {
+      "subject": "{salon} et convida a Cortame",
+      "body": "{salon} t'ha convidat al seu equip a Cortame com a {staff}. Així veuràs la teva agenda i les teves cites des del mòbil.",
+      "how": "Per acceptar-la, entra a Cortame amb aquest correu ({email}) i prem «Acceptar» al teu tauler. Si encara no tens compte, el crees en entrar.",
+      "button": "Entrar a Cortame",
+      "fallback": "Si el botó no funciona, copia aquesta adreça al navegador:",
+      "ignore": "Si no esperaves aquesta invitació, ignora aquest missatge. La invitació caduca d'aquí a 7 dies."
     }
   },
   "salon": {
@@ -728,6 +742,27 @@
     "none": "No hem trobat cap saló amb «{query}».",
     "noneHint": "Només hi surten els salons que han triat aparèixer-hi. Si la teva perruqueria fa servir Cortame, demana-li l'enllaç de reserves.",
     "count": "{count, plural, one {# saló trobat} other {# salons trobats}}"
+  },
+  "staffAccess": {
+    "title": "Accés a Cortame",
+    "none": "Encara no entra amb el seu propi compte. Convida'l amb el seu correu i veurà la seva agenda i les seves cites.",
+    "emailLabel": "El seu correu",
+    "invite": "Convidar",
+    "inviting": "Enviant…",
+    "pending": "Invitació enviada a {email}. Caduca als 7 dies.",
+    "cancel": "Anul·lar la invitació",
+    "linked": "Entra amb el seu propi compte i veu la seva agenda.",
+    "revoke": "Treure l'accés",
+    "working": "Un moment…",
+    "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
+    "notices": {
+      "invitado": "Invitació enviada.",
+      "sinCorreo": "Invitació desada, però el correu no ha sortit. Digues-li que entri a Cortame amb aquest correu.",
+      "anulada": "Invitació anul·lada.",
+      "quitado": "Accés tret. Ja no pot entrar al saló.",
+      "error": "No s'ha pogut fer. Torna-ho a provar.",
+      "limite": "Has enviat moltes invitacions avui. Torna-ho a provar demà."
+    }
   },
   "today": {
     "title": "Avui, {date}",
