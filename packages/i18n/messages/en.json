@@ -778,7 +778,8 @@
     "pending": "Still to come",
     "online": "Booked online",
     "newAppointment": "New appointment",
-    "agenda": "See the agenda"
+    "agenda": "See the agenda",
+    "delay": "Running late"
   },
   "attendance": {
     "actions": {
@@ -795,5 +796,21 @@
       "forbidden": "You can't change this stylist's agenda.",
       "error": "It couldn't be saved. Try again."
     }
+  },
+  "delay": {
+    "title": "Running late",
+    "whoLabel": "Who is running late",
+    "everyone": "Everyone",
+    "howMuch": "How late are you running?",
+    "minutes": "{minutes} min",
+    "whoToTell": "{count, plural, one {# client to tell} other {# clients to tell}}",
+    "nobody": "There are no appointments left today.",
+    "hint": "Each button opens WhatsApp or your messages with the notice already written. You only have to send it.",
+    "with": "with {staff}",
+    "shift": "{time}, around {newTime}",
+    "whatsapp": "WhatsApp {name}",
+    "sms": "Text {name}",
+    "noPhone": "We don't have their phone number.",
+    "message": "Hi {name}, this is {salon}. We're running about {minutes} minutes late: your {time} appointment will start around {newTime}. Sorry for the inconvenience."
   }
 }

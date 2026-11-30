@@ -778,7 +778,8 @@
     "pending": "Noch offen",
     "online": "Online gebucht",
     "newAppointment": "Neuer Termin",
-    "agenda": "Kalender ansehen"
+    "agenda": "Kalender ansehen",
+    "delay": "Verspätung melden"
   },
   "attendance": {
     "actions": {
@@ -795,5 +796,21 @@
       "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
       "error": "Konnte nicht gespeichert werden. Versuche es erneut."
     }
+  },
+  "delay": {
+    "title": "Verspätung melden",
+    "whoLabel": "Wer ist verspätet",
+    "everyone": "Alle",
+    "howMuch": "Wie viel Verspätung hast du?",
+    "minutes": "{minutes} Min.",
+    "whoToTell": "{count, plural, one {# Kunde zu benachrichtigen} other {# Kunden zu benachrichtigen}}",
+    "nobody": "Heute sind keine Termine mehr übrig.",
+    "hint": "Jede Schaltfläche öffnet WhatsApp oder deine Nachrichten mit fertigem Text. Du musst ihn nur senden.",
+    "with": "bei {staff}",
+    "shift": "{time}, etwa {newTime}",
+    "whatsapp": "WhatsApp an {name}",
+    "sms": "SMS an {name}",
+    "noPhone": "Wir haben keine Telefonnummer.",
+    "message": "Hallo {name}, hier ist {salon}. Wir sind etwa {minutes} Minuten im Verzug: Dein Termin um {time} beginnt gegen {newTime}. Entschuldige die Unannehmlichkeiten."
   }
 }

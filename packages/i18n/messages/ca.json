@@ -778,7 +778,8 @@
     "pending": "En queden",
     "online": "Reservades en línia",
     "newAppointment": "Nova cita",
-    "agenda": "Veure l'agenda"
+    "agenda": "Veure l'agenda",
+    "delay": "Avisar d'un retard"
   },
   "attendance": {
     "actions": {
@@ -795,5 +796,21 @@
       "forbidden": "No pots canviar l'agenda d'aquest professional.",
       "error": "No s'ha pogut desar. Torna-ho a provar."
     }
+  },
+  "delay": {
+    "title": "Avisar d'un retard",
+    "whoLabel": "Qui va amb retard",
+    "everyone": "Tothom",
+    "howMuch": "Quant retard portes?",
+    "minutes": "{minutes} min",
+    "whoToTell": "{count, plural, one {# client per avisar} other {# clients per avisar}}",
+    "nobody": "Avui no queda cap cita.",
+    "hint": "Cada botó obre WhatsApp o els teus missatges amb l'avís ja escrit. Només l'has d'enviar.",
+    "with": "amb {staff}",
+    "shift": "{time}, cap a les {newTime}",
+    "whatsapp": "WhatsApp a {name}",
+    "sms": "SMS a {name}",
+    "noPhone": "No tenim el seu telèfon.",
+    "message": "Hola {name}, soc de {salon}. Anem amb uns {minutes} minuts de retard: la teva cita de les {time} començarà cap a les {newTime}. Disculpa les molèsties."
   }
 }

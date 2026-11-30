@@ -120,6 +120,11 @@ export async function TodayPanel({
         <Link className="button-secondary" href={`/panel/salones/${salonId}/agenda`}>
           {t("agenda")}
         </Link>
+        {summary.now.length > 0 || summary.next ? (
+          <Link className="button-secondary" href={`/panel/salones/${salonId}/retraso`}>
+            {t("delay")}
+          </Link>
+        ) : null}
       </div>
     </section>
   );

@@ -778,7 +778,8 @@
     "pending": "Quedan",
     "online": "Reservadas online",
     "newAppointment": "Nueva cita",
-    "agenda": "Ver la agenda"
+    "agenda": "Ver la agenda",
+    "delay": "Avisar de un retraso"
   },
   "attendance": {
     "actions": {
@@ -795,5 +796,21 @@
       "forbidden": "No puedes cambiar la agenda de este profesional.",
       "error": "No se ha podido guardar. Inténtalo de nuevo."
     }
+  },
+  "delay": {
+    "title": "Avisar de un retraso",
+    "whoLabel": "Quién va con retraso",
+    "everyone": "Todos",
+    "howMuch": "¿Cuánto retraso llevas?",
+    "minutes": "{minutes} min",
+    "whoToTell": "{count, plural, one {# cliente por avisar} other {# clientes por avisar}}",
+    "nobody": "No queda ninguna cita hoy.",
+    "hint": "Cada botón abre WhatsApp o tus mensajes con el aviso ya escrito. Solo tienes que enviarlo.",
+    "with": "con {staff}",
+    "shift": "{time}, hacia las {newTime}",
+    "whatsapp": "WhatsApp a {name}",
+    "sms": "SMS a {name}",
+    "noPhone": "No tenemos su teléfono.",
+    "message": "Hola {name}, soy de {salon}. Vamos con unos {minutes} minutos de retraso: tu cita de las {time} empezará hacia las {newTime}. Perdona las molestias."
   }
 }
