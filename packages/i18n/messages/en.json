@@ -136,8 +136,7 @@
       "later": "Set up later",
       "laterHint": "You can use your salon now. We'll remind you in the dashboard until you turn it on.",
       "requiredHint": "Your salon already has appointments with client data. To keep using it, turn on two-step verification.",
-      "demoUnavailable": "It can't be turned on for the demo account: it is shared, and whoever turned it on would lock everyone else out.",
-      "demoBack": "Back to the dashboard"
+      "demoUnavailable": "In a real account, you would now see a QR code for your authenticator app. It isn't turned on in the demo, because the account is shared and you would lock everyone else out. Press “Set up later” to keep trying Cortame."
     },
     "verify": {
       "title": "Two-step verification",

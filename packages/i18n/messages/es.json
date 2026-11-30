@@ -136,8 +136,7 @@
       "later": "Configurar más tarde",
       "laterHint": "Puedes usar tu salón ya. Te lo recordaremos en el panel hasta que la actives.",
       "requiredHint": "Tu salón ya tiene citas con datos de clientes. Para seguir usándolo, activa la verificación en dos pasos.",
-      "demoUnavailable": "En la cuenta demo no se puede activar: es compartida, y quien la activara dejaría fuera a todos los demás.",
-      "demoBack": "Volver al panel"
+      "demoUnavailable": "En una cuenta de verdad, ahora verías un código QR para tu app de autenticación. En la demo no se activa, porque la cuenta es compartida y dejarías fuera a los demás. Pulsa «Configurar más tarde» para seguir probando."
     },
     "verify": {
       "title": "Verificación en dos pasos",

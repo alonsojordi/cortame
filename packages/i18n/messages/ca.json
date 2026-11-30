@@ -136,8 +136,7 @@
       "later": "Configurar-ho més tard",
       "laterHint": "Ja pots fer servir el teu saló. T'ho recordarem al tauler fins que l'activis.",
       "requiredHint": "El teu saló ja té cites amb dades de clients. Per continuar fent-lo servir, activa la verificació en dos passos.",
-      "demoUnavailable": "Al compte de demostració no es pot activar: és compartit, i qui l'activés deixaria fora tots els altres.",
-      "demoBack": "Tornar al tauler"
+      "demoUnavailable": "En un compte de debò, ara veuries un codi QR per a la teva app d'autenticació. A la demo no s'activa, perquè el compte és compartit i deixaries fora els altres. Prem «Configurar-ho més tard» per continuar provant."
     },
     "verify": {
       "title": "Verificació en dos passos",
