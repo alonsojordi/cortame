@@ -24,9 +24,14 @@ test.describe("reserva pública (RF-31)", () => {
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`/s/${slug}`);
 
-    // Paso 1: servicio
+    // Paso 1: servicio, con la portada del salón (propuesta C1)
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
     await expect(client.getByText("Paso 1 de 4")).toBeVisible();
+    const hero = client.getByRole("region", { name: salonName });
+    await expect(hero.getByRole("listitem").filter({ hasText: "2 profesionales" })).toBeVisible();
+    await expect(hero.getByText(/^Próximo hueco libre para /)).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Ver huecos" })).toBeVisible();
+    await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
 
@@ -35,13 +40,18 @@ test.describe("reserva pública (RF-31)", () => {
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Me da igual/ }).click();
 
-    // Paso 3: día y hora, con el peine del día
+    // Paso 3: día y hora (propuesta B3): el hueco más próximo arriba, los días con cuántas
+    // horas libres quedan y la rejilla por horas del día.
     await expect(client.getByRole("heading", { level: 1, name: "Elige día y hora" })).toBeVisible();
-    await expect(client.getByRole("img", { name: /Disponibilidad del día/ })).toBeVisible();
+    await expect(client.getByText("Libre: pulsa para reservar")).toBeVisible();
+    await expect(
+      client.getByRole("navigation", { name: "Días" }).getByRole("link").first(),
+    ).toContainText(/libres?|completo|cerrado/);
     await expectNoA11yViolations(client);
     const firstTime = client.locator(".times a").first();
     const time = (await firstTime.textContent())?.trim() ?? "";
     expect(time).toMatch(/^\d{2}:\d{2}$/);
+    await expect(client.getByRole("link", { name: /^Lo antes posible/ })).toContainText(time);
     await firstTime.click();
 
     // Paso 4: datos. Enviar vacío marca los errores junto a cada campo.
@@ -49,8 +59,21 @@ test.describe("reserva pública (RF-31)", () => {
     await expectNoA11yViolations(client);
     await client.getByLabel("Nombre").fill("Ana López");
     await client.getByRole("button", { name: `Reservar a las ${time}` }).click();
-    await expect(client.getByText("Revisa el móvil", { exact: false })).toBeVisible();
-    await expect(client.getByText("Marca la casilla para poder reservar.")).toBeVisible();
+    // Propuesta A1: resumen arriba, con el foco, y un enlace a cada campo marcado.
+    const summary = client.locator(".error-summary");
+    await expect(summary.getByRole("alert")).toHaveText("Revisa los campos marcados.");
+    await expect(summary).toBeFocused();
+    await expect(summary.getByRole("link")).toHaveText([
+      /^Revisa el móvil/,
+      "Revisa el email: falta algo, como la @.",
+      "Marca la casilla para poder reservar.",
+    ]);
+    await expect(client.getByLabel("Móvil")).toHaveAccessibleDescription(/Revisa el móvil/);
+    await expect(
+      client.getByLabel("He leído la información de privacidad"),
+    ).toHaveAccessibleDescription(/Marca la casilla para poder reservar\./);
+    await summary.getByRole("link", { name: /^Revisa el móvil/ }).click();
+    await expect(client.getByLabel("Móvil")).toBeFocused();
     // No se pierde lo escrito.
     await expect(client.getByLabel("Nombre")).toHaveValue("Ana López");
     await expectNoA11yViolations(client);
@@ -154,8 +177,49 @@ test.describe("reserva pública (RF-31)", () => {
     await client.context().close();
   });
 
+  test("la cabecera lleva la inicial del salón y el paso se ve como púas", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const { slug } = await seedBookableSalon({ name: `Salón Púas ${stamp}`, staff: ["Toni"] });
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto(`/s/${slug}`);
+
+    // Sin foto, la inicial sobre desinfectante (05-diseno.md §7). Es decorativa.
+    const initial = client.locator(".salon-initial");
+    await expect(initial).toHaveText("S");
+    await expect(initial).toHaveAttribute("aria-hidden", "true");
+
+    // Una púa por paso, llena la actual; el lector de pantalla solo oye el texto.
+    const teeth = client.locator(".step-teeth span");
+    await expect(teeth).toHaveCount(4);
+    await expect(client.locator('.step-teeth span[data-done="true"]')).toHaveCount(1);
+    await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4");
+
+    await expectNoA11yViolations(client);
+    await client.emulateMedia({ colorScheme: "dark" });
+    await expectNoA11yViolations(client);
+    await client.context().close();
+  });
+
   test("un enlace de salón que no existe da 404", async ({ page }) => {
     const response = await page.goto("/s/no-existe-este-salon");
     expect(response?.status()).toBe(404);
+  });
+
+  test("desde la portada del salón se reserva el hueco más próximo con un toque", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const { slug } = await seedBookableSalon({ name: `Barberia Pronto ${stamp}`, staff: ["Bea"] });
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto(`/s/${slug}`);
+    await client.getByRole("link", { name: "Reservar lo antes posible" }).click();
+    await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
+    await expectNoA11yViolations(client);
+    await client.context().close();
   });
 });

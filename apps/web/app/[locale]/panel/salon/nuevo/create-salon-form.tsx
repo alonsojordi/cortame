@@ -4,6 +4,7 @@ import { DEFAULT_TIME_ZONE, SALON_LOCALES, SPAIN_TIME_ZONES } from "@cortame/cor
 import { LOCALE_META, isLocale } from "@cortame/i18n/locales";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
+import { ErrorSummary } from "@/components/form/error-summary";
 import {
   createSalon,
   type CreateSalonError,
@@ -55,9 +56,14 @@ export function CreateSalonForm({ locale }: { locale: string }) {
   return (
     <form action={formAction} className="stack" noValidate>
       {summary ? (
-        <p className="error" role="alert">
-          {t(`errors.${summary}`)}
-        </p>
+        <ErrorSummary
+          title={t(`errors.${summary}`)}
+          items={(Object.keys(FIELD_ERRORS) as SalonField[]).flatMap((field) => {
+            const error = fieldError(field);
+            return error ? [{ target: field, message: t(`errors.${error}`) }] : [];
+          })}
+          focusKey={state}
+        />
       ) : null}
 
       <div className="field">

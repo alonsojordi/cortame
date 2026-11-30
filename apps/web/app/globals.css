@@ -55,6 +55,13 @@
    texto claro en modo oscuro (https://www.w3.org/TR/css-color-adjust-1/#color-scheme-prop). */
 :root {
   color-scheme: light dark;
+  /* Tonos derivados de los tokens (no son colores nuevos): una superficie apenas más
+     marcada que el fondo para agrupar, una línea suave para separar y el borde de los
+     campos, que mantiene 3:1 con el fondo en claro y en oscuro (WCAG 1.4.11). */
+  --color-superficie: color-mix(in srgb, var(--color-texto) 5%, var(--color-fondo));
+  --color-linea: color-mix(in srgb, var(--color-texto) 18%, var(--color-fondo));
+  --color-borde-campo: color-mix(in srgb, var(--color-texto) 62%, var(--color-fondo));
+  --color-acento-suave: color-mix(in srgb, var(--color-acento) 12%, var(--color-fondo));
 }
 
 body {
@@ -69,7 +76,7 @@ body {
 main {
   max-width: 40rem;
   margin-inline: auto;
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-8) var(--space-4) var(--space-16);
 }
 
 h1 {
@@ -82,6 +89,7 @@ h1 {
 
 a {
   color: var(--color-acento);
+  text-underline-offset: 0.15em;
 }
 
 :focus-visible {
@@ -257,15 +265,17 @@ a {
 }
 
 .notice {
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-inline-start: 4px solid var(--color-acento);
+  border-radius: var(--radius-pequeno);
+  background: var(--color-superficie);
   margin-block-end: var(--space-4);
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 label {
@@ -279,13 +289,17 @@ input[type="tel"],
 input[type="number"],
 input[type="date"],
 select {
-  min-height: var(--min-target);
+  min-height: 3rem;
   padding-inline: var(--space-3);
-  border: 2px solid var(--color-texto);
+  border: 2px solid var(--color-borde-campo);
   border-radius: var(--radius-pequeno);
   background: var(--color-fondo);
   color: var(--color-texto);
   font: inherit;
+}
+input:hover,
+select:hover {
+  border-color: var(--color-texto);
 }
 option {
   background: var(--color-fondo);
@@ -305,7 +319,11 @@ option {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
+}
+.button-primary:hover {
+  background: color-mix(in srgb, var(--color-acento) 85%, var(--color-texto));
 }
 .button-primary[disabled] {
   opacity: 0.7;
@@ -315,16 +333,25 @@ option {
 .button-secondary {
   min-height: var(--min-target);
   padding-inline: var(--space-4);
-  border: 2px solid var(--color-texto);
+  border: 2px solid var(--color-borde-campo);
   border-radius: var(--radius-pildora);
-  background: transparent;
+  background: var(--color-fondo);
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
+.button-secondary:hover {
+  border-color: var(--color-acento);
+  background: var(--color-acento-suave);
+}
+a.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 
 .error {
-  color: var(--color-alerta);
+  color: var(--color-error);
 }
 
 .field {
@@ -336,26 +363,98 @@ option {
 .hint {
   margin: 0;
   font-size: var(--font-size--1);
+  color: color-mix(in srgb, var(--color-texto) 80%, var(--color-fondo));
+}
+
+/* Errores de formulario (propuesta A1, patrón de GOV.UK): un resumen arriba con enlaces y
+   cada campo con error marcado con una barra roja, la etiqueta en rojo y el mensaje encima
+   del campo. El rojo no es la única pista: hay barra, icono y texto (WCAG 1.4.1). */
+.error-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 3px solid var(--color-error);
+  border-radius: var(--radius-pequeno);
+  background: color-mix(in srgb, var(--color-error) 10%, var(--color-fondo));
+}
+.error-summary:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 3px;
+}
+.error-summary-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--font-size-1);
+}
+.error-summary-title::before,
+.field-error::before {
+  content: "!" / "";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: var(--radius-pildora);
+  background: var(--color-error);
+  color: var(--color-fondo);
+  font-weight: 700;
+  line-height: 1;
+}
+.field-error::before {
+  font-size: var(--font-size--1);
+}
+.error-summary ul {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+.error-summary li + li {
+  margin-block-start: var(--space-1);
+}
+.error-summary a {
+  color: var(--color-error);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
+  color: var(--color-error);
+  font-weight: 700;
+}
+.check input[aria-invalid="true"] {
+  outline: 3px solid var(--color-error);
+  outline-offset: 2px;
+}
+:is(.field, .privacy, .phase, fieldset):has(> .field-error) {
+  border-inline-start: 5px solid var(--color-error);
+  padding-inline-start: var(--space-3);
+}
+.field:has(> .field-error) > label {
+  color: var(--color-error);
+  font-weight: 700;
+}
+/* El mensaje se ve encima del campo, como en GOV.UK; en el DOM sigue enlazado con
+   aria-describedby, así que el lector de pantalla lo lee al llegar al campo. */
+.field:has(> .field-error) > :is(input, select, textarea) {
+  order: 1;
+}
+:is(input, select, textarea)[aria-invalid="true"],
+:is(input, select, textarea)[aria-invalid="true"]:hover {
+  border: 3px solid var(--color-error);
 }
 
 footer {
   max-width: 40rem;
   margin-inline: auto;
   padding: var(--space-4);
-}
-
-/* 05-diseno.md no define un rojo para modo oscuro y alerta sobre fondo oscuro no llega a 3:1:
-   en oscuro el error usa el color de texto con un borde. Pendiente de token propio. */
-@media (prefers-color-scheme: dark) {
-  .error {
-    color: var(--color-texto);
-    border-inline-start: 4px solid currentColor;
-    padding-inline-start: var(--space-2);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -397,6 +496,7 @@ h2 {
 
 .breadcrumb {
   margin-block: 0 var(--space-2);
+  font-size: var(--font-size--1);
 }
 
 .link-list {
@@ -469,7 +569,7 @@ h2 {
 }
 .service-list li {
   padding-block-end: var(--space-3);
-  border-block-end: 1px solid var(--color-texto);
+  border-block-end: 1px solid var(--color-linea);
 }
 .service-name {
   margin: 0;
@@ -479,6 +579,11 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: var(--min-target);
+  font-size: var(--font-size-1);
+  text-decoration: none;
+}
+.service-name a:hover {
+  text-decoration: underline;
 }
 .service-meta {
   display: flex;
@@ -538,9 +643,10 @@ thead th {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   border: 2px solid var(--color-acento);
   border-radius: var(--radius-pequeno);
+  background: var(--color-acento-suave);
   margin-block: var(--space-4);
 }
 .reminder p {
@@ -593,46 +699,215 @@ thead th {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Cabecera del salón: su inicial sobre desinfectante, con el peine de fondo (05-diseno.md §7). */
 .booking-salon {
-  margin-block-end: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--color-linea);
 }
 .booking-salon p {
   margin: 0;
+}
+.booking-salon-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.booking-salon .notice {
+  margin-block: var(--space-2) 0;
+}
+.salon-initial {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-block-start: 0.3rem;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: var(--radius-pequeno);
+  /* Blanco sobre desinfectante: 3,4:1, válido solo para texto grande (≥ 24 px). */
+  background:
+    linear-gradient(var(--color-desinfectante), var(--color-desinfectante)) 0 0 / 100% 70% no-repeat,
+    repeating-linear-gradient(90deg, var(--color-desinfectante) 0 3px, transparent 3px 6px);
+  color: var(--color-blanco);
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  font-size: var(--font-size-3);
+  line-height: 1;
 }
 .booking-salon-name {
   font-family: var(--font-condensada);
   font-weight: 600;
   font-size: var(--font-size-2);
+  line-height: 1.1;
 }
+/* Paso de la reserva: el texto y una púa por paso, llena si ya está hecho. */
 .booking-step {
-  margin: 0 0 var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size--1);
 }
+.step-teeth {
+  display: inline-flex;
+  gap: 3px;
+}
+.step-teeth span {
+  inline-size: 1.5rem;
+  block-size: 0.375rem;
+  border-radius: 1px;
+  background: var(--color-linea);
+}
+.step-teeth span[data-done="true"] {
+  background: var(--color-desinfectante);
+}
+/* Listas para elegir: filas anchas, fáciles de pulsar con el pulgar. */
 .choice-list {
   display: flex;
   flex-direction: column;
   padding: 0;
   margin: 0;
   list-style: none;
-  border-block-start: 1px solid var(--color-texto);
+  border-block-start: 1px solid var(--color-linea);
 }
 .choice-list li {
-  border-block-end: 1px solid var(--color-texto);
+  border-block-end: 1px solid var(--color-linea);
 }
 .choice {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
   min-block-size: var(--min-target);
-  padding-block: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  border-inline-start: 4px solid transparent;
   color: inherit;
   text-decoration: none;
 }
+.choice:hover {
+  border-inline-start-color: var(--color-acento);
+  background: var(--color-acento-suave);
+}
+/* Portada del salón (propuesta C1). */
+.salon-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-end: var(--space-8);
+  padding: var(--space-4);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
+  background: var(--color-superficie);
+}
+.salon-hero .booking-salon {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.salon-hero .salon-initial {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  font-size: var(--font-size-4);
+}
+.salon-hero .notice {
+  margin: 0;
+  background: var(--color-fondo);
+}
+.salon-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size--1);
+}
+.salon-facts li {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pildora);
+  background: var(--color-fondo);
+}
+.salon-facts li[data-open="true"] {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+  font-weight: 700;
+}
+/* El enlace de llamar ocupa toda la píldora: objetivo táctil de 44 px. */
+.salon-facts li:has(> a) {
+  padding: 0;
+}
+.salon-facts a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-3);
+  font-weight: 700;
+}
+.salon-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.salon-next p {
+  margin: 0;
+}
+.salon-next .hint {
+  display: block;
+}
+.salon-next-time {
+  display: block;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-3);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.choice-popular {
+  margin-inline-start: var(--space-2);
+  padding-inline: var(--space-1);
+  border-radius: 3px;
+  background: var(--color-hueco);
+  color: var(--color-acero);
+  font-size: var(--font-size--1);
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Botón fijo abajo mientras se mira la lista de servicios, a mano del pulgar. */
+.soonest-bar {
+  position: sticky;
+  inset-block-end: 0;
+  margin-block-start: var(--space-6);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-linea);
+  background: var(--color-fondo);
+}
+.soonest-bar .button-primary {
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  font-size: var(--font-size-1);
+}
+
 .choice:hover .choice-name {
   text-decoration: underline;
 }
 .choice-name {
   font-weight: 700;
+  font-size: var(--font-size-1);
   color: var(--color-acento);
+}
+.choice > .hint {
+  flex-basis: 100%;
 }
 .choice-meta {
   display: flex;
@@ -640,17 +915,20 @@ thead th {
 }
 .booking-summary {
   display: grid;
-  gap: var(--space-1);
-  margin: 0 0 var(--space-4);
-  padding: var(--space-3);
-  border: 2px solid var(--color-texto);
+  gap: 0;
+  margin: 0 0 var(--space-6);
+  padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-pequeno);
+  background: var(--color-superficie);
 }
 .booking-summary div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
+}
+.booking-summary div + div {
+  border-block-start: 1px solid var(--color-linea);
 }
 .booking-summary dt {
   font-weight: 700;
@@ -682,13 +960,20 @@ thead th {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-inline-size: 3.5rem;
-  min-block-size: 4rem;
+  min-inline-size: 4.5rem;
+  min-block-size: 4.25rem;
+  padding: var(--space-2) var(--space-1);
   justify-content: center;
-  border: 2px solid var(--color-texto);
+  gap: 2px;
+  border: 2px solid var(--color-borde-campo);
   border-radius: var(--radius-pequeno);
+  background: var(--color-fondo);
   color: inherit;
+  font-size: var(--font-size--1);
   text-decoration: none;
+}
+a.day:hover {
+  border-color: var(--color-acento);
 }
 .day .numeric {
   font-size: var(--font-size-2);
@@ -696,48 +981,131 @@ thead th {
 }
 .day[data-empty="true"] {
   border-style: dashed;
-  text-decoration: line-through;
+  border-color: var(--color-linea);
 }
 .day[aria-current="date"] {
   background: var(--color-acento);
   border-color: var(--color-acento);
   color: var(--color-fondo);
 }
-
-/* El peine del día (05-diseno.md §2). */
-.comb {
-  margin-block: var(--space-3) var(--space-4);
-}
-.comb-teeth,
-.comb-hours {
-  display: flex;
-  gap: 2px;
-}
-.comb-teeth {
-  align-items: flex-start;
-  block-size: 2.5rem;
-}
-.comb-tooth {
-  flex: 1 1 0;
-  block-size: 100%;
-  background: var(--color-desinfectante);
-}
-.comb-tooth[data-free="true"] {
-  block-size: 40%;
-  background: var(--color-hueco);
-  outline: 1px solid var(--color-texto);
-}
-.comb-hours span {
-  flex: 1 1 0;
-  overflow: visible;
+.day-free {
+  padding-inline: var(--space-1);
+  border-radius: 3px;
+  font-weight: 700;
   white-space: nowrap;
-  font-family: var(--font-condensada);
+}
+/* Días con bastantes huecos: la etiqueta en amarillo de hueco; con pocos, solo un borde. */
+.day:not([data-empty], [data-few]) .day-free {
+  background: var(--color-hueco);
+  color: var(--color-acero);
+}
+.day[data-few="true"] .day-free {
+  border: 1px solid currentColor;
+}
+.day[data-empty="true"] .day-free {
+  font-weight: 400;
+}
+
+/* Elegir día y hora (propuesta B3): el hueco más próximo, arriba y grande. */
+.soonest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+  padding: var(--space-4);
+  border: 2px solid var(--color-acento);
+  border-radius: var(--radius-pequeno);
+  background: var(--color-acento-suave);
+  color: inherit;
+  text-decoration: none;
+}
+.soonest:hover {
+  background: color-mix(in srgb, var(--color-acento) 20%, var(--color-fondo));
+}
+.soonest-label {
+  display: block;
   font-size: var(--font-size--1);
+}
+.soonest-time {
+  display: block;
+  margin-block: 2px;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-4);
+  font-weight: 600;
+  line-height: 1;
+}
+.soonest-action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-pildora);
+  background: var(--color-acento);
+  color: var(--color-fondo);
+  font-weight: 700;
+}
+.picker-heading {
+  font-size: var(--font-size-1);
+}
+.day-parts {
+  display: flex;
+  gap: 3px;
+  margin-block: var(--space-2) var(--space-4);
+  padding: 3px;
+  border: 2px solid var(--color-borde-campo);
+  border-radius: var(--radius-pildora);
+}
+.day-parts a {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  white-space: pre;
+  min-block-size: var(--min-target);
+  padding: var(--space-2);
+  border-radius: var(--radius-pildora);
+  color: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.day-parts a:hover {
+  background: var(--color-acento-suave);
+}
+.day-parts small,
+.time-group small {
+  font-weight: 400;
+}
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--font-size--1);
+}
+.grid-legend span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.swatch {
+  display: inline-block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 3px;
+  background: var(--color-linea);
+}
+.swatch[data-free="true"] {
+  border: 2px solid var(--color-acero);
+  background: var(--color-hueco);
 }
 
 /* Horas en estilo pantalla de turno. */
 .time-group h3 {
-  margin: var(--space-4) 0 var(--space-2);
+  margin: var(--space-6) 0 var(--space-2);
   font-size: var(--font-size-0);
 }
 .times {
@@ -755,9 +1123,9 @@ thead th {
   justify-content: center;
   inline-size: 100%;
   min-block-size: 3.5rem;
-  border: 2px solid var(--color-texto);
+  border: 2px solid var(--color-borde-campo);
   border-radius: var(--radius-pequeno);
-  background: transparent;
+  background: var(--color-fondo);
   color: inherit;
   font-family: var(--font-condensada);
   font-weight: 600;
@@ -769,7 +1137,55 @@ thead th {
 }
 .time:hover {
   border-color: var(--color-acento);
+  background: var(--color-acento-suave);
   color: var(--color-acento);
+}
+/* Rejilla por horas: cada fila es una hora y cada columna un cuarto. */
+.hour-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hour-row {
+  display: grid;
+  grid-template-columns: 3.25rem repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.hour-label {
+  grid-column: 1;
+  align-self: center;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-1);
+  font-weight: 600;
+}
+.hour-row [data-col="0"] {
+  grid-column: 2;
+}
+.hour-row [data-col="1"] {
+  grid-column: 3;
+}
+.hour-row [data-col="2"] {
+  grid-column: 4;
+}
+.hour-row [data-col="3"] {
+  grid-column: 5;
+}
+.hour-grid .time {
+  min-block-size: 3rem;
+  border-color: var(--color-acero);
+  background: var(--color-hueco);
+  color: var(--color-acero);
+  font-size: var(--font-size-1);
+}
+.hour-grid .time:hover {
+  border-width: 3px;
+  background: var(--color-hueco);
+  color: var(--color-acero);
+}
+.time-busy {
+  min-block-size: 3rem;
+  border-radius: var(--radius-pequeno);
+  background: var(--color-linea);
 }
 .time-day {
   font-family: var(--font-texto);
@@ -786,10 +1202,11 @@ thead th {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-3);
+  padding: var(--space-4);
   border: 2px solid var(--color-texto);
   border-inline-start-width: 6px;
   border-radius: var(--radius-pequeno);
+  background: var(--color-superficie);
 }
 .alert-box p {
   margin: 0;
@@ -857,7 +1274,7 @@ thead th {
   display: flex;
   gap: var(--space-4);
   padding-block: var(--space-3);
-  border-block-end: 1px solid var(--color-texto);
+  border-block-end: 1px solid var(--color-linea);
 }
 .appointment-time {
   font-family: var(--font-condensada);
@@ -927,6 +1344,7 @@ main:has(.agenda-wide) {
 }
 .agenda-nav [aria-current] {
   border-color: var(--color-acento);
+  background: var(--color-acento-suave);
 }
 .chips {
   display: flex;
@@ -941,11 +1359,14 @@ main:has(.agenda-wide) {
   align-items: center;
   min-block-size: var(--min-target);
   padding-inline: var(--space-4);
-  border: 2px solid var(--color-texto);
+  border: 2px solid var(--color-borde-campo);
   border-radius: var(--radius-pildora);
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--color-acento);
 }
 .chip[aria-current] {
   background: var(--color-acento);
@@ -974,8 +1395,10 @@ main:has(.agenda-wide) {
   inset-block-start: 0;
   margin: 0;
   padding: var(--space-2);
-  background: var(--color-fondo);
+  background: var(--color-superficie);
   border-block-end: 2px solid var(--color-texto);
+  border-start-start-radius: var(--radius-pequeno);
+  border-start-end-radius: var(--radius-pequeno);
   font-size: var(--font-size-0);
   text-align: center;
 }
@@ -984,7 +1407,7 @@ main:has(.agenda-wide) {
   font-family: var(--font-condensada);
   font-size: var(--font-size--1);
   line-height: 1;
-  border-block-start: 1px solid currentColor;
+  border-block-start: 1px solid var(--color-linea);
 }
 .agenda-off {
   background: repeating-linear-gradient(
@@ -1017,6 +1440,9 @@ main:has(.agenda-wide) {
   color: inherit;
   text-decoration: none;
   line-height: 1.2;
+}
+.agenda-appt:hover {
+  background: color-mix(in srgb, var(--color-acento) 24%, var(--color-fondo));
 }
 .agenda-appt[data-status="pending"] {
   border-inline-start-style: dashed;
@@ -1232,6 +1658,84 @@ main:has(.salon-shell) {
 }
 .test-access .test-login {
   margin-block-start: var(--space-4);
+}
+
+/* Hoy en el inicio del salón (propuesta C2): la cita de ahora, grande y a mano. */
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block: var(--space-4) var(--space-8);
+}
+.today h2 {
+  margin: 0;
+}
+.today p {
+  margin: 0;
+}
+.today-now,
+.today-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-pequeno);
+}
+.today-now {
+  border: 2px solid var(--color-acento);
+  background: var(--color-acento-suave);
+}
+.today-next {
+  border: 1px solid var(--color-linea);
+  background: var(--color-superficie);
+}
+.today-kicker {
+  font-size: var(--font-size--1);
+  font-weight: 700;
+}
+.today-time {
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.today-next .today-time {
+  font-size: var(--font-size-3);
+}
+.today-client {
+  font-size: var(--font-size-2);
+  font-weight: 700;
+}
+.today-actions,
+.today-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+.today-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+.today-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
+}
+.today-figures dt {
+  font-size: var(--font-size--1);
+}
+.today-figures dd {
+  margin: 0;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-4);
+  font-weight: 600;
+  line-height: 1;
 }
 
 /* ---- Entrar: una puerta para clientes y otra para peluquerías (ADR 0015) ---- */

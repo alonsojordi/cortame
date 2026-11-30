@@ -503,7 +503,6 @@
     "noSlotsAtAll": "No queden forats les properes setmanes. Truca al saló.",
     "morning": "Matí",
     "afternoon": "Tarda",
-    "comb": "Disponibilitat del dia: {free} de {total} franges lliures",
     "today": "avui",
     "tomorrow": "demà",
     "name": "Nom",
@@ -525,14 +524,34 @@
       "rate": "Has fet molts intents seguits. Espera uns minuts i torna-ho a provar.",
       "bot": "No hem pogut comprovar la reserva. Torna a prémer el botó.",
       "generic": "No s'ha pogut reservar. Torna-ho a provar d'aquí a un moment.",
-      "slotGone": "Aquesta hora ja no està lliure. Tria'n una altra."
+      "slotGone": "Aquesta hora ja no està lliure. Tria'n una altra.",
+      "review": "Revisa els camps marcats."
     },
     "doneTitle": "Reservat",
     "doneText": "T'esperem el {date} a les {time} amb {staff}.",
     "doneTextAny": "T'esperem el {date} a les {time}.",
     "doneAgain": "Reservar una altra cita",
     "notFound": "No trobem aquest saló. Revisa l'enllaç.",
-    "privacyTest": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones."
+    "privacyTest": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones.",
+    "soonest": "El més aviat possible",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Triar",
+    "otherDay": "O tria un altre dia",
+    "freeCount": "{count, plural, one {# lliure} other {# lliures}}",
+    "full": "ple",
+    "closed": "tancat",
+    "dayParts": "Parts del dia",
+    "legendFree": "Lliure: prem per reservar",
+    "legendBusy": "Ocupat",
+    "openUntil": "Obert fins a les {time}",
+    "opensAt": "Obre avui a les {time}",
+    "closedNow": "Tancat ara",
+    "staffCount": "{count, plural, one {# professional} other {# professionals}}",
+    "call": "Trucar",
+    "nextFree": "Pròxim forat lliure per a {service}",
+    "seeTimes": "Veure forats",
+    "bookSoonest": "Reservar com més aviat millor",
+    "popular": "el més demanat"
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",
@@ -671,7 +690,8 @@
       "email": "Revisa el correu o deixa'l en blanc.",
       "taken": "Aquesta hora s'acaba d'ocupar. Tria'n una altra.",
       "forbidden": "No pots canviar l'agenda d'aquest professional.",
-      "generic": "No s'ha pogut desar. Torna-ho a provar."
+      "generic": "No s'ha pogut desar. Torna-ho a provar.",
+      "review": "Revisa els camps marcats."
     },
     "notice": {
       "created": "Cita apuntada.",
@@ -743,5 +763,21 @@
       "error": "No s'ha pogut fer. Torna-ho a provar.",
       "limite": "Has enviat moltes invitacions avui. Torna-ho a provar demà."
     }
+  },
+  "today": {
+    "title": "Avui, {date}",
+    "nowLabel": "Cita d'ara",
+    "now": "Ara · amb {staff}",
+    "until": "{service} · fins a les {time}",
+    "open": "Veure la cita",
+    "call": "Trucar a {name}",
+    "nextLabel": "Cita següent",
+    "next": "Següent · amb {staff}",
+    "nothingLeft": "Avui no queden cites.",
+    "total": "Cites avui",
+    "pending": "En queden",
+    "online": "Reservades en línia",
+    "newAppointment": "Nova cita",
+    "agenda": "Veure l'agenda"
   }
 }

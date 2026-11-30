@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useId, type FormEvent } from "react";
+import { ErrorSummary } from "@/components/form/error-summary";
 import { createAppointment, type ManualField, type ManualState } from "@/server/agenda/actions";
 
 interface Props {
@@ -49,9 +50,21 @@ export function ManualAppointmentForm(props: Props) {
       <input type="hidden" name="startsAt" value={props.startsAt} />
 
       {state.status === "taken" || state.status === "forbidden" || state.status === "error" ? (
-        <p className="error" role="alert">
-          {t(state.status === "error" ? "errors.generic" : `errors.${state.status}`)}
-        </p>
+        <ErrorSummary
+          title={t(state.status === "error" ? "errors.generic" : `errors.${state.status}`)}
+          items={[]}
+          focusKey={state}
+        />
+      ) : null}
+      {invalid.length > 0 ? (
+        <ErrorSummary
+          title={t("errors.review")}
+          items={invalid.map((field) => ({
+            target: `${id}-${field}`,
+            message: t(`errors.${field}`),
+          }))}
+          focusKey={state}
+        />
       ) : null}
 
       <div className="field">

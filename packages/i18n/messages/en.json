@@ -503,7 +503,6 @@
     "noSlotsAtAll": "There are no free slots in the coming weeks. Please call the salon.",
     "morning": "Morning",
     "afternoon": "Afternoon",
-    "comb": "Availability for the day: {free} of {total} slots free",
     "today": "today",
     "tomorrow": "tomorrow",
     "name": "Name",
@@ -525,14 +524,34 @@
       "rate": "You have made many attempts in a row. Wait a few minutes and try again.",
       "bot": "We could not verify the booking. Press the button again.",
       "generic": "The booking could not be made. Try again in a moment.",
-      "slotGone": "That time is no longer free. Choose another one."
+      "slotGone": "That time is no longer free. Choose another one.",
+      "review": "Check the highlighted fields."
     },
     "doneTitle": "Booked",
     "doneText": "See you on {date} at {time} with {staff}.",
     "doneTextAny": "See you on {date} at {time}.",
     "doneAgain": "Book another appointment",
     "notFound": "We cannot find this salon. Check the link.",
-    "privacyTest": "This is a test version of Cortame. Don't enter real data about other people."
+    "privacyTest": "This is a test version of Cortame. Don't enter real data about other people.",
+    "soonest": "As soon as possible",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Choose",
+    "otherDay": "Or pick another day",
+    "freeCount": "{count, plural, one {# free} other {# free}}",
+    "full": "full",
+    "closed": "closed",
+    "dayParts": "Parts of the day",
+    "legendFree": "Free: tap to book",
+    "legendBusy": "Taken",
+    "openUntil": "Open until {time}",
+    "opensAt": "Opens today at {time}",
+    "closedNow": "Closed now",
+    "staffCount": "{count, plural, one {# stylist} other {# stylists}}",
+    "call": "Call",
+    "nextFree": "Next free slot for {service}",
+    "seeTimes": "See times",
+    "bookSoonest": "Book the soonest slot",
+    "popular": "most popular"
   },
   "privacy": {
     "title": "Privacy information for bookings",
@@ -671,7 +690,8 @@
       "email": "Check the email or leave it blank.",
       "taken": "That time has just been taken. Pick another one.",
       "forbidden": "You can't change this team member's diary.",
-      "generic": "It couldn't be saved. Please try again."
+      "generic": "It couldn't be saved. Please try again.",
+      "review": "Check the highlighted fields."
     },
     "notice": {
       "created": "Appointment booked.",
@@ -743,5 +763,21 @@
       "error": "That didn't work. Please try again.",
       "limite": "You have sent a lot of invitations today. Please try again tomorrow."
     }
+  },
+  "today": {
+    "title": "Today, {date}",
+    "nowLabel": "Current appointment",
+    "now": "Now · with {staff}",
+    "until": "{service} · until {time}",
+    "open": "See appointment",
+    "call": "Call {name}",
+    "nextLabel": "Next appointment",
+    "next": "Next · with {staff}",
+    "nothingLeft": "No more appointments today.",
+    "total": "Appointments today",
+    "pending": "Still to come",
+    "online": "Booked online",
+    "newAppointment": "New appointment",
+    "agenda": "See the agenda"
   }
 }
