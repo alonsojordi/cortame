@@ -51,6 +51,12 @@ describe("contrastRatio: valores documentados en 05-diseno.md sección 4", () =>
       b: darkColors.fondo,
       expected: 8.0,
     },
+    {
+      name: "error oscuro sobre fondo oscuro",
+      a: darkColors.error,
+      b: darkColors.fondo,
+      expected: 10.1,
+    },
   ];
 
   it.each(documented)("$name ≈ $expected", ({ a, b, expected }) => {
@@ -101,6 +107,10 @@ describe("contrastRatio: uso permitido", () => {
 
   it("acento oscuro sobre fondo oscuro cumple AA", () => {
     expect(contrastRatio(darkColors.acento, darkColors.fondo)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("mensajes de error en modo oscuro cumplen AA", () => {
+    expect(contrastRatio(darkColors.error, darkColors.fondo)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("es simétrico", () => {

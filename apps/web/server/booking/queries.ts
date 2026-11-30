@@ -257,3 +257,84 @@ export async function getAvailability(
     ...(options.minLeadMinutes === undefined ? {} : { minLeadMinutes: options.minLeadMinutes }),
   });
 }
+
+export interface SalonHighlights {
+  /** Si hoy es día de cierre del salón. */
+  closedToday: boolean;
+  /** El servicio más reservado, si hay bastantes citas para decirlo. */
+  popularServiceId: string | null;
+  /** El primer hueco libre del servicio más pedido (o del primero) con cualquiera. */
+  next: { service: BookingService; startsAt: Temporal.Instant; date: Temporal.PlainDate } | null;
+}
+
+/** Citas mínimas de un servicio para llamarlo "el más pedido". */
+const POPULAR_MIN = 3;
+
+/**
+ * Lo que enseña la portada del salón (propuesta C1): si hoy cierra, el servicio más pedido
+ * y el hueco libre más próximo. De las citas solo se cuenta el servicio, sin datos de nadie.
+ */
+export async function getSalonHighlights(
+  salon: BookingSalon,
+  days: number,
+  now: Temporal.Instant = Temporal.Now.instant(),
+): Promise<SalonHighlights> {
+  const supabase = createSupabaseAdminClient();
+  const empty: SalonHighlights = { closedToday: false, popularServiceId: null, next: null };
+  if (!supabase || salon.services.length === 0) return empty;
+
+  const today = now.toZonedDateTimeISO(salon.timeZone).toPlainDate().toString();
+  const [closureResult, itemsResult] = await Promise.all([
+    supabase
+      .from("salon_closures")
+      .select("starts_on")
+      .eq("salon_id", salon.id)
+      .lte("starts_on", today)
+      .gte("ends_on", today)
+      .limit(1),
+    supabase
+      .from("appointment_items")
+      .select("service_id")
+      .eq("salon_id", salon.id)
+      .not("service_id", "is", null)
+      .limit(2000),
+  ]);
+
+  const counts = new Map<string, number>();
+  for (const row of itemsResult.data ?? []) {
+    if (row.service_id) counts.set(row.service_id, (counts.get(row.service_id) ?? 0) + 1);
+  }
+  let popularServiceId: string | null = null;
+  let best = POPULAR_MIN - 1;
+  for (const service of salon.services) {
+    const count = counts.get(service.id) ?? 0;
+    if (count > best) {
+      best = count;
+      popularServiceId = service.id;
+    }
+  }
+
+  const reference =
+    salon.services.find((s) => s.id === popularServiceId) ?? salon.services[0] ?? null;
+  let next: SalonHighlights["next"] = null;
+  if (reference) {
+    const from = Temporal.PlainDate.from(today);
+    const availability = await getAvailability(
+      salon,
+      reference,
+      ANY_STAFF,
+      from,
+      from.add({ days: days - 1 }),
+      { now },
+    );
+    const day = availability.find((d) => d.slots.length > 0);
+    const slot = day?.slots[0];
+    if (day && slot) next = { service: reference, startsAt: slot.start, date: day.date };
+  }
+
+  return {
+    closedToday: (closureResult.data ?? []).length > 0,
+    popularServiceId: salon.services.length > 1 ? popularServiceId : null,
+    next,
+  };
+}

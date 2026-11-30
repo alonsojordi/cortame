@@ -503,7 +503,6 @@
     "noSlotsAtAll": "In den nächsten Wochen gibt es keine freien Termine. Ruf bitte im Salon an.",
     "morning": "Vormittag",
     "afternoon": "Nachmittag",
-    "comb": "Verfügbarkeit des Tages: {free} von {total} Zeitfenstern frei",
     "today": "heute",
     "tomorrow": "morgen",
     "name": "Name",
@@ -525,14 +524,34 @@
       "rate": "Du hast viele Versuche hintereinander gemacht. Warte ein paar Minuten und versuche es erneut.",
       "bot": "Wir konnten die Buchung nicht prüfen. Drücke den Knopf noch einmal.",
       "generic": "Die Buchung hat nicht geklappt. Versuche es gleich noch einmal.",
-      "slotGone": "Diese Uhrzeit ist nicht mehr frei. Wähle eine andere."
+      "slotGone": "Diese Uhrzeit ist nicht mehr frei. Wähle eine andere.",
+      "review": "Prüfe die markierten Felder."
     },
     "doneTitle": "Gebucht",
     "doneText": "Wir erwarten dich am {date} um {time} bei {staff}.",
     "doneTextAny": "Wir erwarten dich am {date} um {time}.",
     "doneAgain": "Weiteren Termin buchen",
     "notFound": "Wir finden diesen Salon nicht. Prüfe den Link.",
-    "privacyTest": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
+    "privacyTest": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein.",
+    "soonest": "So bald wie möglich",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Wählen",
+    "otherDay": "Oder wähle einen anderen Tag",
+    "freeCount": "{count, plural, one {# frei} other {# frei}}",
+    "full": "ausgebucht",
+    "closed": "geschlossen",
+    "dayParts": "Tageszeiten",
+    "legendFree": "Frei: zum Buchen tippen",
+    "legendBusy": "Belegt",
+    "openUntil": "Geöffnet bis {time}",
+    "opensAt": "Öffnet heute um {time}",
+    "closedNow": "Jetzt geschlossen",
+    "staffCount": "{count, plural, one {# Friseur:in} other {# Friseur:innen}}",
+    "call": "Anrufen",
+    "nextFree": "Nächster freier Termin für {service}",
+    "seeTimes": "Termine ansehen",
+    "bookSoonest": "So bald wie möglich buchen",
+    "popular": "am beliebtesten"
   },
   "privacy": {
     "title": "Datenschutzhinweise für Buchungen",
@@ -671,7 +690,8 @@
       "email": "Prüfe die E-Mail oder lass sie leer.",
       "taken": "Diese Uhrzeit wurde gerade vergeben. Wähle eine andere.",
       "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
-      "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
+      "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "review": "Prüfe die markierten Felder."
     },
     "notice": {
       "created": "Termin eingetragen.",
@@ -743,5 +763,21 @@
       "error": "Das hat nicht geklappt. Bitte versuche es erneut.",
       "limite": "Du hast heute viele Einladungen gesendet. Versuche es morgen noch einmal."
     }
+  },
+  "today": {
+    "title": "Heute, {date}",
+    "nowLabel": "Aktueller Termin",
+    "now": "Jetzt · bei {staff}",
+    "until": "{service} · bis {time}",
+    "open": "Termin ansehen",
+    "call": "{name} anrufen",
+    "nextLabel": "Nächster Termin",
+    "next": "Als Nächstes · bei {staff}",
+    "nothingLeft": "Heute keine Termine mehr.",
+    "total": "Termine heute",
+    "pending": "Noch offen",
+    "online": "Online gebucht",
+    "newAppointment": "Neuer Termin",
+    "agenda": "Kalender ansehen"
   }
 }

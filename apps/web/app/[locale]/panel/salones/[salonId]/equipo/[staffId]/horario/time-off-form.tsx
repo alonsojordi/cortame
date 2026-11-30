@@ -3,6 +3,7 @@
 import { TIME_OPTIONS } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { ErrorSummary } from "@/components/form/error-summary";
 import { addTimeOff, type TimeOffFormState } from "@/server/hours/actions";
 
 /**
@@ -42,11 +43,7 @@ export function TimeOffForm({ salonId, staffId }: { salonId: string; staffId: st
 
   return (
     <form action={formAction} onSubmit={onSubmit} className="stack" noValidate>
-      {summary ? (
-        <p className="error" role="alert">
-          {t(`errors.${summary}`)}
-        </p>
-      ) : null}
+      {summary ? <ErrorSummary title={t(`errors.${summary}`)} items={[]} focusKey={state} /> : null}
       <input type="hidden" name="salonId" value={salonId} />
       <input type="hidden" name="staffId" value={staffId} />
 

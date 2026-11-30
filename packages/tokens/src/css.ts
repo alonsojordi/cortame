@@ -24,12 +24,14 @@ export function cssVariables(): string {
     `  --color-fondo: ${colors.toalla};`,
     `  --color-texto: ${colors.acero};`,
     `  --color-acento: ${colors.desinfectanteTexto};`,
+    `  --color-error: ${colors.alerta};`,
   ];
 
   const dark = [
     `    --color-fondo: ${darkColors.fondo};`,
     `    --color-texto: ${darkColors.texto};`,
     `    --color-acento: ${darkColors.acento};`,
+    `    --color-error: ${darkColors.error};`,
   ];
 
   return [

@@ -5,6 +5,7 @@ import { startTransition, useActionState, useEffect, useId, useRef, type FormEve
 import { solveChallenge, type PowChallenge } from "@/lib/proof-of-work";
 import { bookAppointment, type BookingField, type BookingState } from "@/server/booking/actions";
 import { Link } from "@/i18n/navigation";
+import { ErrorSummary } from "@/components/form/error-summary";
 
 interface Props {
   /** Modo prueba (ADR 0010): la información de privacidad avisa de que es una prueba. */
@@ -73,6 +74,13 @@ export function BookingForm(props: Props) {
       </p>
     ) : null;
 
+  const fieldIds: Record<BookingField, string> = {
+    name: `${id}-name`,
+    phone: `${id}-phone`,
+    email: `${id}-email`,
+    privacy: `${id}-privacy`,
+  };
+
   return (
     <form className="stack booking-form" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="slug" value={props.slug} />
@@ -114,9 +122,20 @@ export function BookingForm(props: Props) {
         </div>
       ) : null}
       {state.status === "rate" || state.status === "bot" || state.status === "error" ? (
-        <p className="error" role="alert">
-          {t(state.status === "error" ? "errors.generic" : `errors.${state.status}`)}
-        </p>
+        <ErrorSummary
+          title={t(state.status === "error" ? "errors.generic" : `errors.${state.status}`)}
+          items={[]}
+          focusKey={state}
+        />
+      ) : null}
+      {invalid.length > 0 ? (
+        <ErrorSummary
+          title={t("errors.review")}
+          items={(Object.keys(fieldIds) as BookingField[])
+            .filter((field) => invalid.includes(field))
+            .map((field) => ({ target: fieldIds[field], message: t(`errors.${field}`) }))}
+          focusKey={state}
+        />
       ) : null}
 
       <div className="field">

@@ -503,7 +503,6 @@
     "noSlotsAtAll": "No quedan huecos en las próximas semanas. Llama al salón.",
     "morning": "Mañana",
     "afternoon": "Tarde",
-    "comb": "Disponibilidad del día: {free} de {total} franjas libres",
     "today": "hoy",
     "tomorrow": "mañana",
     "name": "Nombre",
@@ -525,14 +524,34 @@
       "rate": "Has hecho muchos intentos seguidos. Espera unos minutos y vuelve a probar.",
       "bot": "No hemos podido comprobar la reserva. Pulsa otra vez el botón.",
       "generic": "No se ha podido reservar. Inténtalo de nuevo en un momento.",
-      "slotGone": "Esa hora ya no está libre. Elige otra."
+      "slotGone": "Esa hora ya no está libre. Elige otra.",
+      "review": "Revisa los campos marcados."
     },
     "doneTitle": "Reservado",
     "doneText": "Te esperamos el {date} a las {time} con {staff}.",
     "doneTextAny": "Te esperamos el {date} a las {time}.",
     "doneAgain": "Reservar otra cita",
     "notFound": "No encontramos este salón. Revisa el enlace.",
-    "privacyTest": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas."
+    "privacyTest": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas.",
+    "soonest": "Lo antes posible",
+    "soonestWhen": "{day}, {time}",
+    "choose": "Elegir",
+    "otherDay": "O elige otro día",
+    "freeCount": "{count, plural, one {# libre} other {# libres}}",
+    "full": "completo",
+    "closed": "cerrado",
+    "dayParts": "Partes del día",
+    "legendFree": "Libre: pulsa para reservar",
+    "legendBusy": "Ocupado",
+    "openUntil": "Abierto hasta las {time}",
+    "opensAt": "Abre hoy a las {time}",
+    "closedNow": "Cerrado ahora",
+    "staffCount": "{count, plural, one {# profesional} other {# profesionales}}",
+    "call": "Llamar",
+    "nextFree": "Próximo hueco libre para {service}",
+    "seeTimes": "Ver huecos",
+    "bookSoonest": "Reservar lo antes posible",
+    "popular": "el más pedido"
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",
@@ -671,7 +690,8 @@
       "email": "Revisa el email o déjalo en blanco.",
       "taken": "Esa hora se acaba de ocupar. Elige otra.",
       "forbidden": "No puedes cambiar la agenda de este profesional.",
-      "generic": "No se ha podido guardar. Inténtalo de nuevo."
+      "generic": "No se ha podido guardar. Inténtalo de nuevo.",
+      "review": "Revisa los campos marcados."
     },
     "notice": {
       "created": "Cita apuntada.",
@@ -743,5 +763,21 @@
       "error": "No se ha podido hacer. Vuelve a intentarlo.",
       "limite": "Has enviado muchas invitaciones hoy. Prueba otra vez mañana."
     }
+  },
+  "today": {
+    "title": "Hoy, {date}",
+    "nowLabel": "Cita de ahora",
+    "now": "Ahora · con {staff}",
+    "until": "{service} · hasta las {time}",
+    "open": "Ver la cita",
+    "call": "Llamar a {name}",
+    "nextLabel": "Siguiente cita",
+    "next": "Siguiente · con {staff}",
+    "nothingLeft": "No quedan citas hoy.",
+    "total": "Citas hoy",
+    "pending": "Quedan",
+    "online": "Reservadas online",
+    "newAppointment": "Nueva cita",
+    "agenda": "Ver la agenda"
   }
 }

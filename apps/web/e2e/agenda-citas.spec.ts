@@ -59,7 +59,10 @@ test.describe("citas desde la agenda (RF-21)", () => {
     await page.getByLabel("Nombre del cliente").fill(clientName);
     await page.getByLabel("Móvil").fill("12");
     await page.getByRole("button", { name: "Apuntar la cita a las 10:00" }).click();
-    await expect(page.getByText("Escribe un móvil válido.")).toBeVisible();
+    await expect(page.locator(".error-summary").getByRole("link")).toHaveText([
+      "Escribe un móvil válido.",
+    ]);
+    await expect(page.getByLabel("Móvil")).toHaveAccessibleDescription(/Escribe un móvil válido\./);
     await expect(page.getByLabel("Nombre del cliente")).toHaveValue(clientName);
     await expectNoA11yViolations(page);
     await page.getByLabel("Móvil").fill("600 778 899");

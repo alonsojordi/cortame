@@ -3,6 +3,7 @@
 import { DURATION_STEP, MAX_PHASES, PHASE_KINDS } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useId, useState, type FormEvent } from "react";
+import { ErrorSummary } from "@/components/form/error-summary";
 import { Link } from "@/i18n/navigation";
 import {
   saveService,
@@ -106,9 +107,18 @@ export function ServiceForm({
   return (
     <form action={formAction} onSubmit={onSubmit} className="stack" noValidate>
       {summary ? (
-        <p className="error" role="alert">
-          {t(`errors.${summary}`)}
-        </p>
+        <ErrorSummary
+          title={t(`errors.${summary}`)}
+          items={(Object.keys(FIELD_ERRORS) as ServiceField[]).flatMap((field) => {
+            const error = fieldError(field);
+            if (!error) return [];
+            // Las fases son un grupo: el enlace lleva a la duración de la primera.
+            const target =
+              field === "phases" && phases[0] ? `${formId}-duration-${phases[0].id}` : field;
+            return [{ target, message: t(`errors.${error}`) }];
+          })}
+          focusKey={state}
+        />
       ) : null}
       <input type="hidden" name="salonId" value={salonId} />
       {serviceId ? <input type="hidden" name="serviceId" value={serviceId} /> : null}

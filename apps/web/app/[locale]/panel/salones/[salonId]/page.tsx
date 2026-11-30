@@ -1,7 +1,12 @@
+import { Temporal } from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { TodayPanel } from "@/components/agenda/today-panel";
+import { localDate } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
 import { SubmitButton } from "@/components/submit-button";
+import { manageableStaff } from "@/server/agenda/permissions";
+import { getAgendaDay } from "@/server/agenda/queries";
 import { getSalonSlug } from "@/server/appointments/queries";
 import { requirePanelSession } from "@/server/auth/guard";
 import { bookingPath } from "@/server/booking/paths";
@@ -10,7 +15,7 @@ import { getSalonListed } from "@/server/directory/queries";
 import { serverEnv } from "@/server/env";
 import { getSalonAccess } from "@/server/salons/queries";
 
-/** Inicio del salón: las secciones están en el menú; aquí, la página de reservas. */
+/** Inicio del salón: lo de hoy, la página de reservas y el buscador. El resto, en el menú. */
 const LISTED_NOTICES = {
   visible: "listedSavedOn",
   oculto: "listedSavedOff",
@@ -28,13 +33,16 @@ export default async function SalonHomePage({
   // Sin membership, 404: no se revela si el salón existe.
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
-  const [t, tAppointments, slug, listed, query] = await Promise.all([
+  const [t, tAppointments, slug, listed, query, day] = await Promise.all([
     getTranslations("salonHome"),
     getTranslations("appointments"),
     getSalonSlug(session, salon.id),
     getSalonListed(session, salon.id),
     searchParams,
+    getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
   ]);
+  // Hoy (propuesta C2): el propietario y recepción ven todo el salón; cada profesional, lo suyo.
+  const todayStaff = manageableStaff(salon.role, day.staff);
   const isOwner = salon.role === "owner";
   const listedNotice =
     query.buscador === "visible" || query.buscador === "oculto"
@@ -57,6 +65,15 @@ export default async function SalonHomePage({
         </p>
       ) : null}
       <h1>{salon.name}</h1>
+      {todayStaff.length > 0 ? (
+        <TodayPanel
+          salonId={salon.id}
+          timeZone={salon.timeZone}
+          staff={todayStaff}
+          appointments={day.appointments}
+          canBook
+        />
+      ) : null}
       <p>{t("intro")}</p>
       {publicUrl ? (
         <section className="share" aria-labelledby="enlace">

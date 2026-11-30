@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
+import { ErrorSummary } from "@/components/form/error-summary";
 import { addClosure, type ClosureFormState } from "@/server/hours/actions";
 
 /** Añadir un día o varios de cierre (RF-05). "Hasta" es opcional: vacío = un solo día. */
@@ -21,11 +22,7 @@ export function ClosureForm({ salonId }: { salonId: string }) {
 
   return (
     <form action={formAction} className="stack" noValidate>
-      {summary ? (
-        <p className="error" role="alert">
-          {t(`errors.${summary}`)}
-        </p>
-      ) : null}
+      {summary ? <ErrorSummary title={t(`errors.${summary}`)} items={[]} focusKey={state} /> : null}
       <input type="hidden" name="salonId" value={salonId} />
       <div className="phase">
         <div className="field">

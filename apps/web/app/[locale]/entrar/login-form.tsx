@@ -36,7 +36,7 @@ export function LoginForm() {
         aria-describedby={message ? errorId : undefined}
       />
       {message ? (
-        <p id={errorId} className="error" role="alert">
+        <p id={errorId} className="error field-error" role="alert">
           {message}
         </p>
       ) : null}

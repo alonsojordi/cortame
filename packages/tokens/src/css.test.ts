@@ -33,6 +33,7 @@ describe("cssVariables", () => {
     expect(css).toContain(`--color-fondo: ${colors.toalla};`);
     expect(css).toContain(`--color-texto: ${colors.acero};`);
     expect(css).toContain(`--color-acento: ${colors.desinfectanteTexto};`);
+    expect(css).toContain(`--color-error: ${colors.alerta};`);
   });
 
   it("define el modo oscuro bajo prefers-color-scheme", () => {
@@ -42,5 +43,6 @@ describe("cssVariables", () => {
     expect(darkBlock).toContain(`--color-fondo: ${darkColors.fondo};`);
     expect(darkBlock).toContain(`--color-texto: ${darkColors.texto};`);
     expect(darkBlock).toContain(`--color-acento: ${darkColors.acento};`);
+    expect(darkBlock).toContain(`--color-error: ${darkColors.error};`);
   });
 });
