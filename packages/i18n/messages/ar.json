@@ -477,7 +477,16 @@
     "closed": "مغلق",
     "dayParts": "فترات اليوم",
     "legendFree": "متاح: اضغط للحجز",
-    "legendBusy": "محجوز"
+    "legendBusy": "محجوز",
+    "openUntil": "مفتوح حتى {time}",
+    "opensAt": "يفتح اليوم الساعة {time}",
+    "closedNow": "مغلق الآن",
+    "staffCount": "{count, plural, one {# مصفف} other {# مصففين}}",
+    "call": "اتصل",
+    "nextFree": "أقرب موعد متاح لـ {service}",
+    "seeTimes": "عرض المواعيد",
+    "bookSoonest": "احجز أقرب موعد",
+    "popular": "الأكثر طلبًا"
   },
   "privacy": {
     "title": "معلومات الخصوصية للحجوزات",

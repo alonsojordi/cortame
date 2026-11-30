@@ -477,7 +477,16 @@
     "closed": "closed",
     "dayParts": "Parts of the day",
     "legendFree": "Free: tap to book",
-    "legendBusy": "Taken"
+    "legendBusy": "Taken",
+    "openUntil": "Open until {time}",
+    "opensAt": "Opens today at {time}",
+    "closedNow": "Closed now",
+    "staffCount": "{count, plural, one {# stylist} other {# stylists}}",
+    "call": "Call",
+    "nextFree": "Next free slot for {service}",
+    "seeTimes": "See times",
+    "bookSoonest": "Book the soonest slot",
+    "popular": "most popular"
   },
   "privacy": {
     "title": "Privacy information for bookings",

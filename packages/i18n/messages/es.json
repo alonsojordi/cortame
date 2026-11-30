@@ -477,7 +477,16 @@
     "closed": "cerrado",
     "dayParts": "Partes del día",
     "legendFree": "Libre: pulsa para reservar",
-    "legendBusy": "Ocupado"
+    "legendBusy": "Ocupado",
+    "openUntil": "Abierto hasta las {time}",
+    "opensAt": "Abre hoy a las {time}",
+    "closedNow": "Cerrado ahora",
+    "staffCount": "{count, plural, one {# profesional} other {# profesionales}}",
+    "call": "Llamar",
+    "nextFree": "Próximo hueco libre para {service}",
+    "seeTimes": "Ver huecos",
+    "bookSoonest": "Reservar lo antes posible",
+    "popular": "el más pedido"
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",

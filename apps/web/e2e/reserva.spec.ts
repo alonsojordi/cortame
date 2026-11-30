@@ -24,9 +24,14 @@ test.describe("reserva pública (RF-31)", () => {
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`/s/${slug}`);
 
-    // Paso 1: servicio
+    // Paso 1: servicio, con la portada del salón (propuesta C1)
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
     await expect(client.getByText("Paso 1 de 4")).toBeVisible();
+    const hero = client.getByRole("region", { name: salonName });
+    await expect(hero.getByRole("listitem").filter({ hasText: "2 profesionales" })).toBeVisible();
+    await expect(hero.getByText(/^Próximo hueco libre para /)).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Ver huecos" })).toBeVisible();
+    await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
 
@@ -201,5 +206,20 @@ test.describe("reserva pública (RF-31)", () => {
   test("un enlace de salón que no existe da 404", async ({ page }) => {
     const response = await page.goto("/s/no-existe-este-salon");
     expect(response?.status()).toBe(404);
+  });
+
+  test("desde la portada del salón se reserva el hueco más próximo con un toque", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const { slug } = await seedBookableSalon({ name: `Barberia Pronto ${stamp}`, staff: ["Bea"] });
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto(`/s/${slug}`);
+    await client.getByRole("link", { name: "Reservar lo antes posible" }).click();
+    await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
+    await expectNoA11yViolations(client);
+    await client.context().close();
   });
 });

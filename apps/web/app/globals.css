@@ -793,6 +793,111 @@ thead th {
   border-inline-start-color: var(--color-acento);
   background: var(--color-acento-suave);
 }
+/* Portada del salón (propuesta C1). */
+.salon-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-end: var(--space-8);
+  padding: var(--space-4);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
+  background: var(--color-superficie);
+}
+.salon-hero .booking-salon {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.salon-hero .salon-initial {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  font-size: var(--font-size-4);
+}
+.salon-hero .notice {
+  margin: 0;
+  background: var(--color-fondo);
+}
+.salon-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size--1);
+}
+.salon-facts li {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pildora);
+  background: var(--color-fondo);
+}
+.salon-facts li[data-open="true"] {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+  font-weight: 700;
+}
+/* El enlace de llamar ocupa toda la píldora: objetivo táctil de 44 px. */
+.salon-facts li:has(> a) {
+  padding: 0;
+}
+.salon-facts a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-3);
+  font-weight: 700;
+}
+.salon-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.salon-next p {
+  margin: 0;
+}
+.salon-next .hint {
+  display: block;
+}
+.salon-next-time {
+  display: block;
+  font-family: var(--font-condensada);
+  font-size: var(--font-size-3);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.choice-popular {
+  margin-inline-start: var(--space-2);
+  padding-inline: var(--space-1);
+  border-radius: 3px;
+  background: var(--color-hueco);
+  color: var(--color-acero);
+  font-size: var(--font-size--1);
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Botón fijo abajo mientras se mira la lista de servicios, a mano del pulgar. */
+.soonest-bar {
+  position: sticky;
+  inset-block-end: 0;
+  margin-block-start: var(--space-6);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-linea);
+  background: var(--color-fondo);
+}
+.soonest-bar .button-primary {
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  font-size: var(--font-size-1);
+}
+
 .choice:hover .choice-name {
   text-decoration: underline;
 }

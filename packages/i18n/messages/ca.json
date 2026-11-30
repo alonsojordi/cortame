@@ -477,7 +477,16 @@
     "closed": "tancat",
     "dayParts": "Parts del dia",
     "legendFree": "Lliure: prem per reservar",
-    "legendBusy": "Ocupat"
+    "legendBusy": "Ocupat",
+    "openUntil": "Obert fins a les {time}",
+    "opensAt": "Obre avui a les {time}",
+    "closedNow": "Tancat ara",
+    "staffCount": "{count, plural, one {# professional} other {# professionals}}",
+    "call": "Trucar",
+    "nextFree": "Pròxim forat lliure per a {service}",
+    "seeTimes": "Veure forats",
+    "bookSoonest": "Reservar com més aviat millor",
+    "popular": "el més demanat"
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",

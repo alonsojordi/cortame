@@ -477,7 +477,16 @@
     "closed": "geschlossen",
     "dayParts": "Tageszeiten",
     "legendFree": "Frei: zum Buchen tippen",
-    "legendBusy": "Belegt"
+    "legendBusy": "Belegt",
+    "openUntil": "Geöffnet bis {time}",
+    "opensAt": "Öffnet heute um {time}",
+    "closedNow": "Jetzt geschlossen",
+    "staffCount": "{count, plural, one {# Friseur:in} other {# Friseur:innen}}",
+    "call": "Anrufen",
+    "nextFree": "Nächster freier Termin für {service}",
+    "seeTimes": "Termine ansehen",
+    "bookSoonest": "So bald wie möglich buchen",
+    "popular": "am beliebtesten"
   },
   "privacy": {
     "title": "Datenschutzhinweise für Buchungen",
