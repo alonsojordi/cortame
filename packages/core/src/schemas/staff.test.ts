@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { activeMinutes, type ServicePhase } from "./service";
-import { EXTRA_MINUTES_OPTIONS, phasesForStaff, staffSchema } from "./staff";
+import { EXTRA_MINUTES_OPTIONS, phasesForStaff, staffInviteSchema, staffSchema } from "./staff";
 
 const tinte: ServicePhase[] = [
   { kind: "active", durationMinutes: 20 },
@@ -77,5 +77,25 @@ describe("staffSchema", () => {
     expect(EXTRA_MINUTES_OPTIONS[0]).toBe(-60);
     expect(EXTRA_MINUTES_OPTIONS.at(-1)).toBe(120);
     expect(EXTRA_MINUTES_OPTIONS).toContain(0);
+  });
+});
+
+describe("staffInviteSchema", () => {
+  const ids = {
+    salonId: "a1000000-0000-4000-8000-0000000000e1",
+    staffId: "a7000000-0000-4000-8000-0000000000e1",
+  };
+
+  it("normaliza el email", () => {
+    expect(staffInviteSchema.parse({ ...ids, email: " Marta@Ejemplo.ES " }).email).toBe(
+      "marta@ejemplo.es",
+    );
+  });
+
+  it("rechaza un email o unos ids no válidos", () => {
+    expect(staffInviteSchema.safeParse({ ...ids, email: "marta" }).success).toBe(false);
+    expect(staffInviteSchema.safeParse({ ...ids, staffId: "1", email: "m@e.es" }).success).toBe(
+      false,
+    );
   });
 });
