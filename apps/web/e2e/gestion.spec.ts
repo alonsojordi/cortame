@@ -120,6 +120,8 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
     const other2 = await clientPage(browser, page, randomIp());
     await other2.goto(`/s/${slug}`);
     await other2.getByRole("link", { name: /Corte/ }).click();
+    await other2.locator(`a.day[href*="dia=${newDay}"]`).click();
+    await expect(other2.locator(`a.day[aria-current="date"][href*="dia=${newDay}"]`)).toBeVisible();
     await expect(other2.locator(".times a").filter({ hasText: newTime }).first()).toBeVisible();
 
     await other2.context().close();
