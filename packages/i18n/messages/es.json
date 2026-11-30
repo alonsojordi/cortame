@@ -14,12 +14,14 @@
     "machineNotice": "Traducción automática. Puede contener errores."
   },
   "home": {
-    "title": "Tu agenda, sin comisiones",
+    "title": "¿Tienes una peluquería?",
     "body": "Reservas online para tu peluquería o barbería, y tus clientes siguen siendo tuyos.",
     "login": "Entrar en el panel",
     "pointCommission": "Sin comisión por los clientes de tu salón.",
     "pointBooking": "Tus clientes reservan a cualquier hora desde el móvil.",
-    "pointSimple": "Agenda, equipo y horarios en un solo sitio, fácil de usar."
+    "pointSimple": "Agenda, equipo y horarios en un solo sitio, fácil de usar.",
+    "clientsTitle": "Reserva tu corte en un minuto",
+    "clientsBody": "Busca tu peluquería o barbería y elige día y hora desde el móvil, sin crear cuenta."
   },
   "auth": {
     "login": {
@@ -155,7 +157,17 @@
     "appointments": "Próximas citas",
     "agenda": "Agenda",
     "intro": "Elige en el menú qué quieres hacer. Lo primero: comparte tu página de reservas con tus clientes.",
-    "openPage": "Abrir mi página de reservas"
+    "openPage": "Abrir mi página de reservas",
+    "listedTitle": "Buscador de Cortame",
+    "listedOn": "Tu salón sale en el buscador. Los clientes lo encuentran por su nombre o su población.",
+    "listedOff": "Tu salón no sale en el buscador. Solo reservan quienes tienen tu enlace.",
+    "listedHint": "Se muestran el nombre, la dirección y tu página de reservas. Nada más.",
+    "listedShow": "Aparecer en el buscador",
+    "listedHide": "Dejar de aparecer",
+    "listedSaving": "Guardando…",
+    "listedSavedOn": "Listo: tu salón ya sale en el buscador.",
+    "listedSavedOff": "Listo: tu salón ya no sale en el buscador.",
+    "listedError": "No se ha podido guardar. Vuelve a intentarlo."
   },
   "services": {
     "title": "Servicios",
@@ -644,5 +656,17 @@
       "hint": "El resumen de la plataforma. Solo verás las peluquerías demo.",
       "button": "Entrar como administrador"
     }
+  },
+  "directory": {
+    "metaTitle": "Busca tu peluquería",
+    "title": "Busca tu peluquería",
+    "label": "Nombre del salón o población",
+    "hint": "Por ejemplo: Barbería Toni o Lleida.",
+    "submit": "Buscar",
+    "results": "Resultados",
+    "tooShort": "Escribe al menos 2 letras para buscar.",
+    "none": "No hemos encontrado ningún salón con «{query}».",
+    "noneHint": "Solo salen los salones que han elegido aparecer. Si tu peluquería usa Cortame, pídele su enlace de reservas.",
+    "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}"
   }
 }

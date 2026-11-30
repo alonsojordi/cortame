@@ -86,6 +86,7 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 | RF-3A | Enlace de reserva listo para Instagram y para la ficha de Google Business Profile | M | 1 |
 | RF-3B | Integración con Reserve with Google (exige ser partner del Actions Center de Google) | C | 3 |
 | RF-3C | Política de cancelación del salón visible antes de reservar | M | 1 |
+| RF-3D | Buscador de salones en la portada, por nombre o población. Solo salen los salones que lo activan (apagado por defecto); muestra nombre, dirección y enlace de reserva (ADR 0013) | S | 1 |
 
 ### 1.5 Notificaciones y confirmación
 | ID | Requisito | Prio | Fase |

@@ -1,0 +1,116 @@
+import { expect, test } from "@playwright/test";
+import { clientPage, randomIp, rest, seedBookableSalon } from "./booking-helpers";
+import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+
+/**
+ * Portada con dos puertas y buscador de salones (RF-3D, ADR 0013). Solo salen los salones
+ * que lo han activado; el resultado lleva a la reserva sin cuenta de siempre (RF-31, RF-33).
+ */
+
+test.describe("buscador de salones (RF-3D)", () => {
+  test("la portada tiene una puerta para clientes y otra para salones, sin la administración", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Reserva tu corte en un minuto" }),
+    ).toBeVisible();
+    await expect(page.getByRole("search")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "¿Tienes una peluquería?" }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Entrar en el panel" })).toBeVisible();
+    // La administración es invisible (ADR 0006): ningún enlace a /admin para quien no lo es.
+    await expect(page.locator('a[href*="/admin"]')).toHaveCount(0);
+    await expectNoA11yViolations(page);
+  });
+
+  test("un cliente encuentra un salón visible por su nombre, sin tildes, y reserva", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const visible = `Búsqueda ${stamp} Peluquería`;
+    // Los dos contienen el texto buscado; solo uno ha elegido aparecer.
+    const hidden = `Búsqueda ${stamp} Oculta`;
+    const { salonId } = await seedBookableSalon({ name: visible, staff: ["Toni"] });
+    await seedBookableSalon({ name: hidden, staff: ["Marta"] });
+    await rest(`salons?id=eq.${salonId}`, { method: "PATCH", body: { listed: true } });
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto("/");
+    await client.getByLabel("Nombre del salón o población").fill(`BUSQUEDA ${stamp}`);
+    await client.getByRole("button", { name: "Buscar" }).click();
+
+    await expect(client).toHaveURL(/\/buscar\?q=/);
+    await expect(
+      client.getByRole("heading", { level: 1, name: "Busca tu peluquería" }),
+    ).toBeVisible();
+    const results = client.getByRole("region", { name: "Resultados" }).getByRole("listitem");
+    await expect(results).toHaveCount(1);
+    await expect(results.first()).toContainText(visible);
+    await expect(results.first()).toContainText("Carrer Major 1");
+    await expect(client.getByText(hidden)).toHaveCount(0);
+    await expectNoA11yViolations(client);
+
+    await results.first().getByRole("link").click();
+    await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
+    await expect(client.getByText(visible)).toBeVisible();
+  });
+
+  test("avisa si no hay resultados o si falta texto", async ({ page }, testInfo) => {
+    await page.goto(
+      `/buscar?q=${encodeURIComponent(`nadie-${testInfo.project.name}-${Date.now()}`)}`,
+    );
+    await expect(page.getByRole("status")).toContainText("No hemos encontrado ningún salón");
+    await expectNoA11yViolations(page);
+
+    await page.goto("/buscar?q=a");
+    await expect(page.getByRole("status")).toHaveText("Escribe al menos 2 letras para buscar.");
+    await expect(page.getByRole("region", { name: "Resultados" })).toHaveCount(0);
+  });
+
+  test("en catalán, el buscador mantiene el idioma", async ({ page }) => {
+    await page.goto("/ca");
+    await page.getByLabel("Nom del saló o població").fill("zz");
+    await page.getByRole("button", { name: "Cercar" }).click();
+    await expect(page).toHaveURL(/\/ca\/buscar\?q=zz$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Busca la teva perruqueria" }),
+    ).toBeVisible();
+  });
+
+  test("en modo prueba salen las peluquerías de la demo", async ({ page }) => {
+    await page.goto("/buscar?q=demo");
+    await expect(page.getByRole("link", { name: /Barbería Toni \(demo\)/ })).toBeVisible();
+  });
+
+  test("el dueño activa y desactiva su salón en el buscador", async ({ page }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const name = `Barberia Escaparate ${stamp}`;
+    await createOwnedSalon(page, `buscador-${stamp}@example.com`, name);
+
+    const section = page.getByRole("region", { name: "Buscador de Cortame" });
+    await expect(section).toContainText("Tu salón no sale en el buscador.");
+    await expectNoA11yViolations(page);
+    await section.getByRole("button", { name: "Aparecer en el buscador" }).click();
+    // La página tiene otro aviso, el de "copiado" (vacío): se busca el de guardado.
+    await expect(page.getByRole("status").filter({ hasText: "Listo:" })).toHaveText(
+      "Listo: tu salón ya sale en el buscador.",
+    );
+    await expect(section).toContainText("Tu salón sale en el buscador.");
+
+    await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
+    await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
+
+    await page.goBack();
+    await page.reload();
+    await section.getByRole("button", { name: "Dejar de aparecer" }).click();
+    // La página tiene otro aviso, el de "copiado" (vacío): se busca el de guardado.
+    await expect(page.getByRole("status").filter({ hasText: "Listo:" })).toHaveText(
+      "Listo: tu salón ya no sale en el buscador.",
+    );
+    await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
+    await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(0);
+  });
+});

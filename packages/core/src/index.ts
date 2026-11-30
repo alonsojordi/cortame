@@ -10,3 +10,4 @@ export * from "./slots";
 export * from "./schemas/booking";
 export * from "./calendar/ics";
 export * from "./agenda/layout";
+export * from "./schemas/directory";
