@@ -1,16 +1,24 @@
+# Mensual y agrupado para gastar menos minutos de Actions: cada PR de Dependabot pasa la CI
+# completa (ADR 0024). Las actualizaciones de seguridad no esperan a este calendario.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
+      interval: monthly
+    open-pull-requests-limit: 5
     groups:
       next-react:
         patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react*"]
       supabase:
         patterns: ["@supabase/*", "supabase"]
+      # El resto de versiones menores y parches, en un solo PR.
+      menores:
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]

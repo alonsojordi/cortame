@@ -11,6 +11,9 @@ const SIN_MODO_PRUEBA = /sin-modo-prueba\//;
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  // En la CI, 2 procesos: por defecto Playwright usa la mitad de los núcleos y el ejecutor de
+  // GitHub de un repositorio privado tiene 2, así que iba con uno solo (ADR 0024).
+  workers: process.env.CI ? 2 : undefined,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",

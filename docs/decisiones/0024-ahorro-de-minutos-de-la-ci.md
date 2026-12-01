@@ -1,0 +1,36 @@
+# ADR 0024 · Ahorro de minutos de la CI
+
+Fecha: 2026-12-01 · Estado: aceptada · Relacionada: ADR 0003 (GitHub Flow), ADR 0010 (rama prueba), ADR 0014 (consumo)
+
+## Contexto
+El repositorio es privado y la cuenta usa GitHub Free. Su uso incluido de Actions es de 12 USD al mes, que con ejecutores Linux de 2 núcleos (0,006 USD por minuto) son unos 2.000 minutos. Se reinicia al empezar cada mes, a las 00:00 UTC del día 1. Sin forma de pago, el uso se bloquea al gastarlo ([GitHub Docs, «GitHub Actions billing»](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
+
+El 1 de diciembre se midieron unos 525 minutos en un solo día:
+- e2e en los PR: 229 (27 ejecuciones de 8 a 11 minutos).
+- La CI completa repetida en `main` tras cada fusión: 103 (8 fusiones).
+- Lint, tipos y tests en los PR: 64. pgTAP en los PR: 60.
+- `supabase-staging`: 61. `rama-prueba`: 8.
+
+## Decisión
+En `ci.yml`:
+1. **Primero lint, tipos y tests.** pgTAP y e2e esperan a que pasen. Si fallan, no se gastan los 10 minutos de e2e en un PR que de todas formas hay que arreglar. A cambio, el resultado completo tarda unos 2 minutos más.
+2. **Solo lo que el PR toca** (`.github/scripts/ci-cambios.sh`). Lint, tipos, tests y la build corren siempre, también en un PR de documentación (comprueban el formato del Markdown). pgTAP corre si cambia `supabase/`, `packages/db/`, las dependencias o la propia CI. e2e corre si cambia algo más que documentación, `.claude/`, los tests pgTAP o los otros workflows. Ante cualquier duda, lo ejecuta todo.
+3. **`main` no repite la CI tras cada fusión.** Cada PR ya pasó la CI completa contra `main`. Para detectar choques entre PR fusionados seguidos, la CI completa corre en `main` una vez cada noche (02:41 UTC), solo si hubo alguna fusión en las últimas 26 horas. También se puede lanzar a mano (Actions → ci → Run workflow).
+4. **Playwright con 2 procesos en la CI.** Por defecto usa la mitad de los núcleos, y el ejecutor de un repositorio privado tiene 2, así que corría con un solo proceso. Los tests ya eran `fullyParallel`.
+5. Se mantienen `concurrency` con `cancel-in-progress` por rama, la caché de pnpm y `timeout-minutes` en cada trabajo.
+
+En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizaciones agrupadas en un PR por ecosistema. Las actualizaciones de seguridad no dependen de este calendario ([GitHub Docs, «Dependabot options reference»](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)).
+
+`supabase-staging.yml` y `rama-prueba.yml` siguen igual: en `main` son el despliegue, no una comprobación.
+
+## Alternativas descartadas
+- Dividir e2e en varios trabajos en paralelo (shards): termina antes, pero se factura cada trabajo, así que gasta lo mismo o más.
+- Guardar en caché los navegadores de Playwright: la descarga tarda unos 28 s, y casi todo es la instalación de dependencias del sistema, que igualmente hay que hacer. Ahorra muy poco y añade pasos.
+- `paths-ignore` en el workflow: salta también lint y formato en los PR de documentación.
+- e2e solo en PR que no son borrador: ahorraría mucho, pero cambia la forma de trabajar de todos los hilos. Queda como opción si no basta.
+
+## Consecuencias
+- Estimación con los datos del 1 de diciembre: de unos 525 a unos 320 minutos al día de trabajo intenso (unos 90 menos en `main`, 70 menos con 2 procesos en e2e y entre 20 y 40 menos por saltar pgTAP y por fallar antes). No basta para un mes entero a ese ritmo: lo que más gasta es el número de pushes a los PR.
+- Un choque entre dos PR fusionados el mismo día se detecta por la noche, no al momento. Mientras tanto, `rama-prueba` ya habrá copiado `main` a la rama de pruebas.
+- Si un PR solo cambia documentación, sus comprobaciones de pgTAP y e2e aparecen como saltadas (skipped), no como fallidas.
+- Opciones si sigue sin bastar: hacer público el repositorio (los ejecutores estándar son gratis en repositorios públicos) o usar un ejecutor propio (self-hosted, gratis). Ver docs/06.

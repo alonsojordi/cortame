@@ -1,9 +1,18 @@
 name: ci
 
+# Minutos de Actions: el repositorio es privado y el plan Free incluye unos 2.000 minutos al
+# mes (ADR 0024). Para gastar menos sin quitar ninguna comprobación a los PR:
+# - En cada PR corren siempre lint, tipos y tests. Si fallan, no se gastan minutos en lo demás.
+# - pgTAP solo corre si el PR toca la base de datos; e2e, si toca algo más que documentación.
+# - En main no se repite todo tras cada fusión: una vez por la noche, si main cambió.
+# - Un push nuevo a la misma rama cancela la ejecución anterior (concurrency).
 on:
   pull_request:
-  push:
-    branches: [main]
+  schedule:
+    # 02:41 UTC, antes de demo-diaria. GitHub ejecuta los programados en main.
+    # https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule
+    - cron: "41 2 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,24 +26,45 @@ jobs:
     name: lint, tipos y tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      seguir: ${{ steps.cambios.outputs.seguir }}
+      bd: ${{ steps.cambios.outputs.bd }}
+      e2e: ${{ steps.cambios.outputs.e2e }}
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+        with:
+          # En un PR, HEAD es el merge con main y HEAD^1 es main: hacen falta dos commits.
+          # En la ejecución nocturna, la historia de las últimas fusiones.
+          fetch-depth: ${{ github.event_name == 'schedule' && 100 || 2 }}
+      - name: Qué ha cambiado
+        id: cambios
+        run: .github/scripts/ci-cambios.sh "$GITHUB_EVENT_NAME"
+      - if: steps.cambios.outputs.seguir == 'true'
+        uses: pnpm/action-setup@v6
+      - if: steps.cambios.outputs.seguir == 'true'
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
+      - if: steps.cambios.outputs.seguir == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.cambios.outputs.seguir == 'true'
+        run: pnpm format:check
+      - if: steps.cambios.outputs.seguir == 'true'
+        run: pnpm lint
+      - if: steps.cambios.outputs.seguir == 'true'
+        run: pnpm typecheck
+      - if: steps.cambios.outputs.seguir == 'true'
+        run: pnpm test
       # Igual que una preview de Vercel recién creada: la build no debe depender de las variables.
       - name: Build sin variables de entorno
+        if: steps.cambios.outputs.seguir == 'true'
         run: pnpm --filter @cortame/web build
 
   base-de-datos:
     name: migraciones, RLS (pgTAP) y tipos
+    needs: calidad
+    if: needs.calidad.outputs.bd == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -55,6 +85,8 @@ jobs:
 
   e2e:
     name: e2e y accesibilidad (Playwright + axe)
+    needs: calidad
+    if: needs.calidad.outputs.e2e == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
