@@ -75,7 +75,7 @@ async function appointmentsBetween(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, locale, starts_at, ends_at, arrived_at, clients(name, phone), appointment_items(position, service_name, staff_id)",
+      "id, status, source, locale, starts_at, ends_at, arrived_at, contact_name, clients(phone), appointment_items(position, service_name, staff_id)",
     )
     .eq("salon_id", salonId)
     .neq("status", "cancelled")
@@ -97,7 +97,7 @@ async function appointmentsBetween(
         arrivedAt: row.arrived_at ? Temporal.Instant.from(row.arrived_at) : null,
         source: row.source,
         serviceName: item.service_name,
-        clientName: row.clients?.name ?? "",
+        clientName: row.contact_name,
         clientPhone: row.clients?.phone ?? "",
         locale: row.locale,
       },
@@ -193,7 +193,7 @@ export async function getAgendaAppointment(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, clients(name, phone, email), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("salon_id", salonId)
     .eq("id", appointmentId)
@@ -212,10 +212,10 @@ export async function getAgendaAppointment(
     arrivedAt: data.arrived_at ? Temporal.Instant.from(data.arrived_at) : null,
     source: data.source,
     serviceName: item.service_name,
-    clientName: data.clients?.name ?? "",
+    clientName: data.contact_name,
     clientPhone: data.clients?.phone ?? "",
     locale: data.locale,
-    clientEmail: data.clients?.email ?? null,
+    clientEmail: data.contact_email,
     cancelledAt: data.cancelled_at ? Temporal.Instant.from(data.cancelled_at) : null,
   };
 }
