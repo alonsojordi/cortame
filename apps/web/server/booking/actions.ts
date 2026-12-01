@@ -1,6 +1,13 @@
 "use server";
 
-import { bookingRequestSchema, nearestSlots, Temporal, type BookingRequest } from "@cortame/core";
+import {
+  bookingRequestSchema,
+  comboBookingRequestSchema,
+  nearestSlots,
+  Temporal,
+  type BookingRequest,
+  type ComboBookingRequest,
+} from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
@@ -14,7 +21,7 @@ import { newManageToken } from "../manage/token";
 import { clientIp } from "./ip";
 import { BOOKING_LIMITS } from "./limits";
 import { createPowChallenge, verifyPowSolution } from "./pow";
-import { getAvailability, getBookingSalon } from "./queries";
+import { getAvailability, getBookingSalon, getComboAvailability } from "./queries";
 import { bookingSecret, hmacHex } from "./secret";
 
 /** Hueco cercano para volver a reservar con un toque, ya con su texto. */
@@ -66,15 +73,19 @@ export async function bookAppointment(
   if (text(formData, "website") !== "") return { status: "error", challenge: await fresh() };
 
   const alternative = text(formData, "otherStartsAt");
-  const parsed = bookingRequestSchema.safeParse({
-    serviceId: text(formData, "serviceId"),
+  const common = {
     staffId: text(formData, "staffId"),
     startsAt: alternative || text(formData, "startsAt"),
     name: text(formData, "name"),
     phone: text(formData, "phone"),
     email: text(formData, "email"),
     privacy: formData.get("privacy") ?? undefined,
-  });
+  };
+  // Con varios servicios (RF-15) el formulario envía `serviceIds`; con uno, `serviceId`.
+  const serviceIds = text(formData, "serviceIds");
+  const parsed = serviceIds
+    ? comboBookingRequestSchema.safeParse({ ...common, serviceIds })
+    : bookingRequestSchema.safeParse({ ...common, serviceId: text(formData, "serviceId") });
   if (!parsed.success) {
     const fields = new Set<BookingField>();
     for (const issue of parsed.error.issues) {
@@ -118,7 +129,89 @@ export async function bookAppointment(
   if (!powOnce) return { status: "bot", challenge: await fresh() };
   if (!perIp || !perSalon) return { status: "rate", challenge: await fresh() };
 
-  return book(salon, parsed.data, fresh);
+  return "serviceIds" in parsed.data
+    ? bookCombo(salon, parsed.data, fresh)
+    : book(salon, parsed.data, fresh);
+}
+
+function alternativesOf(
+  days: Parameters<typeof nearestSlots>[0],
+  start: Temporal.Instant,
+  timeZone: string,
+  locale: string,
+): AlternativeSlot[] {
+  return nearestSlots(days, start).map((s) => ({
+    startsAt: s.start.toString(),
+    time: timeLabel(s.start, timeZone),
+    day: localDate(s.start, timeZone).toLocaleString(locale, { weekday: "short", day: "numeric" }),
+  }));
+}
+
+/**
+ * Reserva de varios servicios (RF-15). El motor de `packages/core` elige el orden y el
+ * reparto entre profesionales; Postgres comprueba cada fase y no deja dos activas a la vez.
+ */
+async function bookCombo(
+  salon: NonNullable<Awaited<ReturnType<typeof getBookingSalon>>>,
+  request: ComboBookingRequest,
+  fresh: () => Promise<PowChallenge>,
+): Promise<BookingState> {
+  const supabase = createSupabaseAdminClient();
+  const services = request.serviceIds.flatMap(
+    (id) => salon.services.find((s) => s.id === id) ?? [],
+  );
+  if (!supabase || services.length !== request.serviceIds.length) {
+    return { status: "error", challenge: await fresh() };
+  }
+
+  const start = Temporal.Instant.from(request.startsAt);
+  const day = start.toZonedDateTimeISO(salon.timeZone).toPlainDate();
+  const nextWeek = day.add({ days: 7 });
+
+  // RF-32: la hora tiene que seguir libre con los datos de ahora mismo.
+  const days = await getComboAvailability(salon, services, request.staffId, day, nextWeek);
+  const slot = days
+    .flatMap((d) => d.slots)
+    .find((s) => s.start.epochNanoseconds === start.epochNanoseconds);
+
+  const locale = await getLocale();
+  const taken = async (): Promise<BookingState> => {
+    const latest = await getComboAvailability(salon, services, request.staffId, day, nextWeek);
+    return {
+      status: "taken",
+      alternatives: alternativesOf(latest, start, salon.timeZone, locale),
+      challenge: await fresh(),
+    };
+  };
+  if (!slot) return taken();
+
+  const { token, hash } = newManageToken();
+  const { data, error } = await supabase
+    .rpc("book_combo", {
+      p_salon_id: salon.id,
+      p_attempts: slot.plans.map((plan) =>
+        plan.items.map((item) => ({
+          service_id: item.serviceId,
+          staff_id: item.staffId,
+          offset_minutes: item.offsetMinutes,
+        })),
+      ),
+      p_starts_at: start.toString(),
+      p_client_name: request.name,
+      p_client_phone: request.phone,
+      p_client_email: request.email,
+      p_locale: locale,
+      p_manage_token_hash: hash,
+    })
+    .single();
+
+  if (error?.code === "23P01") return taken();
+  if (error || !data) return { status: "error", challenge: await fresh() };
+
+  const appointmentId = data.appointment_id;
+  after(() => sendAppointmentEmail("confirmed", appointmentId, token));
+  after(() => notifyAppointment("booked", appointmentId));
+  redirect(managePath(locale, token, "", { nueva: "1" }));
 }
 
 async function book(
@@ -145,14 +238,7 @@ async function book(
     const latest = await getAvailability(salon, service, request.staffId, day, nextWeek);
     return {
       status: "taken",
-      alternatives: nearestSlots(latest, start).map((s) => ({
-        startsAt: s.start.toString(),
-        time: timeLabel(s.start, salon.timeZone),
-        day: localDate(s.start, salon.timeZone).toLocaleString(locale, {
-          weekday: "short",
-          day: "numeric",
-        }),
-      })),
+      alternatives: alternativesOf(latest, start, salon.timeZone, locale),
       challenge: await fresh(),
     };
   };

@@ -543,7 +543,18 @@
     "nextFree": "Pròxim forat lliure per a {service}",
     "seeTimes": "Veure forats",
     "bookSoonest": "Reservar com més aviat millor",
-    "popular": "el més demanat"
+    "popular": "el més demanat",
+    "severalLink": "Reservar més d'un servei",
+    "severalTitle": "Tria els serveis",
+    "severalHint": "Marca'n de dos a quatre. Et donem les hores en què caben tots.",
+    "severalLegend": "Serveis",
+    "severalSubmit": "Continua",
+    "severalMin": "Tria almenys dos serveis.",
+    "severalMax": "Pots triar fins a quatre serveis.",
+    "summaryServices": "Serveis",
+    "summaryDuration": "Durada",
+    "summaryPrice": "Preu",
+    "anyStaffSeveralHint": "Si cal, cada part la fa un professional diferent."
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",
@@ -606,7 +617,8 @@
     },
     "cancelling": "Cancel·lant…",
     "when": "El {date} a les {time} amb {staff}.",
-    "whenAny": "El {date} a les {time}."
+    "whenAny": "El {date} a les {time}.",
+    "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló."
   },
   "agenda": {
     "title": "Agenda",
@@ -697,7 +709,8 @@
       "error": "No s'ha pogut desar. Torna-ho a provar."
     },
     "minutes": "{minutes} min",
-    "clientFile": "Veure la fitxa del client"
+    "clientFile": "Veure la fitxa del client",
+    "comboHint": "Aquesta cita té diversos serveis: per canviar l'hora, cancel·la-la i apunta'n una altra."
   },
   "nav": {
     "main": "Principal",

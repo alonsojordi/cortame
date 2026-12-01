@@ -7,6 +7,7 @@ import {
 } from "@cortame/email/booking";
 import { DEFAULT_LOCALE, isLocale } from "@cortame/i18n/locales";
 import { localDate, longDate, timeLabel } from "../../components/booking/format";
+import { describeItems } from "../appointments/items";
 import { bookingPath } from "../booking/paths";
 import { serverEnv } from "../env";
 import { isTestModeFromProcess } from "../env/test-mode";
@@ -52,6 +53,7 @@ export async function sendAppointmentEmail(
   if (!data || !to || !salon || !item) return "skipped";
   if (kind !== "cancelled" && !token) return "skipped";
 
+  const described = describeItems(data.appointment_items);
   const locale = isLocale(data.locale) ? data.locale : DEFAULT_LOCALE;
   const start = Temporal.Instant.from(data.starts_at);
   const end = Temporal.Instant.from(data.ends_at);
@@ -63,8 +65,8 @@ export async function sendAppointmentEmail(
   const emailData = {
     kind,
     salonName: salon.name,
-    serviceName: item.service_name,
-    staffName: item.staff?.name ?? null,
+    serviceName: described.serviceName,
+    staffName: described.staffName || null,
     dateLabel: longDate(localDate(start, salon.time_zone), locale),
     timeLabel: timeLabel(start, salon.time_zone),
     address: salon.address,

@@ -38,7 +38,7 @@ export default async function ChangeAppointmentPage({
   const appointment = await getManagedAppointment(token);
   if (!appointment) notFound();
   const locale = await getLocale();
-  if (appointment.state !== "active") redirect(managePath(locale, token));
+  if (appointment.state !== "active" || appointment.isCombo) redirect(managePath(locale, token));
 
   const t = await getTranslations("manage");
   const tb = await getTranslations("booking");

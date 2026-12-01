@@ -2,6 +2,9 @@ import "server-only";
 import {
   ANY_STAFF,
   findSlots,
+  findComboSlots,
+  comboAssignments,
+  MAX_COMBO_ITEMS,
   blocksSpan,
   parseTstzRange,
   serviceBlocks,
@@ -9,6 +12,7 @@ import {
   type PhaseBlock,
   type BusyInterval,
   type ClosedDays,
+  type ComboDaySlots,
   type DaySlots,
   type StaffAvailability,
   type Weekday,
@@ -202,38 +206,21 @@ function rangeLiteral(from: Temporal.Instant, to: Temporal.Instant): string {
   return `[${from.toString()},${to.toString()})`;
 }
 
-export interface AvailabilityOptions {
-  now?: Temporal.Instant;
-  /** Al cambiar una cita de hora, su propio tiempo cuenta como libre. */
-  ignoreAppointmentId?: string;
-  /** Antelación mínima. La reserva online usa la del salón; la agenda del salón, 0. */
-  minLeadMinutes?: number;
-  /** Días por delante. La reserva online usa los del salón; la agenda, los de siempre. */
-  maxDaysAhead?: number;
+interface LoadedBusy {
+  closures: ClosedDays[];
+  busyByStaff: Map<string, BusyInterval[]>;
 }
 
-/**
- * Horas libres de un servicio entre dos días del calendario del salón (RF-32). Se calcula
- * siempre con datos frescos: también justo antes de reservar.
- */
-export async function getAvailability(
+/** Cierres del salón y tiempo ocupado (ausencias y fases activas) de varios profesionales. */
+async function loadBusy(
   salon: BookingSalon,
-  service: BookingService,
-  staffChoice: string,
+  staffIds: string[],
   from: Temporal.PlainDate,
   to: Temporal.PlainDate,
-  options: AvailabilityOptions = {},
-): Promise<DaySlots[]> {
-  const now = options.now ?? Temporal.Now.instant();
-  const ignoreAppointmentId = options.ignoreAppointmentId;
+  ignoreAppointmentId: string | undefined,
+): Promise<LoadedBusy | null> {
   const supabase = createSupabaseAdminClient();
-  if (!supabase) return [];
-
-  const candidates = staffForService(salon, service).filter(
-    (s) => staffChoice === ANY_STAFF || s.id === staffChoice,
-  );
-  if (candidates.length === 0) return [];
-  const staffIds = candidates.map((s) => s.id);
+  if (!supabase) return null;
 
   // Un día de margen a cada lado cubre cualquier diferencia entre la zona del salón y UTC.
   const windowStart = from.subtract({ days: 1 }).toZonedDateTime("UTC").toInstant();
@@ -279,6 +266,46 @@ export async function getAvailability(
     list.push(interval);
     busyByStaff.set(row.staff_id, list);
   }
+  return { closures, busyByStaff };
+}
+
+export interface AvailabilityOptions {
+  now?: Temporal.Instant;
+  /** Al cambiar una cita de hora, su propio tiempo cuenta como libre. */
+  ignoreAppointmentId?: string;
+  /** Antelación mínima. La reserva online usa la del salón; la agenda del salón, 0. */
+  minLeadMinutes?: number;
+  /** Días por delante. La reserva online usa los del salón; la agenda, los de siempre. */
+  maxDaysAhead?: number;
+}
+
+/**
+ * Horas libres de un servicio entre dos días del calendario del salón (RF-32). Se calcula
+ * siempre con datos frescos: también justo antes de reservar.
+ */
+export async function getAvailability(
+  salon: BookingSalon,
+  service: BookingService,
+  staffChoice: string,
+  from: Temporal.PlainDate,
+  to: Temporal.PlainDate,
+  options: AvailabilityOptions = {},
+): Promise<DaySlots[]> {
+  const now = options.now ?? Temporal.Now.instant();
+  const ignoreAppointmentId = options.ignoreAppointmentId;
+  const candidates = staffForService(salon, service).filter(
+    (s) => staffChoice === ANY_STAFF || s.id === staffChoice,
+  );
+  if (candidates.length === 0) return [];
+  const loaded = await loadBusy(
+    salon,
+    candidates.map((s) => s.id),
+    from,
+    to,
+    ignoreAppointmentId,
+  );
+  if (!loaded) return [];
+  const { closures, busyByStaff } = loaded;
 
   const staff: StaffAvailability[] = candidates.map((s) => ({
     staffId: s.id,
@@ -295,6 +322,72 @@ export async function getAvailability(
     now,
     closures,
     staff,
+    minLeadMinutes: options.minLeadMinutes ?? salon.minNoticeMinutes,
+    maxDaysAhead: options.maxDaysAhead ?? salon.maxDaysAhead,
+  });
+}
+
+/** Profesionales que pueden hacer todos los servicios de la reserva, en el orden del salón. */
+export function staffForServices(
+  salon: BookingSalon,
+  services: readonly BookingService[],
+): BookingStaff[] {
+  return salon.staff.filter((s) => services.every((svc) => svc.occupiedByStaff.has(s.id)));
+}
+
+/** Minutos totales (sin margen) y precio total de varios servicios, para enseñarlos antes de confirmar. */
+export function comboTotals(services: readonly BookingService[]): {
+  minutes: number;
+  priceCents: number | null;
+  priceFrom: boolean;
+} {
+  const priced = services.filter((s) => s.priceCents !== null);
+  return {
+    minutes: services.reduce((sum, s) => sum + s.minutes, 0),
+    priceCents:
+      priced.length === 0 ? null : priced.reduce((sum, s) => sum + (s.priceCents ?? 0), 0),
+    priceFrom: services.some((s) => s.priceFrom || s.priceCents === null),
+  };
+}
+
+/**
+ * Horas libres de una reserva con varios servicios (RF-15, RF-11, RF-32). Se elige el orden
+ * óptimo y, con "me da igual", se admite repartir las partes entre dos profesionales.
+ */
+export async function getComboAvailability(
+  salon: BookingSalon,
+  services: readonly BookingService[],
+  staffChoice: string,
+  from: Temporal.PlainDate,
+  to: Temporal.PlainDate,
+  options: AvailabilityOptions = {},
+): Promise<ComboDaySlots[]> {
+  const now = options.now ?? Temporal.Now.instant();
+  if (services.length < 2 || services.length > MAX_COMBO_ITEMS) return [];
+
+  const items = services.map((service) => ({
+    serviceId: service.id,
+    byStaff: service.blocksByStaff as ReadonlyMap<string, readonly PhaseBlock[]>,
+  }));
+  const assignments = comboAssignments(items, staffChoice);
+  if (assignments.length === 0) return [];
+
+  const staffIds = [...new Set(assignments.flatMap((a) => a.staffIds))];
+  const loaded = await loadBusy(salon, staffIds, from, to, options.ignoreAppointmentId);
+  if (!loaded) return [];
+
+  const hours = new Map<string, readonly WeeklyRange[]>(
+    staffIds.map((id) => [id, salon.staffHours.get(id) ?? salon.salonHours]),
+  );
+  return findComboSlots({
+    timeZone: salon.timeZone,
+    from,
+    to,
+    now,
+    closures: loaded.closures,
+    assignments,
+    hours,
+    busy: loaded.busyByStaff,
     minLeadMinutes: options.minLeadMinutes ?? salon.minNoticeMinutes,
     maxDaysAhead: options.maxDaysAhead ?? salon.maxDaysAhead,
   });

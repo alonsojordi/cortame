@@ -8,6 +8,7 @@ import {
   type WeeklyRange,
 } from "@cortame/core";
 import type { PanelSession } from "../auth/guard";
+import { describeItems } from "../appointments/items";
 import { uuidSchema } from "../salons/queries";
 
 /**
@@ -96,7 +97,7 @@ async function appointmentsBetween(
         status: row.status,
         arrivedAt: row.arrived_at ? Temporal.Instant.from(row.arrived_at) : null,
         source: row.source,
-        serviceName: item.service_name,
+        serviceName: describeItems(row.appointment_items).serviceName,
         clientName: row.contact_name,
         clientPhone: row.clients?.phone ?? "",
         locale: row.locale,
@@ -179,6 +180,8 @@ export async function getAgendaWeek(
 export interface AgendaAppointmentDetail extends AgendaAppointment {
   clientId: string;
   staffName: string;
+  /** Más de un servicio (RF-15): no se mueve desde la agenda. */
+  isCombo: boolean;
   serviceId: string | null;
   clientEmail: string | null;
   cancelledAt: Temporal.Instant | null;
@@ -213,7 +216,8 @@ export async function getAgendaAppointment(
     status: data.status,
     arrivedAt: data.arrived_at ? Temporal.Instant.from(data.arrived_at) : null,
     source: data.source,
-    serviceName: item.service_name,
+    serviceName: describeItems(data.appointment_items).serviceName,
+    isCombo: data.appointment_items.length > 1,
     clientName: data.contact_name,
     clientPhone: data.clients?.phone ?? "",
     locale: data.locale,

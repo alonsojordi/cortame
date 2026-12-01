@@ -37,9 +37,43 @@ export const bookingRequestSchema = z.object({
 export type BookingRequestInput = z.input<typeof bookingRequestSchema>;
 export type BookingRequest = z.output<typeof bookingRequestSchema>;
 
+/** Una reserva combinada lleva entre dos y cuatro servicios distintos (RF-15). */
+export const MIN_COMBO_SERVICES = 2;
+export const MAX_COMBO_SERVICES = 4;
+
+/**
+ * Servicios elegidos, en el orden en que se eligieron. Acepta "a,b,c" o varios valores
+ * (un formulario con casillas envía uno por casilla). Descarta lo que no sea un id y los
+ * repetidos; no comprueba el mínimo, que lo decide quien llama.
+ */
+export function parseServiceIds(value: string | readonly string[] | undefined): string[] {
+  const parts = (Array.isArray(value) ? value : [value ?? ""]).flatMap((v) => String(v).split(","));
+  const ids: string[] = [];
+  for (const part of parts) {
+    const id = part.trim().toLowerCase();
+    if (z.uuid().safeParse(id).success && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
+}
+
+/** Reserva pública de varios servicios (RF-15): como `bookingRequestSchema`, con una lista. */
+export const comboBookingRequestSchema = bookingRequestSchema.omit({ serviceId: true }).extend({
+  serviceIds: z
+    .string()
+    .transform((value) => parseServiceIds(value))
+    .pipe(z.array(z.uuid()).min(MIN_COMBO_SERVICES).max(MAX_COMBO_SERVICES)),
+});
+export type ComboBookingRequest = z.output<typeof comboBookingRequestSchema>;
+
 /** Elección de los pasos de la reserva que viajan en la dirección (?servicio=…&dia=…). */
 export const bookingStepSchema = z.object({
   servicio: z.uuid().optional().catch(undefined),
+  /** Varios servicios en una sola reserva (RF-15): "a,b" o repetido. */
+  servicios: z
+    .union([z.string(), z.array(z.string())])
+    .optional()
+    .transform((value) => parseServiceIds(value).slice(0, MAX_COMBO_SERVICES + 1))
+    .catch([]),
   profesional: z
     .union([z.literal(ANY_STAFF), z.uuid()])
     .optional()
