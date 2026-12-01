@@ -11,6 +11,11 @@ values
   ('a1111111-0000-4000-8000-000000000003', 'toni-a@test.local', 'authenticated', 'authenticated'),
   ('b2222222-0000-4000-8000-000000000001', 'owner-b@test.local', 'authenticated', 'authenticated');
 
+-- La propietaria de A ha activado la MFA: sin aal2 no puede suprimir datos, sea cual sea el
+-- modo prueba del entorno.
+insert into auth.mfa_factors (id, user_id, factor_type, status, created_at, updated_at)
+values ('f0f0f0f0-0000-4000-8000-0000000000f1', 'a1111111-0000-4000-8000-000000000001', 'totp', 'verified', now(), now());
+
 insert into public.salons (id, name, slug, default_locale)
 values
   ('a1000000-0000-4000-8000-00000000000a', 'Fichas A', 'fichas-a', 'es'),
