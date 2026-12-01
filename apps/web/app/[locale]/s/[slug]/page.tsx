@@ -1,4 +1,10 @@
-import { ANY_STAFF, bookingStepSchema, Temporal } from "@cortame/core";
+import {
+  ANY_STAFF,
+  bookingStepSchema,
+  MAX_COMBO_SERVICES,
+  MIN_COMBO_SERVICES,
+  Temporal,
+} from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
@@ -21,10 +27,12 @@ import {
 } from "@/components/salon/salon-profile";
 import { recordSalonVisit } from "@/server/share/visits";
 import {
+  comboTotals,
   getAvailability,
   getBookingSalon,
+  getComboAvailability,
   getSalonHighlights,
-  staffForService,
+  staffForServices,
   type BookingSalon,
   type BookingService,
   type SalonHighlights,
@@ -64,22 +72,46 @@ export default async function BookingPage({
   const raw = await searchParams;
   const step = bookingStepSchema.parse({
     servicio: first(raw.servicio),
+    servicios: raw.servicios,
     profesional: first(raw.profesional),
     dia: first(raw.dia),
     hora: first(raw.hora),
   });
 
-  const service = salon.services.find((s) => s.id === step.servicio);
-  const staffOptions = service ? staffForService(salon, service) : [];
-  // Con un solo profesional, el paso "¿con quién?" sobra.
-  const onlyStaff = staffOptions.length === 1 ? staffOptions[0] : undefined;
+  // Uno o varios servicios (RF-15). Una dirección con servicios que no existen vuelve a elegirlos.
+  const single = salon.services.find((s) => s.id === step.servicio);
+  const several = step.servicios.flatMap((id) => salon.services.find((s) => s.id === id) ?? []);
+  const comboValid =
+    several.length === step.servicios.length &&
+    several.length >= MIN_COMBO_SERVICES &&
+    several.length <= MAX_COMBO_SERVICES;
+  const services: BookingService[] = single ? [single] : comboValid ? several : [];
+  const wantsSeveral = !single && (first(raw.varios) === "1" || step.servicios.length > 0);
+
+  const staffOptions = services.length > 0 ? staffForServices(salon, services) : [];
+  // Con un solo profesional, el paso "¿con quién?" sobra. Con varios servicios, "me da igual"
+  // puede repartirlos entre personas, así que solo sobra si nadie hace todos.
+  const onlyStaff =
+    services.length === 1 && staffOptions.length === 1 ? staffOptions[0] : undefined;
+  const skipStaff = Boolean(onlyStaff) || (services.length > 1 && staffOptions.length === 0);
   const staffChoice =
     onlyStaff?.id ??
-    (step.profesional === ANY_STAFF || staffOptions.some((s) => s.id === step.profesional)
-      ? step.profesional
-      : undefined);
+    (services.length > 1 && staffOptions.length === 0
+      ? ANY_STAFF
+      : step.profesional === ANY_STAFF || staffOptions.some((s) => s.id === step.profesional)
+        ? step.profesional
+        : undefined);
 
-  if (!service) {
+  if (services.length === 0 && wantsSeveral) {
+    return (
+      <div className="booking">
+        <SalonHeader salon={salon} />
+        <SeveralStep salon={salon} chosen={step.servicios} submitted={first(raw.enviado) === "1"} />
+      </div>
+    );
+  }
+
+  if (services.length === 0) {
     // Portada del salón (propuesta C1): quién es, si está abierto y el hueco más próximo.
     const highlights = await getSalonHighlights(salon, DAYS_SHOWN);
     // Visita contada por origen (?o=, RF-3A): solo un contador, sin cookies ni datos personales.
@@ -101,13 +133,13 @@ export default async function BookingPage({
     <div className="booking">
       <SalonHeader salon={salon} />
       {!staffChoice ? (
-        <StaffStep salon={salon} service={service} />
+        <StaffStep salon={salon} services={services} />
       ) : (
         <TimeOrDetails
           salon={salon}
-          service={service}
+          services={services}
           staffChoice={staffChoice}
-          skipStaff={Boolean(onlyStaff)}
+          skipStaff={skipStaff}
           day={step.dia}
           startsAt={step.hora}
         />
@@ -324,20 +356,94 @@ async function ServiceStep({
           </li>
         ))}
       </ul>
+      {salon.services.length >= MIN_COMBO_SERVICES ? (
+        <p>
+          <Link className="button-secondary" href={hrefFor(salon, { varios: "1" })}>
+            {t("severalLink")}
+          </Link>
+        </p>
+      ) : null}
     </>
   );
 }
 
+/** Elegir de dos a cuatro servicios en una sola reserva (RF-15). Sin JavaScript: un formulario GET. */
+async function SeveralStep({
+  salon,
+  chosen,
+  submitted,
+}: {
+  salon: BookingSalon;
+  chosen: string[];
+  submitted: boolean;
+}) {
+  const t = await getTranslations("booking");
+  const locale = await getLocale();
+  const tooFew = submitted && chosen.length < MIN_COMBO_SERVICES;
+  const tooMany = submitted && chosen.length > MAX_COMBO_SERVICES;
+  return (
+    <>
+      <StepTitle current={1} total={4} title={t("severalTitle")} />
+      <p className="hint">{t("severalHint")}</p>
+      {tooFew || tooMany ? (
+        <p className="error" role="alert">
+          {tooFew ? t("severalMin") : t("severalMax")}
+        </p>
+      ) : null}
+      <form method="get" className="stack">
+        <input type="hidden" name="varios" value="1" />
+        <fieldset className="choice-group">
+          <legend>{t("severalLegend")}</legend>
+          <ul className="choice-list">
+            {salon.services.map((service) => (
+              <li key={service.id}>
+                <label className="choice choice-check">
+                  <input
+                    type="checkbox"
+                    name="servicios"
+                    value={service.id}
+                    defaultChecked={chosen.includes(service.id)}
+                  />
+                  <span className="choice-name">{service.name}</span>
+                  <span className="choice-meta">
+                    <span className="numeric">{t("minutes", { minutes: service.minutes })}</span>
+                    {service.priceCents !== null ? (
+                      <span className="numeric">
+                        {service.priceFrom
+                          ? t("priceFrom", { price: priceLabel(service.priceCents, locale) })
+                          : priceLabel(service.priceCents, locale)}
+                      </span>
+                    ) : null}
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+        <button className="button-primary" type="submit" name="enviado" value="1">
+          {t("severalSubmit")}
+        </button>
+      </form>
+    </>
+  );
+}
+
+function serviceQuery(services: readonly BookingService[]): Record<string, string> {
+  return services.length === 1 && services[0]
+    ? { servicio: services[0].id }
+    : { servicios: services.map((s) => s.id).join(",") };
+}
+
 async function Summary({
   salon,
-  service,
+  services,
   staffName,
   startsAt,
   staffChangeable,
   staffChoice,
 }: {
   salon: BookingSalon;
-  service: BookingService;
+  services: readonly BookingService[];
   staffName?: string;
   startsAt?: Temporal.Instant;
   staffChangeable: boolean;
@@ -345,17 +451,40 @@ async function Summary({
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
+  const several = services.length > 1;
+  const totals = comboTotals(services);
   return (
     <dl className="booking-summary">
       <div>
-        <dt>{t("summaryService")}</dt>
+        <dt>{several ? t("summaryServices") : t("summaryService")}</dt>
         <dd>
-          {service.name}{" "}
-          <Link href={hrefFor(salon, {})} aria-label={`${t("change")}: ${t("summaryService")}`}>
+          {services.map((s) => s.name).join(" + ")}{" "}
+          <Link
+            href={hrefFor(salon, several ? { varios: "1" } : {})}
+            aria-label={`${t("change")}: ${several ? t("summaryServices") : t("summaryService")}`}
+          >
             {t("change")}
           </Link>
         </dd>
       </div>
+      {several ? (
+        <>
+          <div>
+            <dt>{t("summaryDuration")}</dt>
+            <dd className="numeric">{t("minutes", { minutes: totals.minutes })}</dd>
+          </div>
+          {totals.priceCents !== null ? (
+            <div>
+              <dt>{t("summaryPrice")}</dt>
+              <dd className="numeric">
+                {totals.priceFrom
+                  ? t("priceFrom", { price: priceLabel(totals.priceCents, locale) })
+                  : priceLabel(totals.priceCents, locale)}
+              </dd>
+            </div>
+          ) : null}
+        </>
+      ) : null}
       {staffName ? (
         <div>
           <dt>{t("summaryStaff")}</dt>
@@ -363,7 +492,7 @@ async function Summary({
             {staffName}{" "}
             {staffChangeable ? (
               <Link
-                href={hrefFor(salon, { servicio: service.id })}
+                href={hrefFor(salon, serviceQuery(services))}
                 aria-label={`${t("change")}: ${t("summaryStaff")}`}
               >
                 {t("change")}
@@ -381,7 +510,7 @@ async function Summary({
             {staffChoice ? (
               <Link
                 href={hrefFor(salon, {
-                  servicio: service.id,
+                  ...serviceQuery(services),
                   profesional: staffChoice,
                   dia: localDate(startsAt, salon.timeZone).toString(),
                 })}
@@ -397,28 +526,35 @@ async function Summary({
   );
 }
 
-async function StaffStep({ salon, service }: { salon: BookingSalon; service: BookingService }) {
+async function StaffStep({
+  salon,
+  services,
+}: {
+  salon: BookingSalon;
+  services: readonly BookingService[];
+}) {
   const t = await getTranslations("booking");
-  const staff = staffForService(salon, service);
+  const staff = staffForServices(salon, services);
+  const several = services.length > 1;
   return (
     <>
       <StepTitle current={2} total={4} title={t("staffTitle")} />
-      <Summary salon={salon} service={service} staffChangeable={false} />
+      <Summary salon={salon} services={services} staffChangeable={false} />
       <ul className="choice-list">
         <li>
           <Link
             className="choice"
-            href={hrefFor(salon, { servicio: service.id, profesional: ANY_STAFF })}
+            href={hrefFor(salon, { ...serviceQuery(services), profesional: ANY_STAFF })}
           >
             <span className="choice-name">{t("anyStaff")}</span>
-            <span className="hint">{t("anyStaffHint")}</span>
+            <span className="hint">{several ? t("anyStaffSeveralHint") : t("anyStaffHint")}</span>
           </Link>
         </li>
         {staff.map((member) => (
           <li key={member.id}>
             <Link
               className="choice"
-              href={hrefFor(salon, { servicio: service.id, profesional: member.id })}
+              href={hrefFor(salon, { ...serviceQuery(services), profesional: member.id })}
             >
               <span className="choice-name">{member.name}</span>
             </Link>
@@ -431,14 +567,14 @@ async function StaffStep({ salon, service }: { salon: BookingSalon; service: Boo
 
 async function TimeOrDetails({
   salon,
-  service,
+  services,
   staffChoice,
   skipStaff,
   day,
   startsAt,
 }: {
   salon: BookingSalon;
-  service: BookingService;
+  services: readonly BookingService[];
   staffChoice: string;
   skipStaff: boolean;
   day?: string;
@@ -448,14 +584,12 @@ async function TimeOrDetails({
   const totalSteps = skipStaff ? 3 : 4;
   const now = Temporal.Now.instant();
   const today = localDate(now, salon.timeZone);
-  const days = await getAvailability(
-    salon,
-    service,
-    staffChoice,
-    today,
-    today.add({ days: DAYS_SHOWN - 1 }),
-    { now },
-  );
+  const last = today.add({ days: DAYS_SHOWN - 1 });
+  const days = services[0]
+    ? services.length === 1
+      ? await getAvailability(salon, services[0], staffChoice, today, last, { now })
+      : await getComboAvailability(salon, services, staffChoice, today, last, { now })
+    : [];
   const staffName =
     staffChoice === ANY_STAFF ? t("anyStaff") : salon.staff.find((s) => s.id === staffChoice)?.name;
 
@@ -471,7 +605,7 @@ async function TimeOrDetails({
         <StepTitle current={totalSteps} total={totalSteps} title={t("detailsTitle")} />
         <Summary
           salon={salon}
-          service={service}
+          services={services}
           staffName={staffName}
           startsAt={chosen}
           staffChangeable={!skipStaff}
@@ -482,7 +616,9 @@ async function TimeOrDetails({
         <BookingForm
           slug={salon.slug}
           salonName={salon.name}
-          serviceId={service.id}
+          {...(services.length === 1 && services[0]
+            ? { serviceId: services[0].id }
+            : { serviceIds: services.map((s) => s.id) })}
           staffId={staffChoice}
           startsAt={chosen.toString()}
           time={timeLabel(chosen, salon.timeZone)}
@@ -496,7 +632,12 @@ async function TimeOrDetails({
   return (
     <>
       <StepTitle current={totalSteps - 1} total={totalSteps} title={t("timeTitle")} />
-      <Summary salon={salon} service={service} staffName={staffName} staffChangeable={!skipStaff} />
+      <Summary
+        salon={salon}
+        services={services}
+        staffName={staffName}
+        staffChangeable={!skipStaff}
+      />
       {chosen ? (
         <p className="error" role="alert">
           {t("errors.slotGone")}
@@ -508,7 +649,7 @@ async function TimeOrDetails({
         days={days}
         day={day}
         hrefFor={(query) =>
-          hrefFor(salon, { servicio: service.id, profesional: staffChoice, ...query })
+          hrefFor(salon, { ...serviceQuery(services), profesional: staffChoice, ...query })
         }
       />
     </>

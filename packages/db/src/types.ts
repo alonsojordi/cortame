@@ -507,6 +507,11 @@ isOneToOne: false
               "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
             }[]
                            },
+"book_combo":
+{ Args: { "p_attempts": Json,"p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_starts_at": string }; Returns: {
+              "appointment_id": string,"ends_at": string,"starts_at": string
+            }[]
+                           },
 "cancel_appointment":
 { Args: { "p_appointment_id": string }; Returns: undefined
                            },
