@@ -1310,8 +1310,8 @@
       "hours": "{value, plural, one {# hora} other {# horas}}",
       "days": "{value, plural, one {# día} other {# días}}"
     },
-    "maxLabel": "Se puede reservar hasta",
-    "maxOption": "{days, plural, one {# día} other {# días}} por delante",
+    "maxLabel": "Días por delante",
+    "maxOption": "{days, plural, one {# día} other {# días}}",
     "submit": "Guardar",
     "error": "No se ha podido guardar. Inténtalo de nuevo."
   }

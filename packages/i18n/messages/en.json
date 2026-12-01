@@ -1310,8 +1310,8 @@
       "hours": "{value, plural, one {# hour} other {# hours}}",
       "days": "{value, plural, one {# day} other {# days}}"
     },
-    "maxLabel": "Bookings open up to",
-    "maxOption": "{days, plural, one {# day} other {# days}} ahead",
+    "maxLabel": "Days ahead",
+    "maxOption": "{days, plural, one {# day} other {# days}}",
     "submit": "Save",
     "error": "Could not save. Please try again."
   }

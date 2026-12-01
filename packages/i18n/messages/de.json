@@ -1310,8 +1310,8 @@
       "hours": "{value, plural, one {# Stunde} other {# Stunden}}",
       "days": "{value, plural, one {# Tag} other {# Tage}}"
     },
-    "maxLabel": "Buchbar bis",
-    "maxOption": "{days, plural, one {# Tag} other {# Tage}} im Voraus",
+    "maxLabel": "Tage im Voraus",
+    "maxOption": "{days, plural, one {# Tag} other {# Tage}}",
     "submit": "Speichern",
     "error": "Speichern nicht möglich. Bitte versuche es erneut."
   }

@@ -1310,8 +1310,8 @@
       "hours": "{value, plural, one {ساعة} two {ساعتان} few {# ساعات} other {# ساعة}}",
       "days": "{value, plural, one {يوم} two {يومان} few {# أيام} other {# يوماً}}"
     },
-    "maxLabel": "يمكن الحجز حتى",
-    "maxOption": "{days, plural, one {يوم} two {يومان} few {# أيام} other {# يوماً}} مقدماً",
+    "maxLabel": "الأيام المتاحة مسبقاً",
+    "maxOption": "{days, plural, one {يوم} two {يومان} few {# أيام} other {# يوماً}}",
     "submit": "حفظ",
     "error": "تعذّر الحفظ. حاول مرة أخرى."
   }

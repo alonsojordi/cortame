@@ -142,15 +142,15 @@ test.describe("antelación de las reservas (RF-36)", () => {
       page.getByRole("heading", { level: 2, name: "Antelación de las reservas" }),
     ).toBeVisible();
     await expect(page.getByLabel("Antelación mínima")).toHaveValue("60");
-    await expect(page.getByLabel("Se puede reservar hasta")).toHaveValue("60");
+    await expect(page.getByLabel("Días por delante")).toHaveValue("60");
     await expectNoA11yViolations(page);
 
     await page.getByLabel("Antelación mínima").selectOption({ label: "1 día" });
-    await page.getByLabel("Se puede reservar hasta").selectOption({ label: "7 días por delante" });
+    await page.getByLabel("Días por delante").selectOption({ label: "7 días" });
     await page.getByRole("button", { name: "Guardar", exact: true }).last().click();
     await expect(page.getByText("Reservas guardadas.")).toBeVisible();
     await expect(page.getByLabel("Antelación mínima")).toHaveValue("1440");
-    await expect(page.getByLabel("Se puede reservar hasta")).toHaveValue("7");
+    await expect(page.getByLabel("Días por delante")).toHaveValue("7");
 
     const [salon] = await rest<
       { booking_min_notice_minutes: number; booking_max_days_ahead: number }[]

@@ -1310,8 +1310,8 @@
       "hours": "{value, plural, one {# hora} other {# hores}}",
       "days": "{value, plural, one {# dia} other {# dies}}"
     },
-    "maxLabel": "Es pot reservar fins a",
-    "maxOption": "{days, plural, one {# dia} other {# dies}} per endavant",
+    "maxLabel": "Dies per endavant",
+    "maxOption": "{days, plural, one {# dia} other {# dies}}",
     "submit": "Desa",
     "error": "No s'ha pogut desar. Torna-ho a provar."
   }
