@@ -1,7 +1,9 @@
 import { ANY_STAFF, bookingStepSchema, Temporal } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { BookingForm } from "@/components/booking/booking-form";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
 import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking/format";
@@ -10,6 +12,14 @@ import { Link } from "@/i18n/navigation";
 import { newChallenge } from "@/server/booking/pow";
 import { isDemoSalon } from "@/server/demo/queries";
 import { openState } from "@/components/booking/open-state";
+import { SalonMark } from "@/components/salon/salon-mark";
+import {
+  CancellationPolicy,
+  SalonCover,
+  SalonHoursList,
+  SalonLinks,
+} from "@/components/salon/salon-profile";
+import { recordSalonVisit } from "@/server/share/visits";
 import {
   getAvailability,
   getBookingSalon,
@@ -72,10 +82,16 @@ export default async function BookingPage({
   if (!service) {
     // Portada del salón (propuesta C1): quién es, si está abierto y el hueco más próximo.
     const highlights = await getSalonHighlights(salon, DAYS_SHOWN);
+    // Visita contada por origen (?o=, RF-3A): solo un contador, sin cookies ni datos personales.
+    const requestHeaders = await headers();
+    after(() => recordSalonVisit(salon.id, first(raw.o), requestHeaders));
     return (
       <div className="booking">
+        <SalonCover salon={salon} />
         <SalonHero salon={salon} highlights={highlights} />
+        <CancellationPolicy salon={salon} />
         <ServiceStep salon={salon} totalSteps={4} popularServiceId={highlights.popularServiceId} />
+        <SalonHoursList salon={salon} />
         {highlights.next ? <SoonestBar salon={salon} next={highlights.next} /> : null}
       </div>
     );
@@ -105,10 +121,7 @@ async function SalonHeader({ salon }: { salon: BookingSalon }) {
   const [demo, t] = await Promise.all([isDemoSalon(salon.id), getTranslations("demo")]);
   return (
     <div className="booking-salon">
-      {/* Sin foto, la inicial del salón sobre desinfectante (05-diseno.md §7). Decorativa. */}
-      <span className="salon-initial" aria-hidden="true">
-        {initial(salon.name)}
-      </span>
+      <SalonMark salon={salon} />
       <div className="booking-salon-text">
         <p className="booking-salon-name">{salon.name}</p>
         {salon.address ? <p className="hint">{salon.address}</p> : null}
@@ -141,9 +154,7 @@ async function SalonHero({
   return (
     <section className="salon-hero" aria-labelledby="salon-name">
       <div className="booking-salon">
-        <span className="salon-initial" aria-hidden="true">
-          {initial(salon.name)}
-        </span>
+        <SalonMark salon={salon} />
         <div className="booking-salon-text">
           <p className="booking-salon-name" id="salon-name">
             {salon.name}
@@ -171,6 +182,7 @@ async function SalonHero({
           </li>
         ) : null}
       </ul>
+      <SalonLinks salon={salon} />
       {next ? (
         <div className="salon-next">
           <p>
@@ -251,11 +263,6 @@ async function StepTitle({
       <h1>{title}</h1>
     </>
   );
-}
-
-/** Primera letra del nombre (sin partir un emoji ni una letra compuesta). */
-function initial(name: string): string {
-  return (Array.from(name.trim())[0] ?? "").toLocaleUpperCase();
 }
 
 function hrefFor(salon: BookingSalon, query: Record<string, string | undefined>) {
@@ -471,6 +478,7 @@ async function TimeOrDetails({
           staffChoice={staffChoice}
         />
 
+        <CancellationPolicy salon={salon} />
         <BookingForm
           slug={salon.slug}
           salonName={salon.name}

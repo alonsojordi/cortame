@@ -11,4 +11,5 @@ export * from "./schemas/booking";
 export * from "./calendar/ics";
 export * from "./agenda/layout";
 export * from "./schemas/directory";
+export * from "./schemas/salon-profile";
 export * from "./schemas/legal";

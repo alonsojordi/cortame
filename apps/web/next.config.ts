@@ -7,6 +7,10 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Las imágenes del salón se suben por una acción de servidor: hasta 4 MB (ADR 0020).
+  experimental: { serverActions: { bodySizeLimit: "5mb" } },
+  // El cartel en PDF lee las tipografías de esta carpeta en tiempo de ejecución.
+  outputFileTracingIncludes: { "/api/cartel/**": ["./server/share/fonts/**"] },
   transpilePackages: [
     "@cortame/core",
     "@cortame/db",
