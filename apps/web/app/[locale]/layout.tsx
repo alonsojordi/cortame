@@ -58,8 +58,6 @@ export default async function LocaleLayout({
             <div className="site-bar">
               <Link className="brand" href="/" aria-label={tn("home")}>
                 <span className="brand-name">{tc("appName")}</span>
-                {/* El peine al que le falta una púa: el hueco libre (05-diseno.md). */}
-                <span className="brand-comb" aria-hidden="true" />
               </Link>
               <div className="site-tools">
                 <AccountBar />

@@ -133,14 +133,14 @@ test.describe("entrar como cliente o como peluquería (ADR 0015)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Tu contraseña" })).toBeVisible();
     await expectNoA11yViolations(page);
 
-    await page.getByLabel("Contraseña").fill("peine2026");
+    await page.getByLabel("Contraseña").fill("clave2026");
     await page.getByRole("button", { name: "Guardar contraseña" }).click();
     await expect(page.getByRole("status")).toHaveText(
       "Contraseña guardada. A partir de ahora puedes entrar con ella.",
     );
 
     const other = await freshPage(browser, page);
-    await signInWithPassword(other, email, "peine2026");
+    await signInWithPassword(other, email, "clave2026");
     await expect(other).toHaveURL(/\/panel$/);
   });
 
