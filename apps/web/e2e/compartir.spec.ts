@@ -82,7 +82,7 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
     await page.goto(`/panel/salones/${salonId}/identidad`);
     await expectNoA11yViolations(page);
     const logo = page.getByRole("region", { name: "Logotipo" });
-    await logo.getByLabel("Imagen").setInputFiles({
+    await logo.getByLabel("Imagen", { exact: true }).setInputFiles({
       name: "logo.png",
       mimeType: "image/png",
       buffer: Buffer.from("esto no es una imagen"),
@@ -99,11 +99,14 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
       .withExif({ IFD0: { ImageDescription: "Casa de Juan" } })
       .jpeg()
       .toBuffer();
-    await page.getByRole("region", { name: "Logotipo" }).getByLabel("Imagen").setInputFiles({
-      name: "logo.jpg",
-      mimeType: "image/jpeg",
-      buffer: jpeg,
-    });
+    await page
+      .getByRole("region", { name: "Logotipo" })
+      .getByLabel("Imagen", { exact: true })
+      .setInputFiles({
+        name: "logo.jpg",
+        mimeType: "image/jpeg",
+        buffer: jpeg,
+      });
     await page
       .getByRole("region", { name: "Logotipo" })
       .getByLabel("Descripción de la imagen")
