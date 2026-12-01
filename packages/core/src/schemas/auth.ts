@@ -76,3 +76,9 @@ export const passwordSignUpSchema = z.object({
 /** Destinos permitidos tras canjear un enlace del correo en /auth/confirm. */
 export const AUTH_NEXT = ["contrasena"] as const;
 export const authNextSchema = z.enum(AUTH_NEXT);
+
+/**
+ * Casilla «Recordarme en este dispositivo» (ADR 0018): solo cuenta si está marcada.
+ * Marcarla es el consentimiento para la cookie de sesión persistente (LSSI-CE art. 22.2).
+ */
+export const rememberDeviceSchema = z.literal("on");

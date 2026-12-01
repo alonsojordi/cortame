@@ -69,6 +69,12 @@ values
   ('aaaa1111-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', 'owner'),
   ('aaaa2222-0000-4000-8000-000000000002', '22222222-2222-4222-8222-222222222222', 'owner');
 
+-- Los dos salones han aceptado el contrato de encargo vigente (RGPD art. 28, ADR 0018).
+insert into public.processing_agreements (salon_id, version, accepted_by)
+values
+  ('aaaa1111-0000-4000-8000-000000000001', '2026-12-01', '11111111-1111-4111-8111-111111111111'),
+  ('aaaa2222-0000-4000-8000-000000000002', '2026-12-01', '22222222-2222-4222-8222-222222222222');
+
 -- ---------------------------------------------------------------------------
 -- Modo prueba (ADR 0010): el entorno local y la CI funcionan como staging, con la MFA
 -- aplazable aunque el salón tenga citas. Los tests pgTAP prueban los dos modos.

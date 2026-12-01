@@ -78,6 +78,11 @@
       "changeError": "No hemos podido guardarla. Si ha pasado un rato, vuelve a pedir el enlace.",
       "samePassword": "Es la misma contraseña que ya tenías: elige otra.",
       "testHint": "En la versión de prueba: usuario test, contraseña test."
+    },
+    "remember": {
+      "label": "Recordarme en este dispositivo",
+      "hint": "Si la marcas, guardamos una cookie para que no tengas que entrar de nuevo durante 400 días. Si no, la sesión se cierra al cerrar el navegador. No la marques en un ordenador compartido.",
+      "link": "Política de cookies"
     }
   },
   "panel": {
@@ -176,8 +181,12 @@
         "limit": "Has llegado al máximo de 5 salones.",
         "generic": "No hemos podido crear el salón. Prueba de nuevo.",
         "review": "Revisa los campos marcados.",
-        "slugAuto": "El nombre es demasiado corto para crear la dirección: escríbela tú."
-      }
+        "slugAuto": "El nombre es demasiado corto para crear la dirección: escríbela tú.",
+        "agreement": "Marca la casilla para aceptar el contrato y crear el salón."
+      },
+      "agreement": "He leído y acepto el contrato de encargo del tratamiento",
+      "agreementHint": "Tu salón será el responsable de los datos de tus clientes y Cortame los guardará por tu cuenta (artículo 28 del RGPD).",
+      "agreementLink": "Leer el contrato de encargo"
     },
     "panelCta": "Crear mi salón"
   },
@@ -496,7 +505,7 @@
     "phoneHint": "Si no es de España, empieza por + y el prefijo.",
     "email": "Email",
     "privacyAccept": "He leído la información de privacidad",
-    "privacyInfo": "{salon} usa tus datos solo para gestionar tu cita. Cortame los trata por encargo del salón. Puedes pedir verlos, corregirlos o borrarlos.",
+    "privacyInfo": "{salon} es el responsable de tus datos y los usa solo para gestionar tu cita. Cortame los trata por encargo del salón. Puedes ver, corregir o borrar tus datos, y el resto de derechos del RGPD.",
     "privacyLink": "Información de privacidad completa",
     "submit": "Reservar a las {time}",
     "submitting": "Reservando…",
@@ -541,17 +550,21 @@
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",
-    "draft": "Borrador pendiente de revisión legal.",
-    "who": "Quién trata tus datos",
-    "whoText": "El salón en el que reservas es el responsable del tratamiento. Cortame es el encargado: guarda los datos por cuenta del salón y no los usa para nada más.",
+    "draft": "Borrador pendiente de revisión jurídica.",
+    "who": "Quién es el responsable",
+    "whoText": "El salón en el que reservas, con los datos de arriba. Cortame es el encargado del tratamiento: guarda los datos por cuenta del salón y no los usa para nada más.",
     "what": "Qué datos y para qué",
-    "whatText": "Tu nombre, tu móvil y tu email, para gestionar tu cita y avisarte si cambia algo.",
-    "basis": "Por qué podemos usarlos",
-    "basisText": "Porque nos pides una cita: es necesario para prestarte el servicio (artículo 6.1.b del RGPD).",
+    "whatText": "Tu nombre, tu móvil, tu email si lo das y tus citas, para gestionar tu cita, enviarte la confirmación y avisarte si cambia algo. No se usan para publicidad ni para hacer perfiles.",
+    "basis": "Por qué se pueden usar",
+    "basisText": "Porque pides una cita: es necesario para prestarte el servicio (artículo 6.1.b del RGPD).",
+    "recipients": "Quién más los ve",
+    "recipientsText": "Solo el salón y los proveedores técnicos de Cortame, con contrato y servidores en la Unión Europea: Supabase (base de datos), Vercel (web) y Resend (correos). Algunos son empresas de EE. UU., con las garantías del RGPD para las transferencias. No se ceden a nadie más salvo obligación legal.",
     "time": "Cuánto tiempo",
-    "timeText": "Mientras seas cliente del salón y, después, el tiempo que exija la ley.",
+    "timeText": "Mientras sigas viniendo al salón. Si pasan 24 meses sin ninguna cita, tus datos y tu historial se borran solos. Si el salón deja Cortame, se borran en 30 días.",
     "rights": "Tus derechos",
-    "rightsText": "Puedes pedir al salón ver, corregir o borrar tus datos, limitar su uso u oponerte a él, y llevártelos. Si no te atienden, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+    "rightsText": "Puedes pedir al salón ver, corregir o borrar tus datos, limitar su uso u oponerte a él, y llevártelos (artículos 15 a 22 del RGPD). Si no te atienden, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+    "more": "Más información",
+    "moreText": "Sobre Cortame y sus proveedores:",
     "back": "Volver a la reserva",
     "testNotice": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas."
   },
@@ -780,5 +793,30 @@
     "sms": "SMS a {name}",
     "noPhone": "No tenemos su teléfono.",
     "message": "Hola {name}, soy de {salon}. Vamos con unos {minutes} minutos de retraso: tu cita de las {time} empezará hacia las {newTime}. Perdona las molestias."
+  },
+  "legal": {
+    "footerLabel": "Información legal",
+    "privacy": "Privacidad",
+    "legalNotice": "Aviso legal",
+    "cookies": "Cookies",
+    "accessibility": "Accesibilidad",
+    "agreement": "Contrato de encargo",
+    "onlyIn": "Este texto legal solo está en castellano y en catalán. Te mostramos la versión en castellano.",
+    "draft": "Borrador pendiente de revisión jurídica.",
+    "updated": "Versión del {date}",
+    "accountNotice": "Cortame usa tu email para darte acceso a tu cuenta y escribirte sobre ella. Puedes ver, corregir o borrar tus datos cuando quieras.",
+    "accountNoticeLink": "Política de privacidad"
+  },
+  "agreement": {
+    "title": "Contrato de encargo del tratamiento",
+    "intro": "Tu salón es el responsable de los datos de tus clientes y Cortame los guarda por tu cuenta. La ley pide un contrato entre los dos (artículo 28 del RGPD).",
+    "pending": "Tu salón aún no ha aceptado el contrato de encargo vigente. Léelo y acéptalo para seguir guardando los datos de tus clientes con garantías.",
+    "accepted": "Aceptado el {date}. Versión {version}.",
+    "read": "Leer el contrato",
+    "accept": "Aceptar el contrato",
+    "accepting": "Guardando…",
+    "acceptedNotice": "Contrato aceptado.",
+    "error": "No se ha podido guardar. Si tienes la verificación en dos pasos, vuelve a entrar y prueba de nuevo.",
+    "link": "Contrato de encargo del tratamiento"
   }
 }

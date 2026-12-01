@@ -15,21 +15,21 @@ values ('d0d0d0d0-0000-4000-8000-0000000000d0', 'dddddddd-0000-4000-8000-0000000
 
 -- Permisos de la función
 select ok(
-  not has_function_privilege('anon', 'public.create_salon(text, text, text, text, text, text)', 'execute'),
+  not has_function_privilege('anon', 'public.create_salon(text, text, text, text, text, text, text)', 'execute'),
   'anon no puede ejecutar create_salon'
 );
 select ok(
-  has_function_privilege('authenticated', 'public.create_salon(text, text, text, text, text, text)', 'execute'),
+  has_function_privilege('authenticated', 'public.create_salon(text, text, text, text, text, text, text)', 'execute'),
   'authenticated puede ejecutar create_salon'
 );
 select is(
-  (select p.prosecdef from pg_catalog.pg_proc p where p.oid = 'public.create_salon(text, text, text, text, text, text)'::regprocedure),
+  (select p.prosecdef from pg_catalog.pg_proc p where p.oid = 'public.create_salon(text, text, text, text, text, text, text)'::regprocedure),
   true,
   'create_salon es security definer'
 );
 select ok(
   (select 'search_path=""' = any (p.proconfig) from pg_catalog.pg_proc p
-   where p.oid = 'public.create_salon(text, text, text, text, text, text)'::regprocedure),
+   where p.oid = 'public.create_salon(text, text, text, text, text, text, text)'::regprocedure),
   'create_salon fija search_path vacío'
 );
 
@@ -42,7 +42,7 @@ select set_config(
 );
 
 select lives_ok(
-  $$ select public.create_salon('Barbería D', 'barberia-d', 'Europe/Madrid', 'ca', '+34600111222', 'Carrer Major 1') $$,
+  $$ select public.create_salon('Barbería D', 'barberia-d', 'Europe/Madrid', 'ca', '+34600111222', 'Carrer Major 1', p_agreement_version => '2026-12-01') $$,
   'un usuario con sesión crea su salón'
 );
 select is(
@@ -56,7 +56,7 @@ select is(
   'guarda el idioma por defecto'
 );
 select throws_ok(
-  $$ select public.create_salon('Segundo sin MFA', 'segundo-d') $$,
+  $$ select public.create_salon('Segundo sin MFA', 'segundo-d', p_agreement_version => '2026-12-01') $$,
   '42501',
   'mfa required',
   'quien ya es owner y activó la MFA necesita aal2 para crear otro salón (RNF-01)'
@@ -70,19 +70,19 @@ select set_config(
 );
 
 select throws_ok(
-  $$ select public.create_salon('Otra', 'barberia-d') $$,
+  $$ select public.create_salon('Otra', 'barberia-d', p_agreement_version => '2026-12-01') $$,
   '23505',
   null,
   'el slug es único'
 );
 select throws_ok(
-  $$ select public.create_salon('Otra', 'otra-d', 'Marte/Olympus') $$,
+  $$ select public.create_salon('Otra', 'otra-d', 'Marte/Olympus', p_agreement_version => '2026-12-01') $$,
   '22023',
   'invalid time zone',
   'rechaza zonas horarias inexistentes'
 );
 select throws_ok(
-  $$ select public.create_salon('Otra', 'otra-d', 'Europe/Madrid', 'fr') $$,
+  $$ select public.create_salon('Otra', 'otra-d', 'Europe/Madrid', 'fr', p_agreement_version => '2026-12-01') $$,
   '23514',
   null,
   'rechaza idiomas no admitidos'
@@ -95,12 +95,12 @@ select throws_ok(
 );
 
 -- Límite de salones por propietario (5)
-select public.create_salon('D2', 'salon-d2');
-select public.create_salon('D3', 'salon-d3');
-select public.create_salon('D4', 'salon-d4');
-select public.create_salon('D5', 'salon-d5');
+select public.create_salon('D2', 'salon-d2', p_agreement_version => '2026-12-01');
+select public.create_salon('D3', 'salon-d3', p_agreement_version => '2026-12-01');
+select public.create_salon('D4', 'salon-d4', p_agreement_version => '2026-12-01');
+select public.create_salon('D5', 'salon-d5', p_agreement_version => '2026-12-01');
 select throws_ok(
-  $$ select public.create_salon('D6', 'salon-d6') $$,
+  $$ select public.create_salon('D6', 'salon-d6', p_agreement_version => '2026-12-01') $$,
   'P0001',
   'owned salon limit reached',
   'no se pueden tener más de 5 salones como owner'
@@ -113,11 +113,11 @@ select set_config(
   true
 );
 select lives_ok(
-  $$ select public.create_salon('Salón E1', 'salon-e1') $$,
+  $$ select public.create_salon('Salón E1', 'salon-e1', p_agreement_version => '2026-12-01') $$,
   'E crea su primer salón con aal1'
 );
 select lives_ok(
-  $$ select public.create_salon('Salón E2', 'salon-e2') $$,
+  $$ select public.create_salon('Salón E2', 'salon-e2', p_agreement_version => '2026-12-01') $$,
   'sin MFA activada, E crea otro salón con aal1 (MFA aplazada, ADR 0007)'
 );
 select is((select count(*)::int from public.salons where slug like '%d%'), 0, 'otro usuario no ve los salones de D');
@@ -127,7 +127,7 @@ reset role;
 set local role anon;
 select set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true);
 select throws_ok(
-  $$ select public.create_salon('Anon', 'anon-salon') $$,
+  $$ select public.create_salon('Anon', 'anon-salon', p_agreement_version => '2026-12-01') $$,
   '42501',
   null,
   'sin sesión no se puede crear un salón'
