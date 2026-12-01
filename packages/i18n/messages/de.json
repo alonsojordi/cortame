@@ -182,8 +182,12 @@
         "limit": "Du hast das Maximum von 5 Salons erreicht.",
         "generic": "Wir konnten den Salon nicht erstellen. Versuche es erneut.",
         "review": "Prüfe die markierten Felder.",
-        "slugAuto": "Der Name ist zu kurz, um die Adresse zu erstellen: Gib sie selbst ein."
-      }
+        "slugAuto": "Der Name ist zu kurz, um die Adresse zu erstellen: Gib sie selbst ein.",
+        "agreement": "Setze das Häkchen, um den Vertrag zu akzeptieren und den Salon anzulegen."
+      },
+      "agreement": "Ich habe den Auftragsverarbeitungsvertrag gelesen und akzeptiere ihn",
+      "agreementHint": "Dein Salon wird Verantwortlicher für die Daten deiner Kundschaft sein, und Cortame speichert sie in deinem Auftrag (Art. 28 DSGVO).",
+      "agreementLink": "Auftragsverarbeitungsvertrag lesen"
     },
     "panelCta": "Meinen Salon erstellen"
   },
@@ -510,7 +514,7 @@
     "phoneHint": "Wenn es keine spanische Nummer ist, beginne mit + und der Landesvorwahl.",
     "email": "E-Mail",
     "privacyAccept": "Ich habe die Datenschutzhinweise gelesen",
-    "privacyInfo": "{salon} nutzt deine Daten nur, um deinen Termin zu verwalten. Cortame verarbeitet sie im Auftrag des Salons. Du kannst verlangen, sie einzusehen, zu berichtigen oder zu löschen.",
+    "privacyInfo": "{salon} ist Verantwortlicher für deine Daten und nutzt sie nur, um deinen Termin zu verwalten. Cortame verarbeitet sie im Auftrag des Salons. Du kannst deine Daten einsehen, berichtigen oder löschen und deine weiteren Rechte nach der DSGVO nutzen.",
     "privacyLink": "Vollständige Datenschutzhinweise",
     "submit": "Um {time} buchen",
     "submitting": "Wird gebucht…",
@@ -554,18 +558,22 @@
     "popular": "am beliebtesten"
   },
   "privacy": {
-    "title": "Datenschutzhinweise für Buchungen",
+    "title": "Datenschutzinformationen zu Buchungen",
     "draft": "Entwurf, rechtliche Prüfung ausstehend.",
-    "who": "Wer deine Daten verarbeitet",
-    "whoText": "Der Salon, bei dem du buchst, ist der Verantwortliche. Cortame ist der Auftragsverarbeiter: Es speichert die Daten im Auftrag des Salons und nutzt sie für nichts anderes.",
+    "who": "Wer ist verantwortlich",
+    "whoText": "Der Salon, bei dem du buchst, mit den Angaben oben. Cortame ist Auftragsverarbeiter: Es speichert die Daten im Auftrag des Salons und nutzt sie für nichts anderes.",
     "what": "Welche Daten und wofür",
-    "whatText": "Dein Name, deine Handynummer und deine E-Mail, um deinen Termin zu verwalten und dich bei Änderungen zu informieren.",
-    "basis": "Warum wir sie nutzen dürfen",
-    "basisText": "Weil du einen Termin bei uns anfragst: Das ist nötig, um die Leistung zu erbringen (Art. 6 Abs. 1 lit. b DSGVO).",
+    "whatText": "Dein Name, deine Handynummer, deine E-Mail-Adresse, falls du sie angibst, und deine Termine, um deinen Termin zu verwalten, dir die Bestätigung zu senden und dich bei Änderungen zu informieren. Sie werden nicht für Werbung oder Profilbildung genutzt.",
+    "basis": "Warum sie genutzt werden dürfen",
+    "basisText": "Weil du einen Termin anfragst: Das ist für die Erbringung der Leistung erforderlich (Art. 6 Abs. 1 lit. b DSGVO).",
+    "recipients": "Wer sie noch sieht",
+    "recipientsText": "Nur der Salon und die technischen Dienstleister von Cortame, mit Vertrag und Servern in der Europäischen Union: Supabase (Datenbank), Vercel (Website) und Resend (E-Mails). Einige sind US-Unternehmen, mit den Garantien der DSGVO für Übermittlungen. Sie werden an niemanden sonst weitergegeben, außer wenn das Gesetz es verlangt.",
     "time": "Wie lange",
-    "timeText": "Solange du Kundin oder Kunde des Salons bist und danach so lange, wie es das Gesetz verlangt.",
+    "timeText": "Solange du weiter in den Salon kommst. Nach 24 Monaten ohne Termin werden deine Daten und dein Verlauf automatisch gelöscht. Wenn der Salon Cortame verlässt, werden sie innerhalb von 30 Tagen gelöscht.",
     "rights": "Deine Rechte",
-    "rightsText": "Du kannst vom Salon verlangen, deine Daten einzusehen, zu berichtigen oder zu löschen, ihre Nutzung einzuschränken oder ihr zu widersprechen und sie mitzunehmen. Wenn er nicht reagiert, kannst du dich bei der spanischen Datenschutzbehörde beschweren (aepd.es).",
+    "rightsText": "Du kannst vom Salon verlangen, deine Daten einzusehen, zu berichtigen oder zu löschen, ihre Nutzung einzuschränken oder ihr zu widersprechen und sie mitzunehmen (Art. 15 bis 22 DSGVO). Wenn du keine Antwort bekommst, kannst du dich bei der spanischen Datenschutzbehörde beschweren (aepd.es).",
+    "more": "Weitere Informationen",
+    "moreText": "Über Cortame und seine Dienstleister:",
     "back": "Zurück zur Buchung",
     "testNotice": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
   },
@@ -812,5 +820,30 @@
     "sms": "SMS an {name}",
     "noPhone": "Wir haben keine Telefonnummer.",
     "message": "Hallo {name}, hier ist {salon}. Wir sind etwa {minutes} Minuten im Verzug: Dein Termin um {time} beginnt gegen {newTime}. Entschuldige die Unannehmlichkeiten."
+  },
+  "legal": {
+    "footerLabel": "Rechtliche Hinweise",
+    "privacy": "Datenschutz",
+    "legalNotice": "Impressum",
+    "cookies": "Cookies",
+    "accessibility": "Barrierefreiheit",
+    "agreement": "Auftragsverarbeitungsvertrag",
+    "onlyIn": "Dieser Rechtstext ist nur auf Spanisch und Katalanisch verfügbar. Wir zeigen dir die spanische Fassung.",
+    "draft": "Entwurf, rechtliche Prüfung ausstehend.",
+    "updated": "Fassung vom {date}",
+    "accountNotice": "Cortame nutzt deine E-Mail-Adresse, um dir Zugang zu deinem Konto zu geben und dir dazu zu schreiben. Du kannst deine Daten jederzeit einsehen, berichtigen oder löschen.",
+    "accountNoticeLink": "Datenschutzerklärung"
+  },
+  "agreement": {
+    "title": "Auftragsverarbeitungsvertrag",
+    "intro": "Dein Salon ist Verantwortlicher für die Daten deiner Kundschaft, und Cortame speichert sie in deinem Auftrag. Das Gesetz verlangt einen Vertrag zwischen beiden (Art. 28 DSGVO).",
+    "pending": "Dein Salon hat den aktuellen Auftragsverarbeitungsvertrag noch nicht akzeptiert. Lies und akzeptiere ihn, damit die Daten deiner Kundschaft weiter mit Garantien gespeichert werden.",
+    "accepted": "Akzeptiert am {date}. Fassung {version}.",
+    "read": "Vertrag lesen",
+    "accept": "Vertrag akzeptieren",
+    "accepting": "Wird gespeichert…",
+    "acceptedNotice": "Vertrag akzeptiert.",
+    "error": "Das Speichern ist fehlgeschlagen. Wenn du die Zwei-Schritt-Verifizierung nutzt, melde dich erneut an und versuche es noch einmal.",
+    "link": "Auftragsverarbeitungsvertrag"
   }
 }

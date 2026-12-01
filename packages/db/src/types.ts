@@ -129,6 +129,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"processing_agreements": {
+                  Row: {
+                    "accepted_at": string,"accepted_by": string | null,"salon_id": string,"version": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accepted_at"?: string,"accepted_by"?: string | null,"salon_id": string,"version": string
+                  }
+                  Update: {
+                    "accepted_at"?: string,"accepted_by"?: string | null,"salon_id"?: string,"version"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "processing_agreements_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"salon_closures": {
                   Row: {
                     "created_at": string,"ends_on": string,"id": string,"name": string | null,"salon_id": string,"starts_on": string
@@ -327,7 +347,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "accept_staff_invitation":
+            "accept_processing_agreement":
+{ Args: { "p_salon_id": string,"p_version": string }; Returns: undefined
+                           },
+"accept_staff_invitation":
 { Args: { "p_invitation_id": string }; Returns: string
                            },
 "book_appointment":
@@ -347,7 +370,7 @@ isOneToOne: false
 { Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone": string,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": string,"p_walk_in"?: boolean }; Returns: string
                            },
 "create_salon":
-{ Args: { "p_address"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
+{ Args: { "p_address"?: string,"p_agreement_version"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
                            },
 "demo_account_kind":
 { Args: Record<PropertyKey, never>; Returns: string

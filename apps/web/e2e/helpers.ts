@@ -144,6 +144,7 @@ export async function createOwnedSalon(page: Page, email: string, name: string):
   await signIn(page, email);
   await page.goto("/panel/salon/nuevo");
   await page.getByLabel("Nombre del salón").fill(name);
+  await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
   await page.getByRole("button", { name: "Crear salón" }).click();
   await enrollTotp(page);
   await page.getByRole("link", { name }).click();

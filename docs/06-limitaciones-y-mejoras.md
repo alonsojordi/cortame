@@ -67,7 +67,11 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## Otras mejoras pendientes
 
 - **Límite de tasa de la reserva en Postgres** (ADR 0009). Basta para salones pequeños. Con mucho tráfico, pasar a un almacén en memoria (por ejemplo Upstash Redis, con plan gratuito limitado) sin cambiar la Server Action.
-- **Información de privacidad de la reserva:** borrador hasta la revisión legal de la iteración 5 (RGPD art. 13 y LOPDGDD art. 11).
+- **Textos legales en borrador** (RF-61, ADR 0018): privacidad, aviso legal, cookies, accesibilidad, contrato de encargo y la información de privacidad de cada salón. Faltan los datos del titular (`[COMPLETAR]`) y la revisión jurídica de `docs/legal/revision-juridica.md`. Solo están en castellano y catalán.
+- **Vercel Hobby no tiene contrato de encargo.** El DPA de Vercel solo cubre Pro y Enterprise (https://vercel.com/legal/dpa, §1). Antes de tratar datos reales de clientes hay que pasar a Pro (de pago) o a otro alojamiento con DPA en el plan gratuito.
+- **Borrado de clientes inactivos solo en staging** (RNF-55, ADR 0018): `app.purge_inactive_clients()` se ejecuta cada noche desde `demo-diaria.yml`. Producción necesitará su propio workflow programado (o `pg_cron`, si está en el plan). El plazo es fijo (24 meses); RNF-55 pide que lo elija cada salón.
+- **Sin copias de seguridad automáticas** en Supabase Free (https://supabase.com/kb/faqs/platform/free-plan-backups). Se pueden hacer a mano con la CLI. Las automáticas son del plan Pro.
+- **La sesión del panel se cierra al cerrar el navegador** (ADR 0018): las cookies de Supabase son solo de sesión para no necesitar banner. Un "Recordarme" pediría consentimiento.
 - **Correos de las citas sin cola de reintentos** (RF-34): se envían justo después de responder (`after()` de Next.js). Si Resend falla, se registra solo el motivo y no se reintenta. La confirmación sigue en la página del enlace de gestión (`/cita/<token>`). La mejora es el patrón outbox de `03-arquitectura.md` §4, con un proceso programado. El cron de Vercel Hobby solo se ejecuta una vez al día, así que haría falta `pg_cron` en Supabase o un plan de pago.
 - **Sin `RESEND_API_KEY` no salen correos de citas.** La reserva funciona igual. Para enviar a cualquier dirección, Resend exige verificar un dominio propio (ADR 0004).
 - **El `.ics` termina con la limpieza incluida** (la hora en que el profesional queda libre), no con el fin del servicio.

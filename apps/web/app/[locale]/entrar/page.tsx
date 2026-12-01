@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { AccountPrivacyNotice } from "@/components/legal/account-privacy-notice";
 import { Link } from "@/i18n/navigation";
 import { signInAsTestUser } from "@/server/auth/actions";
 import { testLoginConfigFromProcess } from "@/server/auth/test-login-config";
@@ -44,6 +45,7 @@ export default async function LoginPage({
         <p>{t("salonBody")}</p>
         <p>{t("intro")}</p>
         <LoginForm />
+        <AccountPrivacyNotice />
         <h3>{t("otherWays")}</h3>
         <ul className="link-list">
           <li>

@@ -3,11 +3,12 @@ import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@cortame/db";
 import { cookies } from "next/headers";
 import { serverEnv } from "../env";
+import { asSessionCookie } from "./cookie-options";
 
 /**
  * Cliente de Supabase para Server Components, Server Actions y Route Handlers.
  * Sigue la guía oficial "Server-Side Auth for Next.js": la sesión vive en cookies
- * HttpOnly gestionadas por @supabase/ssr (RNF-03). Crear uno nuevo por petición.
+ * gestionadas por @supabase/ssr (RNF-03), solo de sesión (ADR 0018). Crear uno nuevo por petición.
  */
 export async function createSupabaseServerClient() {
   // cookies() primero: marca la página como dinámica antes de leer el entorno.
@@ -25,7 +26,7 @@ export async function createSupabaseServerClient() {
         setAll(cookiesToSet) {
           try {
             for (const { name, value, options } of cookiesToSet) {
-              cookieStore.set(name, value, options);
+              cookieStore.set(name, value, asSessionCookie(options));
             }
           } catch {
             // Desde un Server Component no se pueden escribir cookies; proxy.ts ya refresca la sesión.
