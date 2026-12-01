@@ -34,3 +34,25 @@ En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizac
 - Un choque entre dos PR fusionados el mismo día se detecta por la noche, no al momento. Mientras tanto, `rama-prueba` ya habrá copiado `main` a la rama de pruebas.
 - Si un PR solo cambia documentación, sus comprobaciones de pgTAP y e2e aparecen como saltadas (skipped), no como fallidas.
 - Opciones si sigue sin bastar: hacer público el repositorio (los ejecutores estándar son gratis en repositorios públicos) o usar un ejecutor propio (self-hosted, gratis). Ver docs/06.
+
+## Limitaciones que aceptamos
+- **`main` solo se comprueba por la noche.** Si dos PR que pasaron la CI por separado chocan al fusionarlos, no se detecta hasta la CI nocturna. Mientras tanto, `rama-prueba` ya habrá copiado ese `main` a la web de pruebas con amigos. Si hace falta antes, se lanza a mano: Actions → ci → Run workflow.
+- **Las pruebas se eligen según los archivos cambiados.** Un PR sin cambios en la base de datos no pasa pgTAP. Un PR solo de documentación no pasa los e2e. Si un archivo afecta a algo y no está en la lista de `ci-cambios.sh` (por ejemplo, un archivo de configuración nuevo en la raíz que cambie la base de datos), esas pruebas no correrán. Al crear carpetas o archivos de configuración nuevos, hay que revisar esa lista.
+- **Si fallan lint, tipos o tests, no hay resultado de e2e** en esa ejecución. Hay que arreglar lo primero para saber si los e2e pasan.
+- **El resultado completo tarda unos 2 minutos más**, porque pgTAP y e2e esperan a lint, tipos y tests.
+- **Dependabot propone actualizaciones una vez al mes**, no cada semana. Las de seguridad siguen llegando cuando se publican.
+- **Los programados de GitHub pueden retrasarse** en horas de mucha carga, y alguno puede no ejecutarse ([GitHub Docs, «Events that trigger workflows»](https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule)).
+
+## Si algún día el repositorio se hace público
+Los ejecutores estándar son gratis en los repositorios públicos ([GitHub Docs, «GitHub Actions billing»](https://docs.github.com/en/billing/concepts/product-billing/github-actions)), así que los recortes de este ADR dejan de hacer falta. Antes de cambiar la visibilidad:
+
+1. **Revisar el historial completo**, no solo el último commit: todo lo subido alguna vez se podrá ver. Buscar claves, contraseñas, tokens, correos personales y datos reales de personas. Si aparece algo, cambiar ese secreto (rotarlo) antes de publicar: borrarlo del historial no basta, porque puede haber copias.
+2. **Activar el escaneo de secretos y la protección al hacer push** (Settings → Code security). En los repositorios públicos son gratis.
+3. **Proteger `main`** con una regla (ruleset): solo por PR, con la CI en verde y una revisión. En un repositorio público del plan Free sí está disponible. Marcar como obligatorias las tres comprobaciones de `ci.yml`.
+4. **Volver a la CI completa en cada PR y en `main`:** recuperar el `push` a `main` en `ci.yml`, quitar el programado nocturno y decidir si se mantiene `ci-cambios.sh`. Con comprobaciones obligatorias, un trabajo que se salta por una condición cuenta como correcto y no impide fusionar ([GitHub Docs, «Troubleshooting required status checks»](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks)).
+5. **PR desde forks:** en Settings → Actions → General, elegir «Require approval for all outside collaborators», para que nadie de fuera ejecute workflows sin tu aprobación. No usar nunca `pull_request_target` con código del PR. Los workflows ya tienen `permissions` mínimos, y `supabase-staging.yml` ya no se ejecuta en PR de forks, que no reciben los secretos.
+6. **Vercel:** comprobar que los PR desde forks no despliegan previews con las variables de staging sin autorización (protección de forks de Git en Vercel).
+7. **Elegir una licencia** (o dejar claro que no se concede ninguna). Sin licencia, se puede ver el código, pero no reutilizarlo.
+8. **Volver a Dependabot semanal** si se quiere.
+9. **Programados:** en un repositorio público, GitHub desactiva los workflows programados tras 60 días sin actividad (`ci` nocturno y `demo-diaria`).
+10. Actualizar este ADR (estado «sustituida») y `docs/06`.
