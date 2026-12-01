@@ -53,10 +53,7 @@ test.describe("app instalable y avisos (RF-44)", () => {
 
   test("el propietario activa y desactiva los avisos de su dispositivo", async ({
     page,
-    context,
   }, testInfo) => {
-    // Chromium sin interfaz parte con el permiso de avisos en «denegado».
-    await context.grantPermissions(["notifications"]);
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const endpoint = `https://updates.push.services.mozilla.com/wpush/v2/${stamp}`;
     await page.addInitScript(
@@ -76,7 +73,13 @@ test.describe("app instalable y avisos (RF-44)", () => {
           current = fake;
           return fake as unknown as PushSubscription;
         };
-        Notification.requestPermission = async () => "granted";
+        // Chromium sin interfaz devuelve «denied» aunque se conceda el permiso.
+        let permission: NotificationPermission = "default";
+        Object.defineProperty(Notification, "permission", { get: () => permission });
+        Notification.requestPermission = async () => {
+          permission = "granted";
+          return permission;
+        };
       },
       { endpoint, p256dh: P256DH, auth: AUTH },
     );
