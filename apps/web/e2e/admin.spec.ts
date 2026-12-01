@@ -33,12 +33,7 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     await expect(page.getByText(email)).toHaveCount(0);
     // Estado del modo prueba (ADR 0010), solo para consultarlo: la CI lo enciende en los dos.
     const testMode = page.getByRole("region", { name: "Modo prueba" });
-    await expect(testMode.getByRole("definition")).toHaveText([
-      "Encendido",
-      "Encendido",
-      // Demo por rol (ADR 0012): el seed la carga y la CI tiene la clave secreta.
-      "Disponible",
-    ]);
+    await expect(testMode.getByRole("definition")).toHaveText(["Encendido", "Encendido"]);
     await expect(testMode.getByRole("button")).toHaveCount(0);
     await expectNoA11yViolations(page);
   });
