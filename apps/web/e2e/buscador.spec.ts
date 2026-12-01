@@ -100,11 +100,13 @@ test.describe("buscador de salones (RF-3D)", () => {
     );
     await expect(section).toContainText("Tu salón sale en el buscador.");
 
+    // Se vuelve con goto a la dirección guardada: goBack seguido de reload podía chocar con la
+    // navegación de vuelta aún en curso (net::ERR_ABORTED).
+    const salonUrl = page.url();
     await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
     await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
 
-    await page.goBack();
-    await page.reload();
+    await page.goto(salonUrl);
     await section.getByRole("button", { name: "Dejar de aparecer" }).click();
     // La página tiene otro aviso, el de "copiado" (vacío): se busca el de guardado.
     await expect(page.getByRole("status").filter({ hasText: "Listo:" })).toHaveText(

@@ -16,8 +16,7 @@ En `ci.yml`:
 1. **Primero lint, tipos y tests.** pgTAP y e2e esperan a que pasen. Si fallan, no se gastan los 10 minutos de e2e en un PR que de todas formas hay que arreglar. A cambio, el resultado completo tarda unos 2 minutos más.
 2. **Solo lo que el PR toca** (`.github/scripts/ci-cambios.sh`). Lint, tipos, tests y la build corren siempre, también en un PR de documentación (comprueban el formato del Markdown). pgTAP corre si cambia `supabase/`, `packages/db/`, las dependencias o la propia CI. e2e corre si cambia algo más que documentación, `.claude/`, los tests pgTAP o los otros workflows. Ante cualquier duda, lo ejecuta todo.
 3. **`main` no repite la CI tras cada fusión.** Cada PR ya pasó la CI completa contra `main`. Para detectar choques entre PR fusionados seguidos, la CI completa corre en `main` una vez cada noche (02:41 UTC), solo si hubo alguna fusión en las últimas 26 horas. También se puede lanzar a mano (Actions → ci → Run workflow).
-4. **Playwright con 2 procesos en la CI.** Por defecto usa la mitad de los núcleos, y el ejecutor de un repositorio privado tiene 2, así que corría con un solo proceso. Los tests ya eran `fullyParallel`.
-5. Se mantienen `concurrency` con `cancel-in-progress` por rama, la caché de pnpm y `timeout-minutes` en cada trabajo.
+4. Se mantienen `concurrency` con `cancel-in-progress` por rama, la caché de pnpm y `timeout-minutes` en cada trabajo.
 
 En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizaciones agrupadas en un PR por ecosistema. Las actualizaciones de seguridad no dependen de este calendario ([GitHub Docs, «Dependabot options reference»](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)).
 
@@ -25,12 +24,13 @@ En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizac
 
 ## Alternativas descartadas
 - Dividir e2e en varios trabajos en paralelo (shards): termina antes, pero se factura cada trabajo, así que gasta lo mismo o más.
+- Playwright con 2 procesos en la CI (el ejecutor de un repositorio privado tiene 2 núcleos y Playwright usa la mitad): se probó en el PR y los e2e pasaron de unos 8 minutos a 7,5, dentro de la variación normal, y apareció un fallo intermitente. No compensa.
 - Guardar en caché los navegadores de Playwright: la descarga tarda unos 28 s, y casi todo es la instalación de dependencias del sistema, que igualmente hay que hacer. Ahorra muy poco y añade pasos.
 - `paths-ignore` en el workflow: salta también lint y formato en los PR de documentación.
 - e2e solo en PR que no son borrador: ahorraría mucho, pero cambia la forma de trabajar de todos los hilos. Queda como opción si no basta.
 
 ## Consecuencias
-- Estimación con los datos del 1 de diciembre: de unos 525 a unos 320 minutos al día de trabajo intenso (unos 90 menos en `main`, 70 menos con 2 procesos en e2e y entre 20 y 40 menos por saltar pgTAP y por fallar antes). No basta para un mes entero a ese ritmo: lo que más gasta es el número de pushes a los PR.
+- Estimación con los datos del 1 de diciembre: de unos 525 a unos 400 minutos al día de trabajo intenso (unos 90 menos en `main` y entre 20 y 40 menos por saltar pgTAP y por no lanzar e2e cuando fallan lint, tipos o tests). No basta para un mes entero a ese ritmo: lo que más gasta es el número de pushes a los PR.
 - Un choque entre dos PR fusionados el mismo día se detecta por la noche, no al momento. Mientras tanto, `rama-prueba` ya habrá copiado `main` a la rama de pruebas.
 - Si un PR solo cambia documentación, sus comprobaciones de pgTAP y e2e aparecen como saltadas (skipped), no como fallidas.
 - Opciones si sigue sin bastar: hacer público el repositorio (los ejecutores estándar son gratis en repositorios públicos) o usar un ejecutor propio (self-hosted, gratis). Ver docs/06.
