@@ -89,16 +89,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"clients": {
+                },"client_notes": {
                   Row: {
-                    "created_at": string,"email": string | null,"id": string,"locale": string,"name": string,"phone": string,"salon_id": string,"updated_at": string
+                    "body": string,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"salon_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name": string,"phone": string,"salon_id": string,"updated_at"?: string
+                    "body": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"salon_id": string
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name"?: string,"phone"?: string,"salon_id"?: string,"updated_at"?: string
+                    "body"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"salon_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_notes_client_fkey"
+      columns: ["client_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "anonymized_at": string | null,"created_at": string,"email": string | null,"id": string,"locale": string,"name": string,"notes": string | null,"phone": string,"salon_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name": string,"notes"?: string | null,"phone": string,"salon_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name"?: string,"notes"?: string | null,"phone"?: string,"salon_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -367,6 +387,24 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+"add_client_note":
+{ Args: { "p_body": string,"p_client_id": string }; Returns: string
+                           },
+"delete_client_note":
+{ Args: { "p_note_id": string }; Returns: undefined
+                           },
+"erase_client":
+{ Args: { "p_client_id": string }; Returns: undefined
+                           },
+"merge_clients":
+{ Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined
+                           },
+"set_client_notes":
+{ Args: { "p_client_id": string,"p_notes": string }; Returns: undefined
+                           },
+"update_client_contact":
+{ Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined
+                           },
             "accept_processing_agreement":
 { Args: { "p_salon_id": string,"p_version": string }; Returns: undefined
                            },
