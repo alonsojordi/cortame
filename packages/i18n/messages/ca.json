@@ -1116,11 +1116,16 @@
       "staff_removed": "Va treure un professional",
       "team_role_changed": "Va canviar el rol d'un compte",
       "import": "Va importar clients o cites",
-      "import_undone": "Va desfer una importació"
+      "import_undone": "Va desfer una importació",
+      "deletion_requested": "Va demanar la baixa del saló",
+      "deletion_cancelled": "Va cancel·lar la baixa del saló"
     },
     "importTitle": "Porta dades d'una altra agenda",
     "importHint": "Importa els teus clients i les cites futures des d'un fitxer CSV, amb vista prèvia i la possibilitat de desfer-ho.",
-    "importButton": "Importa dades"
+    "importButton": "Importa dades",
+    "deletionTitle": "Dona de baixa el saló",
+    "deletionHint": "Esborra el saló i totes les seves dades amb un justificant. Abans te n'endus una còpia i hi ha un temps d'espera per poder cancel·lar.",
+    "deletionButton": "Dona de baixa el saló"
   },
   "importPage": {
     "metaTitle": "Porta dades d'una altra agenda",
@@ -1219,5 +1224,76 @@
     "undo": "Desfés",
     "undone": "Desfeta",
     "undoDone": "Importació desfeta: {appointments, plural, one {# cita esborrada} other {# cites esborrades}} i {clients, plural, one {# client esborrat} other {# clients esborrats}}."
+  },
+  "deletionPage": {
+    "metaTitle": "Dona de baixa el saló",
+    "title": "Dona de baixa el saló",
+    "intro": "Si deixes d'usar Cortame, pots esborrar el saló i totes les seves dades. És definitiu, però abans te n'endus una còpia i tens un temps per repensar-t'ho.",
+    "ownerOnly": "Només el propietari del saló el pot donar de baixa.",
+    "notices": {
+      "pedida": "Baixa demanada. Guarda l'enllaç del justificant: et servirà per comprovar l'esborrat.",
+      "cancelada": "Baixa cancel·lada. El saló continua com estava."
+    },
+    "errors": {
+      "datos": "Revisa les dades: tria els dies d'espera i marca la casella de confirmació.",
+      "exportacion": "Abans de demanar la baixa has de descarregar les teves dades. Descarrega-les i torna-ho a provar.",
+      "permiso": "Només el propietari, amb el segon factor verificat, pot demanar la baixa.",
+      "pedida": "La baixa ja estava demanada.",
+      "espera": "Encara no ha acabat l'espera.",
+      "error": "No s'ha pogut completar l'operació. Torna-ho a provar."
+    },
+    "pendingTitle": "Baixa programada",
+    "pendingText": "El saló i totes les seves dades s'esborraran el {date}. Fins llavors el saló continua funcionant i pots cancel·lar la baixa.",
+    "pendingDue": "L'espera ha acabat. El saló s'esborrarà automàticament en les pròximes hores; si ho prefereixes, el pots esborrar ara.",
+    "receiptTitle": "Justificant de la baixa",
+    "receiptHint": "Guarda aquest enllaç. Serveix per comprovar, quan vulguis, que la baixa es va demanar i que les dades s'han esborrat. No conté dades personals ni el nom del saló.",
+    "receiptLink": "Obre el justificant",
+    "cancel": "Cancel·la la baixa",
+    "deleteNow": "Esborra el saló ara",
+    "deleteNowHint": "Esborra ara el saló i tot el que és seu, sense esperar l'execució automàtica. No es pot desfer.",
+    "whatTitle": "Com funciona",
+    "step1": "Descarregues una còpia de les teves dades (és obligatori i val 7 dies).",
+    "step2": "Tries quants dies esperar. El saló continua funcionant i pots cancel·lar la baixa quan vulguis.",
+    "step3": "Passada l'espera s'esborren el saló, els clients, les cites, els serveis, l'equip i el registre d'activitat, i queda un justificant sense dades personals.",
+    "keepAccount": "El teu compte personal no s'esborra amb el saló: pots continuar entrant i crear-ne un altre.",
+    "exportTitle": "1. Descarrega les teves dades",
+    "exportOk": "Has descarregat les teves dades en els últims 7 dies. Pots continuar.",
+    "exportMissing": "Encara no has descarregat les teves dades en els últims 7 dies.",
+    "exportLink": "Descarrega les meves dades",
+    "requestTitle": "2. Demana la baixa",
+    "waitLabel": "Dies d'espera",
+    "waitHint": "Durant l'espera el saló continua funcionant i pots cancel·lar la baixa.",
+    "waitOption": "{days, plural, one {# dia} other {# dies}}",
+    "confirm": "Entenc que s'esborraran totes les dades del saló i que no es pot desfer.",
+    "submit": "Demana la baixa del saló",
+    "submitBlocked": "Descarrega primer les teves dades per poder demanar la baixa.",
+    "banner": "Aquest saló s'esborrarà el {date}.",
+    "bannerDue": "L'espera de la baixa d'aquest saló ha acabat: s'esborrarà en les pròximes hores.",
+    "bannerLink": "Veure la baixa"
+  },
+  "receiptPage": {
+    "metaTitle": "Justificant de baixa",
+    "title": "Justificant de baixa d'un saló",
+    "intro": "Aquí es comprova una baixa de saló a Cortame. El justificant no conté dades personals.",
+    "status": {
+      "pending": "Pendent: la baixa està demanada i s'executarà a la data indicada.",
+      "cancelled": "Cancel·lada: la baixa es va cancel·lar i no es va esborrar res.",
+      "executed": "Executada: el saló i totes les seves dades s'han esborrat."
+    },
+    "code": "Codi del justificant",
+    "requested": "Demanada el",
+    "scheduled": "Prevista per al",
+    "cancelledAt": "Cancel·lada el",
+    "executedAt": "Executada el",
+    "countsTitle": "El que hi havia i s'ha esborrat",
+    "clients": "Fitxes de clients",
+    "appointments": "Cites",
+    "services": "Serveis",
+    "staff": "Professionals",
+    "fingerprintTitle": "Empremta del justificant",
+    "fingerprintHint": "Un resum SHA-256 de les dades d'aquesta pàgina. Serveix per comprovar que una còpia impresa o desada no s'ha alterat.",
+    "refTitle": "Referència del saló",
+    "refHint": "L'SHA-256 de l'identificador intern del saló. No permet saber quin saló era, però qui el conservi pot comprovar que és el seu.",
+    "privacy": "Cortame no guarda aquí noms, telèfons, el nom del saló ni cap altra dada personal."
   }
 }

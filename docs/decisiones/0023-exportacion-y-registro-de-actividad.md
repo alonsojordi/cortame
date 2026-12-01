@@ -1,6 +1,6 @@
 # ADR 0023 · Exportación completa del salón y registro de actividad
 
-Fecha: 2026-12-01 · Estado: aceptada · Relacionada: ADR 0021 (fichas), 0022 (avisos) · Requisitos: RF-62, RF-64, RNF-40, RNF-41 (RF-63 se añade en el apartado «Importación» de abajo; RF-65 llega en el PR siguiente) · RGPD art. 20 (portabilidad) y art. 5.1.f y 32 (seguridad)
+Fecha: 2026-12-01 · Estado: aceptada · Relacionada: ADR 0021 (fichas), 0022 (avisos) · Requisitos: RF-62, RF-64, RNF-40, RNF-41 (RF-63 se añade en el apartado «Importación» de abajo; RF-65 se añade en el apartado «Baja del salón» de abajo) · RGPD art. 20 (portabilidad) y art. 5.1.f y 32 (seguridad)
 
 ## Contexto
 Cambiar de agenda es lo que más cuesta, y «tus datos son tuyos» tiene que ser una función, no un eslogan. Además, el propietario debe poder ver quién ha tocado datos sensibles. El prompt 9 se reparte en tres PR: este (exportar y auditar), la importación (RF-63) y la baja del salón (RF-65).
@@ -50,3 +50,17 @@ Cambiar de agenda es lo que más cuesta, y «tus datos son tuyos» tiene que ser
 
 **Consecuencias.** Las filas con un estado «cancelada» de un `citas.csv` exportado se importarían como confirmadas si son futuras: antes de importar un archivo de Cortame conviene quitarlas. Mejora posible: leer la columna `estado`.
 
+
+## Baja del salón (RF-65, tercer PR del prompt 9)
+
+**Decisión.** El propietario (con el segundo factor) puede dar de baja el salón desde `/panel/salones/<salón>/datos/baja`. El borrado es definitivo, pero con tres frenos y una prueba:
+- **Exportar primero.** La petición se rechaza si el registro de actividad no tiene una descarga de datos (`export`) de los últimos 7 días (error `55000`). Se comprueba en Postgres, no solo en la pantalla.
+- **Espera elegida: 1, 7, 14 o 30 días** (`wait_days` entre 1 y 30). Durante la espera el salón sigue funcionando y se puede cancelar; un aviso lo recuerda en todas las pantallas del salón.
+- **Ejecución automática.** Una tarea diaria de Vercel (`vercel.json`, `/api/cron/bajas`, 04:17 UTC) borra los salones cuya espera ha terminado. La ruta exige `Authorization: Bearer <CRON_SECRET>` (https://vercel.com/docs/cron-jobs/manage-cron-jobs#securing-cron-jobs), lo compara en tiempo constante y responde 404 sin la clave. Si la tarea falla, el propietario puede pulsar «Borrar el salón ahora» cuando la espera ha terminado. Antes de borrar la fila del salón se eliminan sus archivos de Storage por la API de Storage (Supabase no deja borrar `storage.objects` con SQL: https://supabase.com/docs/guides/storage/management/delete-objects).
+- **Justificante público** (`/baja/<código>`, no indexable, tabla `deletion_receipts`): fechas, estado (pendiente, cancelada, ejecutada), cuántas fichas, citas, servicios y profesionales había, una referencia SHA-256 del id del salón y una huella SHA-256 recalculable de todo lo anterior. **No lleva datos personales ni el nombre del salón.** Cualquiera que tenga el enlace puede comprobarlo; el código es un UUID aleatorio. La tabla no tiene permisos directos: solo se lee con `verify_deletion_receipt`.
+- **Registro de actividad:** `deletion_requested` y `deletion_cancelled`. El registro desaparece con el salón; la prueba queda en el justificante.
+- **Qué no se borra:** la cuenta personal del propietario (puede crear otro salón). Las demos no se pueden dar de baja.
+
+**Alternativas descartadas.** Borrar al momento (sin margen para arrepentirse); enviar el justificante por correo (hace falta el correo propio, P4; mientras tanto se muestra el enlace); un justificante con el nombre del salón (sería un dato personal que sobrevive al borrado).
+
+**Consecuencias.** Las copias de seguridad de Supabase quedan fuera: el plan gratuito no las hace (ver docs/06).
