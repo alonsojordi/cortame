@@ -41,6 +41,7 @@ export const legalEs: LegalTexts = {
               "Equipo: nombre de cada profesional y, si el salón le invita, su email. La invitación caduca a los 7 días.",
               "Seguridad: para frenar abusos, la web cuenta los intentos de reserva por dirección IP. La IP no se guarda en claro, solo un código cifrado (HMAC) que se descarta al cabo de 1 día. El proveedor de alojamiento guarda registros técnicos de las peticiones durante un tiempo corto [COMPLETAR: confirmar plazos con el jurista, ver el registro de tratamientos].",
               "Avisos en tu dispositivo (opcional): si los activas, guardamos la dirección que el servicio de avisos de tu navegador (Google, Apple o Mozilla) da a ese dispositivo y las claves para cifrarle los avisos, junto a tu cuenta y tu idioma. Sirve para avisarte de una cita nueva o cancelada. El aviso dice el día, la hora y el servicio, nunca el nombre ni el teléfono del cliente. Puedes desactivarlos cuando quieras y se borran.",
+              "Registro de actividad del salón: quién descargó datos, cambió el equipo o suprimió a un cliente, y cuándo. Guarda el identificador de la cuenta, nunca datos de los clientes. Solo lo ve el propietario y nadie puede cambiarlo, para poder demostrar quién hizo qué.",
               "Buscador de salones: lo que escribes para buscar no se guarda.",
             ],
           },

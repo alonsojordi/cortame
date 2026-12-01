@@ -1084,5 +1084,41 @@
     "installIntro": "Once installed, Cortame opens like an app, without the browser bar.",
     "install": "Install Cortame on this device",
     "installIos": "On iPhone and iPad: tap Share and choose \"Add to Home Screen\"."
+  },
+  "dataPage": {
+    "link": "Your data",
+    "metaTitle": "Your data and activity log",
+    "title": "Your data",
+    "intro": "Your salon's data is yours. You can take it with you whenever you like, without asking anyone.",
+    "exportTitle": "Download all your data",
+    "exportHint": "A ZIP file with your clients, appointments, services, team and technical notes as CSV (opens in Excel) and your upcoming appointments as .ics. It contains your clients' personal data: keep it somewhere safe.",
+    "exportButton": "Download my data",
+    "ownerOnly": "Only the salon owner can download the data and see the log.",
+    "auditTitle": "Activity log",
+    "auditHint": "Who did something sensitive and when: data downloads, team changes and client erasures. Nobody can change or delete this log, and it doesn't store your clients' data.",
+    "auditEmpty": "No activity yet.",
+    "auditShown": "Showing the latest {count}.",
+    "colWhen": "When",
+    "colWho": "Who",
+    "colWhat": "What",
+    "who": {
+      "owner": "Owner",
+      "reception": "Reception",
+      "staff": "Professional",
+      "system": "Automatic",
+      "former": "Account no longer on the team"
+    },
+    "actions": {
+      "export": "Downloaded all the salon's data",
+      "client_exported": "Downloaded a client's data",
+      "client_erased": "Erased a client's data",
+      "client_merged": "Merged two client files",
+      "client_purged": "A client with no appointments in 24 months was deleted",
+      "team_added": "Joined the team",
+      "team_removed": "Removed an account from the team",
+      "staff_added": "Added a professional",
+      "staff_removed": "Removed a professional",
+      "team_role_changed": "Changed an account's role"
+    }
   }
 }
