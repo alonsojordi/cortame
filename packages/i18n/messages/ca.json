@@ -1056,5 +1056,33 @@
     "eraseConfirmLabel": "Entenc que no es pot desfer",
     "eraseSubmit": "Suprimeix les seves dades",
     "eraseOwnerOnly": "Només el propietari del saló pot suprimir dades d'un client."
+  },
+  "push": {
+    "newTitle": "Nova cita a {salon}",
+    "cancelledTitle": "Cita cancel·lada a {salon}",
+    "body": "{date} a les {time} · {service}",
+    "testTitle": "Avisos activats",
+    "testBody": "Rebràs aquí les cites noves i les cancel·lades."
+  },
+  "notifications": {
+    "link": "Avisos",
+    "metaTitle": "Avisos en aquest dispositiu",
+    "title": "Avisos en aquest dispositiu",
+    "intro": "Rep un avís en aquest mòbil o ordinador quan algú reservi o cancel·li una cita. Cada dispositiu s'activa per separat.",
+    "privacy": "L'avís diu el dia, l'hora i el servei, mai el nom ni el telèfon del client.",
+    "on": "Els avisos estan activats en aquest dispositiu.",
+    "off": "Els avisos estan desactivats en aquest dispositiu.",
+    "enable": "Activa els avisos",
+    "disable": "Desactiva els avisos",
+    "working": "Un moment…",
+    "unsupported": "Aquest navegador no pot rebre avisos. Prova'n un altre, per exemple Chrome, Edge, Firefox o Safari.",
+    "iosInstall": "A l'iPhone i l'iPad cal afegir Cortame a la pantalla d'inici abans d'activar els avisos. Toca el botó Comparteix, tria «Afegeix a la pantalla d'inici» i obre Cortame des d'aquesta icona. Després torna a aquesta pàgina.",
+    "notConfigured": "Els avisos encara no estan disponibles en aquest servidor.",
+    "denied": "Tens els avisos bloquejats per a aquest web. Per activar-los, canvia el permís a la configuració del navegador.",
+    "error": "No s'han pogut activar els avisos. Torna-ho a provar.",
+    "installTitle": "Instal·la Cortame",
+    "installIntro": "Un cop instal·lada, Cortame s'obre com una aplicació, sense la barra del navegador.",
+    "install": "Instal·la Cortame en aquest dispositiu",
+    "installIos": "A l'iPhone i l'iPad: toca Comparteix i tria «Afegeix a la pantalla d'inici»."
   }
 }

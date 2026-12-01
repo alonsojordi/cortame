@@ -1056,5 +1056,33 @@
     "eraseConfirmLabel": "Ich weiß, dass das nicht rückgängig zu machen ist",
     "eraseSubmit": "Daten löschen",
     "eraseOwnerOnly": "Nur die Inhaberin oder der Inhaber des Salons kann Kundendaten löschen."
+  },
+  "push": {
+    "newTitle": "Neuer Termin bei {salon}",
+    "cancelledTitle": "Termin abgesagt bei {salon}",
+    "body": "{date} um {time} · {service}",
+    "testTitle": "Mitteilungen aktiviert",
+    "testBody": "Neue und abgesagte Termine erscheinen hier."
+  },
+  "notifications": {
+    "link": "Mitteilungen",
+    "metaTitle": "Mitteilungen auf diesem Gerät",
+    "title": "Mitteilungen auf diesem Gerät",
+    "intro": "Erhalte auf diesem Handy oder Computer eine Mitteilung, wenn jemand einen Termin bucht oder absagt. Jedes Gerät wird einzeln aktiviert.",
+    "privacy": "Die Mitteilung nennt Tag, Uhrzeit und Leistung, nie den Namen oder die Telefonnummer der Kundschaft.",
+    "on": "Mitteilungen sind auf diesem Gerät aktiviert.",
+    "off": "Mitteilungen sind auf diesem Gerät deaktiviert.",
+    "enable": "Mitteilungen aktivieren",
+    "disable": "Mitteilungen deaktivieren",
+    "working": "Einen Moment …",
+    "unsupported": "Dieser Browser kann keine Mitteilungen empfangen. Probiere einen anderen, zum Beispiel Chrome, Edge, Firefox oder Safari.",
+    "iosInstall": "Auf iPhone und iPad musst du Cortame zum Home-Bildschirm hinzufügen, bevor du Mitteilungen aktivierst. Tippe auf „Teilen“, wähle „Zum Home-Bildschirm“ und öffne Cortame über dieses Symbol. Danach kehrst du zu dieser Seite zurück.",
+    "notConfigured": "Mitteilungen sind auf diesem Server noch nicht verfügbar.",
+    "denied": "Mitteilungen sind für diese Website blockiert. Ändere zum Aktivieren die Berechtigung in den Browsereinstellungen.",
+    "error": "Die Mitteilungen konnten nicht aktiviert werden. Bitte versuche es noch einmal.",
+    "installTitle": "Cortame installieren",
+    "installIntro": "Installiert öffnet sich Cortame wie eine App, ohne Browserleiste.",
+    "install": "Cortame auf diesem Gerät installieren",
+    "installIos": "Auf iPhone und iPad: Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“."
   }
 }

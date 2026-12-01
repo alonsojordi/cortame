@@ -1056,5 +1056,33 @@
     "eraseConfirmLabel": "I understand this cannot be undone",
     "eraseSubmit": "Erase their data",
     "eraseOwnerOnly": "Only the salon owner can erase a client's data."
+  },
+  "push": {
+    "newTitle": "New appointment at {salon}",
+    "cancelledTitle": "Appointment cancelled at {salon}",
+    "body": "{date} at {time} · {service}",
+    "testTitle": "Notifications on",
+    "testBody": "New and cancelled appointments will show up here."
+  },
+  "notifications": {
+    "link": "Notifications",
+    "metaTitle": "Notifications on this device",
+    "title": "Notifications on this device",
+    "intro": "Get a notification on this phone or computer when someone books or cancels an appointment. Each device is turned on separately.",
+    "privacy": "The notification shows the day, time and service, never the client's name or phone number.",
+    "on": "Notifications are on for this device.",
+    "off": "Notifications are off for this device.",
+    "enable": "Turn on notifications",
+    "disable": "Turn off notifications",
+    "working": "One moment…",
+    "unsupported": "This browser can't receive notifications. Try another one, such as Chrome, Edge, Firefox or Safari.",
+    "iosInstall": "On iPhone and iPad you must add Cortame to the Home Screen before turning on notifications. Tap the Share button, choose \"Add to Home Screen\" and open Cortame from that icon. Then come back to this page.",
+    "notConfigured": "Notifications aren't available on this server yet.",
+    "denied": "Notifications are blocked for this site. To turn them on, change the permission in your browser settings.",
+    "error": "Notifications couldn't be turned on. Please try again.",
+    "installTitle": "Install Cortame",
+    "installIntro": "Once installed, Cortame opens like an app, without the browser bar.",
+    "install": "Install Cortame on this device",
+    "installIos": "On iPhone and iPad: tap Share and choose \"Add to Home Screen\"."
   }
 }
