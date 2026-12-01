@@ -34,7 +34,6 @@
       "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
       "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
       "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou.",
-      "withEmail": "Amb el teu correu",
       "clientTitle": "Soc client",
       "clientBody": "Per reservar no necessites cap compte ni contrasenya: busca la teva perruqueria i tria dia i hora.",
       "clientButton": "Buscar la meva perruqueria",
@@ -43,12 +42,6 @@
       "otherWays": "Altres maneres d'entrar",
       "withPassword": "Entrar amb contrasenya",
       "createAccount": "Crear un compte amb contrasenya"
-    },
-    "testLogin": {
-      "title": "Versió de prova",
-      "hint": "Només a les versions de prova: entra a l'instant amb un compte de prova, sense esperar cap correu.",
-      "button": "Entrar amb el compte de prova",
-      "toggle": "Activar el mode de prova"
     },
     "password": {
       "signInTitle": "Entrar amb contrasenya",
@@ -83,7 +76,13 @@
       "changeSubmitting": "Desant…",
       "changed": "Contrasenya desada. A partir d'ara pots entrar amb ella.",
       "changeError": "No l'hem pogut desar. Si ha passat una estona, torna a demanar l'enllaç.",
-      "samePassword": "És la mateixa contrasenya que ja tenies: tria'n una altra."
+      "samePassword": "És la mateixa contrasenya que ja tenies: tria'n una altra.",
+      "testHint": "A la versió de prova: usuari test, contrasenya test."
+    },
+    "remember": {
+      "label": "Recorda'm en aquest dispositiu",
+      "hint": "Si la marques, desem una galeta perquè no hagis de tornar a entrar durant 400 dies. Si no, la sessió es tanca en tancar el navegador. No la marquis en un ordinador compartit.",
+      "link": "Política de galetes"
     }
   },
   "panel": {
@@ -182,8 +181,12 @@
         "limit": "Has arribat al màxim de 5 salons.",
         "generic": "No hem pogut crear el saló. Torna-ho a provar.",
         "review": "Revisa els camps marcats.",
-        "slugAuto": "El nom és massa curt per crear l'adreça: escriu-la tu."
-      }
+        "slugAuto": "El nom és massa curt per crear l'adreça: escriu-la tu.",
+        "agreement": "Marca la casella per acceptar el contracte i crear el saló."
+      },
+      "agreement": "He llegit i accepto el contracte d'encàrrec del tractament",
+      "agreementHint": "El teu saló serà el responsable de les dades dels teus clients i Cortame les guardarà per compte teu (article 28 del RGPD).",
+      "agreementLink": "Llegir el contracte d'encàrrec"
     },
     "panelCta": "Crear el meu saló"
   },
@@ -372,16 +375,8 @@
       "on": "Activat",
       "off": "Desactivat",
       "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
-      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí.",
-      "demo": "Demo per rol",
-      "demoStatus": {
-        "available": "Disponible",
-        "webOff": "Apagada: el web no és en mode de prova",
-        "noKey": "Apagada: falta SUPABASE_SECRET_KEY al servidor",
-        "notLoaded": "Apagada: la base de dades no té la demo carregada"
-      }
-    },
-    "demoNotice": "Ets a l'administració de demostració: només veus les perruqueries de demostració. Els salons i els comptes reals no hi apareixen."
+      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
+    }
   },
   "hours": {
     "title": "Horari",
@@ -510,7 +505,7 @@
     "phoneHint": "Si no és d'Espanya, comença per + i el prefix.",
     "email": "Correu electrònic",
     "privacyAccept": "He llegit la informació de privacitat",
-    "privacyInfo": "{salon} fa servir les teves dades només per gestionar la teva cita. Cortame les tracta per encàrrec del saló. Pots demanar veure-les, corregir-les o esborrar-les.",
+    "privacyInfo": "{salon} és el responsable de les teves dades i només les fa servir per gestionar la teva cita. Cortame les tracta per encàrrec del saló. Pots veure, corregir o esborrar les teves dades, i la resta de drets del RGPD.",
     "privacyLink": "Informació de privacitat completa",
     "submit": "Reserva a les {time}",
     "submitting": "Reservant…",
@@ -555,17 +550,21 @@
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",
-    "draft": "Esborrany pendent de revisió legal.",
-    "who": "Qui tracta les teves dades",
-    "whoText": "El saló on reserves és el responsable del tractament. Cortame n'és l'encarregat: guarda les dades per compte del saló i no les fa servir per a res més.",
+    "draft": "Esborrany pendent de revisió jurídica.",
+    "who": "Qui és el responsable",
+    "whoText": "El saló on reserves, amb les dades de dalt. Cortame és l'encarregat del tractament: guarda les dades per compte del saló i no les fa servir per a res més.",
     "what": "Quines dades i per a què",
-    "whatText": "El teu nom, el teu mòbil i el teu correu, per gestionar la cita i avisar-te si canvia alguna cosa.",
-    "basis": "Per què les podem fer servir",
-    "basisText": "Perquè ens demanes una cita: és necessari per prestar-te el servei (article 6.1.b del RGPD).",
+    "whatText": "El teu nom, el teu mòbil, el teu correu si el dones i les teves cites, per gestionar la teva cita, enviar-te la confirmació i avisar-te si canvia alguna cosa. No es fan servir per a publicitat ni per fer perfils.",
+    "basis": "Per què es poden fer servir",
+    "basisText": "Perquè demanes una cita: és necessari per prestar-te el servei (article 6.1.b del RGPD).",
+    "recipients": "Qui més les veu",
+    "recipientsText": "Només el saló i els proveïdors tècnics de Cortame, amb contracte i servidors a la Unió Europea: Supabase (base de dades), Vercel (web) i Resend (correus). Alguns són empreses dels EUA, amb les garanties del RGPD per a les transferències. No es cedeixen a ningú més llevat d'obligació legal.",
     "time": "Quant de temps",
-    "timeText": "Mentre siguis client del saló i, després, el temps que exigeixi la llei.",
+    "timeText": "Mentre continuïs venint al saló. Si passen 24 mesos sense cap cita, les teves dades i el teu historial s'esborren sols. Si el saló deixa Cortame, s'esborren en 30 dies.",
     "rights": "Els teus drets",
-    "rightsText": "Pots demanar al saló veure, corregir o esborrar les teves dades, limitar-ne l'ús o oposar-t'hi, i endur-te-les. Si no t'atenen, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
+    "rightsText": "Pots demanar al saló veure, corregir o esborrar les teves dades, limitar-ne l'ús o oposar-t'hi, i endur-te-les (articles 15 a 22 del RGPD). Si no t'atenen, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es).",
+    "more": "Més informació",
+    "moreText": "Sobre Cortame i els seus proveïdors:",
     "back": "Tornar a la reserva",
     "testNotice": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones."
   },
@@ -711,25 +710,7 @@
     "overview": "Inici"
   },
   "demo": {
-    "title": "Prova Cortame sense registrar-te",
-    "intro": "Tria com el vols provar. Totes les dades són inventades.",
-    "reset": "Els comptes de demostració són compartits i es restableixen cada nit. No hi escriguis dades reals.",
-    "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades.",
-    "client": {
-      "title": "Com a client",
-      "hint": "Reserva una cita sense compte, com ho faria la clientela d'un saló.",
-      "book": "Reservar a {salon}"
-    },
-    "manager": {
-      "title": "Com a gestor de perruqueria",
-      "hint": "Agenda, cites, equip, serveis i horaris de les dues perruqueries de demostració.",
-      "button": "Entrar com a gestor"
-    },
-    "admin": {
-      "title": "Com a administrador de Cortame",
-      "hint": "El resum de la plataforma. Només veuràs les perruqueries de demostració.",
-      "button": "Entrar com a administrador"
-    }
+    "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades."
   },
   "directory": {
     "metaTitle": "Busca la teva perruqueria",
@@ -812,6 +793,31 @@
     "sms": "SMS a {name}",
     "noPhone": "No tenim el seu telèfon.",
     "message": "Hola {name}, soc de {salon}. Anem amb uns {minutes} minuts de retard: la teva cita de les {time} començarà cap a les {newTime}. Disculpa les molèsties."
+  },
+  "legal": {
+    "footerLabel": "Informació legal",
+    "privacy": "Privacitat",
+    "legalNotice": "Avís legal",
+    "cookies": "Galetes",
+    "accessibility": "Accessibilitat",
+    "agreement": "Contracte d'encàrrec",
+    "onlyIn": "Aquest text legal només és en castellà i en català. Et mostrem la versió en castellà.",
+    "draft": "Esborrany pendent de revisió jurídica.",
+    "updated": "Versió del {date}",
+    "accountNotice": "Cortame fa servir el teu correu per donar-te accés al teu compte i escriure't sobre aquest compte. Pots veure, corregir o esborrar les teves dades quan vulguis.",
+    "accountNoticeLink": "Política de privacitat"
+  },
+  "agreement": {
+    "title": "Contracte d'encàrrec del tractament",
+    "intro": "El teu saló és el responsable de les dades dels teus clients i Cortame les guarda per compte teu. La llei demana un contracte entre tots dos (article 28 del RGPD).",
+    "pending": "El teu saló encara no ha acceptat el contracte d'encàrrec vigent. Llegeix-lo i accepta'l per continuar guardant les dades dels teus clients amb garanties.",
+    "accepted": "Acceptat el {date}. Versió {version}.",
+    "read": "Llegir el contracte",
+    "accept": "Acceptar el contracte",
+    "accepting": "Desant…",
+    "acceptedNotice": "Contracte acceptat.",
+    "error": "No s'ha pogut desar. Si tens la verificació en dos passos, torna a entrar i prova-ho de nou.",
+    "link": "Contracte d'encàrrec del tractament"
   },
   "share": {
     "title": "Compartir i cartell",

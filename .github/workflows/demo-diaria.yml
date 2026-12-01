@@ -3,7 +3,7 @@ name: demo-diaria
 # Restablece cada noche la demo de staging (ADR 0012): cuentas demo compartidas y dos
 # peluquerías con equipo, servicios, horarios y citas en los próximos días. Así, lo que
 # alguien cambie o escriba en la demo desaparece al día siguiente y las citas no se quedan
-# en el pasado.
+# en el pasado. Después borra los clientes sin citas en 24 meses (ADR 0018).
 # - GitHub ejecuta los workflows programados en la rama por defecto (main), en UTC.
 #   https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule
 # - En un repositorio privado cuenta para los minutos gratuitos de Actions (unos 2 al día).
@@ -68,3 +68,10 @@ jobs:
         run: |
           pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --yes \
             "select app.demo_reset()"
+      - name: Borrar clientes inactivos
+        # RGPD art. 5.1.e, RNF-55, ADR 0018: clientes sin ninguna cita en 24 meses, con su
+        # historial. Va en este workflow porque ya se ejecuta cada noche como postgres.
+        if: steps.secretos.outputs.ok == 'true'
+        run: |
+          pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --yes \
+            "select app.purge_inactive_clients()"

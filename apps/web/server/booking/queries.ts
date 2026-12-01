@@ -56,7 +56,7 @@ export interface BookingSalon {
   cover: SalonImage | null;
   services: BookingService[];
   staff: BookingStaff[];
-  /** Horario del salón, para dibujar el peine del día. */
+  /** Horario del salón, para dibujar las horas del día. */
   salonHours: WeeklyRange[];
   /** Horarios propios: solo los profesionales con horario distinto al del salón. */
   staffHours: Map<string, WeeklyRange[]>;

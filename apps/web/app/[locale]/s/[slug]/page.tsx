@@ -259,15 +259,7 @@ async function StepTitle({
   const t = await getTranslations("booking");
   return (
     <>
-      <p className="booking-step">
-        {/* Una púa por paso: llenas las hechas y la actual. Decorativo: el texto lo dice. */}
-        <span className="step-teeth" aria-hidden="true">
-          {Array.from({ length: total }, (_, i) => (
-            <span key={i} data-done={i < current ? "true" : undefined} />
-          ))}
-        </span>
-        {t("step", { current, total })}
-      </p>
+      <p className="booking-step">{t("step", { current, total })}</p>
       <h1>{title}</h1>
     </>
   );

@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Información de privacidad de la reserva (RF-33). Segunda capa de la información que
- * exige el artículo 13 del RGPD, como permite el artículo 11 de la LOPDGDD. Es un
- * borrador hasta la revisión legal de la iteración 5.
+ * exige el artículo 13 del RGPD, como permite el artículo 11 de la LOPDGDD. La primera capa
+ * está junto a la casilla del formulario. Borrador pendiente de revisión jurídica (ADR 0018).
  */
 export default async function BookingPrivacyPage({
   params,
@@ -24,7 +24,8 @@ export default async function BookingPrivacyPage({
   const salon = await getBookingSalon(slug);
   if (!salon) notFound();
   const t = await getTranslations("privacy");
-  const sections = ["who", "what", "basis", "time", "rights"] as const;
+  const tl = await getTranslations("legal");
+  const sections = ["who", "what", "basis", "recipients", "time", "rights"] as const;
 
   return (
     <article className="legal">
@@ -48,6 +49,18 @@ export default async function BookingPrivacyPage({
           <p>{t(`${key}Text`)}</p>
         </section>
       ))}
+      <section>
+        <h2>{t("more")}</h2>
+        <p>{t("moreText")}</p>
+        <ul className="link-list">
+          <li>
+            <Link href="/privacidad">{tl("accountNoticeLink")}</Link>
+          </li>
+          <li>
+            <Link href="/contrato-encargo">{tl("agreement")}</Link>
+          </li>
+        </ul>
+      </section>
       <p>
         <Link href={`/s/${salon.slug}`}>{t("back")}</Link>
       </p>

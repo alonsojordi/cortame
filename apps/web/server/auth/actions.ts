@@ -1,13 +1,12 @@
 "use server";
 
-import { magicLinkRequestSchema } from "@cortame/core";
-import { createClient } from "@supabase/supabase-js";
+import { magicLinkRequestSchema, rememberDeviceSchema } from "@cortame/core";
 import { isLocale } from "@cortame/i18n";
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { serverEnv } from "../env";
 import { createSupabaseServerClient } from "../supabase/server";
-import { testLoginConfigFromProcess } from "./test-login-config";
+import { setRememberCookie } from "./remember";
 
 export type MagicLinkState = { status: "idle" | "sent" | "invalid" | "error" };
 
@@ -33,6 +32,11 @@ export async function requestMagicLink(
   const redirectTo = new URL("/auth/confirm", serverEnv().SITE_URL);
   if (isLocale(parsed.data.locale)) redirectTo.searchParams.set("locale", parsed.data.locale);
 
+  // «Recordarme en este dispositivo» (ADR 0018): la elección se queda en este navegador, no
+  // en el enlace, para que solo cuente si el enlace se abre aquí.
+  const remember = rememberDeviceSchema.safeParse(formData.get("remember")).success;
+  await setRememberCookie(remember ? "pedido" : null);
+
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data.email,
@@ -53,38 +57,8 @@ export async function requestMagicLink(
 export async function signOut(): Promise<never> {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
+  // Al salir se retira también el consentimiento de «Recordarme».
+  await setRememberCookie(null);
   const locale = await getLocale();
   redirect(locale === "es" ? "/entrar" : `/${locale}/entrar`);
-}
-
-/**
- * Entrar con la cuenta de prueba sin correo (ADR 0005). Solo en previews y local: la
- * configuración se vuelve a comprobar aquí, en servidor, aunque el botón no se muestre.
- * La clave secreta solo se usa en este servidor y nunca llega al navegador.
- */
-export async function signInAsTestUser(): Promise<never> {
-  const locale = await getLocale();
-  const panel = locale === "es" ? "/panel" : `/${locale}/panel`;
-  const login = locale === "es" ? "/entrar" : `/${locale}/entrar`;
-
-  const config = testLoginConfigFromProcess();
-  if (!config) redirect(login);
-
-  const admin = createClient(serverEnv().NEXT_PUBLIC_SUPABASE_URL, config.secretKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  // Crea la cuenta la primera vez; si ya existe, Supabase responde con un error que se ignora.
-  await admin.auth.admin.createUser({ email: config.email, email_confirm: true });
-  const { data, error } = await admin.auth.admin.generateLink({
-    type: "magiclink",
-    email: config.email,
-  });
-  if (error || !data.properties.hashed_token) redirect(`${login}?error=enlace`);
-
-  const supabase = await createSupabaseServerClient();
-  const { error: verifyError } = await supabase.auth.verifyOtp({
-    token_hash: data.properties.hashed_token,
-    type: "email",
-  });
-  redirect(verifyError ? `${login}?error=enlace` : panel);
 }

@@ -34,7 +34,6 @@
       "invalidEmail": "Check the email: something seems to be missing.",
       "error": "We couldn't send the link. Try again in a minute.",
       "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one.",
-      "withEmail": "With your email",
       "clientTitle": "I'm a client",
       "clientBody": "You don't need an account or password to book: find your salon and pick a day and time.",
       "clientButton": "Find my salon",
@@ -43,12 +42,6 @@
       "otherWays": "Other ways to sign in",
       "withPassword": "Sign in with a password",
       "createAccount": "Create an account with a password"
-    },
-    "testLogin": {
-      "title": "Test version",
-      "hint": "Test versions only: sign in straight away with a test account, without waiting for an email.",
-      "button": "Sign in with the test account",
-      "toggle": "Turn on test mode"
     },
     "password": {
       "signInTitle": "Sign in with a password",
@@ -83,7 +76,13 @@
       "changeSubmitting": "Saving…",
       "changed": "Password saved. From now on you can sign in with it.",
       "changeError": "We couldn't save it. If some time has passed, request the link again.",
-      "samePassword": "That's the password you already had: choose another one."
+      "samePassword": "That's the password you already had: choose another one.",
+      "testHint": "In the test version: username test, password test."
+    },
+    "remember": {
+      "label": "Remember me on this device",
+      "hint": "If you tick it, we store a cookie so you don't have to sign in again for 400 days. Otherwise, your session ends when you close the browser. Don't tick it on a shared computer.",
+      "link": "Cookie policy"
     }
   },
   "panel": {
@@ -182,8 +181,12 @@
         "limit": "You have reached the maximum of 5 salons.",
         "generic": "We couldn't create the salon. Please try again.",
         "review": "Check the highlighted fields.",
-        "slugAuto": "The name is too short to create the address: please type one."
-      }
+        "slugAuto": "The name is too short to create the address: please type one.",
+        "agreement": "Tick the box to accept the agreement and create the salon."
+      },
+      "agreement": "I have read and accept the data processing agreement",
+      "agreementHint": "Your salon will be the controller of your clients' data and Cortame will store it on your behalf (Article 28 GDPR).",
+      "agreementLink": "Read the processing agreement"
     },
     "panelCta": "Create my salon"
   },
@@ -372,16 +375,8 @@
       "on": "On",
       "off": "Off",
       "mismatch": "The website and the database don't match. Until they do, two-step verification follows the stricter rule.",
-      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here.",
-      "demo": "Role demo",
-      "demoStatus": {
-        "available": "Available",
-        "webOff": "Off: the website is not in test mode",
-        "noKey": "Off: SUPABASE_SECRET_KEY is missing on the server",
-        "notLoaded": "Off: the database does not have the demo loaded"
-      }
-    },
-    "demoNotice": "You are in the demo administration: you only see the demo salons. Real salons and accounts do not appear here."
+      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here."
+    }
   },
   "hours": {
     "title": "Opening hours",
@@ -510,7 +505,7 @@
     "phoneHint": "If it is not a Spanish number, start with + and the country code.",
     "email": "Email",
     "privacyAccept": "I have read the privacy information",
-    "privacyInfo": "{salon} uses your data only to manage your appointment. Cortame processes it on behalf of the salon. You can ask to see, correct or delete it.",
+    "privacyInfo": "{salon} is the controller of your data and only uses it to manage your appointment. Cortame processes it on behalf of the salon. You can see, correct or delete your data, and use your other GDPR rights.",
     "privacyLink": "Full privacy information",
     "submit": "Book at {time}",
     "submitting": "Booking…",
@@ -556,16 +551,20 @@
   "privacy": {
     "title": "Privacy information for bookings",
     "draft": "Draft pending legal review.",
-    "who": "Who processes your data",
-    "whoText": "The salon you book with is the controller. Cortame is the processor: it stores the data on behalf of the salon and does not use it for anything else.",
+    "who": "Who is the controller",
+    "whoText": "The salon you book with, with the details above. Cortame is the processor: it stores the data on behalf of the salon and does not use it for anything else.",
     "what": "What data and why",
-    "whatText": "Your name, mobile number and email, to manage your appointment and let you know if anything changes.",
-    "basis": "Why we can use it",
-    "basisText": "Because you ask us for an appointment: it is necessary to provide the service (Article 6(1)(b) GDPR).",
+    "whatText": "Your name, mobile number, email if you give it and your appointments, to manage your appointment, send you the confirmation and let you know if anything changes. It is not used for advertising or profiling.",
+    "basis": "Why it can be used",
+    "basisText": "Because you ask for an appointment: it is necessary to provide the service (Article 6(1)(b) GDPR).",
+    "recipients": "Who else sees it",
+    "recipientsText": "Only the salon and Cortame's technical providers, under contract and with servers in the European Union: Supabase (database), Vercel (website) and Resend (emails). Some are US companies, with GDPR safeguards for transfers. It is not shared with anyone else unless the law requires it.",
     "time": "How long",
-    "timeText": "While you are a client of the salon and, afterwards, for as long as the law requires.",
+    "timeText": "While you keep visiting the salon. After 24 months without any appointment, your data and history are deleted automatically. If the salon leaves Cortame, they are deleted within 30 days.",
     "rights": "Your rights",
-    "rightsText": "You can ask the salon to see, correct or delete your data, restrict or object to its use, and take it with you. If they do not respond, you can complain to the Spanish Data Protection Agency (aepd.es).",
+    "rightsText": "You can ask the salon to see, correct or delete your data, restrict or object to its use, and take it with you (Articles 15 to 22 GDPR). If they do not respond, you can complain to the Spanish Data Protection Agency (aepd.es).",
+    "more": "More information",
+    "moreText": "About Cortame and its providers:",
     "back": "Back to the booking",
     "testNotice": "This is a test version of Cortame. Don't enter real data about other people."
   },
@@ -711,25 +710,7 @@
     "overview": "Overview"
   },
   "demo": {
-    "title": "Try Cortame without signing up",
-    "intro": "Choose how you want to try it. All the data is made up.",
-    "reset": "The demo accounts are shared and reset every night. Don't enter real data.",
-    "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data.",
-    "client": {
-      "title": "As a client",
-      "hint": "Book an appointment without an account, as a salon's clients would.",
-      "book": "Book at {salon}"
-    },
-    "manager": {
-      "title": "As a salon manager",
-      "hint": "Calendar, appointments, team, services and opening hours of the two demo salons.",
-      "button": "Sign in as manager"
-    },
-    "admin": {
-      "title": "As a Cortame administrator",
-      "hint": "The platform overview. You will only see the demo salons.",
-      "button": "Sign in as administrator"
-    }
+    "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."
   },
   "directory": {
     "metaTitle": "Find your salon",
@@ -812,6 +793,31 @@
     "sms": "Text {name}",
     "noPhone": "We don't have their phone number.",
     "message": "Hi {name}, this is {salon}. We're running about {minutes} minutes late: your {time} appointment will start around {newTime}. Sorry for the inconvenience."
+  },
+  "legal": {
+    "footerLabel": "Legal information",
+    "privacy": "Privacy",
+    "legalNotice": "Legal notice",
+    "cookies": "Cookies",
+    "accessibility": "Accessibility",
+    "agreement": "Processing agreement",
+    "onlyIn": "This legal text is only available in Spanish and Catalan. We are showing you the Spanish version.",
+    "draft": "Draft pending legal review.",
+    "updated": "Version of {date}",
+    "accountNotice": "Cortame uses your email to give you access to your account and to write to you about it. You can see, correct or delete your data whenever you want.",
+    "accountNoticeLink": "Privacy policy"
+  },
+  "agreement": {
+    "title": "Data processing agreement",
+    "intro": "Your salon is the controller of your clients' data and Cortame stores it on your behalf. The law requires a contract between the two (Article 28 GDPR).",
+    "pending": "Your salon has not yet accepted the current processing agreement. Read and accept it to keep storing your clients' data with safeguards.",
+    "accepted": "Accepted on {date}. Version {version}.",
+    "read": "Read the agreement",
+    "accept": "Accept the agreement",
+    "accepting": "Saving…",
+    "acceptedNotice": "Agreement accepted.",
+    "error": "It could not be saved. If you use two-step verification, sign in again and try once more.",
+    "link": "Data processing agreement"
   },
   "share": {
     "title": "Share and poster",

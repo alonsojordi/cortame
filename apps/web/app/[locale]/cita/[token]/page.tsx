@@ -90,7 +90,10 @@ export default async function ManageAppointmentPage({
         aria-labelledby="cita"
       >
         {isNew && appointment.state === "active" ? (
-          <div className="done-tooth" aria-hidden="true" />
+          // La hora elegida, grande. Decorativa: el texto de abajo ya la dice.
+          <p className="hour hour-chosen hour-big" aria-hidden="true">
+            {timeLabel(appointment.startsAt, appointment.salon.timeZone)}
+          </p>
         ) : null}
         <h1 id="cita">{title}</h1>
         <Details appointment={appointment} />

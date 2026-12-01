@@ -18,7 +18,7 @@ cp .env.example apps/web/.env.local  # rellena URL y clave publicable con la sal
 pnpm dev                             # http://localhost:3000
 ```
 
-Para entrar en local, pide el enlace con `toni@example.com` o `montse@example.com` (usuarios del seed) y ábrelo desde Mailpit en http://localhost:54324. Con el modo prueba encendido (`CORTAME_TEST_MODE=true` en `apps/web/.env.local`), en `/entrar` también puedes probar sin correo como cliente, gestor o administrador con los datos demo (ADR 0012).
+Para entrar en local, pide el enlace con `toni@example.com` o `montse@example.com` (usuarios del seed) y ábrelo desde Mailpit en http://localhost:54324. Con el modo prueba encendido (`CORTAME_TEST_MODE=true` en `apps/web/.env.local`), en «Entrar con contraseña» puedes usar el usuario `test` y la contraseña `test`, que entra como gestor de las dos peluquerías demo (ADR 0017).
 
 ## Comandos
 
@@ -57,7 +57,7 @@ Cada persona elige su idioma en la cabecera. El castellano va sin prefijo y el r
 - Las previews usan el proyecto Supabase `cortame-staging` (Frankfurt). Variables en Vercel (entorno Preview): `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `SITE_URL` es opcional: si falta, se usa la URL de la rama.
 - El workflow `supabase-staging` aplica las migraciones, despliega la función `send-email` y sube la configuración de Auth (URL permitidas, hook de correo, caducidad del enlace) cuando cambian `supabase/`, `packages/email` o los textos. Necesita los secretos de repositorio `SUPABASE_ACCESS_TOKEN` y `SUPABASE_DB_PASSWORD`.
 - Correos de acceso en el idioma de cada persona (ADR 0004). Los envía la función `supabase/functions/send-email` con Resend. Para activarlo en staging, añade el secreto de repositorio `RESEND_API_KEY` y, si tienes dominio propio, la variable `EMAIL_FROM` (por ejemplo `Cortame <hola@tudominio.es>`). Sin la clave, staging usa el correo por defecto de Supabase, en inglés.
-- Acceso de prueba sin correo en las previews (ADR 0005): en Vercel, entorno Preview, `TEST_LOGIN_ENABLED=true` (tipo Config) y `SUPABASE_SECRET_KEY` (tipo Secret, la clave secreta de staging). Nunca en producción.
+- Cuenta de prueba (ADR 0017): con `CORTAME_TEST_MODE=true` (tipo Config) y `SUPABASE_SECRET_KEY` (tipo Secret, la clave secreta de staging) en Preview, en «Entrar con contraseña» se entra con el usuario `test` y la contraseña `test`. Nunca en producción. `TEST_LOGIN_ENABLED` ya no se usa.
 - Administración de la plataforma en `/admin` (ADR 0006): en Vercel, `PLATFORM_ADMIN_EMAILS` (tipo Secret, los correos de administración separados por comas) y `SUPABASE_SECRET_KEY` (tipo Secret). Exige la verificación en dos pasos.
 - En local y en la CI, los correos van a Mailpit (http://127.0.0.1:54324).
 - Limitaciones de los planes gratuitos y mejoras futuras: `docs/06-limitaciones-y-mejoras.md`.

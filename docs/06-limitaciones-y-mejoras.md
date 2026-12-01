@@ -37,13 +37,12 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Deployment Protection → Deployment Protection Exceptions:** solo ese dominio. Las demás previews siguen pidiendo iniciar sesión en Vercel.
 - **Variables de Preview:**
   - `CORTAME_TEST_MODE=true`, tipo Config, para todo Preview;
-  - solo para la rama `prueba`, `TEST_LOGIN_ENABLED=false`, tipo Config, para que no aparezca el botón de la cuenta compartida;
   - solo para la rama `prueba`, `SITE_URL=https://cortame-test.vercel.app`, tipo Config, para que el enlace mágico lleve a ese dominio. Supabase de staging ya lo admite como redirección (`supabase-staging.yml`).
 
 **Limitaciones:**
 - **Correo.** Sin un dominio propio verificado en Resend, el enlace mágico solo llega al correo de Jordi. El correo de Supabase solo llega a los miembros del proyecto. Mientras no haya dominio, los amigos pueden reservar como clientes, pero no pueden entrar como propietarios. Un dominio cuesta dinero, así que queda pendiente.
 - **La URL `vercel.app` pública** no lleva la cabecera `X-Robots-Tag: noindex` de Vercel. La sustituye nuestra etiqueta `noindex`.
-- **Demo por rol (ADR 0012).** Sin correo, los amigos pueden probar como cliente, como gestor o como administrador con cuentas demo compartidas. Los datos demo se restablecen cada noche (`demo-diaria.yml`) y tras cada despliegue. Lo que escriban en la demo lo ven los demás: la página de reserva demo lo avisa.
+- **Cuenta de prueba (ADR 0017).** Sin correo, los amigos pueden probar con el usuario `test` y la contraseña `test`, que entra como gestor de las dos peluquerías demo, y reservar como clientes sin cuenta. La cuenta y los datos demo se restablecen cada noche (`demo-diaria.yml`) y tras cada despliegue. Lo que escriban en la demo lo ven los demás: la página de reserva demo lo avisa.
 - **Base de datos compartida.** Staging es una sola base para todas las previews y para la rama `prueba`. Lo que escriben los amigos lo ven también las previews.
 - **No se usan:**
   - los *Sharable Links*, porque en Hobby hay uno solo por cuenta y va por despliegue;
@@ -59,7 +58,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
    El proyecto de producción nace ya apagado.
 4. Comprueba en `/admin` que la web y la base de datos dicen "Apagado".
 5. Avisa a los propietarios con citas que aún no tengan la MFA de que tendrán que activarla al entrar.
-6. Borra la demo (ADR 0012). Sin modo prueba ya no se ofrece ni se restablece, pero sus datos siguen ahí:
+6. Borra la demo y la cuenta de prueba (ADR 0012, ADR 0017). Sin modo prueba ya no se ofrece ni se restablece, pero sus datos siguen ahí:
    - borra el workflow `demo-diaria.yml` y el paso "Datos de demostración" de `supabase-staging.yml`;
    - con `supabase db query --remote`, borra las citas y los salones demo y las dos cuentas de `app.demo_accounts`.
 7. Revisa las cuentas y los salones de los amigos y borra los datos de prueba (RGPD art. 5.1.e, limitación del plazo de conservación). Que nadie haya metido datos reales de otras personas no está garantizado: el aviso lo pide, pero no lo impide.
@@ -67,7 +66,11 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## Otras mejoras pendientes
 
 - **Límite de tasa de la reserva en Postgres** (ADR 0009). Basta para salones pequeños. Con mucho tráfico, pasar a un almacén en memoria (por ejemplo Upstash Redis, con plan gratuito limitado) sin cambiar la Server Action.
-- **Información de privacidad de la reserva:** borrador hasta la revisión legal de la iteración 5 (RGPD art. 13 y LOPDGDD art. 11).
+- **Textos legales en borrador** (RF-61, ADR 0018): privacidad, aviso legal, cookies, accesibilidad, contrato de encargo y la información de privacidad de cada salón. Faltan los datos del titular (`[COMPLETAR]`) y la revisión jurídica de `docs/legal/revision-juridica.md`. Solo están en castellano y catalán.
+- **Vercel Hobby no tiene contrato de encargo.** El DPA de Vercel solo cubre Pro y Enterprise (https://vercel.com/legal/dpa, §1). Antes de tratar datos reales de clientes hay que pasar a Pro (de pago) o a otro alojamiento con DPA en el plan gratuito.
+- **Borrado de clientes inactivos solo en staging** (RNF-55, ADR 0018): `app.purge_inactive_clients()` se ejecuta cada noche desde `demo-diaria.yml`. Producción necesitará su propio workflow programado (o `pg_cron`, si está en el plan). El plazo es fijo (24 meses); RNF-55 pide que lo elija cada salón.
+- **Sin copias de seguridad automáticas** en Supabase Free (https://supabase.com/kb/faqs/platform/free-plan-backups). Se pueden hacer a mano con la CLI. Las automáticas son del plan Pro.
+- **La sesión del panel se cierra al cerrar el navegador si no se marca «Recordarme en este dispositivo»** (ADR 0018): sin la casilla, las cookies de Supabase son solo de sesión para no necesitar banner.
 - **Correos de las citas sin cola de reintentos** (RF-34): se envían justo después de responder (`after()` de Next.js). Si Resend falla, se registra solo el motivo y no se reintenta. La confirmación sigue en la página del enlace de gestión (`/cita/<token>`). La mejora es el patrón outbox de `03-arquitectura.md` §4, con un proceso programado. El cron de Vercel Hobby solo se ejecuta una vez al día, así que haría falta `pg_cron` en Supabase o un plan de pago.
 - **Sin `RESEND_API_KEY` no salen correos de citas.** La reserva funciona igual. Para enviar a cualquier dirección, Resend exige verificar un dominio propio (ADR 0004).
 - **El `.ics` termina con la limpieza incluida** (la hora en que el profesional queda libre), no con el fin del servicio.

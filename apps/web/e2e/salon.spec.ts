@@ -15,6 +15,7 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
 
     await page.getByLabel("Nombre del salón").fill(`Barbería Prueba ${stamp}`);
     await page.getByLabel("Teléfono (opcional)").fill("600 111 222");
+    await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
     await page.getByRole("button", { name: "Crear salón" }).click();
 
     // RNF-01: al ser propietario, lo siguiente es activar la verificación en dos pasos.
@@ -38,6 +39,7 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
     // barberia-toni existe en el seed (supabase/seed.sql).
     await page.getByLabel("Nombre del salón").fill("Otra barbería");
     await page.getByLabel("Dirección de tu página (opcional)").fill("barberia-toni");
+    await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
     await page.getByRole("button", { name: "Crear salón" }).click();
     await expect(page.locator("form").getByRole("alert")).toHaveText("Revisa los campos marcados.");
     const slug = page.getByLabel("Dirección de tu página (opcional)");
@@ -50,6 +52,7 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
 
     await page.getByLabel("Dirección de tu página (opcional)").fill(`otra-${stamp}`);
     await page.getByLabel("Teléfono (opcional)").fill("123");
+    await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
     await page.getByRole("button", { name: "Crear salón" }).click();
     const phone = page.getByLabel("Teléfono (opcional)");
     await expect(phone).toHaveAttribute("aria-invalid", "true");
@@ -65,6 +68,7 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
     await page.goto("/panel/salon/nuevo");
     await page.getByLabel("Nombre del salón").fill("X");
     await page.getByLabel("Teléfono (opcional)").fill("12");
+    await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
     await page.getByRole("button", { name: "Crear salón" }).click();
     await expect(page.getByLabel("Dirección de tu página (opcional)")).toHaveAccessibleDescription(
       /escríbela tú/,

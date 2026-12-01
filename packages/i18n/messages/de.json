@@ -34,7 +34,6 @@
       "invalidEmail": "Prüfe die E-Mail-Adresse: Es scheint etwas zu fehlen.",
       "error": "Wir konnten den Link nicht senden. Versuche es in einer Minute erneut.",
       "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
-      "withEmail": "Mit deiner E-Mail",
       "clientTitle": "Ich bin Kunde",
       "clientBody": "Zum Buchen brauchst du weder Konto noch Passwort: Finde deinen Salon und wähle Tag und Uhrzeit.",
       "clientButton": "Meinen Salon finden",
@@ -43,12 +42,6 @@
       "otherWays": "Andere Wege zur Anmeldung",
       "withPassword": "Mit Passwort anmelden",
       "createAccount": "Konto mit Passwort erstellen"
-    },
-    "testLogin": {
-      "title": "Testversion",
-      "hint": "Nur in Testversionen: Melde dich sofort mit einem Testkonto an, ohne auf eine E-Mail zu warten.",
-      "button": "Mit dem Testkonto anmelden",
-      "toggle": "Testmodus aktivieren"
     },
     "password": {
       "signInTitle": "Mit Passwort anmelden",
@@ -83,7 +76,13 @@
       "changeSubmitting": "Wird gespeichert…",
       "changed": "Passwort gespeichert. Ab jetzt kannst du dich damit anmelden.",
       "changeError": "Es konnte nicht gespeichert werden. Wenn etwas Zeit vergangen ist, fordere den Link erneut an.",
-      "samePassword": "Das ist dein bisheriges Passwort: Wähle ein anderes."
+      "samePassword": "Das ist dein bisheriges Passwort: Wähle ein anderes.",
+      "testHint": "In der Testversion: Benutzername test, Passwort test."
+    },
+    "remember": {
+      "label": "Auf diesem Gerät angemeldet bleiben",
+      "hint": "Wenn du es ankreuzt, speichern wir ein Cookie, damit du dich 400 Tage lang nicht erneut anmelden musst. Andernfalls endet die Sitzung, wenn du den Browser schließt. Kreuze es nicht auf einem gemeinsam genutzten Computer an.",
+      "link": "Cookie-Richtlinie"
     }
   },
   "panel": {
@@ -182,8 +181,12 @@
         "limit": "Du hast das Maximum von 5 Salons erreicht.",
         "generic": "Wir konnten den Salon nicht erstellen. Versuche es erneut.",
         "review": "Prüfe die markierten Felder.",
-        "slugAuto": "Der Name ist zu kurz, um die Adresse zu erstellen: Gib sie selbst ein."
-      }
+        "slugAuto": "Der Name ist zu kurz, um die Adresse zu erstellen: Gib sie selbst ein.",
+        "agreement": "Setze das Häkchen, um den Vertrag zu akzeptieren und den Salon anzulegen."
+      },
+      "agreement": "Ich habe den Auftragsverarbeitungsvertrag gelesen und akzeptiere ihn",
+      "agreementHint": "Dein Salon wird Verantwortlicher für die Daten deiner Kundschaft sein, und Cortame speichert sie in deinem Auftrag (Art. 28 DSGVO).",
+      "agreementLink": "Auftragsverarbeitungsvertrag lesen"
     },
     "panelCta": "Meinen Salon erstellen"
   },
@@ -372,16 +375,8 @@
       "on": "An",
       "off": "Aus",
       "mismatch": "Website und Datenbank stimmen nicht überein. Bis dahin gilt für die Zwei-Schritt-Verifizierung die strengere Regel.",
-      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier.",
-      "demo": "Rollen-Demo",
-      "demoStatus": {
-        "available": "Verfügbar",
-        "webOff": "Aus: Die Website ist nicht im Testmodus",
-        "noKey": "Aus: SUPABASE_SECRET_KEY fehlt auf dem Server",
-        "notLoaded": "Aus: Die Datenbank hat die Demo nicht geladen"
-      }
-    },
-    "demoNotice": "Du bist in der Demo-Verwaltung: Du siehst nur die Demo-Salons. Echte Salons und Konten erscheinen hier nicht."
+      "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier."
+    }
   },
   "hours": {
     "title": "Öffnungszeiten",
@@ -510,7 +505,7 @@
     "phoneHint": "Wenn es keine spanische Nummer ist, beginne mit + und der Landesvorwahl.",
     "email": "E-Mail",
     "privacyAccept": "Ich habe die Datenschutzhinweise gelesen",
-    "privacyInfo": "{salon} nutzt deine Daten nur, um deinen Termin zu verwalten. Cortame verarbeitet sie im Auftrag des Salons. Du kannst verlangen, sie einzusehen, zu berichtigen oder zu löschen.",
+    "privacyInfo": "{salon} ist Verantwortlicher für deine Daten und nutzt sie nur, um deinen Termin zu verwalten. Cortame verarbeitet sie im Auftrag des Salons. Du kannst deine Daten einsehen, berichtigen oder löschen und deine weiteren Rechte nach der DSGVO nutzen.",
     "privacyLink": "Vollständige Datenschutzhinweise",
     "submit": "Um {time} buchen",
     "submitting": "Wird gebucht…",
@@ -554,18 +549,22 @@
     "popular": "am beliebtesten"
   },
   "privacy": {
-    "title": "Datenschutzhinweise für Buchungen",
+    "title": "Datenschutzinformationen zu Buchungen",
     "draft": "Entwurf, rechtliche Prüfung ausstehend.",
-    "who": "Wer deine Daten verarbeitet",
-    "whoText": "Der Salon, bei dem du buchst, ist der Verantwortliche. Cortame ist der Auftragsverarbeiter: Es speichert die Daten im Auftrag des Salons und nutzt sie für nichts anderes.",
+    "who": "Wer ist verantwortlich",
+    "whoText": "Der Salon, bei dem du buchst, mit den Angaben oben. Cortame ist Auftragsverarbeiter: Es speichert die Daten im Auftrag des Salons und nutzt sie für nichts anderes.",
     "what": "Welche Daten und wofür",
-    "whatText": "Dein Name, deine Handynummer und deine E-Mail, um deinen Termin zu verwalten und dich bei Änderungen zu informieren.",
-    "basis": "Warum wir sie nutzen dürfen",
-    "basisText": "Weil du einen Termin bei uns anfragst: Das ist nötig, um die Leistung zu erbringen (Art. 6 Abs. 1 lit. b DSGVO).",
+    "whatText": "Dein Name, deine Handynummer, deine E-Mail-Adresse, falls du sie angibst, und deine Termine, um deinen Termin zu verwalten, dir die Bestätigung zu senden und dich bei Änderungen zu informieren. Sie werden nicht für Werbung oder Profilbildung genutzt.",
+    "basis": "Warum sie genutzt werden dürfen",
+    "basisText": "Weil du einen Termin anfragst: Das ist für die Erbringung der Leistung erforderlich (Art. 6 Abs. 1 lit. b DSGVO).",
+    "recipients": "Wer sie noch sieht",
+    "recipientsText": "Nur der Salon und die technischen Dienstleister von Cortame, mit Vertrag und Servern in der Europäischen Union: Supabase (Datenbank), Vercel (Website) und Resend (E-Mails). Einige sind US-Unternehmen, mit den Garantien der DSGVO für Übermittlungen. Sie werden an niemanden sonst weitergegeben, außer wenn das Gesetz es verlangt.",
     "time": "Wie lange",
-    "timeText": "Solange du Kundin oder Kunde des Salons bist und danach so lange, wie es das Gesetz verlangt.",
+    "timeText": "Solange du weiter in den Salon kommst. Nach 24 Monaten ohne Termin werden deine Daten und dein Verlauf automatisch gelöscht. Wenn der Salon Cortame verlässt, werden sie innerhalb von 30 Tagen gelöscht.",
     "rights": "Deine Rechte",
-    "rightsText": "Du kannst vom Salon verlangen, deine Daten einzusehen, zu berichtigen oder zu löschen, ihre Nutzung einzuschränken oder ihr zu widersprechen und sie mitzunehmen. Wenn er nicht reagiert, kannst du dich bei der spanischen Datenschutzbehörde beschweren (aepd.es).",
+    "rightsText": "Du kannst vom Salon verlangen, deine Daten einzusehen, zu berichtigen oder zu löschen, ihre Nutzung einzuschränken oder ihr zu widersprechen und sie mitzunehmen (Art. 15 bis 22 DSGVO). Wenn du keine Antwort bekommst, kannst du dich bei der spanischen Datenschutzbehörde beschweren (aepd.es).",
+    "more": "Weitere Informationen",
+    "moreText": "Über Cortame und seine Dienstleister:",
     "back": "Zurück zur Buchung",
     "testNotice": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
   },
@@ -711,25 +710,7 @@
     "overview": "Übersicht"
   },
   "demo": {
-    "title": "Cortame ohne Registrierung ausprobieren",
-    "intro": "Wähle, wie du es ausprobieren möchtest. Alle Daten sind erfunden.",
-    "reset": "Die Demo-Konten sind geteilt und werden jede Nacht zurückgesetzt. Gib keine echten Daten ein.",
-    "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten.",
-    "client": {
-      "title": "Als Kundin oder Kunde",
-      "hint": "Buche einen Termin ohne Konto, so wie die Kundschaft eines Salons.",
-      "book": "Bei {salon} buchen"
-    },
-    "manager": {
-      "title": "Als Salonleitung",
-      "hint": "Kalender, Termine, Team, Leistungen und Öffnungszeiten der zwei Demo-Salons.",
-      "button": "Als Salonleitung anmelden"
-    },
-    "admin": {
-      "title": "Als Cortame-Administration",
-      "hint": "Die Übersicht der Plattform. Du siehst nur die Demo-Salons.",
-      "button": "Als Administration anmelden"
-    }
+    "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten."
   },
   "directory": {
     "metaTitle": "Finde deinen Salon",
@@ -812,6 +793,31 @@
     "sms": "SMS an {name}",
     "noPhone": "Wir haben keine Telefonnummer.",
     "message": "Hallo {name}, hier ist {salon}. Wir sind etwa {minutes} Minuten im Verzug: Dein Termin um {time} beginnt gegen {newTime}. Entschuldige die Unannehmlichkeiten."
+  },
+  "legal": {
+    "footerLabel": "Rechtliche Hinweise",
+    "privacy": "Datenschutz",
+    "legalNotice": "Impressum",
+    "cookies": "Cookies",
+    "accessibility": "Barrierefreiheit",
+    "agreement": "Auftragsverarbeitungsvertrag",
+    "onlyIn": "Dieser Rechtstext ist nur auf Spanisch und Katalanisch verfügbar. Wir zeigen dir die spanische Fassung.",
+    "draft": "Entwurf, rechtliche Prüfung ausstehend.",
+    "updated": "Fassung vom {date}",
+    "accountNotice": "Cortame nutzt deine E-Mail-Adresse, um dir Zugang zu deinem Konto zu geben und dir dazu zu schreiben. Du kannst deine Daten jederzeit einsehen, berichtigen oder löschen.",
+    "accountNoticeLink": "Datenschutzerklärung"
+  },
+  "agreement": {
+    "title": "Auftragsverarbeitungsvertrag",
+    "intro": "Dein Salon ist Verantwortlicher für die Daten deiner Kundschaft, und Cortame speichert sie in deinem Auftrag. Das Gesetz verlangt einen Vertrag zwischen beiden (Art. 28 DSGVO).",
+    "pending": "Dein Salon hat den aktuellen Auftragsverarbeitungsvertrag noch nicht akzeptiert. Lies und akzeptiere ihn, damit die Daten deiner Kundschaft weiter mit Garantien gespeichert werden.",
+    "accepted": "Akzeptiert am {date}. Fassung {version}.",
+    "read": "Vertrag lesen",
+    "accept": "Vertrag akzeptieren",
+    "accepting": "Wird gespeichert…",
+    "acceptedNotice": "Vertrag akzeptiert.",
+    "error": "Das Speichern ist fehlgeschlagen. Wenn du die Zwei-Schritt-Verifizierung nutzt, melde dich erneut an und versuche es noch einmal.",
+    "link": "Auftragsverarbeitungsvertrag"
   },
   "share": {
     "title": "Teilen und Plakat",
