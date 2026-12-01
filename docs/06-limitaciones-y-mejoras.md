@@ -82,3 +82,13 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - Que las traducciones automáticas (en, de, ar) las revise una persona nativa.
 - **Contraseñas filtradas** (ADR 0015). Supabase puede rechazar las contraseñas que aparecen en filtraciones conocidas (HaveIBeenPwned), pero solo en el plan Pro. Mientras tanto, se exigen al menos 8 caracteres con letras y números, y los dueños tienen la MFA (RNF-01).
 - **Entrar con Google** (ADR 0015). Está pendiente de que Jordi cree una credencial OAuth gratuita en Google Cloud y la ponga en Supabase.
+
+## QR, cartel e identidad del salón (ADR 0020)
+
+- **Fotos de hasta 4 MB.** El límite sale del tamaño máximo de petición de las funciones de Vercel (4,5 MB en el plan gratuito). Mejora: reducir la foto en el navegador antes de subirla (canvas), o subirla directa a Storage con una URL firmada y procesarla después.
+- **Las visitas por origen son aproximadas.** Sin cookies no se distingue a quien vuelve; cuentan las cargas de la portada, no las reservas. Los robots se filtran solo por su nombre. Mejora: guardar el origen en la reserva (`appointments`) para medir reservas por canal.
+- **Los pasos de Instagram no están comprobados con su ayuda oficial** (sí los de Google, el 1 de diciembre de 2026). Hay que revisarlos de vez en cuando: ambos cambian sus menús.
+- **Cartel solo en es, ca, en y de, y solo con letras latinas.** Las tipografías autoalojadas son el subconjunto latino; un nombre con otros alfabetos se imprime con «?». Mejora: fuente árabe y latina extendida (ya anotada arriba).
+- **Dos copias de las tipografías** (`public/fonts` en `.woff2` para la web y `apps/web/server/share/fonts` en `.ttf` para el PDF), porque `fontkit` no recorta `.woff2`.
+- **La política de cancelación es solo texto.** La antelación real sigue siendo fija (1 hora, RF-35) hasta que sea configurable con RF-36.
+- **Google Business Profile admite un enlace por dominio.** Si el salón usa Cortame también como «Sitio web», Google puede rechazar el enlace de «Reserva».

@@ -149,16 +149,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"salons": {
+                },"salon_visits": {
                   Row: {
-                    "address": string | null,"created_at": string,"default_locale": string,"id": string,"listed": boolean,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
+                    "day": string,"origin": string,"salon_id": string,"visits": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"listed"?: boolean,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
+                    "day": string,"origin": string,"salon_id": string,"visits"?: number
                   }
                   Update: {
-                    "address"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"listed"?: boolean,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
+                    "day"?: string,"origin"?: string,"salon_id"?: string,"visits"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salon_visits_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"salons": {
+                  Row: {
+                    "address": string | null,"cancellation_policy": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"default_locale": string,"id": string,"instagram": string | null,"listed": boolean,"logo_alt": string | null,"logo_path": string | null,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "address"?: string | null,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -377,6 +397,9 @@ isOneToOne: false
                            },
 "owner_has_appointments":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"record_salon_visit":
+{ Args: { "p_origin": string,"p_salon_id": string }; Returns: undefined
                            },
 "reschedule_appointment_by_token":
 { Args: { "p_min_notice_minutes": number,"p_staff_ids": (string)[],"p_starts_at": string,"p_token_hash": string }; Returns: {

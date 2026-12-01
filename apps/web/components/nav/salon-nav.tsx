@@ -6,7 +6,11 @@ import { NavLink } from "./nav-link";
  * fila que se desliza con el dedo (globals.css, .salon-nav). Mismo orden en los dos.
  */
 export async function SalonNav({ salonId, salonName }: { salonId: string; salonName: string }) {
-  const [t, tNav] = await Promise.all([getTranslations("salonHome"), getTranslations("nav")]);
+  const [t, tNav, tShare] = await Promise.all([
+    getTranslations("salonHome"),
+    getTranslations("nav"),
+    getTranslations("share"),
+  ]);
   const base = `/panel/salones/${salonId}`;
   const sections = [
     { href: base, label: tNav("overview"), exact: true },
@@ -15,6 +19,7 @@ export async function SalonNav({ salonId, salonName }: { salonId: string; salonN
     { href: `${base}/servicios`, label: t("services") },
     { href: `${base}/equipo`, label: t("team") },
     { href: `${base}/horario`, label: t("hours") },
+    { href: `${base}/compartir`, label: tShare("title") },
   ];
 
   return (
