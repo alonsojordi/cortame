@@ -79,7 +79,8 @@ for (const locale of ["es", "ca"] as const) {
     const text = BOOKING[locale];
     const { slug } = await seedBookableSalon({
       name: `Barberia Legal ${locale} ${testInfo.project.name} ${Date.now()}`,
-      staff: ["Toni"],
+      // Con dos profesionales sale el paso "¿Con quién?", como en reserva.spec.ts.
+      staff: ["Toni", "Marta"],
     });
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`${legal.prefix}/s/${slug}`);
