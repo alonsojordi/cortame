@@ -180,7 +180,9 @@ isOneToOne: false
                   Update: {
                     "auth_secret"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"locale"?: string,"p256dh"?: string,"user_id"?: string
                   }
-                  Relationships: []
+                  Relationships: [
+                    
+                  ]
                 },"salon_closures": {
                   Row: {
                     "created_at": string,"ends_on": string,"id": string,"name": string | null,"salon_id": string,"starts_on": string
