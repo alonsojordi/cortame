@@ -92,7 +92,7 @@ test.describe("reserva de varios servicios (RF-15)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "¿Con quién?" })).toBeVisible();
     await expect(client.getByText("Corte + Tinte")).toBeVisible();
     await expect(client.getByText("120 min")).toBeVisible();
-    await expect(client.getByText(/63/)).toBeVisible();
+    await expect(client.getByText(/^63\s*€$/)).toBeVisible();
     await expectNoA11yViolations(client);
 
     await client.getByRole("link", { name: /^Toni/ }).click();
