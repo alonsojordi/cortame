@@ -201,3 +201,29 @@ comment on function app.purge_inactive_clients(integer) is
   'Borra los clientes sin ninguna cita en los últimos p_months meses, con su historial (RGPD art. 5.1.e, RNF-55).';
 
 revoke all on function app.purge_inactive_clients(integer) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Salones de la demo (ADR 0012 y 0017): se crean sin create_salon, así que la aceptación se
+-- guarda al darles propietario. Solo para los salones demo fijos, nunca para uno real.
+-- ---------------------------------------------------------------------------
+create function app.demo_owner_accepts_agreement()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.role = 'owner' and new.salon_id = any (app.demo_fixed_salon_ids()) then
+    insert into public.processing_agreements (salon_id, version, accepted_by)
+    values (new.salon_id, app.processing_agreement_version(), new.user_id)
+    on conflict (salon_id, version) do nothing;
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function app.demo_owner_accepts_agreement() from public, anon, authenticated;
+
+create trigger memberships_demo_agreement
+  after insert on public.memberships
+  for each row execute function app.demo_owner_accepts_agreement();

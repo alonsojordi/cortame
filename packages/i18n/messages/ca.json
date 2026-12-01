@@ -34,7 +34,6 @@
       "invalidEmail": "Revisa el correu: sembla que falta alguna cosa.",
       "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
       "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou.",
-      "withEmail": "Amb el teu correu",
       "clientTitle": "Soc client",
       "clientBody": "Per reservar no necessites cap compte ni contrasenya: busca la teva perruqueria i tria dia i hora.",
       "clientButton": "Buscar la meva perruqueria",
@@ -43,12 +42,6 @@
       "otherWays": "Altres maneres d'entrar",
       "withPassword": "Entrar amb contrasenya",
       "createAccount": "Crear un compte amb contrasenya"
-    },
-    "testLogin": {
-      "title": "Versió de prova",
-      "hint": "Només a les versions de prova: entra a l'instant amb un compte de prova, sense esperar cap correu.",
-      "button": "Entrar amb el compte de prova",
-      "toggle": "Activar el mode de prova"
     },
     "password": {
       "signInTitle": "Entrar amb contrasenya",
@@ -83,7 +76,8 @@
       "changeSubmitting": "Desant…",
       "changed": "Contrasenya desada. A partir d'ara pots entrar amb ella.",
       "changeError": "No l'hem pogut desar. Si ha passat una estona, torna a demanar l'enllaç.",
-      "samePassword": "És la mateixa contrasenya que ja tenies: tria'n una altra."
+      "samePassword": "És la mateixa contrasenya que ja tenies: tria'n una altra.",
+      "testHint": "A la versió de prova: usuari test, contrasenya test."
     },
     "remember": {
       "label": "Recorda'm en aquest dispositiu",
@@ -381,16 +375,8 @@
       "on": "Activat",
       "off": "Desactivat",
       "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
-      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí.",
-      "demo": "Demo per rol",
-      "demoStatus": {
-        "available": "Disponible",
-        "webOff": "Apagada: el web no és en mode de prova",
-        "noKey": "Apagada: falta SUPABASE_SECRET_KEY al servidor",
-        "notLoaded": "Apagada: la base de dades no té la demo carregada"
-      }
-    },
-    "demoNotice": "Ets a l'administració de demostració: només veus les perruqueries de demostració. Els salons i els comptes reals no hi apareixen."
+      "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
+    }
   },
   "hours": {
     "title": "Horari",
@@ -724,25 +710,7 @@
     "overview": "Inici"
   },
   "demo": {
-    "title": "Prova Cortame sense registrar-te",
-    "intro": "Tria com el vols provar. Totes les dades són inventades.",
-    "reset": "Els comptes de demostració són compartits i es restableixen cada nit. No hi escriguis dades reals.",
-    "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades.",
-    "client": {
-      "title": "Com a client",
-      "hint": "Reserva una cita sense compte, com ho faria la clientela d'un saló.",
-      "book": "Reservar a {salon}"
-    },
-    "manager": {
-      "title": "Com a gestor de perruqueria",
-      "hint": "Agenda, cites, equip, serveis i horaris de les dues perruqueries de demostració.",
-      "button": "Entrar com a gestor"
-    },
-    "admin": {
-      "title": "Com a administrador de Cortame",
-      "hint": "El resum de la plataforma. Només veuràs les perruqueries de demostració.",
-      "button": "Entrar com a administrador"
-    }
+    "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades."
   },
   "directory": {
     "metaTitle": "Busca la teva perruqueria",

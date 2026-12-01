@@ -3,7 +3,7 @@
 -- y el borrado solo toca a quien lleva 24 meses sin citas.
 begin;
 
-select plan(30);
+select plan(32);
 
 insert into auth.users (id, email, aud, role)
 values
@@ -218,6 +218,20 @@ select is(
   (select count(*)::int from public.appointments where id = 'c8000000-0000-4000-8000-000000000001'),
   0,
   'con el cliente se borra su historial de citas'
+);
+
+-- Los salones de la demo se restablecen sin create_salon: llevan su aceptación.
+update app.environment set test_mode = true;
+select app.demo_reset();
+select is(
+  (select count(*)::int from public.processing_agreements p
+   where p.salon_id = any (app.demo_fixed_salon_ids()) and p.version = '2026-12-01'),
+  2,
+  'los dos salones demo tienen el contrato aceptado tras restablecerse'
+);
+select ok(
+  not has_function_privilege('authenticated', 'app.demo_owner_accepts_agreement()', 'execute'),
+  'authenticated no ejecuta el disparador de la demo'
 );
 
 select * from finish();
