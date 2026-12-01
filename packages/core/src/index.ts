@@ -1,5 +1,6 @@
 export * from "./schemas/auth";
 export * from "./schemas/salon";
+export * from "./schemas/booking-window";
 export * from "./schemas/service";
 export * from "./schemas/staff";
 export * from "./templates";

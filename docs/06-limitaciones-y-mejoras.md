@@ -75,7 +75,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Correos de las citas sin cola de reintentos** (RF-34): se envían justo después de responder (`after()` de Next.js). Si Resend falla, se registra solo el motivo y no se reintenta. La confirmación sigue en la página del enlace de gestión (`/cita/<token>`). La mejora es el patrón outbox de `03-arquitectura.md` §4, con un proceso programado. El cron de Vercel Hobby solo se ejecuta una vez al día, así que haría falta `pg_cron` en Supabase o un plan de pago.
 - **Sin `RESEND_API_KEY` no salen correos de citas.** La reserva funciona igual. Para enviar a cualquier dirección, Resend exige verificar un dominio propio (ADR 0004).
 - **El `.ics` termina con la limpieza incluida** (la hora en que el profesional queda libre), no con el fin del servicio.
-- **Antelación para cambiar o cancelar** (RF-35): es fija, 1 hora antes (`MANAGE_NOTICE_MINUTES`), la misma que para reservar. Será configurable por salón con RF-36.
+- **Antelación para cambiar o cancelar** (RF-35, RF-36): es la misma que para reservar y la elige cada salón (por defecto, 1 hora; ADR 0024).
 - **Cambiar la cita desde el enlace** mantiene el servicio y el profesional. Para cambiar de servicio o de profesional, se cancela y se reserva otra.
 - **Citas apuntadas desde la agenda** (RF-21): no envían confirmación al cliente ni le dan enlace de gestión, porque el salón ya habla con él. Si el salón mueve una cita, tampoco se avisa por correo (el enlace en claro solo lo tiene el cliente). Sí se avisa cuando el salón cancela y el cliente dio su email. La mejora es generar un enlace nuevo al apuntar o mover y enviarlo, junto con los recordatorios de RF-40.
 - **Una cita apuntada a mano lleva un solo servicio.** Las citas con varios servicios llegarán con la reserva de varios servicios.
@@ -156,4 +156,12 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Los clientes no reciben aviso** de que el salón se da de baja; el salón es el responsable de su agenda.
 - **La exigencia de exportar es una salvaguarda, no un control de seguridad**: el propietario podría anotar la acción `export` llamando él mismo a `record_audit`. Solo se perjudicaría a sí mismo (es su salón). Mejora: anotar la descarga solo desde el servidor, y una vez entregado el ZIP entero.
 - **`deleteNow` se apoya en la RLS** (`getPendingDeletion` solo devuelve la baja al propietario con segundo factor). Mejora: una función SQL que lo compruebe de forma explícita.
+
+## Fases reales y antelación (ADR 0024)
+
+- **Las citas anteriores a la migración siguen bloqueando todo su tiempo** (un solo tramo activo). Solo las nuevas liberan al profesional durante la exposición. No hace falta actuar: se van sustituyendo solas.
+- **La tira de días muestra 14 días.** Una ventana máxima mayor (30, 60 días…) vale para el motor y para la base de datos, pero el cliente no puede pasar de la segunda semana en pantalla. Mejora: botón «ver más días» en `TimePicker`.
+- **El máximo de días no se repite en Postgres**, solo en el motor, que recalcula el hueco justo antes de reservar. La mínima sí se repite.
+- **La exposición se considera tiempo dentro del salón**: la cita entera tiene que caber en el horario, aunque no ocupe al profesional.
+- **La agenda no dibuja las exposiciones de forma distinta**: se ve la cita entera. Mejora: marcar en la agenda el tramo en que el profesional está libre.
 

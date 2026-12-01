@@ -69,6 +69,9 @@ select lives_ok(
     'Carla', '+34600000003', 'carla@example.com', 'es', repeat('c', 64)) $$,
   'cita en el salón B'
 );
+-- Para preparar la cita de dentro de 30 minutos, el salón no pide antelación (RF-36); después
+-- vuelve a la de siempre (1 hora).
+update public.salons set booking_min_notice_minutes = 0 where id = 'a1000000-0000-4000-8000-00000000000a';
 select lives_ok(
   $$ select * from public.book_appointment(
     'a1000000-0000-4000-8000-00000000000a', 'a5000000-0000-4000-8000-000000000001',
@@ -77,6 +80,7 @@ select lives_ok(
     'Dani', '+34600000004', 'dani@example.com', 'es', repeat('d', 64)) $$,
   'cita que empieza en 30 minutos'
 );
+update public.salons set booking_min_notice_minutes = 60 where id = 'a1000000-0000-4000-8000-00000000000a';
 
 select throws_ok(
   $$ select * from public.book_appointment(

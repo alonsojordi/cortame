@@ -400,7 +400,8 @@
     "saved": {
       "horario": "Öffnungszeiten gespeichert.",
       "cierre": "Schließtag hinzugefügt.",
-      "quitado": "Schließtag entfernt."
+      "quitado": "Schließtag entfernt.",
+      "ventana": "Buchungseinstellungen gespeichert."
     },
     "errors": {
       "review": "Prüfe die markierten Tage.",
@@ -954,7 +955,9 @@
       "5": "Freitag",
       "6": "Samstag",
       "7": "Sonntag"
-    }
+    },
+    "policyAutoNone": "Du kannst deinen Termin über den Link, den du bei der Buchung erhältst, jederzeit vor Beginn ändern oder stornieren.",
+    "policyAutoDays": "Du kannst deinen Termin über den Link, den du bei der Buchung erhältst, bis {days, plural, one {# Tag} other {# Tage}} vorher ändern oder stornieren."
   },
   "clients": {
     "title": "Kunden",
@@ -1295,5 +1298,21 @@
     "refTitle": "Referenz des Salons",
     "refHint": "Der SHA-256 der internen Kennung des Salons. Er verrät nicht, welcher Salon es war, aber wer ihn aufbewahrt, kann prüfen, dass es seiner ist.",
     "privacy": "Cortame speichert hier keine Namen, Telefonnummern, den Salonnamen oder andere personenbezogene Daten."
+  },
+  "bookingWindow": {
+    "title": "Vorlaufzeit für Buchungen",
+    "hint": "Wie früh deine Kundschaft buchen kann und wie viele Tage im Voraus.",
+    "minLabel": "Mindestvorlaufzeit",
+    "minHint": "Gilt auch für Änderungen und Stornierungen über den Terminlink.",
+    "noticeNone": "Keine Mindestvorlaufzeit",
+    "notice": {
+      "minutes": "{value, plural, one {# Minute} other {# Minuten}}",
+      "hours": "{value, plural, one {# Stunde} other {# Stunden}}",
+      "days": "{value, plural, one {# Tag} other {# Tage}}"
+    },
+    "maxLabel": "Tage im Voraus",
+    "maxOption": "{days, plural, one {# Tag} other {# Tage}}",
+    "submit": "Speichern",
+    "error": "Speichern nicht möglich. Bitte versuche es erneut."
   }
 }

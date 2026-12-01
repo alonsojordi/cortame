@@ -21,6 +21,8 @@ export interface ManagedAppointment {
     address: string | null;
     phone: string | null;
     timeZone: string;
+    /** Antelación mínima del salón para cambiar o cancelar (RF-35, RF-36). */
+    noticeMinutes: number;
   };
 }
 
@@ -41,7 +43,7 @@ export async function getManagedAppointment(
   const { data } = await supabase
     .from("appointments")
     .select(
-      "id, status, starts_at, ends_at, contact_name, salons(slug, name, address, phone, time_zone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, starts_at, ends_at, contact_name, salons(slug, name, address, phone, time_zone, booking_min_notice_minutes), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("manage_token_hash", hashManageToken(token))
     .maybeSingle();
@@ -52,7 +54,13 @@ export async function getManagedAppointment(
 
   const startsAt = Temporal.Instant.from(data.starts_at);
   const endsAt = Temporal.Instant.from(data.ends_at);
-  const state = managedState(data.status, startsAt, endsAt, now);
+  const state = managedState(
+    data.status,
+    startsAt,
+    endsAt,
+    now,
+    data.salons.booking_min_notice_minutes,
+  );
 
   return {
     id: data.id,
@@ -70,6 +78,7 @@ export async function getManagedAppointment(
       address: data.salons.address,
       phone: data.salons.phone,
       timeZone: data.salons.time_zone,
+      noticeMinutes: data.salons.booking_min_notice_minutes,
     },
   };
 }
