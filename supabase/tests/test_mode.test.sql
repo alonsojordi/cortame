@@ -98,7 +98,7 @@ select is(
   'modo apagado y con citas: el owner sin MFA no edita su salón'
 );
 select throws_ok(
-  $$ select public.create_salon('Segundo J', 'segundo-j-modo') $$,
+  $$ select public.create_salon('Segundo J', 'segundo-j-modo', p_agreement_version => '2026-12-01') $$,
   '42501',
   'mfa required',
   'modo apagado y con citas: sin MFA no crea otro salón'

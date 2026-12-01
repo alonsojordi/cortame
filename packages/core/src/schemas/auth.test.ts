@@ -3,6 +3,7 @@ import {
   emailSchema,
   magicLinkRequestSchema,
   membershipRoleSchema,
+  rememberDeviceSchema,
   totpCodeSchema,
   safeNextPathSchema,
   slugSchema,
@@ -70,5 +71,13 @@ describe("totpCodeSchema", () => {
 
   it.each(["12345", "1234567", "abcdef", ""])("rechaza %j", (value) => {
     expect(totpCodeSchema.safeParse(value).success).toBe(false);
+  });
+});
+
+describe("rememberDeviceSchema", () => {
+  it("solo vale la casilla marcada", () => {
+    expect(rememberDeviceSchema.safeParse("on").success).toBe(true);
+    expect(rememberDeviceSchema.safeParse(null).success).toBe(false);
+    expect(rememberDeviceSchema.safeParse("1").success).toBe(false);
   });
 });

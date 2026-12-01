@@ -5,6 +5,7 @@ import { LOCALE_META, isLocale } from "@cortame/i18n/locales";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { ErrorSummary } from "@/components/form/error-summary";
+import { Link } from "@/i18n/navigation";
 import {
   createSalon,
   type CreateSalonError,
@@ -26,6 +27,7 @@ const FIELD_ERRORS: Record<SalonField, CreateSalonError[]> = {
   slug: ["slug", "slugAuto", "slugTaken"],
   phone: ["phone"],
   address: ["address"],
+  agreement: ["agreement"],
 };
 
 export function CreateSalonForm({ locale }: { locale: string }) {
@@ -158,6 +160,28 @@ export function CreateSalonForm({ locale }: { locale: string }) {
           aria-describedby={describedBy("address")}
         />
         {errorFor("address")}
+      </div>
+
+      {/* Contrato de encargo del tratamiento (RGPD art. 28, RNF-52, ADR 0018). */}
+      <div className="privacy">
+        <p id="agreement-hint" className="hint">
+          {t("agreementHint")}{" "}
+          <Link href="/contrato-encargo" target="_blank">
+            {t("agreementLink")}
+          </Link>
+        </p>
+        <div className="check">
+          <input
+            id="agreement"
+            name="agreement"
+            type="checkbox"
+            required
+            aria-invalid={fieldError("agreement") ? true : undefined}
+            aria-describedby={describedBy("agreement", "agreement-hint")}
+          />
+          <label htmlFor="agreement">{t("agreement")}</label>
+        </div>
+        {errorFor("agreement")}
       </div>
 
       <button className="button-primary" type="submit" disabled={pending}>

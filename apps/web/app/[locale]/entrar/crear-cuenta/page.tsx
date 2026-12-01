@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { SignUpForm } from "@/components/auth/password-forms";
+import { AccountPrivacyNotice } from "@/components/legal/account-privacy-notice";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,6 +17,7 @@ export default async function SignUpPage() {
       <h1>{t("signUpTitle")}</h1>
       <p>{t("signUpIntro")}</p>
       <SignUpForm />
+      <AccountPrivacyNotice />
       <ul className="link-list">
         <li>
           <Link href="/entrar/contrasena">{t("haveAccount")}</Link>

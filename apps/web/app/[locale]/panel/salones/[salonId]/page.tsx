@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TodayPanel } from "@/components/agenda/today-panel";
 import { localDate } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
+import { Link } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/submit-button";
 import { manageableStaff } from "@/server/agenda/permissions";
 import { getAgendaDay } from "@/server/agenda/queries";
@@ -13,6 +14,7 @@ import { bookingPath } from "@/server/booking/paths";
 import { setSalonListed } from "@/server/directory/actions";
 import { getSalonListed } from "@/server/directory/queries";
 import { serverEnv } from "@/server/env";
+import { getAcceptedAgreement } from "@/server/legal/queries";
 import { getSalonAccess } from "@/server/salons/queries";
 
 /** Inicio del salón: lo de hoy, la página de reservas y el buscador. El resto, en el menú. */
@@ -42,18 +44,21 @@ export default async function SalonHomePage({
   // Sin membership, 404: no se revela si el salón existe.
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
-  const [t, tAppointments, tAttendance, slug, listed, query, day] = await Promise.all([
-    getTranslations("salonHome"),
-    getTranslations("appointments"),
-    getTranslations("attendance"),
-    getSalonSlug(session, salon.id),
-    getSalonListed(session, salon.id),
-    searchParams,
-    getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
-  ]);
+  const isOwner = salon.role === "owner";
+  const [t, tAppointments, tAttendance, tAgreement, agreement, slug, listed, query, day] =
+    await Promise.all([
+      getTranslations("salonHome"),
+      getTranslations("appointments"),
+      getTranslations("attendance"),
+      getTranslations("agreement"),
+      isOwner ? getAcceptedAgreement(session, salon.id) : null,
+      getSalonSlug(session, salon.id),
+      getSalonListed(session, salon.id),
+      searchParams,
+      getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
+    ]);
   // Hoy (propuesta C2): el propietario y recepción ven todo el salón; cada profesional, lo suyo.
   const todayStaff = manageableStaff(salon.role, day.staff);
-  const isOwner = salon.role === "owner";
   const listedNotice =
     query.buscador === "visible" || query.buscador === "oculto"
       ? LISTED_NOTICES[query.buscador]
@@ -88,6 +93,13 @@ export default async function SalonHomePage({
         </p>
       ) : null}
       <h1>{salon.name}</h1>
+      {/* Salones creados antes del contrato de encargo (RNF-52, ADR 0018). */}
+      {isOwner && !agreement ? (
+        <p className="notice">
+          {tAgreement("pending")}{" "}
+          <Link href={`/panel/salones/${salon.id}/contrato`}>{tAgreement("read")}</Link>
+        </p>
+      ) : null}
       {todayStaff.length > 0 ? (
         <TodayPanel
           salonId={salon.id}
@@ -135,6 +147,11 @@ export default async function SalonHomePage({
           </form>
         ) : null}
       </section>
+      {isOwner ? (
+        <p>
+          <Link href={`/panel/salones/${salon.id}/contrato`}>{tAgreement("link")}</Link>
+        </p>
+      ) : null}
     </>
   );
 }

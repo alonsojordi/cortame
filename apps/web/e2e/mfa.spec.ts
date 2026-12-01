@@ -10,6 +10,7 @@ test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
     await signIn(page, email);
     await page.goto("/panel/salon/nuevo");
     await page.getByLabel("Nombre del salón").fill(`Salón MFA ${stamp}`);
+    await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
     await page.getByRole("button", { name: "Crear salón" }).click();
     await expect(page).toHaveURL(/\/panel\/seguridad\/activar\?creado=1$/);
     await expectNoA11yViolations(page);
