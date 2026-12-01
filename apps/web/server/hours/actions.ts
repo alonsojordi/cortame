@@ -1,6 +1,6 @@
 "use server";
 
-import { closureSchema, timeOffInterval, timeOffSchema } from "@cortame/core";
+import { bookingWindowSchema, closureSchema, timeOffInterval, timeOffSchema } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
@@ -126,6 +126,35 @@ export async function deleteClosure(formData: FormData): Promise<void> {
     .eq("id", ids.data.closureId);
 
   redirect({ href: `/panel/salones/${ids.data.salonId}/horario?guardado=quitado`, locale });
+}
+
+/**
+ * Antelación mínima y máxima de reserva (RF-36). Solo el propietario con MFA: la RLS de
+ * `salons` lo exige y aquí se comprueba que la fila cambió de verdad.
+ */
+export async function saveBookingWindow(formData: FormData): Promise<void> {
+  const session = await requirePanelSession();
+  const locale = await getLocale();
+  const salonId = uuidSchema.safeParse(text(formData, "salonId"));
+  if (!salonId.success) return redirect({ href: "/panel", locale });
+  const back = (query: string) =>
+    redirect({ href: `/panel/salones/${salonId.data}/horario?${query}`, locale });
+
+  const parsed = bookingWindowSchema.safeParse({
+    minNoticeMinutes: text(formData, "minNoticeMinutes"),
+    maxDaysAhead: text(formData, "maxDaysAhead"),
+  });
+  if (!parsed.success) return back("error=ventana");
+
+  const { data, error } = await session.supabase
+    .from("salons")
+    .update({
+      booking_min_notice_minutes: parsed.data.minNoticeMinutes,
+      booking_max_days_ahead: parsed.data.maxDaysAhead,
+    })
+    .eq("id", salonId.data)
+    .select("id");
+  back(!error && (data?.length ?? 0) === 1 ? "guardado=ventana" : "error=ventana");
 }
 
 /**

@@ -30,6 +30,7 @@ vi.mock("../supabase/admin", () => ({
                   address: null,
                   phone: null,
                   time_zone: "Europe/Madrid",
+                  booking_min_notice_minutes: 60,
                 },
                 appointment_items: [
                   {

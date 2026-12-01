@@ -317,14 +317,14 @@ isOneToOne: false
                   ]
                 },"salons": {
                   Row: {
-                    "address": string | null,"cancellation_policy": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"default_locale": string,"id": string,"instagram": string | null,"listed": boolean,"logo_alt": string | null,"logo_path": string | null,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
+                    "address": string | null,"booking_max_days_ahead": number,"booking_min_notice_minutes": number,"cancellation_policy": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"default_locale": string,"id": string,"instagram": string | null,"listed": boolean,"logo_alt": string | null,"logo_path": string | null,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
+                    "address"?: string | null,"booking_max_days_ahead"?: number,"booking_min_notice_minutes"?: number,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "address"?: string | null,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
+                    "address"?: string | null,"booking_max_days_ahead"?: number,"booking_min_notice_minutes"?: number,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     

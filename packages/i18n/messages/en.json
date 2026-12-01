@@ -400,7 +400,8 @@
     "saved": {
       "horario": "Opening hours saved.",
       "cierre": "Closure added.",
-      "quitado": "Closure removed."
+      "quitado": "Closure removed.",
+      "ventana": "Booking settings saved."
     },
     "errors": {
       "review": "Check the highlighted days.",
@@ -954,7 +955,9 @@
       "5": "Friday",
       "6": "Saturday",
       "7": "Sunday"
-    }
+    },
+    "policyAutoNone": "You can change or cancel your appointment from the link you receive when you book, at any time before it starts.",
+    "policyAutoDays": "You can change or cancel your appointment from the link you receive when you book, up to {days, plural, one {# day} other {# days}} before."
   },
   "clients": {
     "title": "Clients",
@@ -1295,5 +1298,21 @@
     "refTitle": "Salon reference",
     "refHint": "The SHA-256 of the salon's internal identifier. It doesn't reveal which salon it was, but whoever kept it can check that it is theirs.",
     "privacy": "Cortame doesn't keep names, phone numbers, the salon name or any other personal data here."
+  },
+  "bookingWindow": {
+    "title": "Booking notice",
+    "hint": "How far ahead your clients can book, and how many days into the future.",
+    "minLabel": "Minimum notice",
+    "minHint": "It also applies to changing or cancelling from the appointment link.",
+    "noticeNone": "No minimum notice",
+    "notice": {
+      "minutes": "{value, plural, one {# minute} other {# minutes}}",
+      "hours": "{value, plural, one {# hour} other {# hours}}",
+      "days": "{value, plural, one {# day} other {# days}}"
+    },
+    "maxLabel": "Bookings open up to",
+    "maxOption": "{days, plural, one {# day} other {# days}} ahead",
+    "submit": "Save",
+    "error": "Could not save. Please try again."
   }
 }

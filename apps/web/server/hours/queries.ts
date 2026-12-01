@@ -1,5 +1,7 @@
 import "server-only";
 import {
+  DEFAULT_MAX_DAYS_AHEAD,
+  DEFAULT_MIN_LEAD_MINUTES,
   Temporal,
   instantToLocal,
   parseTstzRange,
@@ -104,4 +106,25 @@ export async function listUpcomingTimeOff(
       },
     ];
   });
+}
+
+export interface BookingWindowRow {
+  minNoticeMinutes: number;
+  maxDaysAhead: number;
+}
+
+/** Antelación mínima y máxima de reserva del salón (RF-36). */
+export async function getBookingWindow(
+  session: PanelSession,
+  salonId: string,
+): Promise<BookingWindowRow> {
+  const { data } = await session.supabase
+    .from("salons")
+    .select("booking_min_notice_minutes, booking_max_days_ahead")
+    .eq("id", salonId)
+    .maybeSingle();
+  return {
+    minNoticeMinutes: data?.booking_min_notice_minutes ?? DEFAULT_MIN_LEAD_MINUTES,
+    maxDaysAhead: data?.booking_max_days_ahead ?? DEFAULT_MAX_DAYS_AHEAD,
+  };
 }

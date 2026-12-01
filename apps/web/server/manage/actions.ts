@@ -1,11 +1,6 @@
 "use server";
 
-import {
-  MANAGE_NOTICE_MINUTES,
-  manageTokenSchema,
-  rescheduleRequestSchema,
-  Temporal,
-} from "@cortame/core";
+import { manageTokenSchema, rescheduleRequestSchema, Temporal } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
@@ -57,10 +52,14 @@ export async function cancelAppointment(formData: FormData): Promise<void> {
     redirect(managePath(locale, token, "", { aviso: "error" }));
   }
 
+  // La antelación es la del salón (RF-36): se lee en el servidor, no viene del formulario.
+  const current = await getManagedAppointment(token);
+  if (!current) redirect(managePath(locale, token, "", { aviso: "error" }));
+
   const { data, error } = await supabase
     .rpc("cancel_appointment_by_token", {
       p_token_hash: hashManageToken(token),
-      p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
+      p_min_notice_minutes: current.salon.noticeMinutes,
     })
     .maybeSingle();
   if (!error && data) {
@@ -123,7 +122,7 @@ export async function rescheduleAppointment(formData: FormData): Promise<void> {
     p_token_hash: hashManageToken(token),
     p_staff_ids: [appointment.staffId],
     p_starts_at: start.toString(),
-    p_min_notice_minutes: MANAGE_NOTICE_MINUTES,
+    p_min_notice_minutes: appointment.salon.noticeMinutes,
   });
   if (!error) after(() => sendAppointmentEmail("changed", appointment.id, token));
   if (error?.code === "23P01") occupied();

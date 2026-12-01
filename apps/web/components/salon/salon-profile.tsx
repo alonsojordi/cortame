@@ -1,4 +1,4 @@
-import { MANAGE_NOTICE_MINUTES, type Weekday } from "@cortame/core";
+import { describeNotice, type Weekday } from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import type { BookingSalon } from "@/server/booking/queries";
 import { mediaUrl } from "@/server/share/media";
@@ -88,15 +88,19 @@ export async function SalonHoursList({ salon }: { salon: BookingSalon }) {
  */
 export async function CancellationPolicy({ salon }: { salon: BookingSalon }) {
   const t = await getTranslations("salonPage");
-  const wholeHours = MANAGE_NOTICE_MINUTES % 60 === 0;
+  const notice = describeNotice(salon.minNoticeMinutes);
   return (
     <section className="salon-info" aria-labelledby="salon-policy-title">
       <h2 id="salon-policy-title">{t("policyTitle")}</h2>
       {salon.cancellationPolicy ? <p className="policy-text">{salon.cancellationPolicy}</p> : null}
       <p className="hint">
-        {wholeHours
-          ? t("policyAutoHours", { hours: MANAGE_NOTICE_MINUTES / 60 })
-          : t("policyAuto", { minutes: MANAGE_NOTICE_MINUTES })}
+        {notice.unit === "none"
+          ? t("policyAutoNone")
+          : notice.unit === "days"
+            ? t("policyAutoDays", { days: notice.value })
+            : notice.unit === "hours"
+              ? t("policyAutoHours", { hours: notice.value })
+              : t("policyAuto", { minutes: notice.value })}
       </p>
     </section>
   );

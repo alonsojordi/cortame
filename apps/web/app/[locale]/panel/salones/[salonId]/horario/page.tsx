@@ -1,16 +1,21 @@
-import { formatDate } from "@cortame/core";
+import {
+  BOOKING_DAYS_OPTIONS,
+  BOOKING_NOTICE_OPTIONS,
+  describeNotice,
+  formatDate,
+} from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { WeekHoursForm } from "@/components/week-hours-form";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
-import { deleteClosure, saveSalonHours } from "@/server/hours/actions";
-import { getSalonHours, listUpcomingClosures } from "@/server/hours/queries";
+import { deleteClosure, saveBookingWindow, saveSalonHours } from "@/server/hours/actions";
+import { getBookingWindow, getSalonHours, listUpcomingClosures } from "@/server/hours/queries";
 import { toWeekFormValues } from "@/server/hours/week-form";
 import { getSalonAccess } from "@/server/salons/queries";
 import { ClosureForm } from "./closure-form";
 
-const NOTICES = ["horario", "cierre", "quitado"] as const;
+const NOTICES = ["horario", "cierre", "quitado", "ventana"] as const;
 
 /** Horario semanal del salón y días de cierre (RF-05). */
 export default async function SalonHoursPage({
@@ -25,16 +30,22 @@ export default async function SalonHoursPage({
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
 
-  const [t, tc, hours, closures, query] = await Promise.all([
+  const [t, tc, tw, hours, window, closures, query] = await Promise.all([
     getTranslations("hours"),
     getTranslations("closures"),
+    getTranslations("bookingWindow"),
     getSalonHours(session, salon.id),
+    getBookingWindow(session, salon.id),
     listUpcomingClosures(session, salon.id, salon.timeZone),
     searchParams,
   ]);
   const isOwner = salon.role === "owner";
   const notice = NOTICES.find((n) => n === query.guardado);
   const date = (value: string) => formatDate(value, session.locale);
+  const noticeLabel = (minutes: number) => {
+    const n = describeNotice(minutes);
+    return n.unit === "none" ? tw("noticeNone") : tw(`notice.${n.unit}`, { value: n.value });
+  };
   const closureLabel = (c: { startsOn: string; endsOn: string }) =>
     c.startsOn === c.endsOn
       ? date(c.startsOn)
@@ -45,6 +56,11 @@ export default async function SalonHoursPage({
       {notice ? (
         <p className="notice" role="status">
           {t(`saved.${notice}`)}
+        </p>
+      ) : null}
+      {query.error === "ventana" ? (
+        <p className="error" role="alert">
+          {tw("error")}
         </p>
       ) : null}
       <p className="breadcrumb">
@@ -80,6 +96,68 @@ export default async function SalonHoursPage({
               ))}
             </dl>
           </>
+        )}
+      </section>
+
+      <section aria-labelledby="window-title" className="stack">
+        <h2 id="window-title">{tw("title")}</h2>
+        <p className="hint">{tw("hint")}</p>
+        {isOwner ? (
+          <form action={saveBookingWindow} className="stack">
+            <input type="hidden" name="salonId" value={salon.id} />
+            <div className="field">
+              <label htmlFor="minNoticeMinutes">{tw("minLabel")}</label>
+              <p className="hint" id="min-hint">
+                {tw("minHint")}
+              </p>
+              <select
+                id="minNoticeMinutes"
+                name="minNoticeMinutes"
+                defaultValue={String(window.minNoticeMinutes)}
+                aria-describedby="min-hint"
+              >
+                {[...new Set([...BOOKING_NOTICE_OPTIONS, window.minNoticeMinutes])]
+                  .sort((a, b) => a - b)
+                  .map((minutes) => (
+                    <option key={minutes} value={minutes}>
+                      {noticeLabel(minutes)}
+                    </option>
+                  ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="maxDaysAhead">{tw("maxLabel")}</label>
+              <select
+                id="maxDaysAhead"
+                name="maxDaysAhead"
+                defaultValue={String(window.maxDaysAhead)}
+              >
+                {[...new Set([...BOOKING_DAYS_OPTIONS, window.maxDaysAhead])]
+                  .sort((a, b) => a - b)
+                  .map((days) => (
+                    <option key={days} value={days}>
+                      {tw("maxOption", { days })}
+                    </option>
+                  ))}
+              </select>
+            </div>
+            <p>
+              <button type="submit" className="button-primary">
+                {tw("submit")}
+              </button>
+            </p>
+          </form>
+        ) : (
+          <dl className="week-summary">
+            <div>
+              <dt>{tw("minLabel")}</dt>
+              <dd>{noticeLabel(window.minNoticeMinutes)}</dd>
+            </div>
+            <div>
+              <dt>{tw("maxLabel")}</dt>
+              <dd>{tw("maxOption", { days: window.maxDaysAhead })}</dd>
+            </div>
+          </dl>
         )}
       </section>
 

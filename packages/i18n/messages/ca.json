@@ -400,7 +400,8 @@
     "saved": {
       "horario": "Horari desat.",
       "cierre": "Dia de tancament afegit.",
-      "quitado": "Dia de tancament tret."
+      "quitado": "Dia de tancament tret.",
+      "ventana": "Reserves desades."
     },
     "errors": {
       "review": "Revisa els dies marcats.",
@@ -954,7 +955,9 @@
       "5": "Divendres",
       "6": "Dissabte",
       "7": "Diumenge"
-    }
+    },
+    "policyAutoNone": "Pots canviar o cancel·lar la teva cita des de l'enllaç que et arriba en reservar, en qualsevol moment abans que comenci.",
+    "policyAutoDays": "Pots canviar o cancel·lar la teva cita des de l'enllaç que et arriba en reservar, fins a {days, plural, one {# dia} other {# dies}} abans."
   },
   "clients": {
     "title": "Clients",
@@ -1295,5 +1298,21 @@
     "refTitle": "Referència del saló",
     "refHint": "L'SHA-256 de l'identificador intern del saló. No permet saber quin saló era, però qui el conservi pot comprovar que és el seu.",
     "privacy": "Cortame no guarda aquí noms, telèfons, el nom del saló ni cap altra dada personal."
+  },
+  "bookingWindow": {
+    "title": "Antelació de les reserves",
+    "hint": "Quant de temps abans poden reservar els teus clients i fins a quants dies per endavant.",
+    "minLabel": "Antelació mínima",
+    "minHint": "Val també per canviar o cancel·lar des de l'enllaç de la cita.",
+    "noticeNone": "Sense antelació mínima",
+    "notice": {
+      "minutes": "{value, plural, one {# minut} other {# minuts}}",
+      "hours": "{value, plural, one {# hora} other {# hores}}",
+      "days": "{value, plural, one {# dia} other {# dies}}"
+    },
+    "maxLabel": "Es pot reservar fins a",
+    "maxOption": "{days, plural, one {# dia} other {# dies}} per endavant",
+    "submit": "Desa",
+    "error": "No s'ha pogut desar. Torna-ho a provar."
   }
 }
