@@ -84,6 +84,11 @@
       "changed": "Contraseña guardada. A partir de ahora puedes entrar con ella.",
       "changeError": "No hemos podido guardarla. Si ha pasado un rato, vuelve a pedir el enlace.",
       "samePassword": "Es la misma contraseña que ya tenías: elige otra."
+    },
+    "remember": {
+      "label": "Recordarme en este dispositivo",
+      "hint": "Si la marcas, guardamos una cookie para que no tengas que entrar de nuevo durante 400 días. Si no, la sesión se cierra al cerrar el navegador. No la marques en un ordenador compartido.",
+      "link": "Política de cookies"
     }
   },
   "panel": {

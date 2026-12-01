@@ -5,12 +5,14 @@ import {
   passwordSchema,
   passwordSignInSchema,
   passwordSignUpSchema,
+  rememberDeviceSchema,
 } from "@cortame/core";
 import { isLocale } from "@cortame/i18n";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { serverEnv } from "../env";
 import { createSupabaseServerClient } from "../supabase/server";
+import { setRememberCookie } from "./remember";
 
 /**
  * Acceso con email y contraseña para peluquerías (ADR 0015). Supabase Auth guarda la
@@ -55,7 +57,10 @@ export async function signInWithPassword(
   const parsed = passwordSignInSchema.safeParse({ email, password: text(formData, "password") });
   if (!parsed.success) return { status: "wrong", email };
 
-  const supabase = await createSupabaseServerClient();
+  // «Recordarme en este dispositivo» (ADR 0018): solo con la casilla marcada la sesión dura
+  // más que el navegador.
+  const remember = rememberDeviceSchema.safeParse(formData.get("remember")).success;
+  const supabase = await createSupabaseServerClient({ remember });
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
     if (error.code === "email_not_confirmed") return { status: "notConfirmed", email };
@@ -63,6 +68,7 @@ export async function signInWithPassword(
     if (error.code === "invalid_credentials") return { status: "wrong", email };
     return { status: "error", email };
   }
+  await setRememberCookie(remember ? "recordar" : null);
   // El panel decide lo demás (MFA del owner incluida, RNF-01).
   return redirect({ href: "/panel", locale: await getLocale() });
 }

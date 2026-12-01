@@ -1,12 +1,13 @@
 "use server";
 
-import { magicLinkRequestSchema } from "@cortame/core";
+import { magicLinkRequestSchema, rememberDeviceSchema } from "@cortame/core";
 import { createClient } from "@supabase/supabase-js";
 import { isLocale } from "@cortame/i18n";
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { serverEnv } from "../env";
 import { createSupabaseServerClient } from "../supabase/server";
+import { setRememberCookie } from "./remember";
 import { testLoginConfigFromProcess } from "./test-login-config";
 
 export type MagicLinkState = { status: "idle" | "sent" | "invalid" | "error" };
@@ -33,6 +34,11 @@ export async function requestMagicLink(
   const redirectTo = new URL("/auth/confirm", serverEnv().SITE_URL);
   if (isLocale(parsed.data.locale)) redirectTo.searchParams.set("locale", parsed.data.locale);
 
+  // «Recordarme en este dispositivo» (ADR 0018): la elección se queda en este navegador, no
+  // en el enlace, para que solo cuente si el enlace se abre aquí.
+  const remember = rememberDeviceSchema.safeParse(formData.get("remember")).success;
+  await setRememberCookie(remember ? "pedido" : null);
+
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data.email,
@@ -53,6 +59,8 @@ export async function requestMagicLink(
 export async function signOut(): Promise<never> {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
+  // Al salir se retira también el consentimiento de «Recordarme».
+  await setRememberCookie(null);
   const locale = await getLocale();
   redirect(locale === "es" ? "/entrar" : `/${locale}/entrar`);
 }
@@ -81,7 +89,8 @@ export async function signInAsTestUser(): Promise<never> {
   });
   if (error || !data.properties.hashed_token) redirect(`${login}?error=enlace`);
 
-  const supabase = await createSupabaseServerClient();
+  await setRememberCookie(null);
+  const supabase = await createSupabaseServerClient({ remember: false });
   const { error: verifyError } = await supabase.auth.verifyOtp({
     token_hash: data.properties.hashed_token,
     type: "email",

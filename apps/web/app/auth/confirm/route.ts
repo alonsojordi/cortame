@@ -1,8 +1,11 @@
 import { authNextSchema } from "@cortame/core";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@cortame/i18n";
 import { z } from "zod";
+import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { serverEnv } from "@/server/env";
+import { setRememberCookie } from "@/server/auth/remember";
+import { REMEMBER_COOKIE, rememberPending } from "@/server/supabase/cookie-options";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
 /**
@@ -15,6 +18,9 @@ import { createSupabaseServerClient } from "@/server/supabase/server";
  * de una lista cerrada, para que no sirva de redirección abierta.
  * El enlace es de un solo uso y caduca a los 10 minutos (supabase/config.jsonc, RNF-02).
  * Las redirecciones usan SITE_URL, nunca la cabecera Host de la petición.
+ * «Recordarme en este dispositivo» (ADR 0018) solo cuenta si la casilla se marcó en este
+ * mismo navegador al pedir el enlace (cookie cortame_recordar=pedido). En otro navegador,
+ * la sesión se cierra al cerrarlo.
  */
 const tokenHashSchema = z.object({
   token_hash: z.string().min(10).max(512),
@@ -37,13 +43,16 @@ export async function GET(request: NextRequest) {
   const byCode = codeSchema.safeParse(params);
   if (!byTokenHash.success && !byCode.success) return failure;
 
-  const supabase = await createSupabaseServerClient();
+  const remember = rememberPending((await cookies()).get(REMEMBER_COOKIE)?.value);
+  const supabase = await createSupabaseServerClient({ remember });
   const { error } = byTokenHash.success
     ? await supabase.auth.verifyOtp(byTokenHash.data)
     : byCode.success
       ? await supabase.auth.exchangeCodeForSession(byCode.data.code)
       : { error: new Error("sin parámetros") };
   if (error) return failure;
+
+  await setRememberCookie(remember ? "recordar" : null);
 
   const recovery =
     (byTokenHash.success && byTokenHash.data.type === "recovery") ||

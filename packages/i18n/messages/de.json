@@ -84,6 +84,11 @@
       "changed": "Passwort gespeichert. Ab jetzt kannst du dich damit anmelden.",
       "changeError": "Es konnte nicht gespeichert werden. Wenn etwas Zeit vergangen ist, fordere den Link erneut an.",
       "samePassword": "Das ist dein bisheriges Passwort: Wähle ein anderes."
+    },
+    "remember": {
+      "label": "Auf diesem Gerät angemeldet bleiben",
+      "hint": "Wenn du es ankreuzt, speichern wir ein Cookie, damit du dich 400 Tage lang nicht erneut anmelden musst. Andernfalls endet die Sitzung, wenn du den Browser schließt. Kreuze es nicht auf einem gemeinsam genutzten Computer an.",
+      "link": "Cookie-Richtlinie"
     }
   },
   "panel": {

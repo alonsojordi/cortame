@@ -84,6 +84,11 @@
       "changed": "Password saved. From now on you can sign in with it.",
       "changeError": "We couldn't save it. If some time has passed, request the link again.",
       "samePassword": "That's the password you already had: choose another one."
+    },
+    "remember": {
+      "label": "Remember me on this device",
+      "hint": "If you tick it, we store a cookie so you don't have to sign in again for 400 days. Otherwise, your session ends when you close the browser. Don't tick it on a shared computer.",
+      "link": "Cookie policy"
     }
   },
   "panel": {

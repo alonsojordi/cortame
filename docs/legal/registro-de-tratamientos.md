@@ -58,7 +58,7 @@ Hecho a partir de lo que el código guarda de verdad (`supabase/migrations/`, `a
 | Personas | Visitantes de la web |
 | Datos | Clave HMAC de la IP con un secreto del servidor y contador por ventana (`app.rate_limit_hits`); la IP no se guarda en claro. Registros técnicos de peticiones de Vercel y Supabase |
 | Plazo | `rate_limit_hits`: se descarta al cabo de 1 día (limpieza en `public.hit_rate_limit`). Registros de los proveedores: [COMPLETAR: verificar los plazos de retención de Vercel y Supabase en sus planes] |
-| Cookies | Solo de sesión y técnicas: `sb-…-auth-token` y `sb-…-auth-token-code-verifier`, solo al entrar en una cuenta. Ninguna para quien solo mira o reserva (ADR 0018) |
+| Cookies | Técnicas y propias, solo al entrar en una cuenta: `sb-…-auth-token` y `sb-…-auth-token-code-verifier`, de sesión. Con «Recordarme en este dispositivo» (consentimiento), duran 400 días y se añade `cortame_recordar`. Ninguna para quien solo mira o reserva (ADR 0018) |
 
 ## D. Clientes de los salones (Cortame encargado, art. 30.2)
 

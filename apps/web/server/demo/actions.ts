@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseAdminClient } from "../supabase/admin";
+import { setRememberCookie } from "../auth/remember";
 import { createSupabaseServerClient } from "../supabase/server";
 import { DEMO_ROLES } from "./config";
 import { getDemoDirectory } from "./queries";
@@ -42,7 +43,9 @@ async function signInWithLink(
   admin: NonNullable<ReturnType<typeof createSupabaseAdminClient>>,
   email: string,
 ): Promise<boolean> {
-  const supabase = await createSupabaseServerClient();
+  // La demo nunca hereda un «Recordarme» anterior (ADR 0018).
+  await setRememberCookie(null);
+  const supabase = await createSupabaseServerClient({ remember: false });
   for (let attempt = 0; attempt < 4; attempt++) {
     const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
     if (error || !data.properties.hashed_token) continue;

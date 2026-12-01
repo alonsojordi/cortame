@@ -174,7 +174,7 @@ export const legalEs: LegalTexts = {
   cookies: {
     title: "Política de cookies",
     intro:
-      "Cortame solo usa las cookies imprescindibles para que puedas entrar en tu cuenta. No usa cookies de analítica ni de publicidad, y por eso no te pedimos permiso con un banner.",
+      "Cortame solo usa las cookies imprescindibles para que puedas entrar en tu cuenta, y una más si tú pides que te recordemos. No usa cookies de analítica ni de publicidad, y por eso no hay banner.",
     sections: [
       {
         heading: "Qué es una cookie",
@@ -185,10 +185,11 @@ export const legalEs: LegalTexts = {
       {
         heading: "Qué cookies usamos",
         content: [
-          "Solo cookies técnicas, propias y de sesión: se borran al cerrar el navegador. Si solo miras la web o reservas una cita, Cortame no guarda ninguna cookie en tu navegador.",
+          "Solo cookies técnicas y propias. Si solo miras la web o reservas una cita, Cortame no guarda ninguna cookie en tu navegador. Si entras en tu cuenta de peluquería, son de sesión y se borran al cerrar el navegador, salvo que marques «Recordarme en este dispositivo».",
           {
             list: [
-              "sb-…-auth-token (puede ir dividida en sb-…-auth-token.0, .1…): guarda la sesión cuando entras en tu cuenta de peluquería. Propia. Dura hasta que cierras el navegador o la sesión.",
+              "sb-…-auth-token (puede ir dividida en sb-…-auth-token.0, .1…): guarda la sesión cuando entras en tu cuenta de peluquería. Propia. Dura hasta que cierras el navegador o la sesión; con «Recordarme», hasta 400 días.",
+              "cortame_recordar: guarda que pediste que te recordemos en este navegador. Propia. Solo existe si marcas la casilla. Mientras esperas el enlace de acceso dura 15 minutos, y solo vale si lo abres en este mismo navegador; después, 400 días o hasta que cierras la sesión.",
               "sb-…-auth-token-code-verifier: comprueba que el enlace de acceso que te enviamos por correo lo abres tú (flujo PKCE). Propia. Se borra al terminar de entrar o al cerrar el navegador.",
             ],
           },
@@ -200,6 +201,14 @@ export const legalEs: LegalTexts = {
         content: [
           "La ley no pide consentimiento para las cookies estrictamente necesarias para prestar un servicio que tú pides, como mantener abierta tu sesión (artículo 22.2 de la LSSI-CE). La Guía sobre el uso de las cookies de la AEPD (2024) incluye entre ellas las de autenticación de sesión. Aun así, te informamos de ellas, como recomienda esa guía.",
           "Si algún día usamos otras cookies, te pediremos permiso antes y podrás rechazarlas igual de fácil que aceptarlas.",
+        ],
+      },
+      {
+        heading: "Si marcas «Recordarme en este dispositivo»",
+        content: [
+          "Al entrar puedes marcar la casilla «Recordarme en este dispositivo». Entonces la sesión dura más que el navegador: hasta 400 días. La Guía de la AEPD solo exime de consentimiento a las cookies de autenticación de sesión, así que te lo pedimos con esa casilla, que empieza sin marcar (RGPD art. 4.11 y considerando 32).",
+          "Puedes retirar el consentimiento en cualquier momento y con la misma facilidad (RGPD art. 7.3): pulsa «Cerrar sesión» y borraremos la cookie cortame_recordar, o bórrala desde tu navegador. La próxima vez que entres, si no marcas la casilla, la sesión volverá a cerrarse al cerrar el navegador.",
+          "No la marques en un ordenador que usen otras personas.",
         ],
       },
       {

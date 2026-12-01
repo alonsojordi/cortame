@@ -172,7 +172,7 @@ export const legalCa: LegalTexts = {
   cookies: {
     title: "Política de galetes",
     intro:
-      "Cortame només fa servir les galetes imprescindibles perquè puguis entrar al teu compte. No fa servir galetes d'analítica ni de publicitat, i per això no et demanem permís amb un bàner.",
+      "Cortame només fa servir les galetes imprescindibles perquè puguis entrar al teu compte, i una més si tu demanes que et recordem. No fa servir galetes d'analítica ni de publicitat, i per això no hi ha bàner.",
     sections: [
       {
         heading: "Què és una galeta",
@@ -183,10 +183,11 @@ export const legalCa: LegalTexts = {
       {
         heading: "Quines galetes fem servir",
         content: [
-          "Només galetes tècniques, pròpies i de sessió: s'esborren en tancar el navegador. Si només mires el web o reserves una cita, Cortame no guarda cap galeta al teu navegador.",
+          "Només galetes tècniques i pròpies. Si només mires el web o reserves una cita, Cortame no guarda cap galeta al teu navegador. Si entres al teu compte de perruqueria, són de sessió i s'esborren en tancar el navegador, tret que marquis «Recorda'm en aquest dispositiu».",
           {
             list: [
-              "sb-…-auth-token (pot anar dividida en sb-…-auth-token.0, .1…): guarda la sessió quan entres al teu compte de perruqueria. Pròpia. Dura fins que tanques el navegador o la sessió.",
+              "sb-…-auth-token (pot anar dividida en sb-…-auth-token.0, .1…): guarda la sessió quan entres al teu compte de perruqueria. Pròpia. Dura fins que tanques el navegador o la sessió; amb «Recorda'm», fins a 400 dies.",
+              "cortame_recordar: guarda que vas demanar que et recordem en aquest navegador. Pròpia. Només existeix si marques la casella. Mentre esperes l'enllaç d'accés dura 15 minuts, i només val si l'obres en aquest mateix navegador; després, 400 dies o fins que tanques la sessió.",
               "sb-…-auth-token-code-verifier: comprova que l'enllaç d'accés que t'enviem per correu l'obres tu (flux PKCE). Pròpia. S'esborra en acabar d'entrar o en tancar el navegador.",
             ],
           },
@@ -198,6 +199,14 @@ export const legalCa: LegalTexts = {
         content: [
           "La llei no demana consentiment per a les galetes estrictament necessàries per prestar un servei que tu demanes, com mantenir oberta la teva sessió (article 22.2 de la LSSI-CE). La Guia sobre l'ús de les galetes de l'AEPD (2024) hi inclou les d'autenticació de sessió. Tot i així, t'informem d'aquestes galetes, com recomana aquesta guia.",
           "Si algun dia fem servir altres galetes, et demanarem permís abans i les podràs rebutjar tan fàcilment com acceptar-les.",
+        ],
+      },
+      {
+        heading: "Si marques «Recorda'm en aquest dispositiu»",
+        content: [
+          "En entrar pots marcar la casella «Recorda'm en aquest dispositiu». Aleshores la sessió dura més que el navegador: fins a 400 dies. La Guia de l'AEPD només eximeix de consentiment les galetes d'autenticació de sessió, així que te'l demanem amb aquesta casella, que comença sense marcar (RGPD art. 4.11 i considerant 32).",
+          "Pots retirar el consentiment en qualsevol moment i amb la mateixa facilitat (RGPD art. 7.3): prem «Tancar la sessió» i esborrarem la galeta cortame_recordar, o esborra-la des del teu navegador. La propera vegada que entris, si no marques la casella, la sessió es tornarà a tancar en tancar el navegador.",
+          "No la marquis en un ordinador que facin servir altres persones.",
         ],
       },
       {

@@ -3,7 +3,11 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { contentSecurityPolicy, createNonce } from "./server/security/headers";
-import { asSessionCookie } from "./server/supabase/cookie-options";
+import {
+  REMEMBER_COOKIE,
+  authCookieOptions,
+  wantsRemember,
+} from "./server/supabase/cookie-options";
 
 const handleI18nRouting = createIntlMiddleware(routing);
 
@@ -34,6 +38,7 @@ export async function proxy(request: NextRequest) {
     });
   }
 
+  const remember = wantsRemember(request.cookies.get(REMEMBER_COOKIE)?.value);
   const nonce = createNonce();
   const csp = contentSecurityPolicy(nonce, process.env.NODE_ENV === "development");
 
@@ -47,8 +52,8 @@ export async function proxy(request: NextRequest) {
 
   response.headers.set("Content-Security-Policy", csp);
   for (const { name, value, options } of pendingCookies) {
-    // Solo de sesión: se borran al cerrar el navegador (ADR 0018, RNF-54).
-    response.cookies.set(name, value, asSessionCookie(options));
+    // Solo de sesión, salvo que la persona marcara «Recordarme» (ADR 0018, RNF-54).
+    response.cookies.set(name, value, authCookieOptions(options, remember));
   }
   for (const [key, value] of Object.entries(noCacheHeaders)) {
     response.headers.set(key, value);

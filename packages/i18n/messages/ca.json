@@ -84,6 +84,11 @@
       "changed": "Contrasenya desada. A partir d'ara pots entrar amb ella.",
       "changeError": "No l'hem pogut desar. Si ha passat una estona, torna a demanar l'enllaç.",
       "samePassword": "És la mateixa contrasenya que ja tenies: tria'n una altra."
+    },
+    "remember": {
+      "label": "Recorda'm en aquest dispositiu",
+      "hint": "Si la marques, desem una galeta perquè no hagis de tornar a entrar durant 400 dies. Si no, la sessió es tanca en tancar el navegador. No la marquis en un ordinador compartit.",
+      "link": "Política de galetes"
     }
   },
   "panel": {

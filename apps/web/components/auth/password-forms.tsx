@@ -9,6 +9,7 @@ import {
   updatePassword,
   type PasswordFormState,
 } from "@/server/auth/password-actions";
+import { RememberField } from "./remember-field";
 
 const idle: PasswordFormState = { status: "idle" };
 
@@ -99,6 +100,7 @@ export function PasswordSignInForm() {
         />
       </div>
       <ErrorMessage id={errorId} state={state} />
+      <RememberField id="remember-password" />
       <button className="button-primary" type="submit" disabled={pending}>
         {pending ? t("submitting") : t("submit")}
       </button>

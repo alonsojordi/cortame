@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clientPage, randomIp, seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations, signIn } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, getMagicLink, signIn } from "./helpers";
 
 /**
  * Textos legales (RF-61, ADR 0018): enlaces en el pie, en la reserva y en el alta, en
@@ -202,6 +202,83 @@ test.describe("alta del salón con el contrato de encargo (RNF-52)", () => {
     ).toBeVisible();
     await expect(page.getByText(/^Aceptado el .+\. Versión 2026-12-01\.$/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Aceptar el contrato" })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+  });
+});
+
+test.describe("«Recordarme en este dispositivo» (ADR 0018)", () => {
+  test("con la casilla, la sesión dura 400 días; al salir se retira", async ({
+    page,
+  }, testInfo) => {
+    const email = `recordar-${testInfo.project.name}-${Date.now()}@example.com`;
+    await page.goto("/entrar");
+    const box = page.getByLabel("Recordarme en este dispositivo");
+    // Empieza sin marcar: el consentimiento tiene que ser una acción de la persona.
+    await expect(box).not.toBeChecked();
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Política de cookies" }),
+    ).toHaveAttribute("href", "/cookies");
+    await expectNoA11yViolations(page);
+
+    await page.getByLabel("Email").fill(email);
+    await box.check();
+    await page.getByRole("button", { name: "Enviarme el enlace" }).click();
+    await expect(page.getByRole("status")).toBeVisible();
+    const link = await getMagicLink(email);
+    // La elección no viaja en el enlace: se queda en este navegador hasta que lo abra.
+    expect(new URL(link).searchParams.has("recordar")).toBe(false);
+    const pending = (await page.context().cookies()).find((c) => c.name === "cortame_recordar");
+    expect(pending?.value).toBe("pedido");
+    await page.goto(link);
+    await expect(page).toHaveURL(/\/panel$/);
+
+    const cookies = await page.context().cookies();
+    const remember = cookies.find((c) => c.name === "cortame_recordar");
+    expect(remember?.httpOnly).toBe(true);
+    const session = cookies.filter(
+      (c) => c.name.startsWith("sb-") && c.name.includes("auth-token"),
+    );
+    expect(session.length).toBeGreaterThan(0);
+    const in300Days = Date.now() / 1000 + 300 * 24 * 60 * 60;
+    for (const cookie of session) expect(cookie.expires, cookie.name).toBeGreaterThan(in300Days);
+
+    // Se sale desde una ruta en catalán: la cookie se borra igual (mismo path "/").
+    await page.goto("/ca/panel");
+    await page.getByRole("button", { name: "Tancar la sessió" }).click();
+    await expect(page).toHaveURL(/\/ca\/entrar$/);
+    const after = await page.context().cookies();
+    expect(after.find((c) => c.name === "cortame_recordar")).toBeUndefined();
+  });
+
+  test("si el enlace se abre en otro navegador, la sesión no se recuerda", async ({
+    browser,
+    page,
+  }, testInfo) => {
+    const email = `recordar-otro-${testInfo.project.name}-${Date.now()}@example.com`;
+    await page.goto("/entrar");
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Recordarme en este dispositivo").check();
+    await page.getByRole("button", { name: "Enviarme el enlace" }).click();
+    await expect(page.getByRole("status")).toBeVisible();
+
+    const other = await browser.newContext();
+    const otherPage = await other.newPage();
+    await otherPage.goto(await getMagicLink(email));
+    await expect(otherPage).toHaveURL(/\/panel$/);
+    const cookies = await other.cookies();
+    expect(cookies.find((c) => c.name === "cortame_recordar")).toBeUndefined();
+    const session = cookies.filter((c) => c.name.startsWith("sb-"));
+    expect(session.length).toBeGreaterThan(0);
+    for (const cookie of session) expect(cookie.expires, cookie.name).toBe(-1);
+    await other.close();
+  });
+
+  test("en catalán y con contraseña también está la casilla", async ({ page }) => {
+    await page.goto("/ca/entrar/contrasena");
+    await expect(page.getByLabel("Recorda'm en aquest dispositiu")).not.toBeChecked();
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Política de galetes" }),
+    ).toHaveAttribute("href", "/ca/cookies");
     await expectNoA11yViolations(page);
   });
 });
