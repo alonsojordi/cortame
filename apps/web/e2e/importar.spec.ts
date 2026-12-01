@@ -190,7 +190,7 @@ test.describe("importar datos (RF-63)", () => {
           phone: "+34600777111",
           email: "a@example.com",
         },
-        { salon_id: salonId, name: "Bernat, el «Barbas»", phone: "+34600777222" },
+        { salon_id: salonId, name: "Bernat, el «Barbas»", phone: "+34600777222", email: null },
       ],
     });
 
