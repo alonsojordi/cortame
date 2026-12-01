@@ -59,6 +59,16 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
         </p>
       </section>
 
+      <section className="stack" aria-labelledby="data-import">
+        <h2 id="data-import">{t("importTitle")}</h2>
+        <p className="hint">{t("importHint")}</p>
+        <p>
+          <Link className="button-secondary" href={`${base}/datos/importar`}>
+            {t("importButton")}
+          </Link>
+        </p>
+      </section>
+
       <section className="stack" aria-labelledby="data-audit">
         <h2 id="data-audit">{t("auditTitle")}</h2>
         <p className="hint">{t("auditHint")}</p>

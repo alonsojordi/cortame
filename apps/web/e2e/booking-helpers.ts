@@ -1,4 +1,5 @@
 import type { Browser, Page } from "@playwright/test";
+import { inflateRawSync } from "node:zlib";
 
 /**
  * Ayudas para los tests de la reserva pública: datos del salón con la API del Supabase
@@ -162,4 +163,27 @@ export function emailFor(name: string): string {
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
     .replace(/\s+/g, ".")}@example.com`;
+}
+
+/** Lee el directorio central de un ZIP y devuelve el contenido de cada archivo. */
+export function readZip(zip: Buffer): Map<string, Buffer> {
+  const end = zip.length - 22;
+  if (zip.readUInt32LE(end) !== 0x06054b50) throw new Error("No es un ZIP");
+  const count = zip.readUInt16LE(end + 10);
+  let pos = zip.readUInt32LE(end + 16);
+  const files = new Map<string, Buffer>();
+  for (let i = 0; i < count; i += 1) {
+    const method = zip.readUInt16LE(pos + 10);
+    const size = zip.readUInt32LE(pos + 20);
+    const nameLength = zip.readUInt16LE(pos + 28);
+    const extraLength = zip.readUInt16LE(pos + 30);
+    const commentLength = zip.readUInt16LE(pos + 32);
+    const local = zip.readUInt32LE(pos + 42);
+    const name = zip.subarray(pos + 46, pos + 46 + nameLength).toString("utf8");
+    const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    const body = zip.subarray(start, start + size);
+    files.set(name, method === 8 ? inflateRawSync(body) : Buffer.from(body));
+    pos += 46 + nameLength + extraLength + commentLength;
+  }
+  return files;
 }

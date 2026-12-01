@@ -109,7 +109,8 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## App instalable y avisos push (ADR 0022)
 
 **Requiere a Jordi (pendiente):**
-- **Claves VAPID.** Hasta que existan, los avisos están apagados y la pantalla «Avisos» lo dice. Generarlas una sola vez con `pnpm --filter @cortame/web push:keys` y guardarlas en Vercel (Project Settings, Environment Variables): `VAPID_PRIVATE_KEY` como **Secret** (solo servidor, entornos Production y Preview), y `VAPID_PUBLIC_KEY` y `VAPID_SUBJECT` como **Config** (mismos entornos). `VAPID_SUBJECT` es un contacto real, por ejemplo `mailto:tu-correo@…`; Apple rechaza `localhost`. No cambiarlas después: invalida todas las suscripciones.
+- **Claves VAPID.** Hasta que existan, los avisos están apagados y la pantalla «Avisos» lo dice. Generarlas una sola vez con `pnpm --filter @cortame/web push:keys` y guardarlas en Vercel (Project Settings, Environment Variables): `VAPID_PRIVATE_KEY` como **Secret** (solo servidor, entornos Production y Preview), y `VAPID_PUBLIC_KEY` y `VAPID_SUBJECT` como **Config** (mismos entornos). `VAPID_SUBJECT` es un contacto real, por ejemplo `mailto:tu-correo@…`; Apple rechaza `localhost`. No cambiarlas después: invalida todas las suscripciones. Guía paso a paso: `docs/guias/avisos-push-claves-vapid.md`.
+- **Cambiar `VAPID_SUBJECT` antes de producción.** En las pruebas se usa un correo personal; hay que ponerlo a un contacto del proyecto (`mailto:avisos@<dominio>` o `https://<dominio>/contacto`) cuando haya dominio (prompt 2). Cambiarlo no invalida las suscripciones (RFC 8292, apartado 3): basta editar la variable en Vercel y volver a desplegar.
 - **Probar en un móvil real.** Ninguna prueba automática puede recibir un aviso de Google, Apple o Mozilla. Con las claves puestas: en Android, abrir la preview en Chrome y activar los avisos; en iPhone (iOS 16.4 o superior), añadir Cortame a la pantalla de inicio, abrirlo desde el icono y activarlos. Debe llegar el aviso de prueba y, al reservar como cliente, el de cita nueva.
 - **Recordatorios al cliente y confirmación activa (RF-43)** dependen del prompt 4 (envío de mensajes), que necesita el dominio (prompt 2).
 
@@ -129,7 +130,18 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Se lee todo en una petición del servidor** (hasta 50.000 filas por tabla y una exportación por minuto y salón; el plan Hobby de Vercel limita memoria y tiempo de las funciones: https://vercel.com/docs/functions/limitations). Mejora para salones muy grandes: generar el archivo en segundo plano y avisar por correo.
 - **Recepción puede llenar el registro** llamando a la función de apuntar la exportación de un cliente, y esas entradas desplazan a las reales en la vista de 200. Mejora: que lleve la ficha exportada y limitar la frecuencia, y paginar.
 - **El registro muestra las últimas 200 entradas** y no se puede filtrar ni descargar. Mejora: paginar y exportar el registro.
-- **El registro no recoge todavía** la importación (llega con RF-63), la baja del salón (RF-65), los cambios de horarios o servicios ni los accesos. Las acciones de los clientes por su enlace tampoco: no son del equipo.
+- **El registro no recoge todavía** la baja del salón (RF-65), los cambios de horarios o servicios ni los accesos. Las acciones de los clientes por su enlace tampoco: no son del equipo.
 - **El registro guarda el id de la cuenta**, no su nombre. Si una cuenta se elimina, aparece como «Cuenta que ya no está en el equipo».
 - **La instalación (P8) quedó sin:** página sin conexión y caché de lo estático, atajos «Hoy» y «Nueva cita» en el icono, aviso «cliente sin confirmar» (depende de RF-43, prompt 4), borrado de las suscripciones al revocar el acceso (hoy un dispositivo solo recibe avisos de salones de los que su cuenta sigue siendo miembro: se filtra al enviar), auditoría Lighthouse en la CI (Lighthouse ya no tiene categoría PWA) y el apartado del ADR 0022 sobre lo que la PWA no cubre frente a la app nativa (hápticos, widgets, offline completo).
+
+## Importación (ADR 0023, RF-63)
+
+- **Solo CSV, sin Excel (.xlsx).** Se pide guardar como «CSV UTF-8». Mejora: leer .xlsx si los salones lo piden (supondría una librería nueva y vigilar su seguridad).
+- **2.000 filas y 1 MB por archivo** (la API de Supabase corta las consultas a los 8 s: https://supabase.com/docs/guides/database/postgres/timeouts). Para más, partir el archivo. Mejora: importar por lotes encadenados.
+- **No se valida el horario del salón ni del profesional**: una cita de otra agenda puede caer fuera de horario; solo se respeta el anti-solape. Mejora: avisar de las que quedan fuera.
+- **Un `citas.csv` exportado por Cortame no distingue las canceladas** al importarlo (no se lee la columna `estado`). Mejora: saltar las canceladas o importarlas como tales.
+- **Cada cita se importa con un solo servicio.** Los servicios combinados llegarán con el prompt 10.
+- **No se trae el historial ni las notas** de la agenda anterior: solo clientes y citas futuras (RF-63). Mejora: importar citas pasadas como historial.
+- **El idioma de los clientes importados es el del salón**; no se lee de una columna.
+- **La plantilla es solo la fila de cabeceras**, para que nadie importe sin querer una fila de ejemplo.
 
