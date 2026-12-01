@@ -39,6 +39,7 @@ declare
   v_clash boolean;
   v_item record;
   v_position integer;
+  v_first uuid[];
 begin
   if p_attempts is null or pg_catalog.jsonb_typeof(p_attempts) <> 'array'
      or pg_catalog.jsonb_array_length(p_attempts) not between 1 and 24 then
@@ -94,6 +95,13 @@ begin
     if v_min_offset is distinct from 0
        or exists (select 1 from pg_temp.combo_items i where i.offset_minutes is null or i.offset_minutes > 1440) then
       raise exception 'invalid offsets' using errcode = '22023';
+    end if;
+
+    -- Todas las combinaciones ofrecen los mismos servicios que la primera.
+    if v_first is null then
+      select pg_catalog.array_agg(i.service_id order by i.service_id) into v_first from pg_temp.combo_items i;
+    elsif v_first is distinct from (select pg_catalog.array_agg(i.service_id order by i.service_id) from pg_temp.combo_items i) then
+      raise exception 'attempts differ in services' using errcode = '22023';
     end if;
 
     -- Todos los servicios existen, se pueden reservar online y los hace ese profesional.
@@ -199,3 +207,31 @@ revoke all on function app.block_combo_move() from public;
 create trigger appointments_block_combo_move
   before update of starts_at on public.appointments
   for each row execute function app.block_combo_move();
+
+-- Las funciones de mover borran los tramos antes de recrearlos y solo recrean los del primer
+-- servicio: con la misma hora, el disparador de arriba no saltaría y la cita perdería tramos.
+-- Borrar tramos de una cita que sigue existiendo y tiene varios servicios se rechaza; el
+-- borrado en cascada al borrar la cita (o el salón) sigue funcionando.
+create function app.block_combo_segment_delete()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if exists (
+    select 1 from public.appointments a where a.id = old.appointment_id
+  ) and (
+    select pg_catalog.count(*) from public.appointment_items i where i.appointment_id = old.appointment_id
+  ) > 1 then
+    raise exception 'combo appointment cannot be moved' using errcode = '55000';
+  end if;
+  return old;
+end;
+$$;
+
+revoke all on function app.block_combo_segment_delete() from public;
+
+create trigger appointment_segments_block_combo_delete
+  before delete on public.appointment_segments
+  for each row execute function app.block_combo_segment_delete();

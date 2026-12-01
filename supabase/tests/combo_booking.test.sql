@@ -1,7 +1,7 @@
 -- Servicios combinados en una reserva (RF-15). La función solo la ejecuta el servidor.
 begin;
 
-select plan(20);
+select plan(22);
 
 insert into public.salons (id, name, slug)
 values ('c1000000-0000-4000-8000-00000000000a', 'Combo A', 'combo-a');
@@ -141,6 +141,15 @@ select throws_ok(
   $$ update public.appointments set starts_at = starts_at + interval '1 hour', ends_at = ends_at + interval '1 hour'
      where id = (select appointment_id from booked where who = 'combo') $$,
   '55000', 'combo appointment cannot be moved', 'no se cambia la hora de una cita con varios servicios'
+);
+select throws_ok(
+  $$ delete from public.appointment_segments
+     where appointment_id = (select appointment_id from booked where who = 'combo') $$,
+  '55000', 'combo appointment cannot be moved', 'mover una cita combinada (aunque sea a la misma hora) no puede borrar sus tramos'
+);
+select is(
+  (select count(*)::integer from public.appointment_segments where appointment_id = (select appointment_id from booked where who = 'combo')),
+  4, 'la cita combinada conserva todos sus tramos'
 );
 select lives_ok(
   $$ update public.appointments set starts_at = starts_at + interval '1 hour', ends_at = ends_at + interval '1 hour'
