@@ -73,7 +73,7 @@ export default async function EraseClientPage({
         <SubmitButton
           label={t("eraseSubmit")}
           pendingLabel={t("saving")}
-          className="button-primary button-danger"
+          className="button-secondary button-danger"
         />
         <Link className="button-secondary" href={back}>
           {t("cancel")}
