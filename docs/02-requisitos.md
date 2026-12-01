@@ -76,7 +76,7 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 | RF-30 | Página pública del salón por enlace y QR descargable en PDF listo para imprimir | M | 1 |
 | RF-31 | Flujo: servicio(s) → profesional o "me da igual" → día y hora → datos → confirmación | M | 1 |
 | RF-32 | Huecos calculados en servidor; nunca se muestra un hueco que no exista | M | 1 |
-| RF-33 | Reserva sin cuenta: nombre, móvil, email y aceptación de la política de privacidad | M | 1 |
+| RF-33 | Reserva sin cuenta: nombre, al menos un medio de contacto (móvil o email; el otro es opcional) y aceptación de la política de privacidad | M | 1 |
 | RF-34 | Email de confirmación con archivo de calendario (.ics) y enlace para gestionar la cita | M | 1 |
 | RF-35 | Cancelar o cambiar desde el enlace, respetando la antelación mínima del salón | M | 1 |
 | RF-36 | Antelación mínima y máxima de reserva configurables | M | 1 |

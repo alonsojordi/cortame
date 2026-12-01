@@ -82,9 +82,13 @@ export default async function ClientFilePage({
           <div>
             <dt>{t("phone")}</dt>
             <dd>
-              <a href={`tel:${file.phone}`} dir="ltr" className="numeric">
-                {file.phone}
-              </a>
+              {file.phone ? (
+                <a href={`tel:${file.phone}`} dir="ltr" className="numeric">
+                  {file.phone}
+                </a>
+              ) : (
+                t("noPhone")
+              )}
             </dd>
           </div>
           <div>

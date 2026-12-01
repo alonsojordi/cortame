@@ -171,3 +171,11 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **El salón no apunta citas combinadas desde la agenda**: solo por la reserva pública. Mejora futura: la misma elección de varios servicios en «Apuntar cita».
 - **La cita combinada se dibuja en la columna del primer profesional** de la agenda del día; los demás ven los tramos como ocupados, pero no el bloque.
 - El motor prueba todos los órdenes (hasta 24) y hasta 24 combinaciones de profesionales por hora ofrecida: suficiente para salones de 1 a 5 personas.
+
+## Reservar con móvil o con email (ADR 0025)
+
+- **Quien reserva solo con el móvil no recibe confirmación ni recordatorio**: no hay envío de SMS ni de WhatsApp (de pago y pendientes del dominio y del prompt 4). Para gestionar su cita depende de guardar el enlace de la pantalla de confirmación. Mejora: SMS o WhatsApp automáticos y botón «Añadir al calendario».
+- **La importación CSV exige móvil** en cada cliente. Mejora: admitir filas solo con email.
+- **Las fichas sin móvil no se pueden reimportar** desde la exportación del salón hasta que la importación admita filas solo con email.
+- **Una ficha con móvil y otra solo con email de la misma persona no se unen solas**: el salón las une a mano («Unir con otra ficha»).
+- **El email de la reserva no se verifica**: quien escribe el email de otra persona sin móvil mete su cita en la ficha de esa persona (igual que ya pasaba con el móvil). Mejora: verificar el email o el móvil.

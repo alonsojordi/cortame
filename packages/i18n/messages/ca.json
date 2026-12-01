@@ -517,7 +517,8 @@
       "bot": "No hem pogut comprovar la reserva. Torna a prémer el botó.",
       "generic": "No s'ha pogut reservar. Torna-ho a provar d'aquí a un moment.",
       "slotGone": "Aquesta hora ja no està lliure. Tria'n una altra.",
-      "review": "Revisa els camps marcats."
+      "review": "Revisa els camps marcats.",
+      "contact": "Escriu el teu mòbil o el teu correu, almenys un."
     },
     "doneTitle": "Reservat",
     "doneText": "T'esperem el {date} a les {time} amb {staff}.",
@@ -554,7 +555,8 @@
     "summaryServices": "Serveis",
     "summaryDuration": "Durada",
     "summaryPrice": "Preu",
-    "anyStaffSeveralHint": "Si cal, cada part la fa un professional diferent."
+    "anyStaffSeveralHint": "Si cal, cada part la fa un professional diferent.",
+    "contactHint": "Escriu el teu mòbil, el teu correu o tots dos: amb un n’hi ha prou."
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",
@@ -618,7 +620,10 @@
     "cancelling": "Cancel·lant…",
     "when": "El {date} a les {time} amb {staff}.",
     "whenAny": "El {date} a les {time}.",
-    "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló."
+    "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló.",
+    "keepLinkNoEmail": "No ens has donat cap correu, així que no t’enviarem res. Desa aquest enllaç: és l’única manera de canviar o cancel·lar la cita des d’aquí. Si el perds, truca al saló.",
+    "copyLink": "Copia l’enllaç de la meva cita",
+    "copied": "Enllaç copiat"
   },
   "agenda": {
     "title": "Agenda",
@@ -649,7 +654,7 @@
     "summaryTime": "Quan",
     "summaryStatus": "Estat",
     "summarySource": "Com es va demanar",
-    "summaryEmail": "Correu",
+    "summaryEmail": "Correu electrònic",
     "call": "Trucar a {name}",
     "status": {
       "pending": "Pendent de confirmar",
@@ -675,7 +680,7 @@
     "name": "Nom del client",
     "phone": "Mòbil",
     "phoneHint": "Si no és d'Espanya, amb el prefix, per exemple +33 6 12 34 56 78.",
-    "email": "Correu electrònic (opcional)",
+    "email": "Correu electrònic",
     "walkIn": "El client ja és al saló",
     "submit": "Apuntar la cita a les {time}",
     "submitting": "Apuntant…",
@@ -699,7 +704,8 @@
       "taken": "Aquesta hora s'acaba d'ocupar. Tria'n una altra.",
       "forbidden": "No pots canviar l'agenda d'aquest professional.",
       "generic": "No s'ha pogut desar. Torna-ho a provar.",
-      "review": "Revisa els camps marcats."
+      "review": "Revisa els camps marcats.",
+      "contact": "Escriu el mòbil o el correu del client, almenys un."
     },
     "notice": {
       "created": "Cita apuntada.",
@@ -710,7 +716,8 @@
     },
     "minutes": "{minutes} min",
     "clientFile": "Veure la fitxa del client",
-    "comboHint": "Aquesta cita té diversos serveis: per canviar l'hora, cancel·la-la i apunta'n una altra."
+    "comboHint": "Aquesta cita té diversos serveis: per canviar l'hora, cancel·la-la i apunta'n una altra.",
+    "contactHint": "Escriu el mòbil, el correu o tots dos: amb un n’hi ha prou."
   },
   "nav": {
     "main": "Principal",
@@ -1039,20 +1046,21 @@
       "notas": "No s'han pogut desar les notes. El màxim és de 2000 caràcters.",
       "nota": "Escriu la nota. El màxim és de 2000 caràcters.",
       "forbidden": "El teu rol no permet fer això.",
-      "phoneTaken": "Ja hi ha un altre client amb aquest mòbil. Si és la mateixa persona, uneix les dues fitxes.",
+      "phoneTaken": "Ja hi ha un altre client amb aquest mòbil (o amb aquest correu, si no té mòbil). Si és la mateixa persona, uneix les dues fitxes.",
       "blocked": "Aquesta fitxa ja no es pot canviar.",
       "error": "No s'ha pogut desar. Torna-ho a provar.",
       "name": "Escriu un nom de 80 caràcters com a màxim.",
       "phone": "Escriu un mòbil vàlid.",
       "email": "Escriu un correu electrònic vàlid o deixa'l buit.",
       "confirm": "Marca la casella per confirmar.",
-      "upcoming": "Té cites properes. Cancel·la-les abans de suprimir-ne les dades."
+      "upcoming": "Té cites properes. Cancel·la-les abans de suprimir-ne les dades.",
+      "contact": "Escriu el mòbil o el correu, almenys un."
     },
     "editTitle": "Edita el contacte",
     "editHint": "Això canvia només la fitxa. Les cites ja fetes conserven les dades que es van donar en reservar.",
     "fieldName": "Nom",
     "fieldPhone": "Mòbil",
-    "fieldEmail": "Correu electrònic (opcional)",
+    "fieldEmail": "Correu electrònic",
     "editSave": "Desa el contacte",
     "mergeTitle": "Uneix amb una altra fitxa",
     "mergeIntro": "Tria la fitxa duplicada. Les seves cites i notes passaran a la fitxa de {name} i la duplicada desapareixerà.",
@@ -1067,7 +1075,9 @@
     "eraseExportFirst": "Descarrega les seves dades abans de suprimir-les",
     "eraseConfirmLabel": "Entenc que no es pot desfer",
     "eraseSubmit": "Suprimeix les seves dades",
-    "eraseOwnerOnly": "Només el propietari del saló pot suprimir dades d'un client."
+    "eraseOwnerOnly": "Només el propietari del saló pot suprimir dades d'un client.",
+    "noPhone": "Sense mòbil",
+    "contactHint": "Cal almenys un: el mòbil o el correu."
   },
   "push": {
     "newTitle": "Nova cita a {salon}",

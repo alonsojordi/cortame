@@ -101,7 +101,7 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await expect(page.getByRole("alert").filter({ hasText: "Ya hay otro cliente" })).toBeVisible();
     await page.getByLabel("Nombre").fill("Ángela Peña Mas");
     await page.getByLabel("Móvil").fill("600 111 222");
-    await page.getByLabel("Email (opcional)").fill("angela@example.com");
+    await page.getByLabel("Email").fill("angela@example.com");
     await page.getByRole("button", { name: "Guardar contacto" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Contacto guardado." })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: "Ángela Peña Mas" })).toBeVisible();

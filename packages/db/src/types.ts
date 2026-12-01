@@ -137,14 +137,14 @@ isOneToOne: false
                   ]
                 },"clients": {
                   Row: {
-                    "anonymized_at": string | null,"created_at": string,"email": string | null,"id": string,"import_batch_id": string | null,"locale": string,"name": string,"notes": string | null,"phone": string,"salon_id": string,"updated_at": string
+                    "anonymized_at": string | null,"created_at": string,"email": string | null,"id": string,"import_batch_id": string | null,"locale": string,"name": string,"notes": string | null,"phone": string | null,"salon_id": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"name": string,"notes"?: string | null,"phone": string,"salon_id": string,"updated_at"?: string
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"name": string,"notes"?: string | null,"phone"?: string | null,"salon_id": string,"updated_at"?: string
                   }
                   Update: {
-                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"name"?: string,"notes"?: string | null,"phone"?: string,"salon_id"?: string,"updated_at"?: string
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"name"?: string,"notes"?: string | null,"phone"?: string | null,"salon_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -503,12 +503,12 @@ isOneToOne: false
 { Args: { "p_body": string,"p_client_id": string }; Returns: string
                            },
 "book_appointment":
-{ Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
+{ Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
               "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
             }[]
                            },
 "book_combo":
-{ Args: { "p_attempts": Json,"p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_starts_at": string }; Returns: {
+{ Args: { "p_attempts": Json,"p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_starts_at": string }; Returns: {
               "appointment_id": string,"ends_at": string,"starts_at": string
             }[]
                            },
@@ -524,7 +524,7 @@ isOneToOne: false
 { Args: { "p_salon_id": string }; Returns: undefined
                            },
 "create_manual_appointment":
-{ Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone": string,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": string,"p_walk_in"?: boolean }; Returns: string
+{ Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": string,"p_walk_in"?: boolean }; Returns: string
                            },
 "create_salon":
 { Args: { "p_address"?: string,"p_agreement_version"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
@@ -620,7 +620,7 @@ isOneToOne: false
 { Args: { "p_batch_id": string,"p_salon_id": string }; Returns: Json
                            },
 "update_client_contact":
-{ Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined
+{ Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone"?: string }; Returns: undefined
                            },
 "verify_deletion_receipt":
 { Args: { "p_id": string }; Returns: Json

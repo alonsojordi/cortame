@@ -31,7 +31,7 @@ export interface AlternativeSlot {
   day: string;
 }
 
-export type BookingField = "name" | "phone" | "email" | "privacy";
+export type BookingField = "name" | "phone" | "email" | "contact" | "privacy";
 
 export type BookingState =
   | { status: "idle"; challenge: PowChallenge | null }
@@ -90,7 +90,13 @@ export async function bookAppointment(
     const fields = new Set<BookingField>();
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
-      if (key === "name" || key === "phone" || key === "email" || key === "privacy")
+      if (
+        key === "name" ||
+        key === "phone" ||
+        key === "email" ||
+        key === "contact" ||
+        key === "privacy"
+      )
         fields.add(key);
     }
     // Un id o una hora manipulados no son culpa de la persona: error genérico.
@@ -211,7 +217,9 @@ async function bookCombo(
   const appointmentId = data.appointment_id;
   after(() => sendAppointmentEmail("confirmed", appointmentId, token));
   after(() => notifyAppointment("booked", appointmentId));
-  redirect(managePath(locale, token, "", { nueva: "1" }));
+  redirect(
+    managePath(locale, token, "", { nueva: "1", sinemail: request.email ? undefined : "1" }),
+  );
 }
 
 async function book(
@@ -269,5 +277,7 @@ async function book(
 
   // La página del enlace hace de confirmación: así el cliente ya tiene a mano cómo
   // cambiar o cancelar, llegue o no el correo.
-  redirect(managePath(locale, token, "", { nueva: "1" }));
+  redirect(
+    managePath(locale, token, "", { nueva: "1", sinemail: request.email ? undefined : "1" }),
+  );
 }
