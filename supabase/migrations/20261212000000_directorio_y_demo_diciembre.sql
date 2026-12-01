@@ -308,7 +308,7 @@ begin
   from public.staff st
   where st.salon_id = any (v_ids)
     and st.sort_order = 2
-    and (right(st.salon_id::text, 2))::integer % 2 = 0;
+    and (pg_catalog.right(st.salon_id::text, 2))::integer % 2 = 0;
 
   -- 5. Ocho clientes inventados por salón.
   insert into public.clients (salon_id, name, phone, locale)
@@ -318,7 +318,7 @@ begin
          s.default_locale
   from public.salons s
   cross join pg_catalog.generate_series(1, 8) k
-  cross join lateral (select (right(s.id::text, 2))::integer as n) z
+  cross join lateral (select (pg_catalog.right(s.id::text, 2))::integer as n) z
   where s.id = any (v_ids);
 
   -- 6. Citas de todo diciembre de 2026 en todas las peluquerías demo. El reparto es fijo
@@ -429,6 +429,9 @@ security definer
 set search_path = ''
 as $$
 begin
+  if not app.test_mode() then
+    raise exception 'demo only in test mode' using errcode = '42501';
+  end if;
   perform app.demo_reset();
   perform app.demo_seed_december();
 end;

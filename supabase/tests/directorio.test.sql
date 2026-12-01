@@ -5,7 +5,7 @@
 --   solapes, y se niega a ejecutarse sin el modo prueba.
 begin;
 
-select plan(26);
+select plan(28);
 
 -- Población de una dirección
 select is(app.salon_city('Carrer del Born 12, 07012 Palma'), 'Palma', 'quita el código postal');
@@ -37,8 +37,22 @@ select ok(
   (select bool_and(p.prosecdef and 'search_path=""' = any (p.proconfig)) from pg_catalog.pg_proc p
    where p.oid in ('public.list_salons(text, boolean)'::regprocedure,
                    'public.list_salon_cities(boolean)'::regprocedure,
-                   'app.demo_seed_december()'::regprocedure)),
+                   'app.demo_seed_december()'::regprocedure,
+                   'app.demo_refresh()'::regprocedure)),
   'las funciones nuevas son security definer con search_path vacío'
+);
+
+select ok(
+  not has_function_privilege('anon', 'app.demo_seed_december()', 'execute')
+  and not has_function_privilege('authenticated', 'app.demo_seed_december()', 'execute')
+  and not has_function_privilege('service_role', 'app.demo_seed_december()', 'execute'),
+  'nadie por la API puede ejecutar la demo de diciembre'
+);
+select ok(
+  not has_function_privilege('anon', 'app.demo_refresh()', 'execute')
+  and not has_function_privilege('authenticated', 'app.demo_refresh()', 'execute')
+  and not has_function_privilege('service_role', 'app.demo_refresh()', 'execute'),
+  'nadie por la API puede restablecer la demo'
 );
 
 -- Datos: dos visibles (Lleida y Palma), uno oculto en Lleida.
