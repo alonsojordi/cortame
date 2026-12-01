@@ -89,9 +89,10 @@ test.describe("app instalable y avisos (RF-44)", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Avisos en este dispositivo" }),
     ).toBeVisible();
-    await expect(
-      page.getByText("Los avisos están desactivados en este dispositivo."),
-    ).toBeVisible();
+    // Si falla, el mensaje enseña qué estado se ha mostrado.
+    await expect
+      .poll(async () => page.getByRole("main").innerText())
+      .toContain("Los avisos están desactivados en este dispositivo.");
     await expectNoA11yViolations(page);
 
     await page.getByRole("button", { name: "Activar avisos" }).click();

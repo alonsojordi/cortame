@@ -37,9 +37,13 @@ async function detect(publicKey: string | null): Promise<Status> {
     return "unsupported";
   }
   if (Notification.permission === "denied") return "denied";
-  const registration = await navigator.serviceWorker.getRegistration("/sw.js");
-  const subscription = await registration?.pushManager.getSubscription();
-  return subscription ? "on" : "off";
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    const subscription = await registration?.pushManager.getSubscription();
+    return subscription ? "on" : "off";
+  } catch {
+    return "off";
+  }
 }
 
 /**
@@ -110,7 +114,7 @@ export function NotificationsPanel({ publicKey }: { publicKey: string | null }) 
     setBusy(true);
     setFailed(false);
     try {
-      const registration = await navigator.serviceWorker.getRegistration("/sw.js");
+      const registration = await navigator.serviceWorker.getRegistration();
       const subscription = await registration?.pushManager.getSubscription();
       if (subscription) {
         await removePushSubscription(subscription.endpoint);
