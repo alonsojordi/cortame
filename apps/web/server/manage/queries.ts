@@ -27,7 +27,8 @@ export interface ManagedAppointment {
 /**
  * Busca la cita por el hash del token. La página no tiene sesión, así que se lee en el
  * servidor con la clave secreta y solo con el hash: un token mal formado ni consulta.
- * Del cliente solo se lee el nombre, para el saludo; ni el móvil ni el email.
+ * Del cliente solo se lee el nombre que se dio en esta cita, para el saludo. Nunca la
+ * ficha: si alguien reservó con el móvil de otra persona, no ve sus datos (ADR 0019).
  */
 export async function getManagedAppointment(
   token: string,
@@ -40,7 +41,7 @@ export async function getManagedAppointment(
   const { data } = await supabase
     .from("appointments")
     .select(
-      "id, status, starts_at, ends_at, clients(name), salons(slug, name, address, phone, time_zone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, starts_at, ends_at, contact_name, salons(slug, name, address, phone, time_zone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("manage_token_hash", hashManageToken(token))
     .maybeSingle();
@@ -62,7 +63,7 @@ export async function getManagedAppointment(
     serviceName: item.service_name,
     staffId: item.staff_id,
     staffName: item.staff?.name ?? "",
-    clientName: data.clients?.name ?? "",
+    clientName: data.contact_name,
     salon: {
       slug: data.salons.slug,
       name: data.salons.name,

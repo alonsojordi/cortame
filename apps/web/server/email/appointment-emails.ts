@@ -40,11 +40,13 @@ export async function sendAppointmentEmail(
   const { data } = await supabase
     .from("appointments")
     .select(
-      "id, starts_at, ends_at, locale, sequence, clients(email), salons(slug, name, address, phone, time_zone), appointment_items(position, service_name, staff(name))",
+      "id, starts_at, ends_at, locale, sequence, contact_email, salons(slug, name, address, phone, time_zone), appointment_items(position, service_name, staff(name))",
     )
     .eq("id", appointmentId)
     .maybeSingle();
-  const to = data?.clients?.email;
+  // Solo el email que se escribió al hacer esta cita, nunca el de la ficha del cliente:
+  // quien reserva con el móvil de otra persona no hace que le lleguen correos (ADR 0019).
+  const to = data?.contact_email;
   const salon = data?.salons;
   const item = data ? [...data.appointment_items].sort((a, b) => a.position - b.position)[0] : null;
   if (!data || !to || !salon || !item) return "skipped";
