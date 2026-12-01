@@ -235,9 +235,7 @@ test.describe("«Recordarme en este dispositivo» (ADR 0018)", () => {
     const cookies = await page.context().cookies();
     const remember = cookies.find((c) => c.name === "cortame_recordar");
     expect(remember?.httpOnly).toBe(true);
-    const session = cookies.filter(
-      (c) => c.name.startsWith("sb-") && c.name.includes("auth-token"),
-    );
+    const session = cookies.filter((c) => /^sb-.+-auth-token(\.\d+)?$/.test(c.name));
     expect(session.length).toBeGreaterThan(0);
     const in300Days = Date.now() / 1000 + 300 * 24 * 60 * 60;
     for (const cookie of session) expect(cookie.expires, cookie.name).toBeGreaterThan(in300Days);
