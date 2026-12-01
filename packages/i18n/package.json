@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./locales": "./src/locales.ts",
+    "./legal": "./src/legal/index.ts",
     "./messages/*": "./messages/*.json"
   },
   "scripts": {

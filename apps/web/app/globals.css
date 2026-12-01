@@ -1286,6 +1286,31 @@ a.day:hover {
 .legal section {
   margin-block: var(--space-4);
 }
+.legal-intro {
+  font-size: var(--font-size-1);
+}
+.legal li + li {
+  margin-block-start: var(--space-2);
+}
+
+/* Pie con los textos legales (RF-61): enlaces en fila que bajan de línea en móvil. */
+.site-footer {
+  max-width: 72rem;
+  border-block-start: 1px solid var(--color-linea);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+}
 
 /* Enlace de gestión de la cita: botones uno debajo de otro en móvil. */
 .manage-actions {

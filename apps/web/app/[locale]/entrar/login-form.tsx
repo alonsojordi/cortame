@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { RememberField } from "@/components/auth/remember-field";
 import { requestMagicLink, type MagicLinkState } from "@/server/auth/actions";
 
 const initialState: MagicLinkState = { status: "idle" };
@@ -40,6 +41,7 @@ export function LoginForm() {
           {message}
         </p>
       ) : null}
+      <RememberField id="remember-link" />
       <button className="button-primary" type="submit" disabled={pending}>
         {pending ? t("sending") : t("submit")}
       </button>

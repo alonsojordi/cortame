@@ -12,6 +12,14 @@ import { isTestModeFromProcess } from "@/server/env/test-mode";
 import "@cortame/tokens/tokens.css";
 import "../globals.css";
 
+const LEGAL_LINKS = [
+  { href: "/privacidad", key: "privacy" },
+  { href: "/aviso-legal", key: "legalNotice" },
+  { href: "/cookies", key: "cookies" },
+  { href: "/accesibilidad", key: "accessibility" },
+  { href: "/contrato-encargo", key: "agreement" },
+] as const;
+
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -40,6 +48,7 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "language" });
   const tc = await getTranslations({ locale, namespace: "common" });
   const tn = await getTranslations({ locale, namespace: "nav" });
+  const tl = await getTranslations({ locale, namespace: "legal" });
 
   return (
     <html lang={locale} dir={getDirection(locale)}>
@@ -73,6 +82,18 @@ export default async function LocaleLayout({
             ) : null}
             {children}
           </main>
+          {/* Textos legales en todas las páginas (RF-61, LSSI-CE art. 10, ADR 0018). */}
+          <footer className="site-footer">
+            <nav aria-label={tl("footerLabel")}>
+              <ul className="footer-links">
+                {LEGAL_LINKS.map(({ href, key }) => (
+                  <li key={key}>
+                    <Link href={href}>{tl(key)}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </footer>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -22,6 +22,7 @@ export async function ownerWithDeferredMfaGetsFirstBooking(
 
   await page.goto("/panel/salon/nuevo");
   await page.getByLabel("Nombre del salón").fill(salonName);
+  await page.getByLabel("He leído y acepto el contrato de encargo del tratamiento").check();
   await page.getByRole("button", { name: "Crear salón" }).click();
   await expect(page).toHaveURL(/\/panel\/seguridad\/activar\?creado=1$/);
 
