@@ -65,14 +65,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "arrived_at": string | null,"cancelled_at": string | null,"client_id": string,"contact_email": string | null,"contact_name": string,"created_at": string,"ends_at": string,"id": string,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"salon_id": string,"sequence": number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
+                    "arrived_at": string | null,"cancelled_at": string | null,"client_id": string,"contact_email": string | null,"contact_name": string,"created_at": string,"ends_at": string,"id": string,"import_batch_id": string | null,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"salon_id": string,"sequence": number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id": string,"contact_email"?: string | null,"contact_name": string,"created_at"?: string,"ends_at": string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id": string,"sequence"?: number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id": string,"contact_email"?: string | null,"contact_name": string,"created_at"?: string,"ends_at": string,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id": string,"sequence"?: number,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Update: {
-                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id"?: string,"contact_email"?: string | null,"contact_name"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id"?: string,"sequence"?: number,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id"?: string,"contact_email"?: string | null,"contact_name"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id"?: string,"sequence"?: number,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -81,6 +81,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "clients"
       referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "appointments_import_batch_id_fkey"
+      columns: ["import_batch_id"]
+isOneToOne: false
+      referencedRelation: "import_batches"
+      referencedColumns: ["id"]
     },{
       foreignKeyName: "appointments_salon_id_fkey"
       columns: ["salon_id"]
@@ -131,18 +137,44 @@ isOneToOne: false
                   ]
                 },"clients": {
                   Row: {
-                    "anonymized_at": string | null,"created_at": string,"email": string | null,"id": string,"locale": string,"name": string,"notes": string | null,"phone": string,"salon_id": string,"updated_at": string
+                    "anonymized_at": string | null,"created_at": string,"email": string | null,"id": string,"import_batch_id": string | null,"locale": string,"name": string,"notes": string | null,"phone": string,"salon_id": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name": string,"notes"?: string | null,"phone": string,"salon_id": string,"updated_at"?: string
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"name": string,"notes"?: string | null,"phone": string,"salon_id": string,"updated_at"?: string
                   }
                   Update: {
-                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name"?: string,"notes"?: string | null,"phone"?: string,"salon_id"?: string,"updated_at"?: string
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"name"?: string,"notes"?: string | null,"phone"?: string,"salon_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "clients_import_batch_id_fkey"
+      columns: ["import_batch_id"]
+isOneToOne: false
+      referencedRelation: "import_batches"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "clients_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"import_batches": {
+                  Row: {
+                    "appointments_created": number,"clients_created": number,"created_at": string,"created_by": string | null,"id": string,"kind": string,"salon_id": string,"undone_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointments_created"?: number,"clients_created"?: number,"created_at"?: string,"created_by"?: string | null,"id"?: string,"kind": string,"salon_id": string,"undone_at"?: string | null
+                  }
+                  Update: {
+                    "appointments_created"?: number,"clients_created"?: number,"created_at"?: string,"created_by"?: string | null,"id"?: string,"kind"?: string,"salon_id"?: string,"undone_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "import_batches_salon_id_fkey"
       columns: ["salon_id"]
 isOneToOne: false
       referencedRelation: "salons"
@@ -464,6 +496,9 @@ isOneToOne: false
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
+"import_data":
+{ Args: { "p_kind": string,"p_rows": Json,"p_salon_id": string }; Returns: Json
+                           },
 "is_demo_salon":
 { Args: { "p_salon_id": string }; Returns: boolean
                            },
@@ -523,6 +558,9 @@ isOneToOne: false
                            },
 "set_client_notes":
 { Args: { "p_client_id": string,"p_notes": string }; Returns: undefined
+                           },
+"undo_import":
+{ Args: { "p_batch_id": string,"p_salon_id": string }; Returns: Json
                            },
 "update_client_contact":
 { Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined

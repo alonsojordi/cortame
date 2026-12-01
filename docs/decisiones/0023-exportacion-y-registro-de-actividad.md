@@ -1,6 +1,6 @@
 # ADR 0023 · Exportación completa del salón y registro de actividad
 
-Fecha: 2026-12-01 · Estado: aceptada · Relacionada: ADR 0021 (fichas), 0022 (avisos) · Requisitos: RF-62, RF-64, RNF-40, RNF-41 (RF-63 y RF-65 llegan en los PR siguientes) · RGPD art. 20 (portabilidad) y art. 5.1.f y 32 (seguridad)
+Fecha: 2026-12-01 · Estado: aceptada · Relacionada: ADR 0021 (fichas), 0022 (avisos) · Requisitos: RF-62, RF-64, RNF-40, RNF-41 (RF-63 se añade en el apartado «Importación» de abajo; RF-65 llega en el PR siguiente) · RGPD art. 20 (portabilidad) y art. 5.1.f y 32 (seguridad)
 
 ## Contexto
 Cambiar de agenda es lo que más cuesta, y «tus datos son tuyos» tiene que ser una función, no un eslogan. Además, el propietario debe poder ver quién ha tocado datos sensibles. El prompt 9 se reparte en tres PR: este (exportar y auditar), la importación (RF-63) y la baja del salón (RF-65).
@@ -33,3 +33,20 @@ Cambiar de agenda es lo que más cuesta, y «tus datos son tuyos» tiene que ser
 ## Consecuencias
 - El registro guarda ids de cuenta (seudónimos) hasta que se borre el salón. Está en el registro de tratamientos.
 - La importación (RF-63) leerá el mismo formato de `clientes.csv` y `citas.csv`.
+
+## Importación (RF-63, segundo PR del prompt 9)
+
+**Decisión.** Importar clientes o citas futuras desde un CSV, en tres pasos (`/panel/salones/<salón>/datos/importar`): elegir el archivo, ver dónde está cada dato (se proponen las columnas por su nombre) y revisar una vista previa antes de crear nada. Solo el propietario con el segundo factor.
+- **Solo CSV, sin .xlsx.** Excel y las agendas anteriores guardan en «CSV UTF-8». Leer .xlsx obligaría a añadir una librería (un ZIP con XML) y a vigilar sus fallos de seguridad; el beneficio no lo justifica en esta fase. El lector propio (`parseCsv`, RFC 4180) acepta coma, punto y coma o tabulador, BOM y saltos de línea CRLF, LF o CR, y deshace la comilla que la exportación pone delante de las fórmulas, así que el archivo exportado se importa tal cual.
+- **Dos tipos de archivo.** Clientes (nombre, móvil, email) y citas (fecha, hora, cliente, móvil, email, servicio, profesional). La fecha puede traer la hora («15/12/2026 10:30»); se aceptan `AAAA-MM-DD`, `DD/MM/AAAA`, `DD-MM-AA` y `DD.MM.AAAA`. Se interpretan en la zona horaria del salón (ADR 0008). Un servicio o profesional sin columna, o con la celda vacía, usa el que se elija por defecto.
+- **Validación en `packages/core`** (`buildImportPlan`, funciones puras con tests): móvil a E.164, email, nombre, fechas que existen, citas que no han pasado, servicio y profesional que existen en el salón, móviles repetidos en el archivo (se salta la repetida) y clientes que ya existen (se reutilizan, **su ficha no se cambia**). Una fila con un fallo no se importa y se lista con su número de fila; las demás sí. El **informe de errores** descargable lleva solo el número de fila y el motivo, nunca datos de clientes.
+- **Límites.** 1 MB y 2.000 filas por archivo. La función de Postgres corre en una transacción y la API de Supabase corta las consultas a los 8 segundos (https://supabase.com/docs/guides/database/postgres/timeouts); 2.000 filas entran con holgura y para más basta partir el archivo.
+- **El servidor lo vuelve a validar todo** en cada paso (leer, vista previa e importar): la vista previa del navegador no vale como prueba. La función `public.import_data` vuelve a comprobar permisos, tamaño del lote y servicio/profesional, y escribe con restricciones de tabla como última barrera.
+- **Lote atómico y anti-solape sin forzar.** `import_data` crea un lote (`import_batches`) y marca con él los clientes y citas que crea. Cada cita se inserta en un subbloque: si choca con otra del profesional (restricción de exclusión, RF-22), se deshace solo esa cita (y el cliente que se hubiera creado para ella) y se devuelve en la lista de conflictos con su número de fila. Es el mismo camino que la cita manual: fuente `manual`, estado confirmada y duración del servicio.
+- **Deshacer** (`undo_import`): borra las citas del lote que siguen pendientes o confirmadas y en el futuro, y los clientes del lote que siguen sin citas, notas privadas ni notas técnicas. Lo que ya se usó se conserva. Un lote se deshace una sola vez. Deshacer no se apunta como «unir fichas» (variable de transacción `app.skip_client_audit`).
+- **Registro de actividad:** `import` y `import_undone`, sin datos de clientes. Los lotes (`import_batches`) llevan solo cuentas y números; los lee el propietario.
+
+**Alternativas descartadas.** Importar en el navegador con la clave pública (se perdería la comprobación de permisos y la transacción); guardar el archivo en el servidor entre la vista previa y la importación (sería otra copia de datos personales; el navegador lo reenvía en cada paso); borrar todo el lote al deshacer sin mirar si ya se usó (se perdería historial).
+
+**Consecuencias.** Las filas con un estado «cancelada» de un `citas.csv` exportado se importarían como confirmadas si son futuras: antes de importar un archivo de Cortame conviene quitarlas. Mejora posible: leer la columna `estado`.
+

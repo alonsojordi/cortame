@@ -16,3 +16,4 @@ export * from "./schemas/legal";
 export * from "./schemas/client";
 export * from "./csv";
 export * from "./schemas/push";
+export * from "./import/plan";

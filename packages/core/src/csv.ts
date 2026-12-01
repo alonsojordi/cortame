@@ -35,3 +35,79 @@ export function toCsv(header: readonly string[], rows: readonly (readonly CsvCel
   const lines = [header, ...rows].map((row) => row.map(cell).join(","));
   return `${CSV_BOM}${lines.join("\r\n")}\r\n`;
 }
+
+export type ParsedCsv =
+  { ok: true; rows: string[][] } | { ok: false; reason: "unterminated_quote" };
+
+/** Delimitador más probable según la primera línea: Excel en español guarda con «;». */
+function detectDelimiter(text: string): string {
+  const counts: Record<string, number> = { ",": 0, ";": 0, "\t": 0 };
+  let quoted = false;
+  for (const ch of text) {
+    if (ch === '"') quoted = !quoted;
+    else if (!quoted && (ch === "\n" || ch === "\r")) break;
+    else if (!quoted && ch in counts) counts[ch] = (counts[ch] ?? 0) + 1;
+  }
+  const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  return best && best[1] > 0 ? best[0] : ",";
+}
+
+/**
+ * Lee un CSV (RFC 4180): comillas dobles, comillas duplicadas dentro de un campo, saltos CRLF,
+ * LF o CR dentro de un campo entre comillas, y BOM de UTF-8. Acepta «,», «;» o tabulador como
+ * separador. Las filas completamente vacías se ignoran. Deshace la comilla simple que la
+ * exportación antepone a un texto que empieza por =, +, - o @ (neutralizeFormula).
+ */
+export function parseCsv(input: string): ParsedCsv {
+  const text = input.startsWith(CSV_BOM) ? input.slice(CSV_BOM.length) : input;
+  const delimiter = detectDelimiter(text);
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+
+  const endField = () => {
+    row.push(unneutralize(field));
+    field = "";
+  };
+  const endRow = () => {
+    endField();
+    if (row.some((value) => value.trim() !== "")) rows.push(row);
+    row = [];
+  };
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text.charAt(i);
+    if (quoted) {
+      if (ch === '"') {
+        if (text.charAt(i + 1) === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"' && field === "") {
+      quoted = true;
+    } else if (ch === delimiter) {
+      endField();
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text.charAt(i + 1) === "\n") i += 1;
+      endRow();
+    } else {
+      field += ch;
+    }
+  }
+  if (quoted) return { ok: false, reason: "unterminated_quote" };
+  if (field !== "" || row.length > 0) endRow();
+  return { ok: true, rows };
+}
+
+const NEUTRALIZED = /^'[=+\-@\t\r]/;
+
+/** Quita la comilla simple que neutralizeFormula puso delante de un texto. */
+function unneutralize(value: string): string {
+  return NEUTRALIZED.test(value) ? value.slice(1) : value;
+}
