@@ -115,7 +115,8 @@ test.describe("reserva de varios servicios (RF-15)", () => {
     await client.getByRole("button", { name: "Reservar a las 10:15" }).click();
 
     await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toBeVisible();
-    await expect(client.getByText("Corte + Tinte")).toBeVisible();
+    // En la cita se ven en el orden en que se hacen: primero el tinte.
+    await expect(client.getByText("Tinte + Corte")).toBeVisible();
     // Una cita con varios servicios no se cambia de hora desde el enlace: se cancela o se llama.
     await expect(client.getByRole("link", { name: "Cambiar día u hora" })).toHaveCount(0);
     await expect(client.getByTestId("combo-hint")).toBeVisible();
@@ -146,7 +147,7 @@ test.describe("reserva de varios servicios (RF-15)", () => {
 
     // El salón ve la cita completa en la agenda y tampoco puede moverla.
     await page.goto(`/panel/salones/${salonId}/agenda/cita/${appointmentId}`);
-    await expect(page.getByText("Corte + Tinte")).toBeVisible();
+    await expect(page.getByText("Tinte + Corte")).toBeVisible();
     await expect(page.getByTestId("combo-hint")).toBeVisible();
     await expect(page.getByRole("link", { name: "Cambiar día u hora" })).toHaveCount(0);
     await expectNoA11yViolations(page);
