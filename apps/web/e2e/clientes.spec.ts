@@ -147,7 +147,9 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await expectNoA11yViolations(page);
     await page.getByLabel("Entiendo que no se puede deshacer").check();
     await page.getByRole("button", { name: "Suprimir sus datos" }).click();
-    await expect(page.getByRole("alert")).toContainText("Tiene citas por venir");
+    await expect(
+      page.getByRole("alert").filter({ hasText: "Tiene citas por venir" }),
+    ).toBeVisible();
     for (const id of [first, second]) {
       await rest(`appointments?id=eq.${id}`, { method: "PATCH", body: { status: "cancelled" } });
     }
