@@ -2,8 +2,11 @@ import "server-only";
 import {
   ANY_STAFF,
   findSlots,
+  blocksSpan,
   parseTstzRange,
+  serviceBlocks,
   Temporal,
+  type PhaseBlock,
   type BusyInterval,
   type ClosedDays,
   type DaySlots,
@@ -29,6 +32,8 @@ export interface BookingService {
   minutes: number;
   /** Minutos que ocupa a cada profesional que lo hace (fases + ajuste + limpieza). */
   occupiedByStaff: Map<string, number>;
+  /** Tramos del servicio con cada profesional: solo las fases activas lo ocupan (RF-14). */
+  blocksByStaff: Map<string, PhaseBlock[]>;
 }
 
 export interface BookingStaff {
@@ -49,6 +54,9 @@ export interface BookingSalon {
   address: string | null;
   phone: string | null;
   timeZone: string;
+  /** Antelación mínima y máxima de reserva del salón (RF-36). */
+  minNoticeMinutes: number;
+  maxDaysAhead: number;
   /** Identidad pública (RF-30, RF-3C). Todo opcional. */
   instagram: string | null;
   cancellationPolicy: string | null;
@@ -96,7 +104,7 @@ async function loadSalon(
   const { data: salon } = await supabase
     .from("salons")
     .select(
-      "id, slug, name, address, phone, time_zone, instagram, cancellation_policy, logo_path, logo_alt, cover_path, cover_alt",
+      "id, slug, name, address, phone, time_zone, booking_min_notice_minutes, booking_max_days_ahead, instagram, cancellation_policy, logo_path, logo_alt, cover_path, cover_alt",
     )
     .eq(by.column, by.value)
     .maybeSingle();
@@ -104,7 +112,9 @@ async function loadSalon(
 
   const servicesQuery = supabase
     .from("services")
-    .select("id, name, price_cents, price_from, buffer_minutes, service_phases(duration_minutes)")
+    .select(
+      "id, name, price_cents, price_from, buffer_minutes, service_phases(position, kind, duration_minutes)",
+    )
     .eq("salon_id", salon.id)
     .eq("active", true);
   const [servicesResult, staffResult, hoursResult] = await Promise.all([
@@ -135,12 +145,19 @@ async function loadSalon(
 
   const services: BookingService[] = [];
   for (const row of servicesResult.data ?? []) {
-    const minutes = row.service_phases.reduce((sum, p) => sum + p.duration_minutes, 0);
+    const phases = [...row.service_phases]
+      .sort((a, b) => a.position - b.position)
+      .map((p) => ({ kind: p.kind, durationMinutes: p.duration_minutes }));
+    const minutes = phases.reduce((sum, p) => sum + p.durationMinutes, 0);
     if (minutes <= 0) continue;
     const occupiedByStaff = new Map<string, number>();
+    const blocksByStaff = new Map<string, PhaseBlock[]>();
     for (const member of staffRows) {
       const link = member.staff_services.find((s) => s.service_id === row.id);
-      if (link) occupiedByStaff.set(member.id, minutes + link.extra_minutes + row.buffer_minutes);
+      if (!link) continue;
+      const blocks = serviceBlocks(phases, link.extra_minutes, row.buffer_minutes);
+      blocksByStaff.set(member.id, blocks);
+      occupiedByStaff.set(member.id, blocksSpan(blocks));
     }
     // Un servicio que no hace nadie no se puede reservar: no se enseña.
     if (occupiedByStaff.size === 0) continue;
@@ -151,6 +168,7 @@ async function loadSalon(
       priceFrom: row.price_from,
       minutes,
       occupiedByStaff,
+      blocksByStaff,
     });
   }
 
@@ -161,6 +179,8 @@ async function loadSalon(
     address: salon.address,
     phone: salon.phone,
     timeZone: salon.time_zone,
+    minNoticeMinutes: salon.booking_min_notice_minutes,
+    maxDaysAhead: salon.booking_max_days_ahead,
     instagram: salon.instagram,
     cancellationPolicy: salon.cancellation_policy,
     logo: salon.logo_path && salon.logo_alt ? { path: salon.logo_path, alt: salon.logo_alt } : null,
@@ -186,8 +206,10 @@ export interface AvailabilityOptions {
   now?: Temporal.Instant;
   /** Al cambiar una cita de hora, su propio tiempo cuenta como libre. */
   ignoreAppointmentId?: string;
-  /** Antelación mínima. La reserva online usa la de @cortame/core; el salón, 0. */
+  /** Antelación mínima. La reserva online usa la del salón; la agenda del salón, 0. */
   minLeadMinutes?: number;
+  /** Días por delante. La reserva online usa los del salón; la agenda, los de siempre. */
+  maxDaysAhead?: number;
 }
 
 /**
@@ -262,6 +284,7 @@ export async function getAvailability(
     staffId: s.id,
     weeklyHours: salon.staffHours.get(s.id) ?? salon.salonHours,
     durationMinutes: service.occupiedByStaff.get(s.id) ?? 0,
+    ...(service.blocksByStaff.has(s.id) ? { blocks: service.blocksByStaff.get(s.id) } : {}),
     busy: busyByStaff.get(s.id) ?? [],
   }));
 
@@ -272,7 +295,8 @@ export async function getAvailability(
     now,
     closures,
     staff,
-    ...(options.minLeadMinutes === undefined ? {} : { minLeadMinutes: options.minLeadMinutes }),
+    minLeadMinutes: options.minLeadMinutes ?? salon.minNoticeMinutes,
+    maxDaysAhead: options.maxDaysAhead ?? salon.maxDaysAhead,
   });
 }
 

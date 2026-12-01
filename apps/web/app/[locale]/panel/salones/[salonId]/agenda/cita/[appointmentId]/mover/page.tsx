@@ -1,4 +1,4 @@
-import { bookingStepSchema, Temporal } from "@cortame/core";
+import { bookingStepSchema, DEFAULT_MAX_DAYS_AHEAD, Temporal } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -102,7 +102,12 @@ export default async function MoveAppointmentPage({
     staff.id,
     today,
     today.add({ days: DAYS_SHOWN - 1 }),
-    { now, minLeadMinutes: 0, ignoreAppointmentId: appointment.id },
+    {
+      now,
+      minLeadMinutes: 0,
+      maxDaysAhead: DEFAULT_MAX_DAYS_AHEAD,
+      ignoreAppointmentId: appointment.id,
+    },
   );
   const chosen = step.hora ? Temporal.Instant.from(step.hora) : undefined;
   const chosenFree =

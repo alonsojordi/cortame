@@ -1,4 +1,4 @@
-import { bookingStepSchema, Temporal } from "@cortame/core";
+import { bookingStepSchema, DEFAULT_MAX_DAYS_AHEAD, Temporal } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -186,7 +186,7 @@ export default async function NewAppointmentPage({
     staff.id,
     today,
     today.add({ days: DAYS_SHOWN - 1 }),
-    { now, minLeadMinutes: 0 },
+    { now, minLeadMinutes: 0, maxDaysAhead: DEFAULT_MAX_DAYS_AHEAD },
   );
   const chosenFree =
     chosen &&

@@ -1,4 +1,4 @@
-import { MANAGE_NOTICE_MINUTES, Temporal } from "@cortame/core";
+import { DEFAULT_MIN_LEAD_MINUTES, Temporal } from "@cortame/core";
 
 /**
  * Qué se puede hacer con la cita desde el enlace (RF-35):
@@ -13,7 +13,7 @@ export function managedState(
   startsAt: Temporal.Instant,
   endsAt: Temporal.Instant,
   now: Temporal.Instant,
-  noticeMinutes: number = MANAGE_NOTICE_MINUTES,
+  noticeMinutes: number = DEFAULT_MIN_LEAD_MINUTES,
 ): ManagedState {
   if (status === "cancelled") return "cancelled";
   if (status === "completed" || status === "no_show") return "past";

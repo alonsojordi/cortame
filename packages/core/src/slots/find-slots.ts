@@ -1,12 +1,15 @@
 import { intervalsOnDate, Temporal, type Interval, type Weekday } from "../time";
+import type { PhaseBlock } from "./blocks";
 
 /**
  * Motor de huecos (RF-32, RNF-81). Lógica pura: no lee la base de datos ni el reloj.
  * Todo lo que necesita entra por parámetros y devuelve las horas de inicio libres.
  *
- * Reglas de esta primera versión:
- * - Un servicio ocupa al profesional entero: todas sus fases + sus minutos propios +
- *   el margen de limpieza (`durationMinutes`). La exposición se aprovechará más adelante.
+ * Reglas:
+ * - Un servicio entero (`durationMinutes`: fases + ajuste del profesional + limpieza) tiene
+ *   que caber en un tramo del horario. Pero solo sus fases activas (`blocks`) ocupan al
+ *   profesional: durante una exposición puede atender a otra persona (RF-14). Sin `blocks`,
+ *   el servicio ocupa todo el tiempo.
  * - Las horas de inicio van de `stepMinutes` en `stepMinutes` desde el inicio de cada
  *   tramo del horario, en tiempo real transcurrido (los días de cambio de hora también).
  * - Las horas locales que no existen o se repiten se resuelven como dice el ADR 0008,
@@ -35,6 +38,11 @@ export interface StaffAvailability {
   weeklyHours: readonly WeeklyRange[];
   /** Minutos que ocupa el servicio con este profesional (fases + ajuste + limpieza). */
   durationMinutes: number;
+  /**
+   * Tramos del servicio con este profesional (`serviceBlocks`). Solo los `active` chocan con
+   * `busy`. Si no se indica, todo el tiempo cuenta como ocupado.
+   */
+  blocks?: readonly PhaseBlock[];
   /** Ausencias, bloqueos y citas ya reservadas de este profesional. */
   busy: readonly BusyInterval[];
 }
@@ -111,6 +119,14 @@ function staffStartsOnDate(
 ): Temporal.Instant[] {
   if (staff.durationMinutes <= 0) return [];
   const length = Temporal.Duration.from({ minutes: staff.durationMinutes });
+  const active = (
+    staff.blocks
+      ? staff.blocks.filter((b) => b.kind === "active")
+      : [{ offsetMinutes: 0, minutes: staff.durationMinutes }]
+  ).map((b) => ({
+    from: Temporal.Duration.from({ minutes: b.offsetMinutes }),
+    to: Temporal.Duration.from({ minutes: b.offsetMinutes + b.minutes }),
+  }));
   const starts: Temporal.Instant[] = [];
   for (const shift of weeklyRangesOnDate(date, staff.weeklyHours, timeZone)) {
     for (
@@ -119,8 +135,11 @@ function staffStartsOnDate(
       start = start.add(step)
     ) {
       if (Temporal.Instant.compare(start, earliest) < 0) continue;
-      const candidate = { start, end: start.add(length) };
-      if (staff.busy.some((b) => overlaps(candidate, b))) continue;
+      const collides = active.some((block) => {
+        const candidate = { start: start.add(block.from), end: start.add(block.to) };
+        return staff.busy.some((b) => overlaps(candidate, b));
+      });
+      if (collides) continue;
       starts.push(start);
     }
   }

@@ -1,4 +1,3 @@
-import { MANAGE_NOTICE_MINUTES } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -121,7 +120,7 @@ export default async function ManageAppointmentPage({
           </Link>
         </div>
       ) : appointment.state === "locked" ? (
-        <p>{t("lockedHint", { hours: Math.ceil(MANAGE_NOTICE_MINUTES / 60) })}</p>
+        <p>{t("lockedHint", { hours: Math.ceil(appointment.salon.noticeMinutes / 60) })}</p>
       ) : (
         <p>
           <Link href={`/s/${appointment.salon.slug}`}>{tb("doneAgain")}</Link>

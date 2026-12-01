@@ -49,13 +49,6 @@ export const bookingStepSchema = z.object({
 });
 export type BookingStep = z.output<typeof bookingStepSchema>;
 
-/**
- * Antelación mínima para cancelar o cambiar desde el enlace (RF-35). Es la misma que para
- * reservar: quien puede reservar a una hora también puede anularla hasta ese momento.
- * Será configurable por salón con RF-36.
- */
-export const MANAGE_NOTICE_MINUTES = 60;
-
 /** Token del enlace de gestión: 32 bytes aleatorios en base64url, sin relleno (43 caracteres). */
 export const manageTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 

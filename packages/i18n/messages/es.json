@@ -400,7 +400,8 @@
     "saved": {
       "horario": "Horario guardado.",
       "cierre": "Día de cierre añadido.",
-      "quitado": "Día de cierre quitado."
+      "quitado": "Día de cierre quitado.",
+      "ventana": "Reservas guardadas."
     },
     "errors": {
       "review": "Revisa los días marcados.",
@@ -954,7 +955,9 @@
       "5": "Viernes",
       "6": "Sábado",
       "7": "Domingo"
-    }
+    },
+    "policyAutoNone": "Puedes cambiar o cancelar tu cita desde el enlace que te llega al reservar, en cualquier momento antes de que empiece.",
+    "policyAutoDays": "Puedes cambiar o cancelar tu cita desde el enlace que te llega al reservar, hasta {days, plural, one {# día} other {# días}} antes."
   },
   "clients": {
     "title": "Clientes",
@@ -1295,5 +1298,21 @@
     "refTitle": "Referencia del salón",
     "refHint": "El SHA-256 del identificador interno del salón. No permite saber qué salón era, pero quien lo conserve puede comprobar que es el suyo.",
     "privacy": "Cortame no guarda aquí nombres, teléfonos, el nombre del salón ni ningún otro dato personal."
+  },
+  "bookingWindow": {
+    "title": "Antelación de las reservas",
+    "hint": "Cuánto tiempo antes pueden reservar tus clientes y hasta cuántos días por delante.",
+    "minLabel": "Antelación mínima",
+    "minHint": "Vale también para cambiar o cancelar desde el enlace de la cita.",
+    "noticeNone": "Sin antelación mínima",
+    "notice": {
+      "minutes": "{value, plural, one {# minuto} other {# minutos}}",
+      "hours": "{value, plural, one {# hora} other {# horas}}",
+      "days": "{value, plural, one {# día} other {# días}}"
+    },
+    "maxLabel": "Días por delante",
+    "maxOption": "{days, plural, one {# día} other {# días}}",
+    "submit": "Guardar",
+    "error": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }
