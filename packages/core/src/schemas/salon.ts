@@ -31,6 +31,8 @@ export function slugify(name: string): string {
 export function normalizePhone(input: string): string | null {
   const compact = input.replace(/[\s.\-()]/g, "");
   const withPlus = compact.startsWith("00") ? `+${compact.slice(2)}` : compact;
+  // +999 no es de ningún país: Cortame lo usa para los móviles ficticios de las fichas suprimidas.
+  if (withPlus.startsWith("+999")) return null;
   if (/^\+[1-9]\d{6,14}$/.test(withPlus)) return withPlus;
   if (/^[6789]\d{8}$/.test(withPlus)) return `+34${withPlus}`;
   return null;

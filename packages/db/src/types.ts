@@ -89,16 +89,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"clients": {
+                },"client_notes": {
                   Row: {
-                    "created_at": string,"email": string | null,"id": string,"locale": string,"name": string,"phone": string,"salon_id": string,"updated_at": string
+                    "body": string,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"salon_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name": string,"phone": string,"salon_id": string,"updated_at"?: string
+                    "body": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"salon_id": string
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name"?: string,"phone"?: string,"salon_id"?: string,"updated_at"?: string
+                    "body"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"salon_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_notes_client_fkey"
+      columns: ["client_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "anonymized_at": string | null,"created_at": string,"email": string | null,"id": string,"locale": string,"name": string,"notes": string | null,"phone": string,"salon_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name": string,"notes"?: string | null,"phone": string,"salon_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "anonymized_at"?: string | null,"created_at"?: string,"email"?: string | null,"id"?: string,"locale"?: string,"name"?: string,"notes"?: string | null,"phone"?: string,"salon_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -373,6 +393,9 @@ isOneToOne: false
 "accept_staff_invitation":
 { Args: { "p_invitation_id": string }; Returns: string
                            },
+"add_client_note":
+{ Args: { "p_body": string,"p_client_id": string }; Returns: string
+                           },
 "book_appointment":
 { Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
               "appointment_id": string,"ends_at": string,"staff_id": string,"starts_at": string
@@ -392,11 +415,17 @@ isOneToOne: false
 "create_salon":
 { Args: { "p_address"?: string,"p_agreement_version"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
                            },
+"delete_client_note":
+{ Args: { "p_note_id": string }; Returns: undefined
+                           },
 "demo_account_kind":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "demo_directory":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"erase_client":
+{ Args: { "p_client_id": string }; Returns: undefined
                            },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
@@ -406,6 +435,9 @@ isOneToOne: false
                            },
 "is_test_mode":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"merge_clients":
+{ Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined
                            },
 "move_appointment":
 { Args: { "p_appointment_id": string,"p_staff_id": string,"p_starts_at": string }; Returns: undefined
@@ -448,6 +480,12 @@ isOneToOne: false
                            },
 "set_appointment_attendance":
 { Args: { "p_action": string,"p_appointment_id": string }; Returns: undefined
+                           },
+"set_client_notes":
+{ Args: { "p_client_id": string,"p_notes": string }; Returns: undefined
+                           },
+"update_client_contact":
+{ Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined
                            }
           }
           Enums: {

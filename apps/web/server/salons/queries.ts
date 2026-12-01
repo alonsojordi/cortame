@@ -19,7 +19,7 @@ export interface SalonAccess {
  * miembro, devuelve null y la página responde 404 (no se revela si existe).
  */
 export async function getSalonAccess(
-  session: PanelSession,
+  session: Pick<PanelSession, "supabase" | "userId">,
   salonId: string,
 ): Promise<SalonAccess | null> {
   if (!uuidSchema.safeParse(salonId).success) return null;

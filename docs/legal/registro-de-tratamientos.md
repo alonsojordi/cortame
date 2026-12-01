@@ -65,12 +65,12 @@ Hecho a partir de lo que el código guarda de verdad (`supabase/migrations/`, `a
 | Campo | Contenido |
 |---|---|
 | Responsables | Cada salón que acepta el contrato de encargo (`public.processing_agreements`) |
-| Categorías de tratamiento | Guardar citas, mostrar huecos, enviar los correos de las citas con su `.ics` (RF-34), gestión de la cita por enlace (RF-35), asistencia (RF-26) |
+| Categorías de tratamiento | Guardar citas, mostrar huecos, enviar los correos de las citas con su `.ics` (RF-34), gestión de la cita por enlace (RF-35), asistencia (RF-26), fichas de cliente y atención de derechos de acceso, rectificación, supresión y portabilidad (RF-24, RF-60) |
 | Personas | Clientes de los salones |
-| Datos | Nombre, móvil E.164, email opcional, idioma (`public.clients`); citas con servicio, profesional, horas, estado, origen, llegada, cancelación y fecha de aceptación de la información de privacidad (`public.appointments`, `appointment_items`, `appointment_segments`); resumen SHA-256 del enlace de gestión (nunca el enlace en claro). Sin fecha de nacimiento ni datos de salud (RNF-50) |
+| Datos | Nombre, móvil E.164, email opcional, idioma (`public.clients`); notas privadas del salón (`clients.notes`) y notas técnicas con fecha (`public.client_notes`, texto libre: no deben incluir datos de salud); citas con servicio, profesional, horas, estado, origen, llegada, cancelación y fecha de aceptación de la información de privacidad (`public.appointments`, `appointment_items`, `appointment_segments`); resumen SHA-256 del enlace de gestión (nunca el enlace en claro). Sin fecha de nacimiento ni datos de salud (RNF-50) |
 | Subencargados | Supabase, Vercel, Resend (tabla de proveedores) |
 | Transferencias | Ver la tabla de proveedores |
-| Plazo (instrucción del salón, cláusula 9 del contrato) | Cliente sin ninguna cita en 24 meses: borrado con su historial por `app.purge_inactive_clients()` cada día. Baja del salón: borrado en 30 días (en cascada al borrar el salón). Copias de seguridad: Supabase Free no hace copias automáticas (https://supabase.com/kb/faqs/platform/free-plan-backups) |
+| Plazo (instrucción del salón, cláusula 9 del contrato) | Cliente sin ninguna cita en 24 meses: borrado con su historial por `app.purge_inactive_clients()` cada día. Baja del salón: borrado en 30 días (en cascada al borrar el salón). Supresión a petición del cliente: `public.erase_client()` anonimiza la ficha y sus citas pasadas al momento (ADR 0021). Copias de seguridad: Supabase Free no hace copias automáticas (https://supabase.com/kb/faqs/platform/free-plan-backups) |
 
 ## Medidas de seguridad (art. 32)
 

@@ -177,6 +177,7 @@ export async function getAgendaWeek(
 }
 
 export interface AgendaAppointmentDetail extends AgendaAppointment {
+  clientId: string;
   staffName: string;
   serviceId: string | null;
   clientEmail: string | null;
@@ -193,7 +194,7 @@ export async function getAgendaAppointment(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, client_id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("salon_id", salonId)
     .eq("id", appointmentId)
@@ -203,6 +204,7 @@ export async function getAgendaAppointment(
   if (!item) return null;
   return {
     id: data.id,
+    clientId: data.client_id,
     staffId: item.staff_id,
     staffName: item.staff?.name ?? "",
     serviceId: item.service_id,
