@@ -99,7 +99,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## Fichas de cliente (ADR 0021)
 
 - **Sin registro de auditoría de fichas.** El requisito pide anotar quién ve o cambia una ficha (RF-64, RNF-40), pero el registro de auditoría todavía no existe. Mejora: cuando exista, registrar ver, editar, unir, exportar y suprimir, sin datos personales dentro.
-- **Un profesional ve todas las fichas.** Decisión provisional (ADR 0021) porque la agenda ya enseña el teléfono de cada cita a todo el equipo. **Requiere decisión de Jordi:** si un profesional solo debe ver a sus clientes, hay que cambiar la política de `clients` y la agenda.
+- **Un profesional ve todas las fichas de su peluquería** (decisión de Jordi, 2026-12-01; ADR 0021). Nunca las de otras peluquerías: lo impide la RLS y lo prueba `supabase/tests/client_files.test.sql`. Si algún día un profesional debe ver solo a sus clientes, hay que cambiar la política de `clients` y la agenda.
 - **Búsqueda en el navegador, hasta 2000 fichas.** Suficiente para 1 a 5 personas. Mejora: buscar en Postgres con `app.search_fold` y paginar.
 - **Unir fichas no se puede deshacer.** Mejora: guardar la unión durante unos días para poder revertirla.
 - **Exportar un cliente es JSON, no ZIP con CSV.** El formato para llevarse todo el salón llega con RF-62 (prompt 9).

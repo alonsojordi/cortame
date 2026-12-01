@@ -13,7 +13,7 @@ Existía `public.clients` (un cliente por móvil dentro de cada salón) y las ci
 - `client_notes`: notas técnicas con fecha (fórmulas de color), texto libre. Base de RF-2A, que será una ficha estructurada.
 - El historial, las ausencias (`no_show`) y las cancelaciones se calculan de `appointments`; no se duplican en columnas.
 
-**Quién puede qué (RF-04).** La pregunta del requisito («qué ve un profesional frente a recepción y propietario») no estaba cerrada. Decisión provisional, la más sencilla y que no rompe la agenda, que ya enseña el teléfono de cada cita a todo el equipo:
+**Quién puede qué (RF-04).** La pregunta del requisito («qué ve un profesional frente a recepción y propietario») no estaba cerrada. Decisión de Jordi (2026-12-01): cada profesional ve todas las fichas de los clientes de su peluquería, y nunca las de otra. Es además lo más sencillo y no rompe la agenda, que ya enseña el teléfono de cada cita a todo el equipo:
 
 | Acción | Propietario | Recepción | Profesional |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Existía `public.clients` (un cliente por móvil dentro de cada salón) y las ci
 | Exportar los datos de un cliente | sí | sí | no |
 | Suprimir los datos de un cliente | sí | no | no |
 
-El propietario necesita además el segundo factor si lo tiene o si ya no se puede aplazar (`app.owner_mfa_ok()`, ADR 0007 y 0010). Si Jordi prefiere que un profesional solo vea a sus propios clientes, se cambia la política `clients_select_members`; hay que revisar entonces la agenda, que lee el teléfono de la ficha.
+El propietario necesita además el segundo factor si lo tiene o si ya no se puede aplazar (`app.owner_mfa_ok()`, ADR 0007 y 0010). Si en el futuro un profesional debe ver solo a sus propios clientes, se cambia la política `clients_select_members`; hay que revisar entonces la agenda, que lee el teléfono de la ficha.
 
 **Escrituras solo por funciones.** Nadie escribe en `clients` ni en `client_notes` directamente: `set_client_notes`, `add_client_note`, `delete_client_note`, `update_client_contact`, `merge_clients` y `erase_client` son `security definer` con `search_path = ''`, comprueban el rol y bloquean la fila (`for update`) antes de cambiarla.
 
