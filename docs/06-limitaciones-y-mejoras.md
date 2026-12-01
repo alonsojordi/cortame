@@ -145,3 +145,14 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **El idioma de los clientes importados es el del salón**; no se lee de una columna.
 - **La plantilla es solo la fila de cabeceras**, para que nadie importe sin querer una fila de ejemplo.
 
+## Baja del salón (ADR 0023, RF-65)
+
+- **Pendiente de Jordi: `CRON_SECRET` en Vercel.** Crear una variable `CRON_SECRET` de tipo **Secret**, solo en el entorno **Production**, con una cadena aleatoria de al menos 16 caracteres (por ejemplo, `openssl rand -hex 32`). Vercel la envía sola como `Authorization: Bearer` a la tarea programada. Sin ella la ruta responde 404 y las bajas no se ejecutan solas (se pueden ejecutar a mano con «Borrar el salón ahora»). Como la preproducción no es Production, allí la tarea no corre.
+- **Límites de las tareas de Vercel en el plan Hobby (gratuito):** una vez al día como máximo, con un margen de hora, y solo en el despliegue de Production (https://vercel.com/docs/cron-jobs/usage-and-pricing). Por eso la espera mínima real es de «hasta un día más». Mejora: plan de pago o un programador externo para ejecutar cada hora.
+- **El justificante no se envía por correo**: se muestra el enlace en la pantalla. Mejora cuando exista el correo propio (prompt 4).
+- **La cuenta personal del propietario no se borra** con el salón. Mejora: baja de la cuenta (RF aparte).
+- **Las copias de seguridad de Supabase no se pueden borrar a la vez**: el plan gratuito no hace copias automáticas (https://supabase.com/kb/faqs/platform/free-plan-backups). Con un plan de pago habría que fijar cuánto tardan en caducar y decirlo en el aviso de privacidad.
+- **Los clientes no reciben aviso** de que el salón se da de baja; el salón es el responsable de su agenda.
+- **La exigencia de exportar es una salvaguarda, no un control de seguridad**: el propietario podría anotar la acción `export` llamando él mismo a `record_audit`. Solo se perjudicaría a sí mismo (es su salón). Mejora: anotar la descarga solo desde el servidor, y una vez entregado el ZIP entero.
+- **`deleteNow` se apoya en la RLS** (`getPendingDeletion` solo devuelve la baja al propietario con segundo factor). Mejora: una función SQL que lo compruebe de forma explícita.
+

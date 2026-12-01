@@ -49,6 +49,8 @@ export default defineConfig({
           "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM",
         VAPID_PRIVATE_KEY: "UUxI4O8-FbRouAevSmBQ6o18hgE4nSG3qwvJTfKc-ls",
         VAPID_SUBJECT: "mailto:pruebas@example.com",
+        // Clave de pega de la tarea diaria de bajas (RF-65), solo para los e2e.
+        CRON_SECRET: "clave-de-pega-solo-para-e2e-0123456789",
       },
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,

@@ -1116,11 +1116,16 @@
       "staff_removed": "Quitó a un profesional",
       "team_role_changed": "Cambió el rol de una cuenta",
       "import": "Importó clientes o citas",
-      "import_undone": "Deshizo una importación"
+      "import_undone": "Deshizo una importación",
+      "deletion_requested": "Pidió la baja del salón",
+      "deletion_cancelled": "Canceló la baja del salón"
     },
     "importTitle": "Traer datos de otra agenda",
     "importHint": "Importa tus clientes y tus citas futuras desde un archivo CSV, con vista previa y la posibilidad de deshacerlo.",
-    "importButton": "Importar datos"
+    "importButton": "Importar datos",
+    "deletionTitle": "Dar de baja el salón",
+    "deletionHint": "Borra el salón y todos sus datos con un justificante. Antes te llevas una copia y hay un tiempo de espera para poder cancelar.",
+    "deletionButton": "Dar de baja el salón"
   },
   "importPage": {
     "metaTitle": "Traer datos de otra agenda",
@@ -1219,5 +1224,76 @@
     "undo": "Deshacer",
     "undone": "Deshecha",
     "undoDone": "Importación deshecha: {appointments, plural, one {# cita borrada} other {# citas borradas}} y {clients, plural, one {# cliente borrado} other {# clientes borrados}}."
+  },
+  "deletionPage": {
+    "metaTitle": "Dar de baja el salón",
+    "title": "Dar de baja el salón",
+    "intro": "Si dejas de usar Cortame, puedes borrar el salón y todos sus datos. Es definitivo, pero antes te llevas una copia y tienes un tiempo para arrepentirte.",
+    "ownerOnly": "Solo el propietario del salón puede darlo de baja.",
+    "notices": {
+      "pedida": "Baja pedida. Guarda el enlace del justificante: te servirá para comprobar el borrado.",
+      "cancelada": "Baja cancelada. El salón sigue como estaba."
+    },
+    "errors": {
+      "datos": "Revisa los datos: elige los días de espera y marca la casilla de confirmación.",
+      "exportacion": "Antes de pedir la baja tienes que descargar tus datos. Descárgalos y vuelve a intentarlo.",
+      "permiso": "Solo el propietario, con su segundo factor verificado, puede pedir la baja.",
+      "pedida": "La baja ya estaba pedida.",
+      "espera": "Todavía no ha terminado la espera.",
+      "error": "No se ha podido completar la operación. Inténtalo de nuevo."
+    },
+    "pendingTitle": "Baja programada",
+    "pendingText": "El salón y todos sus datos se borrarán el {date}. Hasta entonces el salón sigue funcionando y puedes cancelar la baja.",
+    "pendingDue": "La espera ha terminado. El salón se borrará de forma automática en las próximas horas; si prefieres, puedes borrarlo ahora.",
+    "receiptTitle": "Justificante de la baja",
+    "receiptHint": "Guarda este enlace. Sirve para comprobar, cuando quieras, que la baja se pidió y que los datos se borraron. No contiene datos personales ni el nombre del salón.",
+    "receiptLink": "Abrir el justificante",
+    "cancel": "Cancelar la baja",
+    "deleteNow": "Borrar el salón ahora",
+    "deleteNowHint": "Borra ya el salón y todo lo suyo, sin esperar a la ejecución automática. No se puede deshacer.",
+    "whatTitle": "Cómo funciona",
+    "step1": "Descargas una copia de tus datos (es obligatorio y vale 7 días).",
+    "step2": "Eliges cuántos días esperar. El salón sigue funcionando y puedes cancelar la baja cuando quieras.",
+    "step3": "Pasada la espera se borran el salón, los clientes, las citas, los servicios, el equipo y el registro de actividad, y queda un justificante sin datos personales.",
+    "keepAccount": "Tu cuenta personal no se borra con el salón: puedes seguir entrando y crear otro salón.",
+    "exportTitle": "1. Descarga tus datos",
+    "exportOk": "Has descargado tus datos en los últimos 7 días. Puedes continuar.",
+    "exportMissing": "Todavía no has descargado tus datos en los últimos 7 días.",
+    "exportLink": "Descargar mis datos",
+    "requestTitle": "2. Pide la baja",
+    "waitLabel": "Días de espera",
+    "waitHint": "Durante la espera el salón sigue funcionando y puedes cancelar la baja.",
+    "waitOption": "{days, plural, one {# día} other {# días}}",
+    "confirm": "Entiendo que se borrarán todos los datos del salón y que no se puede deshacer.",
+    "submit": "Pedir la baja del salón",
+    "submitBlocked": "Descarga primero tus datos para poder pedir la baja.",
+    "banner": "Este salón se borrará el {date}.",
+    "bannerDue": "La espera de la baja de este salón ha terminado: se borrará en las próximas horas.",
+    "bannerLink": "Ver la baja"
+  },
+  "receiptPage": {
+    "metaTitle": "Justificante de baja",
+    "title": "Justificante de baja de un salón",
+    "intro": "Aquí se comprueba una baja de salón en Cortame. El justificante no contiene datos personales.",
+    "status": {
+      "pending": "Pendiente: la baja está pedida y se ejecutará en la fecha indicada.",
+      "cancelled": "Cancelada: la baja se canceló y no se borró nada.",
+      "executed": "Ejecutada: el salón y todos sus datos se han borrado."
+    },
+    "code": "Código del justificante",
+    "requested": "Pedida el",
+    "scheduled": "Prevista para el",
+    "cancelledAt": "Cancelada el",
+    "executedAt": "Ejecutada el",
+    "countsTitle": "Lo que había y se ha borrado",
+    "clients": "Fichas de clientes",
+    "appointments": "Citas",
+    "services": "Servicios",
+    "staff": "Profesionales",
+    "fingerprintTitle": "Huella del justificante",
+    "fingerprintHint": "Un resumen SHA-256 de los datos de esta página. Sirve para comprobar que una copia impresa o guardada no se ha alterado.",
+    "refTitle": "Referencia del salón",
+    "refHint": "El SHA-256 del identificador interno del salón. No permite saber qué salón era, pero quien lo conserve puede comprobar que es el suyo.",
+    "privacy": "Cortame no guarda aquí nombres, teléfonos, el nombre del salón ni ningún otro dato personal."
   }
 }

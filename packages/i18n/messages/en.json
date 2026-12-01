@@ -1116,11 +1116,16 @@
       "staff_removed": "Removed a professional",
       "team_role_changed": "Changed an account's role",
       "import": "Imported clients or appointments",
-      "import_undone": "Undid an import"
+      "import_undone": "Undid an import",
+      "deletion_requested": "Requested the salon closure",
+      "deletion_cancelled": "Cancelled the salon closure"
     },
     "importTitle": "Bring data from another diary",
     "importHint": "Import your clients and future appointments from a CSV file, with a preview and the option to undo it.",
-    "importButton": "Import data"
+    "importButton": "Import data",
+    "deletionTitle": "Close the salon",
+    "deletionHint": "Delete the salon and all its data with a receipt. First you take a copy, and there is a waiting period so you can cancel.",
+    "deletionButton": "Close the salon"
   },
   "importPage": {
     "metaTitle": "Bring data from another diary",
@@ -1219,5 +1224,76 @@
     "undo": "Undo",
     "undone": "Undone",
     "undoDone": "Import undone: {appointments, plural, one {# appointment deleted} other {# appointments deleted}} and {clients, plural, one {# client deleted} other {# clients deleted}}."
+  },
+  "deletionPage": {
+    "metaTitle": "Close the salon",
+    "title": "Close the salon",
+    "intro": "If you stop using Cortame, you can delete the salon and all its data. It is permanent, but first you take a copy and have some time to change your mind.",
+    "ownerOnly": "Only the salon owner can close it.",
+    "notices": {
+      "pedida": "Closure requested. Keep the receipt link: you can use it to check the deletion.",
+      "cancelada": "Closure cancelled. The salon stays as it was."
+    },
+    "errors": {
+      "datos": "Check the details: choose the waiting days and tick the confirmation box.",
+      "exportacion": "Before requesting the closure you must download your data. Download it and try again.",
+      "permiso": "Only the owner, with their second factor verified, can request the closure.",
+      "pedida": "The closure was already requested.",
+      "espera": "The waiting period hasn't ended yet.",
+      "error": "The operation couldn't be completed. Please try again."
+    },
+    "pendingTitle": "Closure scheduled",
+    "pendingText": "The salon and all its data will be deleted on {date}. Until then the salon keeps working and you can cancel the closure.",
+    "pendingDue": "The waiting period has ended. The salon will be deleted automatically in the next few hours; if you prefer, you can delete it now.",
+    "receiptTitle": "Closure receipt",
+    "receiptHint": "Keep this link. It lets you check, whenever you want, that the closure was requested and the data deleted. It contains no personal data or salon name.",
+    "receiptLink": "Open the receipt",
+    "cancel": "Cancel the closure",
+    "deleteNow": "Delete the salon now",
+    "deleteNowHint": "Deletes the salon and everything in it right away, without waiting for the automatic run. It can't be undone.",
+    "whatTitle": "How it works",
+    "step1": "You download a copy of your data (required, and valid for 7 days).",
+    "step2": "You choose how many days to wait. The salon keeps working and you can cancel the closure whenever you want.",
+    "step3": "After the wait, the salon, clients, appointments, services, team and activity log are deleted, and a receipt with no personal data remains.",
+    "keepAccount": "Your personal account isn't deleted with the salon: you can keep signing in and create another salon.",
+    "exportTitle": "1. Download your data",
+    "exportOk": "You downloaded your data in the last 7 days. You can continue.",
+    "exportMissing": "You haven't downloaded your data in the last 7 days yet.",
+    "exportLink": "Download my data",
+    "requestTitle": "2. Request the closure",
+    "waitLabel": "Days to wait",
+    "waitHint": "During the wait the salon keeps working and you can cancel the closure.",
+    "waitOption": "{days, plural, one {# day} other {# days}}",
+    "confirm": "I understand that all the salon's data will be deleted and that this can't be undone.",
+    "submit": "Request the salon closure",
+    "submitBlocked": "Download your data first to be able to request the closure.",
+    "banner": "This salon will be deleted on {date}.",
+    "bannerDue": "This salon's closure waiting period has ended: it will be deleted in the next few hours.",
+    "bannerLink": "See the closure"
+  },
+  "receiptPage": {
+    "metaTitle": "Closure receipt",
+    "title": "Salon closure receipt",
+    "intro": "Here you can check a salon closure in Cortame. The receipt contains no personal data.",
+    "status": {
+      "pending": "Pending: the closure is requested and will run on the date shown.",
+      "cancelled": "Cancelled: the closure was cancelled and nothing was deleted.",
+      "executed": "Done: the salon and all its data have been deleted."
+    },
+    "code": "Receipt code",
+    "requested": "Requested on",
+    "scheduled": "Scheduled for",
+    "cancelledAt": "Cancelled on",
+    "executedAt": "Done on",
+    "countsTitle": "What there was and has been deleted",
+    "clients": "Client files",
+    "appointments": "Appointments",
+    "services": "Services",
+    "staff": "Professionals",
+    "fingerprintTitle": "Receipt fingerprint",
+    "fingerprintHint": "A SHA-256 summary of the data on this page. It lets you check that a printed or saved copy hasn't been altered.",
+    "refTitle": "Salon reference",
+    "refHint": "The SHA-256 of the salon's internal identifier. It doesn't reveal which salon it was, but whoever kept it can check that it is theirs.",
+    "privacy": "Cortame doesn't keep names, phone numbers, the salon name or any other personal data here."
   }
 }

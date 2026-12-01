@@ -161,6 +161,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"deletion_receipts": {
+                  Row: {
+                    "appointments_deleted": number | null,"cancelled_at": string | null,"clients_deleted": number | null,"executed_at": string | null,"fingerprint": string | null,"id": string,"requested_at": string,"salon_ref": string,"scheduled_at": string,"services_deleted": number | null,"staff_deleted": number | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointments_deleted"?: number | null,"cancelled_at"?: string | null,"clients_deleted"?: number | null,"executed_at"?: string | null,"fingerprint"?: string | null,"id"?: string,"requested_at"?: string,"salon_ref": string,"scheduled_at": string,"services_deleted"?: number | null,"staff_deleted"?: number | null,"status"?: string
+                  }
+                  Update: {
+                    "appointments_deleted"?: number | null,"cancelled_at"?: string | null,"clients_deleted"?: number | null,"executed_at"?: string | null,"fingerprint"?: string | null,"id"?: string,"requested_at"?: string,"salon_ref"?: string,"scheduled_at"?: string,"services_deleted"?: number | null,"staff_deleted"?: number | null,"status"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"import_batches": {
                   Row: {
                     "appointments_created": number,"clients_created": number,"created_at": string,"created_by": string | null,"id": string,"kind": string,"salon_id": string,"undone_at": string | null
@@ -251,6 +265,32 @@ isOneToOne: false
       foreignKeyName: "salon_closures_salon_id_fkey"
       columns: ["salon_id"]
 isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"salon_deletions": {
+                  Row: {
+                    "receipt_id": string,"requested_at": string,"requested_by": string | null,"salon_id": string,"scheduled_at": string,"wait_days": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "receipt_id": string,"requested_at"?: string,"requested_by"?: string | null,"salon_id": string,"scheduled_at": string,"wait_days": number
+                  }
+                  Update: {
+                    "receipt_id"?: string,"requested_at"?: string,"requested_by"?: string | null,"salon_id"?: string,"scheduled_at"?: string,"wait_days"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salon_deletions_receipt_id_fkey"
+      columns: ["receipt_id"]
+isOneToOne: false
+      referencedRelation: "deletion_receipts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salon_deletions_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: true
       referencedRelation: "salons"
       referencedColumns: ["id"]
     }
@@ -475,6 +515,9 @@ isOneToOne: false
               "appointment_id": string,"starts_at": string
             }[]
                            },
+"cancel_salon_deletion":
+{ Args: { "p_salon_id": string }; Returns: undefined
+                           },
 "create_manual_appointment":
 { Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone": string,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": string,"p_walk_in"?: boolean }; Returns: string
                            },
@@ -490,8 +533,14 @@ isOneToOne: false
 "demo_directory":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"due_salon_deletions":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
 "erase_client":
 { Args: { "p_client_id": string }; Returns: undefined
+                           },
+"execute_salon_deletion":
+{ Args: { "p_salon_id": string }; Returns: string
                            },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
@@ -527,6 +576,9 @@ isOneToOne: false
                            },
 "register_push_subscription":
 { Args: { "p_auth_secret": string,"p_endpoint": string,"p_locale": string,"p_p256dh": string }; Returns: undefined
+                           },
+"request_salon_deletion":
+{ Args: { "p_salon_id": string,"p_wait_days": number }; Returns: Json
                            },
 "reschedule_appointment_by_token":
 { Args: { "p_min_notice_minutes": number,"p_staff_ids": (string)[],"p_starts_at": string,"p_token_hash": string }; Returns: {
@@ -564,6 +616,9 @@ isOneToOne: false
                            },
 "update_client_contact":
 { Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined
+                           },
+"verify_deletion_receipt":
+{ Args: { "p_id": string }; Returns: Json
                            }
           }
           Enums: {

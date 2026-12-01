@@ -1116,11 +1116,16 @@
       "staff_removed": "Hat eine Fachkraft entfernt",
       "team_role_changed": "Hat die Rolle eines Kontos geändert",
       "import": "Hat Kunden oder Termine importiert",
-      "import_undone": "Hat einen Import rückgängig gemacht"
+      "import_undone": "Hat einen Import rückgängig gemacht",
+      "deletion_requested": "Hat die Abmeldung des Salons beantragt",
+      "deletion_cancelled": "Hat die Abmeldung des Salons abgebrochen"
     },
     "importTitle": "Daten aus einem anderen Kalender übernehmen",
     "importHint": "Importiere deine Kunden und kommenden Termine aus einer CSV-Datei, mit Vorschau und der Möglichkeit, es rückgängig zu machen.",
-    "importButton": "Daten importieren"
+    "importButton": "Daten importieren",
+    "deletionTitle": "Salon abmelden",
+    "deletionHint": "Lösche den Salon und alle seine Daten mit einem Nachweis. Vorher nimmst du eine Kopie mit, und es gibt eine Wartezeit zum Abbrechen.",
+    "deletionButton": "Salon abmelden"
   },
   "importPage": {
     "metaTitle": "Daten aus einem anderen Kalender übernehmen",
@@ -1219,5 +1224,76 @@
     "undo": "Rückgängig machen",
     "undone": "Rückgängig gemacht",
     "undoDone": "Import rückgängig gemacht: {appointments, plural, one {# Termin gelöscht} other {# Termine gelöscht}} und {clients, plural, one {# Kunde gelöscht} other {# Kunden gelöscht}}."
+  },
+  "deletionPage": {
+    "metaTitle": "Salon abmelden",
+    "title": "Salon abmelden",
+    "intro": "Wenn du Cortame nicht mehr nutzt, kannst du den Salon und alle seine Daten löschen. Das ist endgültig, aber vorher nimmst du eine Kopie mit und hast Zeit, es dir anders zu überlegen.",
+    "ownerOnly": "Nur die Inhaberin oder der Inhaber des Salons kann ihn abmelden.",
+    "notices": {
+      "pedida": "Abmeldung beantragt. Bewahre den Link zum Nachweis auf: Damit kannst du die Löschung prüfen.",
+      "cancelada": "Abmeldung abgebrochen. Der Salon bleibt, wie er war."
+    },
+    "errors": {
+      "datos": "Prüfe die Angaben: Wähle die Wartetage und setze das Häkchen zur Bestätigung.",
+      "exportacion": "Vor der Abmeldung musst du deine Daten herunterladen. Lade sie herunter und versuche es erneut.",
+      "permiso": "Nur die Inhaberin oder der Inhaber mit bestätigtem zweitem Faktor kann die Abmeldung beantragen.",
+      "pedida": "Die Abmeldung war schon beantragt.",
+      "espera": "Die Wartezeit ist noch nicht vorbei.",
+      "error": "Der Vorgang konnte nicht abgeschlossen werden. Versuche es erneut."
+    },
+    "pendingTitle": "Abmeldung geplant",
+    "pendingText": "Der Salon und alle seine Daten werden am {date} gelöscht. Bis dahin läuft der Salon weiter und du kannst die Abmeldung abbrechen.",
+    "pendingDue": "Die Wartezeit ist vorbei. Der Salon wird in den nächsten Stunden automatisch gelöscht; wenn du möchtest, kannst du ihn jetzt löschen.",
+    "receiptTitle": "Nachweis der Abmeldung",
+    "receiptHint": "Bewahre diesen Link auf. Damit kannst du jederzeit prüfen, dass die Abmeldung beantragt und die Daten gelöscht wurden. Er enthält keine personenbezogenen Daten und nicht den Namen des Salons.",
+    "receiptLink": "Nachweis öffnen",
+    "cancel": "Abmeldung abbrechen",
+    "deleteNow": "Salon jetzt löschen",
+    "deleteNowHint": "Löscht den Salon und alles darin sofort, ohne auf den automatischen Lauf zu warten. Das lässt sich nicht rückgängig machen.",
+    "whatTitle": "So funktioniert es",
+    "step1": "Du lädst eine Kopie deiner Daten herunter (Pflicht, gilt 7 Tage).",
+    "step2": "Du wählst, wie viele Tage gewartet wird. Der Salon läuft weiter und du kannst die Abmeldung jederzeit abbrechen.",
+    "step3": "Nach der Wartezeit werden Salon, Kunden, Termine, Leistungen, Team und Aktivitätsprotokoll gelöscht, und es bleibt ein Nachweis ohne personenbezogene Daten.",
+    "keepAccount": "Dein persönliches Konto wird nicht mit dem Salon gelöscht: Du kannst dich weiter anmelden und einen neuen Salon anlegen.",
+    "exportTitle": "1. Lade deine Daten herunter",
+    "exportOk": "Du hast deine Daten in den letzten 7 Tagen heruntergeladen. Du kannst fortfahren.",
+    "exportMissing": "Du hast deine Daten in den letzten 7 Tagen noch nicht heruntergeladen.",
+    "exportLink": "Meine Daten herunterladen",
+    "requestTitle": "2. Beantrage die Abmeldung",
+    "waitLabel": "Wartetage",
+    "waitHint": "Während der Wartezeit läuft der Salon weiter und du kannst die Abmeldung abbrechen.",
+    "waitOption": "{days, plural, one {# Tag} other {# Tage}}",
+    "confirm": "Ich verstehe, dass alle Daten des Salons gelöscht werden und dass das nicht rückgängig zu machen ist.",
+    "submit": "Abmeldung des Salons beantragen",
+    "submitBlocked": "Lade zuerst deine Daten herunter, um die Abmeldung beantragen zu können.",
+    "banner": "Dieser Salon wird am {date} gelöscht.",
+    "bannerDue": "Die Wartezeit der Abmeldung dieses Salons ist vorbei: Er wird in den nächsten Stunden gelöscht.",
+    "bannerLink": "Abmeldung ansehen"
+  },
+  "receiptPage": {
+    "metaTitle": "Nachweis der Abmeldung",
+    "title": "Nachweis der Abmeldung eines Salons",
+    "intro": "Hier prüfst du die Abmeldung eines Salons bei Cortame. Der Nachweis enthält keine personenbezogenen Daten.",
+    "status": {
+      "pending": "Ausstehend: Die Abmeldung ist beantragt und wird zum angegebenen Datum ausgeführt.",
+      "cancelled": "Abgebrochen: Die Abmeldung wurde abgebrochen, es wurde nichts gelöscht.",
+      "executed": "Ausgeführt: Der Salon und alle seine Daten wurden gelöscht."
+    },
+    "code": "Code des Nachweises",
+    "requested": "Beantragt am",
+    "scheduled": "Geplant für den",
+    "cancelledAt": "Abgebrochen am",
+    "executedAt": "Ausgeführt am",
+    "countsTitle": "Was vorhanden war und gelöscht wurde",
+    "clients": "Kundenakten",
+    "appointments": "Termine",
+    "services": "Leistungen",
+    "staff": "Fachkräfte",
+    "fingerprintTitle": "Fingerabdruck des Nachweises",
+    "fingerprintHint": "Eine SHA-256-Zusammenfassung der Daten dieser Seite. Damit lässt sich prüfen, dass eine gedruckte oder gespeicherte Kopie nicht verändert wurde.",
+    "refTitle": "Referenz des Salons",
+    "refHint": "Der SHA-256 der internen Kennung des Salons. Er verrät nicht, welcher Salon es war, aber wer ihn aufbewahrt, kann prüfen, dass es seiner ist.",
+    "privacy": "Cortame speichert hier keine Namen, Telefonnummern, den Salonnamen oder andere personenbezogene Daten."
   }
 }
