@@ -84,7 +84,7 @@ Todas las tablas de negocio llevan `salon_id` y tienen RLS activada.
 | `time_off` | bloqueos y ausencias de cada profesional (`during tstzrange` en UTC, fin excluido; `all_day`) |
 | `salon_closures` | festivos y cierres del salón, en días de su calendario (`date`, ambos incluidos) |
 | `clients` | por salón: nombre, teléfono E.164, email, idioma, notas privadas, ausencias |
-| `appointments` | cliente, estado, origen (online, manual, walk-in), notas |
+| `appointments` | cliente, estado, origen (online, manual, walk-in), notas, y el nombre y el email que se dieron para esa cita (`contact_name`, `contact_email`, ADR 0019) |
 | `appointment_items` | servicios de una cita, en orden |
 | `appointment_segments` | tramos de tiempo por profesional: `during tstzrange`, `kind` |
 | `booking_tokens` | hash del token de gestión de cita, caducidad, uso |
@@ -144,7 +144,7 @@ Cada tabla tiene políticas equivalentes y un test pgTAP que comprueba que un us
 5. Se genera un token aleatorio de 256 bits, se guarda su hash y se encola el email de confirmación con el `.ics`.
 
 ### Gestión de cita sin cuenta
-La reserva genera un token aleatorio de 256 bits y guarda solo su SHA-256 en `appointments.manage_token_hash`. Después de reservar, el cliente llega a `/cita/<token>`, que hace de confirmación; el email lleva el mismo enlace. El servidor busca la cita por el hash. Hasta la antelación mínima permite cancelar (`public.cancel_appointment_by_token`) o cambiar de hora con el mismo servicio y profesional (`public.reschedule_appointment_by_token`, en una transacción con la misma restricción de exclusión). Las dos funciones solo las ejecuta `service_role`. Cuando la cita está cancelada o ya pasó, el enlace solo la muestra.
+La reserva genera un token aleatorio de 256 bits y guarda solo su SHA-256 en `appointments.manage_token_hash`. Después de reservar, el cliente llega a `/cita/<token>`, que hace de confirmación; el email lleva el mismo enlace. El servidor busca la cita por el hash. Hasta la antelación mínima permite cancelar (`public.cancel_appointment_by_token`) o cambiar de hora con el mismo servicio y profesional (`public.reschedule_appointment_by_token`, en una transacción con la misma restricción de exclusión). Las dos funciones solo las ejecuta `service_role`. Cuando la cita está cancelada o ya pasó, el enlace solo la muestra. La página del enlace, el correo y el `.ics` solo usan los datos de contacto de la propia cita, nunca los de la ficha del cliente (ADR 0019).
 
 ### Citas desde la agenda
 El salón apunta, mueve y cancela citas desde la agenda (RF-21, RF-28) con `public.create_manual_appointment`, `public.move_appointment` y `public.cancel_appointment`. Estas funciones sí las ejecuta `authenticated`, con la sesión de la persona, porque el permiso se comprueba dentro con `app.can_manage_agenda`: propietario (con la MFA si la tiene activada) y recepción gestionan todo el salón, y un profesional solo su agenda (`staff.user_id`). Los huecos salen del mismo motor que la reserva, sin antelación mínima y también para servicios que no se reservan online. El solape lo impide la misma restricción de exclusión (error `23P01`).

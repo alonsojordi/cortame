@@ -23,7 +23,7 @@ export async function listUpcomingAppointments(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, starts_at, clients(name, phone), appointment_items(position, service_name, staff(name))",
+      "id, starts_at, contact_name, clients(phone), appointment_items(position, service_name, staff(name))",
     )
     .eq("salon_id", salonId)
     .in("status", ["confirmed", "pending"])
@@ -38,7 +38,7 @@ export async function listUpcomingAppointments(
       startsAt: Temporal.Instant.from(row.starts_at),
       serviceName: item?.service_name ?? "",
       staffName: item?.staff?.name ?? null,
-      clientName: row.clients?.name ?? "",
+      clientName: row.contact_name,
       clientPhone: row.clients?.phone ?? "",
     };
   });
