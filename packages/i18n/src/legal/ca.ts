@@ -39,6 +39,7 @@ export const legalCa: LegalTexts = {
               "Equip: nom de cada professional i, si el saló el convida, el seu correu. La invitació caduca als 7 dies.",
               "Seguretat: per frenar abusos, el web compta els intents de reserva per adreça IP. La IP no es guarda en clar, només un codi xifrat (HMAC) que es descarta al cap d'1 dia. El proveïdor d'allotjament guarda registres tècnics de les peticions durant un temps curt [COMPLETAR: confirmar terminis amb el jurista, vegeu el registre de tractaments].",
               "Avisos al teu dispositiu (opcional): si els actives, guardem l'adreça que el servei d'avisos del teu navegador (Google, Apple o Mozilla) dona a aquest dispositiu i les claus per xifrar-li els avisos, juntament amb el teu compte i el teu idioma. Serveix per avisar-te d'una cita nova o cancel·lada. L'avís diu el dia, l'hora i el servei, mai el nom ni el telèfon del client. Els pots desactivar quan vulguis i s'esborren.",
+              "Registre d'activitat del saló: qui ha descarregat dades, ha canviat l'equip o ha suprimit un client, i quan. Desa l'identificador del compte, mai dades dels clients. Només el veu el propietari i ningú no el pot canviar, per poder demostrar qui ha fet què.",
               "Cercador de salons: el que escrius per cercar no es guarda.",
             ],
           },

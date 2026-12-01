@@ -5,12 +5,21 @@ import { NavLink } from "./nav-link";
  * Menú de las secciones de un salón. En escritorio es una columna lateral y en el móvil una
  * fila que se desliza con el dedo (globals.css, .salon-nav). Mismo orden en los dos.
  */
-export async function SalonNav({ salonId, salonName }: { salonId: string; salonName: string }) {
-  const [t, tNav, tShare, tClients] = await Promise.all([
+export async function SalonNav({
+  salonId,
+  salonName,
+  isOwner,
+}: {
+  salonId: string;
+  salonName: string;
+  isOwner: boolean;
+}) {
+  const [t, tNav, tShare, tClients, tData] = await Promise.all([
     getTranslations("salonHome"),
     getTranslations("nav"),
     getTranslations("share"),
     getTranslations("clients"),
+    getTranslations("dataPage"),
   ]);
   const base = `/panel/salones/${salonId}`;
   const sections = [
@@ -22,6 +31,7 @@ export async function SalonNav({ salonId, salonName }: { salonId: string; salonN
     { href: `${base}/equipo`, label: t("team") },
     { href: `${base}/horario`, label: t("hours") },
     { href: `${base}/compartir`, label: tShare("title") },
+    ...(isOwner ? [{ href: `${base}/datos`, label: tData("link") }] : []),
   ];
 
   return (

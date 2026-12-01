@@ -20,7 +20,7 @@ export default async function SalonLayout({
 
   return (
     <div className="salon-shell">
-      <SalonNav salonId={salon.id} salonName={salon.name} />
+      <SalonNav salonId={salon.id} salonName={salon.name} isOwner={salon.role === "owner"} />
       <div className="salon-content">{children}</div>
     </div>
   );

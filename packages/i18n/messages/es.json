@@ -1084,5 +1084,41 @@
     "installIntro": "Instalada, Cortame se abre como una aplicación, sin barra del navegador.",
     "install": "Instalar Cortame en este dispositivo",
     "installIos": "En iPhone y iPad: toca Compartir y elige «Añadir a pantalla de inicio»."
+  },
+  "dataPage": {
+    "link": "Tus datos",
+    "metaTitle": "Tus datos y registro de actividad",
+    "title": "Tus datos",
+    "intro": "Los datos de tu salón son tuyos. Puedes llevártelos cuando quieras, sin pedir permiso a nadie.",
+    "exportTitle": "Descargar todos tus datos",
+    "exportHint": "Un archivo ZIP con tus clientes, citas, servicios, equipo y notas técnicas en CSV (se abre en Excel) y tus citas futuras en .ics. Contiene datos personales de tus clientes: guárdalo en un sitio seguro.",
+    "exportButton": "Descargar mis datos",
+    "ownerOnly": "Solo el propietario del salón puede descargar los datos y ver el registro.",
+    "auditTitle": "Registro de actividad",
+    "auditHint": "Quién ha hecho algo delicado y cuándo: descargas de datos, cambios en el equipo y supresión de clientes. Nadie puede cambiar ni borrar este registro y no guarda datos de tus clientes.",
+    "auditEmpty": "Todavía no hay actividad.",
+    "auditShown": "Se muestran las {count} últimas.",
+    "colWhen": "Cuándo",
+    "colWho": "Quién",
+    "colWhat": "Qué",
+    "who": {
+      "owner": "Propietario",
+      "reception": "Recepción",
+      "staff": "Profesional",
+      "system": "Automático",
+      "former": "Cuenta que ya no está en el equipo"
+    },
+    "actions": {
+      "export": "Descargó todos los datos del salón",
+      "client_exported": "Descargó los datos de un cliente",
+      "client_erased": "Suprimió los datos de un cliente",
+      "client_merged": "Unió dos fichas de cliente",
+      "client_purged": "Se borró un cliente sin citas en 24 meses",
+      "team_added": "Se unió al equipo",
+      "team_removed": "Quitó a una cuenta del equipo",
+      "staff_added": "Añadió a un profesional",
+      "staff_removed": "Quitó a un profesional",
+      "team_role_changed": "Cambió el rol de una cuenta"
+    }
   }
 }
