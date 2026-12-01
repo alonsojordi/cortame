@@ -52,7 +52,9 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     // Desde la cita se llega a la ficha de quien viene
     await page.goto(`/panel/salones/${salonId}/agenda/cita/${first}`);
     await page.getByRole("link", { name: "Ver ficha del cliente" }).click();
+    await expect(page).toHaveURL(/\/clientes\/[0-9a-f-]{36}$/);
     await expect(page.getByRole("heading", { level: 1, name: "Ángela Peña" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Historial" })).toBeVisible();
     const fileUrl = page.url();
     const clientId = new URL(fileUrl).pathname.split("/").at(-1) ?? "";
 
