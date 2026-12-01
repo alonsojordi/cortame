@@ -387,29 +387,14 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-"add_client_note":
-{ Args: { "p_body": string,"p_client_id": string }; Returns: string
-                           },
-"delete_client_note":
-{ Args: { "p_note_id": string }; Returns: undefined
-                           },
-"erase_client":
-{ Args: { "p_client_id": string }; Returns: undefined
-                           },
-"merge_clients":
-{ Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined
-                           },
-"set_client_notes":
-{ Args: { "p_client_id": string,"p_notes": string }; Returns: undefined
-                           },
-"update_client_contact":
-{ Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined
-                           },
             "accept_processing_agreement":
 { Args: { "p_salon_id": string,"p_version": string }; Returns: undefined
                            },
 "accept_staff_invitation":
 { Args: { "p_invitation_id": string }; Returns: string
+                           },
+"add_client_note":
+{ Args: { "p_body": string,"p_client_id": string }; Returns: string
                            },
 "book_appointment":
 { Args: { "p_client_email": string,"p_client_name": string,"p_client_phone": string,"p_locale"?: string,"p_manage_token_hash"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_ids": (string)[],"p_starts_at": string }; Returns: {
@@ -430,11 +415,17 @@ isOneToOne: false
 "create_salon":
 { Args: { "p_address"?: string,"p_agreement_version"?: string,"p_default_locale"?: string,"p_name": string,"p_phone"?: string,"p_slug": string,"p_time_zone"?: string }; Returns: string
                            },
+"delete_client_note":
+{ Args: { "p_note_id": string }; Returns: undefined
+                           },
 "demo_account_kind":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "demo_directory":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"erase_client":
+{ Args: { "p_client_id": string }; Returns: undefined
                            },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
@@ -444,6 +435,9 @@ isOneToOne: false
                            },
 "is_test_mode":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"merge_clients":
+{ Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined
                            },
 "move_appointment":
 { Args: { "p_appointment_id": string,"p_staff_id": string,"p_starts_at": string }; Returns: undefined
@@ -486,6 +480,12 @@ isOneToOne: false
                            },
 "set_appointment_attendance":
 { Args: { "p_action": string,"p_appointment_id": string }; Returns: undefined
+                           },
+"set_client_notes":
+{ Args: { "p_client_id": string,"p_notes": string }; Returns: undefined
+                           },
+"update_client_contact":
+{ Args: { "p_client_id": string,"p_email"?: string,"p_name": string,"p_phone": string }; Returns: undefined
                            }
           }
           Enums: {
