@@ -618,7 +618,8 @@
     "cancelling": "Wird abgesagt…",
     "when": "Am {date} um {time} bei {staff}.",
     "whenAny": "Am {date} um {time}.",
-    "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an."
+    "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an.",
+    "repeat": "Diesen Termin wiederholen"
   },
   "agenda": {
     "title": "Kalender",

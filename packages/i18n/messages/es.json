@@ -618,7 +618,8 @@
     "cancelling": "Cancelando…",
     "when": "El {date} a las {time} con {staff}.",
     "whenAny": "El {date} a las {time}.",
-    "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón."
+    "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón.",
+    "repeat": "Repetir esta cita"
   },
   "agenda": {
     "title": "Agenda",

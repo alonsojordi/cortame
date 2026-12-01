@@ -171,3 +171,8 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **El salón no apunta citas combinadas desde la agenda**: solo por la reserva pública. Mejora futura: la misma elección de varios servicios en «Apuntar cita».
 - **La cita combinada se dibuja en la columna del primer profesional** de la agenda del día; los demás ven los tramos como ocupados, pero no el bloque.
 - El motor prueba todos los órdenes (hasta 24) y hasta 24 combinaciones de profesionales por hora ofrecida: suficiente para salones de 1 a 5 personas.
+
+## Repetir mi última cita (RF-39)
+
+- El botón «Repetir esta cita» sale en la página del enlace de una cita **pasada o cancelada** (la activa se cambia o se cancela). Lleva el mismo servicio (o servicios) y profesional como parámetros de la página de reserva, sin datos personales.
+- No se prerrellenan nombre, móvil ni email: el cliente los escribe de nuevo (sin cuenta y sin guardar nada que no haya escrito él). Mejora futura: recordar los datos en su navegador con su permiso.

@@ -618,7 +618,8 @@
     "cancelling": "Cancel·lant…",
     "when": "El {date} a les {time} amb {staff}.",
     "whenAny": "El {date} a les {time}.",
-    "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló."
+    "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló.",
+    "repeat": "Repetir aquesta cita"
   },
   "agenda": {
     "title": "Agenda",
