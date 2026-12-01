@@ -36,6 +36,12 @@ export interface BookingStaff {
   name: string;
 }
 
+/** Imagen del salón: la ruta en Storage (con su versión) y su texto alternativo. */
+export interface SalonImage {
+  path: string;
+  alt: string;
+}
+
 export interface BookingSalon {
   id: string;
   slug: string;
@@ -43,6 +49,11 @@ export interface BookingSalon {
   address: string | null;
   phone: string | null;
   timeZone: string;
+  /** Identidad pública (RF-30, RF-3C). Todo opcional. */
+  instagram: string | null;
+  cancellationPolicy: string | null;
+  logo: SalonImage | null;
+  cover: SalonImage | null;
   services: BookingService[];
   staff: BookingStaff[];
   /** Horario del salón, para dibujar las horas del día. */
@@ -84,7 +95,9 @@ async function loadSalon(
 
   const { data: salon } = await supabase
     .from("salons")
-    .select("id, slug, name, address, phone, time_zone")
+    .select(
+      "id, slug, name, address, phone, time_zone, instagram, cancellation_policy, logo_path, logo_alt, cover_path, cover_alt",
+    )
     .eq(by.column, by.value)
     .maybeSingle();
   if (!salon) return null;
@@ -148,6 +161,11 @@ async function loadSalon(
     address: salon.address,
     phone: salon.phone,
     timeZone: salon.time_zone,
+    instagram: salon.instagram,
+    cancellationPolicy: salon.cancellation_policy,
+    logo: salon.logo_path && salon.logo_alt ? { path: salon.logo_path, alt: salon.logo_alt } : null,
+    cover:
+      salon.cover_path && salon.cover_alt ? { path: salon.cover_path, alt: salon.cover_alt } : null,
     services,
     staff: staffRows.map((s) => ({ id: s.id, name: s.name })),
     salonHours,

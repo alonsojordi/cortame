@@ -73,7 +73,8 @@ Todas las tablas de negocio llevan `salon_id` y tienen RLS activada.
 
 | Tabla | Contenido clave |
 |---|---|
-| `salons` | nombre, slug único, dirección, zona horaria, idioma, política de cancelación, antelaciones |
+| `salons` | nombre, slug único, dirección, zona horaria, idioma, política de cancelación, antelaciones, Instagram, logotipo y portada con texto alternativo (bucket privado `salon-media`, ADR 0020) |
+| `salon_visits` | visitas por día y origen de la página del salón: solo contadores, sin datos personales (ADR 0020) |
 | `memberships` | `user_id`, `salon_id`, `role` (owner, staff, reception) |
 | `staff` | profesional: nombre, color, foto, activo, `user_id` opcional, `custom_hours` (false = horario del salón) |
 | `services` | nombre, categoría, precio o "desde", reservable online |

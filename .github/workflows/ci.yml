@@ -65,8 +65,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Supabase con Auth y Mailpit; sin los servicios que la web no usa todavía.
-      - run: pnpm exec supabase start -x studio,imgproxy,storage-api,realtime,postgres-meta,vector,logflare,supavisor
+      # Supabase con Auth, Storage (imágenes del salón, ADR 0020) y Mailpit; sin los servicios que la web no usa.
+      - run: pnpm exec supabase start -x studio,imgproxy,realtime,postgres-meta,vector,logflare,supavisor
       - name: Variables de entorno de la web
         run: |
           KEY=$(pnpm exec supabase status -o env | grep '^PUBLISHABLE_KEY=' | cut -d'"' -f2)
