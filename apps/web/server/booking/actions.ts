@@ -99,6 +99,10 @@ export async function bookAppointment(
       )
         fields.add(key);
     }
+    // Zod no llega a comprobar el contacto si falla otro campo: se avisa igualmente.
+    if (text(formData, "phone").trim() === "" && text(formData, "email").trim() === "") {
+      fields.add("contact");
+    }
     // Un id o una hora manipulados no son culpa de la persona: error genérico.
     if (fields.size === 0) return { status: "error", challenge: await fresh() };
     return { status: "invalid", fields: [...fields], challenge: await fresh() };

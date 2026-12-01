@@ -69,6 +69,10 @@ export async function createAppointment(
       if (key === "name" || key === "phone" || key === "email" || key === "contact")
         fields.add(key);
     }
+    // Zod no llega a comprobar el contacto si falla otro campo: se avisa igualmente.
+    if (text(formData, "phone").trim() === "" && text(formData, "email").trim() === "") {
+      fields.add("contact");
+    }
     return fields.size === 0 ? { status: "error" } : { status: "invalid", fields: [...fields] };
   }
   const input = parsed.data;
