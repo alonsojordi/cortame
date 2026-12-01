@@ -78,7 +78,8 @@ test.describe("identificación de clientes en la reserva (ADR 0019)", () => {
 
     // El salón ve cada cita con el nombre que dio quien la hizo, y el mismo móvil.
     await page.goto(`/panel/salones/${salonId}/citas`);
-    const appointments = page.getByRole("main").getByRole("listitem");
+    // Solo las citas: la página tiene más listas (menú del panel).
+    const appointments = page.getByRole("main").locator("li.appointment");
     await expect(appointments).toHaveCount(2);
     await expect(appointments.filter({ hasText: ana })).toHaveCount(1);
     await expect(appointments.filter({ hasText: otra })).toHaveCount(1);
