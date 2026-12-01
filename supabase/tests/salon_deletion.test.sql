@@ -2,7 +2,7 @@
 -- configurable, cancelación, borrado completo y justificante sin datos personales.
 begin;
 
-select plan(39);
+select plan(40);
 
 insert into auth.users (id, email, aud, role)
 values
@@ -149,6 +149,10 @@ select is(
 select ok(
   public.verify_deletion_receipt((select (r ->> 'receipt_id')::uuid from req))::text !~* 'Baja Secreta|baja-a|a1000000',
   'el justificante no lleva el nombre ni el id del salón'
+);
+select is(
+  (select public.verify_deletion_receipt((select (r ->> 'receipt_id')::uuid from req)) -> 'salon_ref'),
+  'null'::jsonb, 'mientras el salón existe, el justificante no publica la referencia del salón'
 );
 select is(
   public.verify_deletion_receipt('00000000-0000-4000-8000-000000000000'), null,

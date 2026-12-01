@@ -52,7 +52,7 @@ export async function hasRecentExport(
 const receiptSchema = z.object({
   id: z.uuid(),
   status: z.enum(["pending", "cancelled", "executed"]),
-  salon_ref: z.string(),
+  salon_ref: z.string().nullable(),
   requested_at: z.string(),
   scheduled_at: z.string(),
   cancelled_at: z.string().nullable(),
