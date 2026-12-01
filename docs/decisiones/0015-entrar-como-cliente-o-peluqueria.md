@@ -31,3 +31,6 @@ Jordi pidió que la web de producción tenga dos entradas:
 - Con contraseña hay más riesgo que con el enlace (contraseñas repetidas o filtradas). Se compensa con el mínimo de fuerza, el límite de intentos de Supabase (`auth.rate_limit.sign_in_sign_ups`) y la MFA de los dueños. Supabase puede rechazar contraseñas filtradas, pero solo en el plan Pro: queda anotado en `docs/06`.
 - **Google, pendiente de Jordi:** crear en Google Cloud una credencial OAuth gratuita (tipo "Aplicación web") y pegarla en Supabase (Authentication → Providers → Google). Guía oficial: https://supabase.com/docs/guides/auth/social-login/auth-google
 - Hasta tener un dominio propio, los correos (confirmación y contraseña nueva) solo llegan a los miembros de la cuenta de Supabase o con Resend a la dirección del dueño (`docs/06`). Para los amigos, en la web de prueba sigue el botón "Activar modo test" (ADR 0012).
+
+## Actualización (2026-12-01)
+Jordi pidió que «Soy cliente» y «Buscar mi peluquería» salgan solo en la portada. La página `/entrar` queda solo para peluquerías (dueño y profesionales), así que ya no tiene los dos bloques «Soy cliente» y «Soy peluquería»: solo el enlace por email, la contraseña y crear cuenta. El cliente sigue sin cuenta y llega al buscador desde la portada.
