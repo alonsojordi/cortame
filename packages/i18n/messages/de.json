@@ -1084,5 +1084,41 @@
     "installIntro": "Installiert öffnet sich Cortame wie eine App, ohne Browserleiste.",
     "install": "Cortame auf diesem Gerät installieren",
     "installIos": "Auf iPhone und iPad: Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“."
+  },
+  "dataPage": {
+    "link": "Deine Daten",
+    "metaTitle": "Deine Daten und Aktivitätsprotokoll",
+    "title": "Deine Daten",
+    "intro": "Die Daten deines Salons gehören dir. Du kannst sie jederzeit mitnehmen, ohne jemanden zu fragen.",
+    "exportTitle": "Alle deine Daten herunterladen",
+    "exportHint": "Eine ZIP-Datei mit deinen Kunden, Terminen, Leistungen, deinem Team und technischen Notizen als CSV (öffnet sich in Excel) und deinen kommenden Terminen als .ics. Sie enthält personenbezogene Daten deiner Kunden: Bewahre sie sicher auf.",
+    "exportButton": "Meine Daten herunterladen",
+    "ownerOnly": "Nur die Inhaberin oder der Inhaber des Salons kann die Daten herunterladen und das Protokoll sehen.",
+    "auditTitle": "Aktivitätsprotokoll",
+    "auditHint": "Wer etwas Sensibles getan hat und wann: Datendownloads, Teamänderungen und Löschungen von Kunden. Niemand kann dieses Protokoll ändern oder löschen, und es speichert keine Daten deiner Kunden.",
+    "auditEmpty": "Noch keine Aktivität.",
+    "auditShown": "Angezeigt werden die letzten {count}.",
+    "colWhen": "Wann",
+    "colWho": "Wer",
+    "colWhat": "Was",
+    "who": {
+      "owner": "Inhaber",
+      "reception": "Empfang",
+      "staff": "Fachkraft",
+      "system": "Automatisch",
+      "former": "Konto nicht mehr im Team"
+    },
+    "actions": {
+      "export": "Hat alle Daten des Salons heruntergeladen",
+      "client_exported": "Hat die Daten eines Kunden heruntergeladen",
+      "client_erased": "Hat die Daten eines Kunden gelöscht",
+      "client_merged": "Hat zwei Kundenakten zusammengeführt",
+      "client_purged": "Ein Kunde ohne Termine seit 24 Monaten wurde gelöscht",
+      "team_added": "Ist dem Team beigetreten",
+      "team_removed": "Hat ein Konto aus dem Team entfernt",
+      "staff_added": "Hat eine Fachkraft hinzugefügt",
+      "staff_removed": "Hat eine Fachkraft entfernt",
+      "team_role_changed": "Hat die Rolle eines Kontos geändert"
+    }
   }
 }

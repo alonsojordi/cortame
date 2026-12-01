@@ -89,6 +89,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"audit_log": {
+                  Row: {
+                    "action": string,"actor_id": string | null,"created_at": string,"id": number,"salon_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor_id"?: string | null,"created_at"?: string,"id"?: never,"salon_id": string
+                  }
+                  Update: {
+                    "action"?: string,"actor_id"?: string | null,"created_at"?: string,"id"?: never,"salon_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "audit_log_salon_id_fkey"
+      columns: ["salon_id"]
+isOneToOne: false
+      referencedRelation: "salons"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_notes": {
                   Row: {
                     "body": string,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"salon_id": string
@@ -463,6 +483,9 @@ isOneToOne: false
                            },
 "owner_has_appointments":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"record_audit":
+{ Args: { "p_action": string,"p_salon_id": string }; Returns: undefined
                            },
 "record_salon_visit":
 { Args: { "p_origin": string,"p_salon_id": string }; Returns: undefined

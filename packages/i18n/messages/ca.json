@@ -1084,5 +1084,41 @@
     "installIntro": "Un cop instal·lada, Cortame s'obre com una aplicació, sense la barra del navegador.",
     "install": "Instal·la Cortame en aquest dispositiu",
     "installIos": "A l'iPhone i l'iPad: toca Comparteix i tria «Afegeix a la pantalla d'inici»."
+  },
+  "dataPage": {
+    "link": "Les teves dades",
+    "metaTitle": "Les teves dades i registre d'activitat",
+    "title": "Les teves dades",
+    "intro": "Les dades del teu saló són teves. Te les pots endur quan vulguis, sense demanar permís a ningú.",
+    "exportTitle": "Descarrega totes les teves dades",
+    "exportHint": "Un arxiu ZIP amb els teus clients, cites, serveis, equip i notes tècniques en CSV (s'obre amb Excel) i les teves cites futures en .ics. Conté dades personals dels teus clients: desa'l en un lloc segur.",
+    "exportButton": "Descarrega les meves dades",
+    "ownerOnly": "Només el propietari del saló pot descarregar les dades i veure el registre.",
+    "auditTitle": "Registre d'activitat",
+    "auditHint": "Qui ha fet alguna cosa delicada i quan: descàrregues de dades, canvis a l'equip i supressió de clients. Ningú no pot canviar ni esborrar aquest registre i no desa dades dels teus clients.",
+    "auditEmpty": "Encara no hi ha activitat.",
+    "auditShown": "Es mostren les {count} últimes.",
+    "colWhen": "Quan",
+    "colWho": "Qui",
+    "colWhat": "Què",
+    "who": {
+      "owner": "Propietari",
+      "reception": "Recepció",
+      "staff": "Professional",
+      "system": "Automàtic",
+      "former": "Compte que ja no és a l'equip"
+    },
+    "actions": {
+      "export": "Va descarregar totes les dades del saló",
+      "client_exported": "Va descarregar les dades d'un client",
+      "client_erased": "Va suprimir les dades d'un client",
+      "client_merged": "Va unir dues fitxes de client",
+      "client_purged": "S'ha esborrat un client sense cites en 24 mesos",
+      "team_added": "S'ha unit a l'equip",
+      "team_removed": "Va treure un compte de l'equip",
+      "staff_added": "Va afegir un professional",
+      "staff_removed": "Va treure un professional",
+      "team_role_changed": "Va canviar el rol d'un compte"
+    }
   }
 }

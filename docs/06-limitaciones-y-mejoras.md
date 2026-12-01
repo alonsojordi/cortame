@@ -122,3 +122,14 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - Sin pantalla para ver ni borrar los dispositivos de otras personas del equipo: cada persona gestiona los suyos.
 - Lighthouse ya no tiene categoría PWA; la instalabilidad se comprueba en DevTools, pestaña Application (https://developer.chrome.com/blog/update-install-criteria).
 
+## Exportación y registro de actividad (ADR 0023)
+
+- **La exportación es un ZIP de CSV y .ics, sin Excel (.xlsx).** Los CSV se abren en Excel con las tildes bien. Mejora: .xlsx si los salones lo piden.
+- **Sin ZIP64.** Un ZIP no pasa de 4 GB ni de 65.535 archivos; para 1 a 5 personas sobra. Si se superara, falla con error en vez de dar un archivo corrupto.
+- **Se lee todo en una petición del servidor** (hasta 50.000 filas por tabla y una exportación por minuto y salón; el plan Hobby de Vercel limita memoria y tiempo de las funciones: https://vercel.com/docs/functions/limitations). Mejora para salones muy grandes: generar el archivo en segundo plano y avisar por correo.
+- **Recepción puede llenar el registro** llamando a la función de apuntar la exportación de un cliente, y esas entradas desplazan a las reales en la vista de 200. Mejora: que lleve la ficha exportada y limitar la frecuencia, y paginar.
+- **El registro muestra las últimas 200 entradas** y no se puede filtrar ni descargar. Mejora: paginar y exportar el registro.
+- **El registro no recoge todavía** la importación (llega con RF-63), la baja del salón (RF-65), los cambios de horarios o servicios ni los accesos. Las acciones de los clientes por su enlace tampoco: no son del equipo.
+- **El registro guarda el id de la cuenta**, no su nombre. Si una cuenta se elimina, aparece como «Cuenta que ya no está en el equipo».
+- **La instalación (P8) quedó sin:** página sin conexión y caché de lo estático, atajos «Hoy» y «Nueva cita» en el icono, aviso «cliente sin confirmar» (depende de RF-43, prompt 4), borrado de las suscripciones al revocar el acceso (hoy un dispositivo solo recibe avisos de salones de los que su cuenta sigue siendo miembro: se filtra al enviar), auditoría Lighthouse en la CI (Lighthouse ya no tiene categoría PWA) y el apartado del ADR 0022 sobre lo que la PWA no cubre frente a la app nativa (hápticos, widgets, offline completo).
+

@@ -32,6 +32,13 @@ export async function GET(
   const file = await getClientFile(session, salon.id, clientId);
   if (!file) return notFound();
 
+  // Toda exportación de datos personales queda apuntada (RF-64): sin registro, no se entrega.
+  const { error: auditError } = await supabase.rpc("record_audit", {
+    p_salon_id: salon.id,
+    p_action: "client_exported",
+  });
+  if (auditError) return new Response(null, { status: 500 });
+
   const local = (instant: Temporal.Instant) =>
     instant.toZonedDateTimeISO(salon.timeZone).toString({ timeZoneName: "never" });
   const body = {

@@ -68,25 +68,38 @@ export function foldLine(line: string): string {
 }
 
 export function buildIcs(event: IcsEvent): string {
+  return buildIcsCalendar([event], event.method);
+}
+
+/**
+ * Un calendario con varios eventos (la exportación del salón, RF-62). Todos comparten método:
+ * PUBLISH para las citas futuras. Con la lista vacía devuelve un calendario válido sin eventos.
+ */
+export function buildIcsCalendar(
+  events: IcsEvent[],
+  method: IcsEvent["method"] = "PUBLISH",
+): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Cortame//Reservas//ES",
     "CALSCALE:GREGORIAN",
-    `METHOD:${event.method}`,
-    "BEGIN:VEVENT",
-    `UID:${icsText(event.uid)}`,
-    `SEQUENCE:${event.sequence}`,
-    `DTSTAMP:${icsUtc(event.stamp)}`,
-    `DTSTART:${icsUtc(event.start)}`,
-    `DTEND:${icsUtc(event.end)}`,
-    `SUMMARY:${icsText(event.summary)}`,
-    ...(event.location ? [`LOCATION:${icsText(event.location)}`] : []),
-    ...(event.description ? [`DESCRIPTION:${icsText(event.description)}`] : []),
-    ...(event.url ? [`URL:${event.url}`] : []),
-    `STATUS:${event.method === "CANCEL" ? "CANCELLED" : "CONFIRMED"}`,
-    "TRANSP:OPAQUE",
-    "END:VEVENT",
+    `METHOD:${method}`,
+    ...events.flatMap((event) => [
+      "BEGIN:VEVENT",
+      `UID:${icsText(event.uid)}`,
+      `SEQUENCE:${event.sequence}`,
+      `DTSTAMP:${icsUtc(event.stamp)}`,
+      `DTSTART:${icsUtc(event.start)}`,
+      `DTEND:${icsUtc(event.end)}`,
+      `SUMMARY:${icsText(event.summary)}`,
+      ...(event.location ? [`LOCATION:${icsText(event.location)}`] : []),
+      ...(event.description ? [`DESCRIPTION:${icsText(event.description)}`] : []),
+      ...(event.url ? [`URL:${event.url}`] : []),
+      `STATUS:${event.method === "CANCEL" ? "CANCELLED" : "CONFIRMED"}`,
+      "TRANSP:OPAQUE",
+      "END:VEVENT",
+    ]),
     "END:VCALENDAR",
   ];
   return lines.map(foldLine).join("\r\n") + "\r\n";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Temporal } from "../time";
-import { buildIcs, foldLine, icsText, icsUtc, utf8Length } from "./ics";
+import { buildIcs, buildIcsCalendar, foldLine, icsText, icsUtc, utf8Length } from "./ics";
 
 const at = (iso: string) => Temporal.Instant.from(iso);
 const event = {
@@ -96,5 +96,33 @@ describe("buildIcs", () => {
   it("no deja que un texto meta líneas nuevas", () => {
     const ics = buildIcs({ ...event, summary: "Corte\r\nATTENDEE:mailto:x@example.com" });
     expect(ics).not.toContain("\r\nATTENDEE");
+  });
+});
+
+describe("buildIcsCalendar", () => {
+  const stamp = Temporal.Instant.from("2026-12-01T10:00:00Z");
+  const numbered = (n: number) => ({
+    uid: `${n}@cortame`,
+    sequence: 0,
+    method: "PUBLISH" as const,
+    start: Temporal.Instant.from("2026-12-10T09:00:00Z"),
+    end: Temporal.Instant.from("2026-12-10T09:30:00Z"),
+    stamp,
+    summary: `Cita ${n}`,
+  });
+
+  it("junta varios eventos en un solo calendario", () => {
+    const ics = buildIcsCalendar([numbered(1), numbered(2)]);
+    expect(ics.match(/BEGIN:VCALENDAR/g)).toHaveLength(1);
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(2);
+    expect(ics).toContain("UID:1@cortame");
+    expect(ics).toContain("UID:2@cortame");
+  });
+
+  it("con cero eventos sigue siendo un calendario válido", () => {
+    const ics = buildIcsCalendar([]);
+    expect(ics).toContain("BEGIN:VCALENDAR");
+    expect(ics).toContain("END:VCALENDAR");
+    expect(ics).not.toContain("BEGIN:VEVENT");
   });
 });
