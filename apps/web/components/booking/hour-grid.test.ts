@@ -1,22 +1,22 @@
-import { Temporal, type CombTooth } from "@cortame/core";
+import { Temporal, type DayCell } from "@cortame/core";
 import { describe, expect, it } from "vitest";
 import { hourGrid } from "./hour-grid";
 
 const zone = "Europe/Madrid";
 const at = (time: string) =>
   Temporal.PlainDateTime.from(`2026-12-01T${time}`).toZonedDateTime(zone).toInstant();
-const tooth = (time: string, free: boolean): CombTooth => ({ start: at(time), free });
+const cell = (time: string, free: boolean): DayCell => ({ start: at(time), free });
 
 describe("hourGrid", () => {
   it("reparte las franjas en filas de una hora con cuatro cuartos, en mañana y tarde", () => {
-    const teeth = [
-      tooth("09:30", true),
-      tooth("09:45", false),
-      tooth("10:00", true),
-      tooth("16:15", true),
+    const cells = [
+      cell("09:30", true),
+      cell("09:45", false),
+      cell("10:00", true),
+      cell("16:15", true),
     ];
-    const slots = teeth.filter((t) => t.free).map((t) => ({ start: t.start, staffIds: ["a"] }));
-    const parts = hourGrid(teeth, slots, zone);
+    const slots = cells.filter((t) => t.free).map((t) => ({ start: t.start, staffIds: ["a"] }));
+    const parts = hourGrid(cells, slots, zone);
 
     expect(parts.map((p) => [p.part, p.free])).toEqual([
       ["morning", 2],
@@ -31,11 +31,7 @@ describe("hourGrid", () => {
   });
 
   it("no esconde una hora libre aunque no caiga en el horario del salón", () => {
-    const parts = hourGrid(
-      [tooth("09:00", false)],
-      [{ start: at("09:15"), staffIds: ["a"] }],
-      zone,
-    );
+    const parts = hourGrid([cell("09:00", false)], [{ start: at("09:15"), staffIds: ["a"] }], zone);
     expect(parts[0]?.rows[0]?.cells.map((c) => [c.column, c.free])).toEqual([
       [0, false],
       [1, true],

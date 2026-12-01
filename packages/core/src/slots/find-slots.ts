@@ -181,33 +181,33 @@ export function nearestSlots(
     .sort((a, b) => Temporal.Instant.compare(a.start, b.start));
 }
 
-export interface CombTooth {
+export interface DayCell {
   start: Temporal.Instant;
   free: boolean;
 }
 
 /**
- * El peine del día (`docs/05-diseno.md` §2): una púa por cada franja del horario del
- * salón. Una púa está libre si a esa hora empieza un hueco reservable.
+ * Las horas del día (`docs/05-diseno.md` §2): una celda por cada franja del horario del
+ * salón. Una celda está libre si a esa hora empieza un hueco reservable.
  */
-export function dayComb(
+export function dayCells(
   date: Temporal.PlainDate,
   salonHours: readonly WeeklyRange[],
   timeZone: string,
   slots: readonly Slot[],
   stepMinutes = SLOT_STEP_MINUTES,
-): CombTooth[] {
+): DayCell[] {
   const free = new Set(slots.map((s) => s.start.epochNanoseconds));
   const step = Temporal.Duration.from({ minutes: stepMinutes });
-  const teeth: CombTooth[] = [];
+  const cells: DayCell[] = [];
   for (const range of weeklyRangesOnDate(date, salonHours, timeZone)) {
     for (
       let start = range.start;
       Temporal.Instant.compare(start, range.end) < 0;
       start = start.add(step)
     ) {
-      teeth.push({ start, free: free.has(start.epochNanoseconds) });
+      cells.push({ start, free: free.has(start.epochNanoseconds) });
     }
   }
-  return teeth;
+  return cells;
 }

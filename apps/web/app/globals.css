@@ -142,19 +142,6 @@ a {
   font-size: var(--font-size-2);
   line-height: 1;
 }
-/* El peine del logotipo: púas rectas y una que falta (el hueco libre). */
-.brand-comb {
-  display: block;
-  block-size: 0.375rem;
-  background:
-    linear-gradient(var(--color-fondo), var(--color-fondo)) 62% 0 / 6px 100% no-repeat,
-    repeating-linear-gradient(90deg, var(--color-desinfectante) 0 3px, transparent 3px 6px);
-}
-[dir="rtl"] .brand-comb {
-  background-position:
-    38% 0,
-    0 0;
-}
 .site-tools {
   display: flex;
   flex-wrap: wrap;
@@ -699,7 +686,7 @@ thead th {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Cabecera del salón: su inicial sobre desinfectante, con el peine de fondo (05-diseno.md §7). */
+/* Cabecera del salón: su inicial sobre desinfectante, (05-diseno.md §7). */
 .booking-salon {
   display: flex;
   align-items: center;
@@ -722,16 +709,12 @@ thead th {
 .salon-initial {
   flex: none;
   display: grid;
-  justify-items: center;
-  align-content: start;
-  padding-block-start: 0.3rem;
+  place-items: center;
   inline-size: 3.5rem;
   block-size: 3.5rem;
   border-radius: var(--radius-pequeno);
   /* Blanco sobre desinfectante: 3,4:1, válido solo para texto grande (≥ 24 px). */
-  background:
-    linear-gradient(var(--color-desinfectante), var(--color-desinfectante)) 0 0 / 100% 70% no-repeat,
-    repeating-linear-gradient(90deg, var(--color-desinfectante) 0 3px, transparent 3px 6px);
+  background: var(--color-desinfectante);
   color: var(--color-blanco);
   font-family: var(--font-condensada);
   font-weight: 600;
@@ -744,26 +727,13 @@ thead th {
   font-size: var(--font-size-2);
   line-height: 1.1;
 }
-/* Paso de la reserva: el texto y una púa por paso, llena si ya está hecho. */
+/* Paso de la reserva: solo el texto. */
 .booking-step {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin: 0 0 var(--space-2);
   font-size: var(--font-size--1);
-}
-.step-teeth {
-  display: inline-flex;
-  gap: 3px;
-}
-.step-teeth span {
-  inline-size: 1.5rem;
-  block-size: 0.375rem;
-  border-radius: 1px;
-  background: var(--color-linea);
-}
-.step-teeth span[data-done="true"] {
-  background: var(--color-desinfectante);
 }
 /* Listas para elegir: filas anchas, fáciles de pulsar con el pulgar. */
 .choice-list {
@@ -1095,12 +1065,11 @@ a.day:hover {
   display: inline-block;
   inline-size: 1rem;
   block-size: 1rem;
+  border: 2px dashed var(--color-borde-campo);
   border-radius: 3px;
-  background: var(--color-linea);
 }
 .swatch[data-free="true"] {
-  border: 2px solid var(--color-acero);
-  background: var(--color-hueco);
+  border: 2px solid var(--color-acento);
 }
 
 /* Horas en estilo pantalla de turno. */
@@ -1140,6 +1109,34 @@ a.day:hover {
   background: var(--color-acento-suave);
   color: var(--color-acento);
 }
+/* El motivo de la marca: las horas tal como las ve el cliente al reservar. Libre: borde y
+   texto de acento. Ocupada: borde discontinuo y tachada. Elegida: fondo de hueco, con borde
+   y texto de acero (acero sobre hueco, 8,1:1). */
+.hour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-3);
+  border: 2px solid var(--color-acento);
+  border-radius: var(--radius-pequeno);
+  color: var(--color-acento);
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.hour-busy {
+  border-style: dashed;
+  border-color: var(--color-borde-campo);
+  color: var(--color-texto);
+  text-decoration: line-through;
+}
+.hour-chosen {
+  border-color: var(--color-acero);
+  background: var(--color-hueco);
+  color: var(--color-acero);
+}
 /* Rejilla por horas: cada fila es una hora y cada columna un cuarto. */
 .hour-grid {
   display: flex;
@@ -1172,20 +1169,20 @@ a.day:hover {
 }
 .hour-grid .time {
   min-block-size: 3rem;
-  border-color: var(--color-acero);
-  background: var(--color-hueco);
-  color: var(--color-acero);
+  border-color: var(--color-acento);
+  background: transparent;
+  color: var(--color-acento);
   font-size: var(--font-size-1);
 }
 .hour-grid .time:hover {
-  border-width: 3px;
+  border-color: var(--color-acero);
   background: var(--color-hueco);
   color: var(--color-acero);
 }
 .time-busy {
+  inline-size: 100%;
   min-block-size: 3rem;
-  border-radius: var(--radius-pequeno);
-  background: var(--color-linea);
+  font-size: var(--font-size-1);
 }
 .time-day {
   font-family: var(--font-texto);
@@ -1231,19 +1228,10 @@ a.day:hover {
 .booking-done .done-service {
   font-weight: 700;
 }
-.done-tooth {
-  inline-size: 1rem;
-  block-size: 4rem;
+.hour-big {
+  display: inline-block;
   margin: 0 auto var(--space-4);
-  background: var(--color-desinfectante);
-  transform-origin: bottom;
-  animation: tooth-fill 600ms ease-out;
-}
-@keyframes tooth-fill {
-  from {
-    transform: scaleY(0.4);
-    background: var(--color-hueco);
-  }
+  font-size: var(--font-size-5);
 }
 
 /* Próximas citas del panel */
@@ -1458,6 +1446,14 @@ main:has(.agenda-wide) {
 .home h1 {
   font-size: var(--font-size-5);
 }
+/* Tres horas de ejemplo: libre, ocupada y elegida. Es la marca, no información. */
+.hour-sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-2);
+}
 .home-lead {
   font-size: var(--font-size-1);
   margin-block: 0 var(--space-6);
@@ -1470,7 +1466,7 @@ main:has(.agenda-wide) {
   padding: 0;
   list-style: none;
 }
-/* Cada punto lleva una púa del peine delante. */
+/* Cada punto lleva una barra de acento delante. */
 .home-points li {
   display: flex;
   gap: var(--space-3);
@@ -1684,6 +1680,14 @@ main:has(.salon-shell) {
 .today-now {
   border: 2px solid var(--color-acento);
   background: var(--color-acento-suave);
+}
+/* La cita de ahora es la hora elegida: fondo de hueco con texto de acero. */
+.today-now .today-time {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pequeno);
+  background: var(--color-hueco);
+  color: var(--color-acero);
 }
 .today-next {
   border: 1px solid var(--color-linea);
