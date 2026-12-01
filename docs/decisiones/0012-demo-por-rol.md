@@ -1,5 +1,7 @@
 # ADR 0012 · Demo por rol con datos que se restablecen
 
+> **Actualización (ADR 0017):** el botón «Activar modo test», las entradas por rol y el administrador demo se han quitado. Siguen los datos de demostración, que se restablecen, y la cuenta compartida del gestor, que ahora entra con `test`/`test`.
+
 Fecha: 2026-11-29 · Estado: aceptada · Relacionada: ADR 0005, 0006, 0007, 0010 · Requisitos: RNF-35 · RGPD art. 5.1.c y 25
 
 ## Contexto

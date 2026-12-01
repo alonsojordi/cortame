@@ -34,7 +34,6 @@
       "invalidEmail": "Check the email: something seems to be missing.",
       "error": "We couldn't send the link. Try again in a minute.",
       "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one.",
-      "withEmail": "With your email",
       "clientTitle": "I'm a client",
       "clientBody": "You don't need an account or password to book: find your salon and pick a day and time.",
       "clientButton": "Find my salon",
@@ -43,12 +42,6 @@
       "otherWays": "Other ways to sign in",
       "withPassword": "Sign in with a password",
       "createAccount": "Create an account with a password"
-    },
-    "testLogin": {
-      "title": "Test version",
-      "hint": "Test versions only: sign in straight away with a test account, without waiting for an email.",
-      "button": "Sign in with the test account",
-      "toggle": "Turn on test mode"
     },
     "password": {
       "signInTitle": "Sign in with a password",
@@ -83,7 +76,8 @@
       "changeSubmitting": "Saving…",
       "changed": "Password saved. From now on you can sign in with it.",
       "changeError": "We couldn't save it. If some time has passed, request the link again.",
-      "samePassword": "That's the password you already had: choose another one."
+      "samePassword": "That's the password you already had: choose another one.",
+      "testHint": "In the test version: username test, password test."
     }
   },
   "panel": {
@@ -372,16 +366,8 @@
       "on": "On",
       "off": "Off",
       "mismatch": "The website and the database don't match. Until they do, two-step verification follows the stricter rule.",
-      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here.",
-      "demo": "Role demo",
-      "demoStatus": {
-        "available": "Available",
-        "webOff": "Off: the website is not in test mode",
-        "noKey": "Off: SUPABASE_SECRET_KEY is missing on the server",
-        "notLoaded": "Off: the database does not have the demo loaded"
-      }
-    },
-    "demoNotice": "You are in the demo administration: you only see the demo salons. Real salons and accounts do not appear here."
+      "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here."
+    }
   },
   "hours": {
     "title": "Opening hours",
@@ -711,25 +697,7 @@
     "overview": "Overview"
   },
   "demo": {
-    "title": "Try Cortame without signing up",
-    "intro": "Choose how you want to try it. All the data is made up.",
-    "reset": "The demo accounts are shared and reset every night. Don't enter real data.",
-    "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data.",
-    "client": {
-      "title": "As a client",
-      "hint": "Book an appointment without an account, as a salon's clients would.",
-      "book": "Book at {salon}"
-    },
-    "manager": {
-      "title": "As a salon manager",
-      "hint": "Calendar, appointments, team, services and opening hours of the two demo salons.",
-      "button": "Sign in as manager"
-    },
-    "admin": {
-      "title": "As a Cortame administrator",
-      "hint": "The platform overview. You will only see the demo salons.",
-      "button": "Sign in as administrator"
-    }
+    "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."
   },
   "directory": {
     "metaTitle": "Find your salon",
