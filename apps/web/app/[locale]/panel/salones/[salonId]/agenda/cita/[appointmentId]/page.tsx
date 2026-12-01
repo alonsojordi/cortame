@@ -155,6 +155,14 @@ export default async function AgendaAppointmentPage({
           <p className="hint" dir="ltr">
             {appointment.clientPhone}
           </p>
+          <p>
+            <Link
+              className="button-secondary"
+              href={`/panel/salones/${salon.id}/clientes/${appointment.clientId}`}
+            >
+              {t("clientFile")}
+            </Link>
+          </p>
           {changeable ? (
             <div className="manage-actions">
               <Link className="button-secondary" href={`${detail}/mover`}>
