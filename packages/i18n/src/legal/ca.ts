@@ -38,6 +38,7 @@ export const legalCa: LegalTexts = {
               "Saló: nom, adreça de la pàgina, telèfon, adreça postal, zona horària, horaris, serveis i equip. Serveix per prestar el servei d'agenda i reserves.",
               "Equip: nom de cada professional i, si el saló el convida, el seu correu. La invitació caduca als 7 dies.",
               "Seguretat: per frenar abusos, el web compta els intents de reserva per adreça IP. La IP no es guarda en clar, només un codi xifrat (HMAC) que es descarta al cap d'1 dia. El proveïdor d'allotjament guarda registres tècnics de les peticions durant un temps curt [COMPLETAR: confirmar terminis amb el jurista, vegeu el registre de tractaments].",
+              "Avisos al teu dispositiu (opcional): si els actives, guardem l'adreça que el servei d'avisos del teu navegador (Google, Apple o Mozilla) dona a aquest dispositiu i les claus per xifrar-li els avisos, juntament amb el teu compte i el teu idioma. Serveix per avisar-te d'una cita nova o cancel·lada. L'avís diu el dia, l'hora i el servei, mai el nom ni el telèfon del client. Els pots desactivar quan vulguis i s'esborren.",
               "Cercador de salons: el que escrius per cercar no es guarda.",
             ],
           },
@@ -192,6 +193,7 @@ export const legalCa: LegalTexts = {
             ],
           },
           "Els punts suspensius són un codi fix del projecte. Cortame no fa servir l'emmagatzematge local del navegador (localStorage) ni tècniques d'empremta digital.",
+          "Si actives els avisos de cites al teu panell, el navegador guarda en aquest dispositiu un petit programa de Cortame (service worker) i una subscripció per rebre'ls. És una tecnologia semblant a les galetes que només s'usa per al servei que demanes en prémer «Activa els avisos», així que no necessita consentiment a part (article 22.2 de la LSSI-CE). S'esborra en prémer «Desactiva els avisos» o en esborrar les dades del lloc al navegador.",
         ],
       },
       {

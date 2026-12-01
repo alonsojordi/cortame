@@ -105,3 +105,20 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Exportar un cliente es JSON, no ZIP con CSV.** El formato para llevarse todo el salón llega con RF-62 (prompt 9).
 - **Las notas técnicas son texto libre.** La ficha técnica de color estructurada (RF-2A) es de fase 2.
 - **Tras suprimir, el móvil ficticio empieza por `+999`.** Si algún día se asignara ese prefijo, habría que cambiarlo.
+
+## App instalable y avisos push (ADR 0022)
+
+**Requiere a Jordi (pendiente):**
+- **Claves VAPID.** Hasta que existan, los avisos están apagados y la pantalla «Avisos» lo dice. Generarlas una sola vez con `pnpm --filter @cortame/web push:keys` y guardarlas en Vercel (Project Settings, Environment Variables): `VAPID_PRIVATE_KEY` como **Secret** (solo servidor, entornos Production y Preview), y `VAPID_PUBLIC_KEY` y `VAPID_SUBJECT` como **Config** (mismos entornos). `VAPID_SUBJECT` es un contacto real, por ejemplo `mailto:tu-correo@…`; Apple rechaza `localhost`. No cambiarlas después: invalida todas las suscripciones.
+- **Probar en un móvil real.** Ninguna prueba automática puede recibir un aviso de Google, Apple o Mozilla. Con las claves puestas: en Android, abrir la preview en Chrome y activar los avisos; en iPhone (iOS 16.4 o superior), añadir Cortame a la pantalla de inicio, abrirlo desde el icono y activarlos. Debe llegar el aviso de prueba y, al reservar como cliente, el de cita nueva.
+- **Recordatorios al cliente y confirmación activa (RF-43)** dependen del prompt 4 (envío de mensajes), que necesita el dominio (prompt 2).
+
+**Limitaciones conocidas:**
+- Sin modo sin conexión: no se guarda ninguna página en el dispositivo (RNF-54). Mejora posible: una página de «sin conexión».
+- La app instalada abre siempre en castellano (`start_url` es `/panel`): la web no recuerda el idioma sin cookie (ADR 0011, 0018). Cada persona lo cambia con el selector.
+- En iPhone y iPad los avisos solo funcionan con la web añadida a la pantalla de inicio (iOS 16.4 o superior). Fuente: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
+- Solo se avisa de reservas y cancelaciones hechas por el cliente. Mejora: avisar de cambios de hora y de «cliente sin confirmar» (RF-43).
+- Los avisos de un servicio caído no se reintentan: el aviso es una ayuda, la agenda es la fuente de verdad. Mejora: cola con reintentos.
+- Sin pantalla para ver ni borrar los dispositivos de otras personas del equipo: cada persona gestiona los suyos.
+- Lighthouse ya no tiene categoría PWA; la instalabilidad se comprueba en DevTools, pestaña Application (https://developer.chrome.com/blog/update-install-criteria).
+

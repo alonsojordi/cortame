@@ -40,6 +40,7 @@ export const legalEs: LegalTexts = {
               "Salón: nombre, dirección de la página, teléfono, dirección postal, zona horaria, horarios, servicios y equipo. Sirve para prestar el servicio de agenda y reservas.",
               "Equipo: nombre de cada profesional y, si el salón le invita, su email. La invitación caduca a los 7 días.",
               "Seguridad: para frenar abusos, la web cuenta los intentos de reserva por dirección IP. La IP no se guarda en claro, solo un código cifrado (HMAC) que se descarta al cabo de 1 día. El proveedor de alojamiento guarda registros técnicos de las peticiones durante un tiempo corto [COMPLETAR: confirmar plazos con el jurista, ver el registro de tratamientos].",
+              "Avisos en tu dispositivo (opcional): si los activas, guardamos la dirección que el servicio de avisos de tu navegador (Google, Apple o Mozilla) da a ese dispositivo y las claves para cifrarle los avisos, junto a tu cuenta y tu idioma. Sirve para avisarte de una cita nueva o cancelada. El aviso dice el día, la hora y el servicio, nunca el nombre ni el teléfono del cliente. Puedes desactivarlos cuando quieras y se borran.",
               "Buscador de salones: lo que escribes para buscar no se guarda.",
             ],
           },
@@ -194,6 +195,7 @@ export const legalEs: LegalTexts = {
             ],
           },
           "Los puntos suspensivos son un código fijo del proyecto. Cortame no usa almacenamiento local del navegador (localStorage) ni técnicas de huella digital.",
+          "Si activas los avisos de citas en tu panel, el navegador guarda en ese dispositivo un pequeño programa de Cortame (service worker) y una suscripción para recibirlos. Es una tecnología parecida a las cookies que solo se usa para el servicio que tú pides al pulsar «Activar avisos», así que no necesita consentimiento aparte (artículo 22.2 de la LSSI-CE). Se borra al pulsar «Desactivar avisos» o al borrar los datos del sitio en tu navegador.",
         ],
       },
       {

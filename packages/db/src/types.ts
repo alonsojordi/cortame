@@ -169,6 +169,18 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth_secret": string,"created_at": string,"endpoint": string,"id": string,"locale": string,"p256dh": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth_secret": string,"created_at"?: string,"endpoint": string,"id"?: string,"locale"?: string,"p256dh": string,"user_id": string
+                  }
+                  Update: {
+                    "auth_secret"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"locale"?: string,"p256dh"?: string,"user_id"?: string
+                  }
+                  Relationships: []
                 },"salon_closures": {
                   Row: {
                     "created_at": string,"ends_on": string,"id": string,"name": string | null,"salon_id": string,"starts_on": string
@@ -452,6 +464,9 @@ isOneToOne: false
                            },
 "record_salon_visit":
 { Args: { "p_origin": string,"p_salon_id": string }; Returns: undefined
+                           },
+"register_push_subscription":
+{ Args: { "p_auth_secret": string,"p_endpoint": string,"p_locale": string,"p_p256dh": string }; Returns: undefined
                            },
 "reschedule_appointment_by_token":
 { Args: { "p_min_notice_minutes": number,"p_staff_ids": (string)[],"p_starts_at": string,"p_token_hash": string }; Returns: {

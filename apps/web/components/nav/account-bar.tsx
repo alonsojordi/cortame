@@ -7,10 +7,11 @@ import { NavLink } from "./nav-link";
 export async function AccountBar() {
   const account = await getAccountMenu();
   if (!account) return null;
-  const [t, tPanel, tAdmin] = await Promise.all([
+  const [t, tPanel, tAdmin, tNotifications] = await Promise.all([
     getTranslations("nav"),
     getTranslations("panel"),
     getTranslations("admin"),
+    getTranslations("notifications"),
   ]);
 
   return (
@@ -21,6 +22,9 @@ export async function AccountBar() {
             <NavLink href="/panel" exact>
               {t("mySalons")}
             </NavLink>
+          </li>
+          <li>
+            <NavLink href="/panel/avisos">{tNotifications("link")}</NavLink>
           </li>
           {account.isAdmin ? (
             <li>
