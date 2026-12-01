@@ -14,3 +14,4 @@ export * from "./schemas/directory";
 export * from "./schemas/salon-profile";
 export * from "./schemas/legal";
 export * from "./schemas/client";
+export * from "./schemas/push";

@@ -45,6 +45,10 @@ export function contentSecurityPolicy(nonce: string, isDev: boolean): string {
     "img-src 'self' blob: data:",
     "font-src 'self'",
     "connect-src 'self'",
+    // El service worker de los avisos (RF-44) y el manifiesto de la app instalable. Con
+    // 'strict-dynamic' en script-src, 'self' no basta para registrar el worker.
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

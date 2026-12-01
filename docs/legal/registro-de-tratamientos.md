@@ -32,10 +32,10 @@ Hecho a partir de lo que el código guarda de verdad (`supabase/migrations/`, `a
 | Finalidad | Dar acceso al panel, prestar el servicio de agenda y enviar los correos de acceso (ADR 0004, 0015, 0016) |
 | Base jurídica | Ejecución del contrato (art. 6.1.b) |
 | Personas | Propietarios, profesionales y recepción de los salones |
-| Datos | Email; contraseña cifrada por Supabase Auth; factor TOTP si se activa la MFA (`auth.mfa_factors`); pertenencias y rol (`public.memberships`); nombre en la ficha (`public.staff`); invitaciones con email, ficha y fechas (`public.staff_invitations`); aceptación del contrato con versión, persona y fecha (`public.processing_agreements`) |
-| Destinatarios | Supabase y Resend como encargados. Ninguna cesión |
+| Datos | Email; contraseña cifrada por Supabase Auth; factor TOTP si se activa la MFA (`auth.mfa_factors`); pertenencias y rol (`public.memberships`); nombre en la ficha (`public.staff`); invitaciones con email, ficha y fechas (`public.staff_invitations`); aceptación del contrato con versión, persona y fecha (`public.processing_agreements`); si la persona activa los avisos, dirección (endpoint) y claves de cifrado de cada dispositivo, con su cuenta e idioma (`public.push_subscriptions`, ADR 0022) |
+| Destinatarios | Supabase y Resend como encargados. Los avisos pasan por el servicio de avisos del navegador de cada persona (Google, Apple o Mozilla), cifrados de extremo a extremo (RFC 8291) y sin nombre ni teléfono del cliente. Ninguna cesión |
 | Transferencias | Ver la tabla de proveedores |
-| Plazo | Mientras la cuenta esté activa. Baja: borrado en 30 días, bloqueando lo que obligue la ley (LOPDGDD art. 32). Invitaciones: 7 días como máximo (disparador de `staff_invitations`). Aceptaciones del contrato: mientras exista el salón (prueba de cumplimiento, art. 5.2) |
+| Plazo | Mientras la cuenta esté activa. Baja: borrado en 30 días, bloqueando lo que obligue la ley (LOPDGDD art. 32). Invitaciones: 7 días como máximo (disparador de `staff_invitations`). Aceptaciones del contrato: mientras exista el salón (prueba de cumplimiento, art. 5.2). Dispositivos de avisos: hasta que la persona los desactiva, hasta que el servicio de avisos responde 404 o 410 (se borran al momento) o hasta la baja de la cuenta (borrado en cascada) |
 | Medidas | Ver "Medidas de seguridad" |
 
 ## B. Datos del salón (Cortame responsable)

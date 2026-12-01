@@ -42,6 +42,14 @@ export default defineConfig({
     {
       command: "pnpm start",
       url: "http://localhost:3000",
+      // Claves VAPID de pega, solo para los e2e de los avisos (RF-44): tienen el formato
+      // correcto pero no pertenecen a ningún servicio. Nunca se usan fuera de los tests.
+      env: {
+        VAPID_PUBLIC_KEY:
+          "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM",
+        VAPID_PRIVATE_KEY: "UUxI4O8-FbRouAevSmBQ6o18hgE4nSG3qwvJTfKc-ls",
+        VAPID_SUBJECT: "mailto:pruebas@example.com",
+      },
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
     },

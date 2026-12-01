@@ -23,6 +23,8 @@ describe("contentSecurityPolicy", () => {
 
   it("solo permite fuentes propias (RNF-24)", () => {
     expect(prod).toContain("font-src 'self'");
+    expect(prod).toContain("worker-src 'self'");
+    expect(prod).toContain("manifest-src 'self'");
     expect(prod).not.toMatch(/https?:\/\//);
   });
 

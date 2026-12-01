@@ -14,6 +14,7 @@ import { MANAGE_LIMITS } from "../booking/limits";
 import { getAvailability, getBookingSalon } from "../booking/queries";
 import { bookingSecret, hmacHex } from "../booking/secret";
 import { sendAppointmentEmail } from "../email/appointment-emails";
+import { notifyAppointment } from "../push/send";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { managePath } from "./paths";
 import { getManagedAppointment } from "./queries";
@@ -65,6 +66,7 @@ export async function cancelAppointment(formData: FormData): Promise<void> {
   if (!error && data) {
     const appointmentId = data.appointment_id;
     after(() => sendAppointmentEmail("cancelled", appointmentId, null));
+    after(() => notifyAppointment("cancelled", appointmentId));
   }
   const aviso = !error ? "cancelada" : error.code === "22023" ? "tarde" : "error";
   redirect(managePath(locale, token, "", { aviso }));
