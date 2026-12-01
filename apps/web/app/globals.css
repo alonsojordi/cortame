@@ -1767,19 +1767,6 @@ main:has(.salon-shell) {
   line-height: 1;
 }
 
-/* ---- Entrar: una puerta para clientes y otra para peluquerías (ADR 0015) ---- */
-.login-door + .login-door {
-  margin-block-start: var(--space-6);
-  padding-block-start: var(--space-6);
-  border-block-start: 1px solid var(--color-texto);
-}
-.login-door > .button-secondary {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
 /* Ha llegado / no ha venido (RF-26): botones grandes, a mano con una sola mano. */
 .attendance-actions {
   display: flex;

@@ -4,8 +4,8 @@ import { Link } from "@/i18n/navigation";
 import { LoginForm } from "./login-form";
 
 /**
- * Entrar (ADR 0013, ADR 0015). El cliente no necesita cuenta: va al buscador y reserva.
- * La peluquería (dueño y profesionales) entra con un enlace por email o con contraseña.
+ * Entrar (ADR 0013, ADR 0015). Solo para la peluquería (dueño y profesionales): enlace por
+ * email o contraseña. El cliente no necesita cuenta y llega al buscador desde la portada.
  * La administración no aparece: entra con su cuenta y va a /admin (ADR 0006).
  */
 export default async function LoginPage({
@@ -24,20 +24,12 @@ export default async function LoginPage({
           {t("linkInvalid")}
         </p>
       ) : null}
-      <section aria-labelledby="entrar-cliente" className="stack login-door">
-        <h2 id="entrar-cliente">{t("clientTitle")}</h2>
-        <p>{t("clientBody")}</p>
-        <Link className="button-secondary" href="/buscar">
-          {t("clientButton")}
-        </Link>
-      </section>
-      <section aria-labelledby="entrar-salon" className="stack login-door">
-        <h2 id="entrar-salon">{t("salonTitle")}</h2>
+      <section className="stack">
         <p>{t("salonBody")}</p>
         <p>{t("intro")}</p>
         <LoginForm />
         <AccountPrivacyNotice />
-        <h3>{t("otherWays")}</h3>
+        <h2>{t("otherWays")}</h2>
         <ul className="link-list">
           <li>
             <Link href="/entrar/contrasena">{t("withPassword")}</Link>

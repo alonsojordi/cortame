@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 import { expectNoA11yViolations, getMagicLinkEmail } from "./helpers";
 
 /**
- * Entrar como cliente o como peluquería, y acceso con contraseña (ADR 0013, ADR 0015).
+ * Entrar (solo peluquerías) y acceso con contraseña (ADR 0013, ADR 0015).
  * Los correos (confirmación y contraseña nueva) llegan a Mailpit por el Send Email Hook.
  */
 
@@ -39,21 +39,18 @@ async function signInWithPassword(page: Page, email: string, password: string) {
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
 }
 
-test.describe("entrar como cliente o como peluquería (ADR 0015)", () => {
-  test("/entrar ofrece las dos puertas; el cliente va al buscador sin cuenta", async ({ page }) => {
+test.describe("entrar como peluquería (ADR 0015)", () => {
+  test("/entrar es solo para la peluquería: sin «Soy cliente» ni buscador", async ({ page }) => {
     await page.goto("/entrar");
     await expect(page.getByRole("heading", { level: 1, name: "Entrar" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Soy cliente" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Soy peluquería" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Entrar con contraseña" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Crear una cuenta con contraseña" })).toBeVisible();
+    await expect(page.getByText("Soy cliente")).toHaveCount(0);
+    await expect(page.getByText("Soy peluquería")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Buscar mi peluquería" })).toHaveCount(0);
+    await expect(page.locator('main a[href*="/buscar"]')).toHaveCount(0);
     await expect(page.locator('a[href*="/admin"]')).toHaveCount(0);
     await expectNoA11yViolations(page);
-
-    await page.getByRole("link", { name: "Buscar mi peluquería" }).click();
-    await expect(page).toHaveURL(/\/buscar$/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Busca tu peluquería" }),
-    ).toBeVisible();
   });
 
   test("crea una cuenta con contraseña, la confirma y vuelve a entrar con ella", async ({
