@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSalonSearch, salonListedSchema } from "./directory";
+import { parseCityFilter, parseSalonSearch, salonListedSchema } from "./directory";
 
 describe("parseSalonSearch", () => {
   it.each([
@@ -33,4 +33,21 @@ describe("salonListedSchema", () => {
     expect(salonListedSchema.safeParse({ salonId: "toni", listed: "true" }).success).toBe(false);
     expect(salonListedSchema.safeParse({ salonId, listed: "on" }).success).toBe(false);
   });
+});
+
+describe("parseCityFilter", () => {
+  it.each([
+    ["Palma", "Palma"],
+    ["  Port   de  Sóller ", "Port de Sóller"],
+    ["X", "X"],
+  ])("%j → %j", (input, expected) => {
+    expect(parseCityFilter(input)).toBe(expected);
+  });
+
+  it.each([[""], ["   "], ["x".repeat(81)], [undefined], [["Palma"]], [42]])(
+    "no filtra con %j",
+    (input) => {
+      expect(parseCityFilter(input)).toBeNull();
+    },
+  );
 });

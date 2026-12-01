@@ -554,6 +554,16 @@ isOneToOne: false
 "is_test_mode":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"list_salon_cities":
+{ Args: { "p_include_demo"?: boolean }; Returns: {
+              "city": string,"salons": number
+            }[]
+                           },
+"list_salons":
+{ Args: { "p_city"?: string,"p_include_demo"?: boolean }; Returns: {
+              "address": string,"city": string,"name": string,"slug": string
+            }[]
+                           },
 "merge_clients":
 { Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined
                            },

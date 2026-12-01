@@ -1,5 +1,5 @@
 import "server-only";
-import { parseSalonSearch } from "@cortame/core";
+import { parseCityFilter, parseSalonSearch } from "@cortame/core";
 import { isTestModeFromProcess } from "../env/test-mode";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import type { PanelSession } from "../auth/guard";
@@ -8,6 +8,16 @@ export interface DirectorySalon {
   slug: string;
   name: string;
   address: string | null;
+}
+
+export interface ListedSalon extends DirectorySalon {
+  /** Población, sacada de la dirección (ADR 0026). */
+  city: string | null;
+}
+
+export interface SalonCity {
+  city: string;
+  salons: number;
 }
 
 /**
@@ -28,6 +38,38 @@ export async function searchSalons(query: unknown): Promise<DirectorySalon[] | n
   });
   if (error || !data) return [];
   return data.map((row) => ({ slug: row.slug, name: row.name, address: row.address ?? null }));
+}
+
+/**
+ * Listado público de peluquerías (RF-3D, ADR 0026): los mismos salones y los mismos datos que
+ * el buscador, con o sin filtro de población. Lo llama el servidor con la clave secreta
+ * (anon no puede ejecutarlo). Lo que elige quien mira no se guarda ni se registra (RNF-41).
+ */
+export async function listSalons(city: unknown): Promise<ListedSalon[]> {
+  const supabase = createSupabaseAdminClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc("list_salons", {
+    p_city: parseCityFilter(city) ?? undefined,
+    p_include_demo: isTestModeFromProcess(),
+  });
+  if (error || !data) return [];
+  return data.map((row) => ({
+    slug: row.slug,
+    name: row.name,
+    address: row.address ?? null,
+    city: row.city ?? null,
+  }));
+}
+
+/** Poblaciones con peluquerías visibles y cuántas hay en cada una, para el filtro. */
+export async function listSalonCities(): Promise<SalonCity[]> {
+  const supabase = createSupabaseAdminClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc("list_salon_cities", {
+    p_include_demo: isTestModeFromProcess(),
+  });
+  if (error || !data) return [];
+  return data.map((row) => ({ city: row.city, salons: row.salons }));
 }
 
 /** Si el salón sale en el buscador. RLS: solo lo ve quien es miembro. */

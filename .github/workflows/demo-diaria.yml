@@ -67,7 +67,7 @@ jobs:
         if: steps.secretos.outputs.ok == 'true'
         run: |
           pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --yes \
-            "select app.demo_reset()"
+            "select app.demo_refresh()"
       - name: Borrar clientes inactivos
         # RGPD art. 5.1.e, RNF-55, ADR 0018: clientes sin ninguna cita en 24 meses, con su
         # historial. Va en este workflow porque ya se ejecuta cada noche como postgres.

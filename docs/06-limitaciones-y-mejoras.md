@@ -165,3 +165,9 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La exposición se considera tiempo dentro del salón**: la cita entera tiene que caber en el horario, aunque no ocupe al profesional.
 - **La agenda no dibuja las exposiciones de forma distinta**: se ve la cita entera. Mejora: marcar en la agenda el tramo en que el profesional está libre.
 
+## Listado de peluquerías y demo de diciembre (ADR 0026)
+
+- **El listado no pagina: muestra como mucho 100 salones.** Mejora: paginar o buscar dentro del listado cuando haya más.
+- **La población se saca de la dirección** (lo que hay tras la última coma, sin código postal). Si un salón escribe la dirección sin coma, sale en «Todas» pero no en ninguna población; «València» y «Valencia» cuentan como poblaciones distintas. Mejora: campo «población» propio en el alta y en el perfil del salón, con lista de municipios (INE).
+- **En producción el listado empieza vacío**: solo salen los salones que activan «Aparecer en el buscador» (ADR 0013).
+- **La demo de diciembre llega hasta el 31 de diciembre de 2026.** Pasada esa fecha, las citas fijas quedan en el pasado y `demo_reset` solo repone los próximos días. Mejora: que `demo_seed_december` reciba el mes y se ejecute cada mes en la demo diaria.
