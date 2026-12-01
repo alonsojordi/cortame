@@ -46,11 +46,11 @@ select lives_ok(
 );
 select is(
   (select a.contact_email from public.appointments a join public.clients c on c.id = a.client_id
-   where c.phone = '+34600000201'),
+   where c.salon_id = 'd1000000-0000-4000-8000-00000000000a' and c.phone = '+34600000201'),
   null, 'la cita no guarda email'
 );
 select is(
-  (select c.email from public.clients c where c.phone = '+34600000201'),
+  (select c.email from public.clients c where c.salon_id = 'd1000000-0000-4000-8000-00000000000a' and c.phone = '+34600000201'),
   null, 'ni la ficha'
 );
 
@@ -68,7 +68,7 @@ select is(
 );
 select is(
   (select a.contact_email from public.appointments a join public.clients c on c.id = a.client_id
-   where c.email = 'eva@example.com'),
+   where c.salon_id = 'd1000000-0000-4000-8000-00000000000a' and c.email = 'eva@example.com'),
   'eva@example.com', 'la cita guarda el email para el correo de confirmación'
 );
 select lives_ok(
@@ -83,11 +83,11 @@ select is(
   1, 'sigue habiendo una sola ficha'
 );
 select is(
-  (select count(*)::integer from public.appointments a join public.clients c on c.id = a.client_id where c.email = 'eva@example.com'),
+  (select count(*)::integer from public.appointments a join public.clients c on c.id = a.client_id where c.salon_id = 'd1000000-0000-4000-8000-00000000000a' and c.email = 'eva@example.com'),
   2, 'con las dos citas'
 );
 select is(
-  (select c.name from public.clients c where c.email = 'eva@example.com'),
+  (select c.name from public.clients c where c.salon_id = 'd1000000-0000-4000-8000-00000000000a' and c.email = 'eva@example.com'),
   'Eva', 'y la ficha no se reescribe desde una reserva pública'
 );
 
@@ -101,7 +101,7 @@ select lives_ok(
 );
 select is(
   (select count(*)::integer from public.appointments a join public.clients c on c.id = a.client_id
-   where c.phone = '+34600000102'),
+   where c.salon_id = 'd1000000-0000-4000-8000-00000000000a' and c.phone = '+34600000102'),
   0, 'la ficha con móvil no recibe la cita de otra persona'
 );
 
