@@ -1,5 +1,6 @@
 import "server-only";
 import { manageTokenSchema, Temporal } from "@cortame/core";
+import { describeItems } from "../appointments/items";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { managedState, type ManagedState } from "./state";
 import { hashManageToken } from "./token";
@@ -12,6 +13,8 @@ export interface ManagedAppointment {
   endsAt: Temporal.Instant;
   serviceId: string | null;
   serviceName: string;
+  /** Más de un servicio en la cita (RF-15): no se cambia de hora desde el enlace. */
+  isCombo: boolean;
   staffId: string;
   staffName: string;
   clientName: string;
@@ -52,6 +55,7 @@ export async function getManagedAppointment(
   const item = [...data.appointment_items].sort((a, b) => a.position - b.position)[0];
   if (!item) return null;
 
+  const described = describeItems(data.appointment_items);
   const startsAt = Temporal.Instant.from(data.starts_at);
   const endsAt = Temporal.Instant.from(data.ends_at);
   const state = managedState(
@@ -68,9 +72,10 @@ export async function getManagedAppointment(
     startsAt,
     endsAt,
     serviceId: item.service_id,
-    serviceName: item.service_name,
+    serviceName: described.serviceName,
+    isCombo: described.count > 1,
     staffId: item.staff_id,
-    staffName: item.staff?.name ?? "",
+    staffName: described.staffName,
     clientName: data.contact_name,
     salon: {
       slug: data.salons.slug,

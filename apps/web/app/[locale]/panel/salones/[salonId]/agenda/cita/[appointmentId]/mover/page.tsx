@@ -53,7 +53,8 @@ export default async function MoveAppointmentPage({
   const allowed = new Set(manageableStaff(access.role, team).map((s) => s.id));
   if (
     !isChangeable(appointment.status, appointment.end.epochMilliseconds, now.epochMilliseconds) ||
-    !allowed.has(appointment.staffId)
+    !allowed.has(appointment.staffId) ||
+    appointment.isCombo
   ) {
     return redirect({ href: detail, locale });
   }

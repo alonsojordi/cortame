@@ -35,3 +35,24 @@ El servicio por fases (aplicación, exposición, acabado) ya se definía (RF-14)
 - Las citas creadas antes de esta migración conservan su único tramo `active` completo: siguen bloqueando todo el tiempo. Solo las nuevas liberan la exposición.
 - La tira de días de la reserva muestra 14 días (`DAYS_SHOWN`): una ventana máxima mayor de 14 días todavía no se puede recorrer en pantalla. Está anotado en docs/06.
 - Las demos siguen guardando un tramo activo por cita.
+
+## Servicios combinados (RF-15)
+
+Una reserva puede llevar de dos a cuatro servicios distintos (`appointment_items` ya tenía una fila por servicio y `position`).
+
+**Reglas.**
+- Cada servicio es una forma rígida: sus fases van seguidas, sin esperas.
+- El cliente solo puede recibir una fase activa a la vez: las fases activas de todos los servicios no se cruzan, pero sí pueden caer dentro de la exposición de otro (el corte se hace mientras el tinte hace efecto).
+- Cada profesional que participa tiene que tener su tramo (de su primera a su última fase) dentro de uno de sus turnos, y sus fases activas libres de ausencias y de otras citas. Con dos profesionales, cada uno hace su parte con su propia duración (RF-11).
+
+**Dónde se calcula.** El orden y el reparto los calcula `packages/core/src/slots/combo.ts` (`placeCombo`, `comboAssignments`, `findComboSlots`): se prueban todos los órdenes (hasta 4! = 24), cada servicio se coloca en el primer desfase de 5 minutos donde no choca, y se queda el que termina antes (con empate, el orden en que el cliente eligió). Con «me da igual» se prueban las combinaciones de profesionales (hasta 24), preferidas las que usan a menos personas. Es un cálculo en TypeScript porque el orden óptimo es un problema de colocación, no de integridad.
+
+**Qué garantiza Postgres.** `public.book_combo` (solo `service_role`) recibe una lista de intentos (cada uno: servicio, profesional y desfase en minutos) y **no se fía del cálculo**: vuelve a sacar los tramos con `app.service_blocks`, exige desfase 0 para el primero, servicios distintos y reservables online, que cada profesional haga su servicio, y que las fases activas de distintos servicios no se solapen (`22023`). Después inserta un `appointment_items` y los tramos de cada servicio con `app.insert_segments`; la restricción de exclusión sigue impidiendo dos fases activas del mismo profesional (`23P01`, y se prueba el siguiente intento, como `book_appointment`).
+
+**Cambiar la hora de una cita combinada: no por ahora.** `reschedule_appointment_by_token`, `move_appointment` y `create_manual_appointment` solo conocen el primer servicio: moverían una cita combinada a medias. Un disparador (`appointments_block_combo_move`) rechaza cualquier cambio de `starts_at` en una cita con más de un servicio (`55000`), y la web no ofrece cambiar ni mover: el cliente la cancela y reserva de nuevo, o llama al salón; la agenda lo explica. Se anota en docs/06.
+
+**Interfaz.** Desde el listado de servicios, «Reservar más de un servicio» abre un formulario GET con casillas (sin JavaScript); el resto del flujo es el de siempre, con `?servicios=a,b` en la dirección. El resumen enseña la duración y el precio totales antes de confirmar. Donde antes se enseñaba «el servicio» de la cita (correo, avisos, agenda, enlace de gestión) se enseñan todos unidos con « + ».
+
+## Alternativas descartadas (servicios combinados)
+- **Calcular el orden en SQL**: duplicaría el motor y complicaría las pruebas; el servidor es de confianza y Postgres valida el resultado.
+- **Un servicio «virtual» combinado**: el salón tendría que crear todas las combinaciones, contra la premisa de sencillez.

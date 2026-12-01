@@ -1,5 +1,6 @@
 import "server-only";
 import { Temporal } from "@cortame/core";
+import { describeItems } from "./items";
 import type { PanelSession } from "../auth/guard";
 
 export interface UpcomingAppointment {
@@ -36,8 +37,8 @@ export async function listUpcomingAppointments(
     return {
       id: row.id,
       startsAt: Temporal.Instant.from(row.starts_at),
-      serviceName: item?.service_name ?? "",
-      staffName: item?.staff?.name ?? null,
+      serviceName: describeItems(row.appointment_items).serviceName,
+      staffName: describeItems(row.appointment_items).staffName || item?.staff?.name || null,
       clientName: row.contact_name,
       clientPhone: row.clients?.phone ?? "",
     };

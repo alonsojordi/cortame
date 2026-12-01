@@ -171,3 +171,10 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La población se saca de la dirección** (lo que hay tras la última coma, sin código postal). Si un salón escribe la dirección sin coma, sale en «Todas» pero no en ninguna población; «València» y «Valencia» cuentan como poblaciones distintas. Mejora: campo «población» propio en el alta y en el perfil del salón, con lista de municipios (INE).
 - **En producción el listado empieza vacío**: solo salen los salones que activan «Aparecer en el buscador» (ADR 0013).
 - **La demo de diciembre llega hasta el 31 de diciembre de 2026.** Pasada esa fecha, las citas fijas quedan en el pasado y `demo_reset` solo repone los próximos días. Mejora: que `demo_seed_december` reciba el mes y se ejecute cada mes en la demo diaria.
+
+## Servicios combinados (ADR 0024)
+
+- **No se cambia la hora de una cita con varios servicios** ni desde el enlace del cliente ni desde la agenda: se cancela y se reserva de nuevo (o se llama al salón). Mejora futura: mover todos los servicios juntos con el mismo motor (`findComboSlots`).
+- **El salón no apunta citas combinadas desde la agenda**: solo por la reserva pública. Mejora futura: la misma elección de varios servicios en «Apuntar cita».
+- **La cita combinada se dibuja en la columna del primer profesional** de la agenda del día; los demás ven los tramos como ocupados, pero no el bloque.
+- El motor prueba todos los órdenes (hasta 24) y hasta 24 combinaciones de profesionales por hora ofrecida: suficiente para salones de 1 a 5 personas.

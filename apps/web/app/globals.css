@@ -763,6 +763,36 @@ thead th {
   border-inline-start-color: var(--color-acento);
   background: var(--color-acento-suave);
 }
+/* Elegir varios servicios (RF-15): una casilla grande por fila. */
+.choice-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice-group > legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-weight: 600;
+}
+.choice-check {
+  flex-wrap: nowrap;
+  align-items: center;
+  cursor: pointer;
+}
+.choice-check > input {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  accent-color: var(--color-acento);
+}
+.choice-check > .choice-name {
+  flex: 1;
+}
+.choice-check:has(input:checked) {
+  border-inline-start-color: var(--color-acento);
+  background: var(--color-acento-suave);
+}
 /* Portada del salón (propuesta C1). */
 .salon-hero {
   display: flex;

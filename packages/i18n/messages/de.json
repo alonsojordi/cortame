@@ -543,7 +543,18 @@
     "nextFree": "Nächster freier Termin für {service}",
     "seeTimes": "Termine ansehen",
     "bookSoonest": "So bald wie möglich buchen",
-    "popular": "am beliebtesten"
+    "popular": "am beliebtesten",
+    "severalLink": "Mehr als eine Leistung buchen",
+    "severalTitle": "Leistungen wählen",
+    "severalHint": "Wähle zwei bis vier. Wir zeigen die Zeiten, zu denen alle passen.",
+    "severalLegend": "Leistungen",
+    "severalSubmit": "Weiter",
+    "severalMin": "Wähle mindestens zwei Leistungen.",
+    "severalMax": "Du kannst bis zu vier Leistungen wählen.",
+    "summaryServices": "Leistungen",
+    "summaryDuration": "Dauer",
+    "summaryPrice": "Preis",
+    "anyStaffSeveralHint": "Falls nötig, übernimmt jeden Teil eine andere Fachkraft."
   },
   "privacy": {
     "title": "Datenschutzinformationen zu Buchungen",
@@ -606,7 +617,8 @@
     },
     "cancelling": "Wird abgesagt…",
     "when": "Am {date} um {time} bei {staff}.",
-    "whenAny": "Am {date} um {time}."
+    "whenAny": "Am {date} um {time}.",
+    "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an."
   },
   "agenda": {
     "title": "Kalender",
@@ -697,7 +709,8 @@
       "error": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
     },
     "minutes": "{minutes} Min.",
-    "clientFile": "Kundenakte ansehen"
+    "clientFile": "Kundenakte ansehen",
+    "comboHint": "Dieser Termin hat mehrere Leistungen: Um die Zeit zu ändern, storniere ihn und trage einen neuen ein."
   },
   "nav": {
     "main": "Hauptmenü",

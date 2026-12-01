@@ -543,7 +543,18 @@
     "nextFree": "Próximo hueco libre para {service}",
     "seeTimes": "Ver huecos",
     "bookSoonest": "Reservar lo antes posible",
-    "popular": "el más pedido"
+    "popular": "el más pedido",
+    "severalLink": "Reservar más de un servicio",
+    "severalTitle": "Elige los servicios",
+    "severalHint": "Marca de dos a cuatro. Te damos las horas en las que caben todos.",
+    "severalLegend": "Servicios",
+    "severalSubmit": "Continuar",
+    "severalMin": "Elige al menos dos servicios.",
+    "severalMax": "Puedes elegir hasta cuatro servicios.",
+    "summaryServices": "Servicios",
+    "summaryDuration": "Duración",
+    "summaryPrice": "Precio",
+    "anyStaffSeveralHint": "Si hace falta, cada parte la hace un profesional distinto."
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",
@@ -606,7 +617,8 @@
     },
     "cancelling": "Cancelando…",
     "when": "El {date} a las {time} con {staff}.",
-    "whenAny": "El {date} a las {time}."
+    "whenAny": "El {date} a las {time}.",
+    "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón."
   },
   "agenda": {
     "title": "Agenda",
@@ -697,7 +709,8 @@
       "error": "No se ha podido guardar. Inténtalo de nuevo."
     },
     "minutes": "{minutes} min",
-    "clientFile": "Ver ficha del cliente"
+    "clientFile": "Ver ficha del cliente",
+    "comboHint": "Esta cita tiene varios servicios: para cambiar la hora, cancélala y apunta otra."
   },
   "nav": {
     "main": "Principal",

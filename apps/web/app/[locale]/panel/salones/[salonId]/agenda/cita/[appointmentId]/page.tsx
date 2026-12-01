@@ -163,11 +163,18 @@ export default async function AgendaAppointmentPage({
               {t("clientFile")}
             </Link>
           </p>
+          {changeable && appointment.isCombo ? (
+            <p className="hint" data-testid="combo-hint">
+              {t("comboHint")}
+            </p>
+          ) : null}
           {changeable ? (
             <div className="manage-actions">
-              <Link className="button-secondary" href={`${detail}/mover`}>
-                {t("move")}
-              </Link>
+              {appointment.isCombo ? null : (
+                <Link className="button-secondary" href={`${detail}/mover`}>
+                  {t("move")}
+                </Link>
+              )}
               <Link
                 className="button-secondary"
                 href={{ pathname: detail, query: { paso: "cancelar" } }}

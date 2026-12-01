@@ -100,6 +100,12 @@ export default async function ManageAppointmentPage({
         {isNew && appointment.state === "active" ? <p className="hint">{t("keepLink")}</p> : null}
       </section>
 
+      {appointment.isCombo && appointment.state === "active" && !confirmCancel ? (
+        <p className="hint" data-testid="combo-hint">
+          {t("comboHint")}
+        </p>
+      ) : null}
+
       {confirmCancel ? (
         <div className="manage-actions">
           <form action={cancelAppointment}>
@@ -112,10 +118,15 @@ export default async function ManageAppointmentPage({
         </div>
       ) : appointment.state === "active" ? (
         <div className="manage-actions">
-          <Link className="button-primary" href={`/cita/${token}/cambiar`}>
-            {t("change")}
-          </Link>
-          <Link className="button-secondary" href={`/cita/${token}?paso=cancelar`}>
+          {appointment.isCombo ? null : (
+            <Link className="button-primary" href={`/cita/${token}/cambiar`}>
+              {t("change")}
+            </Link>
+          )}
+          <Link
+            className={appointment.isCombo ? "button-primary" : "button-secondary"}
+            href={`/cita/${token}?paso=cancelar`}
+          >
             {t("cancel")}
           </Link>
         </div>
