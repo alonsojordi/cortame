@@ -10,6 +10,8 @@ import { isLocale } from "@cortame/i18n";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { serverEnv } from "../env";
+import { isTestModeFromProcess } from "../env/test-mode";
+import { TEST_USER_EMAIL, TEST_USER_NAME } from "./test-user";
 import { createSupabaseServerClient } from "../supabase/server";
 
 /**
@@ -51,7 +53,12 @@ export async function signInWithPassword(
   _prev: PasswordFormState,
   formData: FormData,
 ): Promise<PasswordFormState> {
-  const email = text(formData, "email");
+  // En la web de prueba, el usuario "test" es la cuenta de prueba (ADR 0017).
+  const typed = text(formData, "email");
+  const email =
+    isTestModeFromProcess() && typed.trim().toLowerCase() === TEST_USER_NAME
+      ? TEST_USER_EMAIL
+      : typed;
   const parsed = passwordSignInSchema.safeParse({ email, password: text(formData, "password") });
   if (!parsed.success) return { status: "wrong", email };
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Temporal } from "../time";
 import {
-  dayComb,
+  dayCells,
   findSlots,
   nearestSlots,
   weeklyRangesOnDate,
@@ -283,8 +283,8 @@ describe("nearestSlots", () => {
   });
 });
 
-describe("dayComb", () => {
-  it("pone una púa por cada 15 minutos del horario del salón y marca las libres", () => {
+describe("dayCells", () => {
+  it("pone una celda por cada 15 minutos del horario del salón y marca las libres", () => {
     const salonHours = allWeek("09:30", "10:30");
     const [day] = findSlots(
       query({
@@ -299,7 +299,7 @@ describe("dayComb", () => {
         ],
       }),
     );
-    const comb = dayComb(date("2026-12-03"), salonHours, MADRID, must(day).slots);
-    expect(comb.map((t) => t.free)).toEqual([false, true, true, false]);
+    const cells = dayCells(date("2026-12-03"), salonHours, MADRID, must(day).slots);
+    expect(cells.map((t) => t.free)).toEqual([false, true, true, false]);
   });
 });

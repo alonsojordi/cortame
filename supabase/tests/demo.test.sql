@@ -6,7 +6,7 @@
 -- - El gestor demo solo ve sus salones demo (acceso cruzado).
 begin;
 
-select plan(30);
+select plan(33);
 
 -- Estructura y permisos
 select has_table('app', 'demo_accounts', 'existe app.demo_accounts');
@@ -21,12 +21,12 @@ select ok(not has_function_privilege('anon', 'app.demo_reset()', 'execute'), 'an
 select ok(not has_function_privilege('service_role', 'app.demo_reset()', 'execute'), 'service_role no restablece la demo');
 select ok(not has_function_privilege('anon', 'public.demo_directory()', 'execute'), 'anon no lee el directorio demo');
 select ok(not has_function_privilege('authenticated', 'public.demo_directory()', 'execute'), 'authenticated no lee el directorio demo');
-select ok(not has_function_privilege('authenticated', 'public.demo_salon_ids()', 'execute'), 'authenticated no lista los salones demo');
+select hasnt_function('public', 'demo_salon_ids', 'ya no existe la lista de salones para una administración demo');
 select ok(
   (select bool_and(p.prosecdef and 'search_path=""' = any (p.proconfig)) from pg_catalog.pg_proc p
    where p.oid in ('app.demo_reset()'::regprocedure, 'app.is_demo_salon(uuid)'::regprocedure,
                    'public.is_demo_salon(uuid)'::regprocedure, 'public.demo_account_kind()'::regprocedure,
-                   'public.demo_directory()'::regprocedure, 'public.demo_salon_ids()'::regprocedure)),
+                   'public.demo_directory()'::regprocedure)),
   'las funciones de la demo son security definer con search_path vacío'
 );
 
@@ -120,6 +120,16 @@ select is(
   2,
   'el directorio demo anuncia las dos peluquerías'
 );
+
+-- La cuenta de prueba test/test (ADR 0017): una sola cuenta demo, con la contraseña "test"
+-- guardada con bcrypt, y ninguna cuenta de administración demo.
+select is((select count(*)::integer from app.demo_accounts), 1, 'hay una sola cuenta demo');
+select ok(
+  (select u.encrypted_password = extensions.crypt('test', u.encrypted_password)
+   from auth.users u where u.email = 'test@example.com'),
+  'la cuenta test@example.com tiene la contraseña "test"'
+);
+select ok(not exists (select 1 from auth.users where email = 'demo-admin@example.com'), 'no hay administrador demo');
 
 -- Sin modo prueba (producción): no se restablece ni se anuncia.
 update app.environment set test_mode = false;
