@@ -53,7 +53,10 @@ test.describe("app instalable y avisos (RF-44)", () => {
 
   test("el propietario activa y desactiva los avisos de su dispositivo", async ({
     page,
+    context,
   }, testInfo) => {
+    // Chromium sin interfaz parte con el permiso de avisos en «denegado».
+    await context.grantPermissions(["notifications"]);
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const endpoint = `https://updates.push.services.mozilla.com/wpush/v2/${stamp}`;
     await page.addInitScript(
@@ -113,6 +116,18 @@ test.describe("app instalable y avisos (RF-44)", () => {
           ).length,
       )
       .toBe(0);
+  });
+
+  test("si el navegador tiene los avisos bloqueados, lo explica", async ({ page }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    await createOwnedSalon(page, `avisos-no-${stamp}@example.com`, `Peluqueria Bloqueo ${stamp}`);
+    await page.addInitScript(() => {
+      Object.defineProperty(Notification, "permission", { get: () => "denied" });
+    });
+    await page.goto("/panel/avisos");
+    await expect(page.getByText(/Tienes los avisos bloqueados/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Activar avisos" })).toHaveCount(0);
+    await expectNoA11yViolations(page);
   });
 
   test.describe("iPhone sin añadir a la pantalla de inicio", () => {
