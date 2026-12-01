@@ -12,7 +12,9 @@ interface Props {
   testMode: boolean;
   slug: string;
   salonName: string;
-  serviceId: string;
+  /** Un servicio o, en una reserva combinada (RF-15), varios. */
+  serviceId?: string;
+  serviceIds?: string[];
   staffId: string;
   startsAt: string;
   time: string;
@@ -84,7 +86,11 @@ export function BookingForm(props: Props) {
   return (
     <form className="stack booking-form" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="slug" value={props.slug} />
-      <input type="hidden" name="serviceId" value={props.serviceId} />
+      {props.serviceIds ? (
+        <input type="hidden" name="serviceIds" value={props.serviceIds.join(",")} />
+      ) : (
+        <input type="hidden" name="serviceId" value={props.serviceId ?? ""} />
+      )}
       <input type="hidden" name="staffId" value={props.staffId} />
       <input type="hidden" name="startsAt" value={props.startsAt} />
       <input type="hidden" name="powSalt" value={challenge?.salt ?? ""} />

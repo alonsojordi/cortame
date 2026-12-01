@@ -99,7 +99,7 @@ export async function rescheduleAppointment(formData: FormData): Promise<void> {
   const appointment = await getManagedAppointment(token);
   if (!appointment) redirect(managePath(locale, token));
   if (appointment.state === "locked") redirect(managePath(locale, token, "", { aviso: "tarde" }));
-  if (appointment.state !== "active") redirect(managePath(locale, token));
+  if (appointment.state !== "active" || appointment.isCombo) redirect(managePath(locale, token));
 
   const salon = await getBookingSalon(appointment.salon.slug);
   const service = salon?.services.find((s) => s.id === appointment.serviceId);

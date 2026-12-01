@@ -3,6 +3,7 @@ import {
   ANY_STAFF,
   bookingRequestSchema,
   bookingStepSchema,
+  comboBookingRequestSchema,
   attendanceSchema,
   cancelAppointmentSchema,
   manageTokenSchema,
@@ -54,7 +55,53 @@ describe("bookingStepSchema", () => {
   it("ignora valores manipulados de la dirección en vez de fallar", () => {
     expect(
       bookingStepSchema.parse({ servicio: "x", profesional: "any", dia: "2026-02-30x" }),
-    ).toEqual({ servicio: undefined, profesional: "any", dia: undefined, hora: undefined });
+    ).toEqual({
+      servicio: undefined,
+      servicios: [],
+      profesional: "any",
+      dia: undefined,
+      hora: undefined,
+    });
+  });
+
+  it("lee varios servicios en una lista o repetidos, sin repetidos ni ids falsos", () => {
+    const a = "11111111-1111-4111-8111-111111111111";
+    const b = "22222222-2222-4222-8222-222222222222";
+    expect(bookingStepSchema.parse({ servicios: `${a},${b},${a},x` }).servicios).toEqual([a, b]);
+    expect(bookingStepSchema.parse({ servicios: [a, b] }).servicios).toEqual([a, b]);
+    expect(bookingStepSchema.parse({}).servicios).toEqual([]);
+  });
+});
+
+describe("comboBookingRequestSchema", () => {
+  const ids = [1, 2, 3, 4, 5].map(
+    (n) => `${n}${n}${n}${n}${n}${n}${n}${n}-1111-4111-8111-111111111111`,
+  );
+  const base = {
+    staffId: "any",
+    startsAt: "2026-12-03T09:45:00Z",
+    name: "Ana",
+    phone: "600 11 22 33",
+    email: "ana@example.com",
+    privacy: "on",
+  };
+  it("acepta de dos a cuatro servicios distintos", () => {
+    expect(
+      comboBookingRequestSchema.safeParse({ ...base, serviceIds: ids.slice(0, 2).join(",") })
+        .success,
+    ).toBe(true);
+    expect(
+      comboBookingRequestSchema.safeParse({ ...base, serviceIds: ids.slice(0, 4).join(",") })
+        .success,
+    ).toBe(true);
+  });
+  it.each([
+    ["uno solo", ids.slice(0, 1).join(",")],
+    ["cinco", ids.join(",")],
+    ["repetidos", `${ids[0]},${ids[0]}`],
+    ["vacío", ""],
+  ])("rechaza %s", (_, serviceIds) => {
+    expect(comboBookingRequestSchema.safeParse({ ...base, serviceIds }).success).toBe(false);
   });
 });
 

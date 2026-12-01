@@ -148,7 +148,10 @@ export async function notifyAppointment(
         salonName: salon.name,
         dateLabel: longDate(localDate(start, salon.time_zone), locale),
         timeLabel: timeLabel(start, salon.time_zone),
-        serviceName: item.service_name,
+        serviceName: appointment.appointment_items
+          .toSorted((a, b) => a.position - b.position)
+          .map((i) => i.service_name)
+          .join(" + "),
         url: panelUrl(
           locale,
           `/panel/salones/${appointment.salon_id}/agenda/cita/${appointment.id}`,

@@ -165,3 +165,9 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La exposición se considera tiempo dentro del salón**: la cita entera tiene que caber en el horario, aunque no ocupe al profesional.
 - **La agenda no dibuja las exposiciones de forma distinta**: se ve la cita entera. Mejora: marcar en la agenda el tramo en que el profesional está libre.
 
+## Servicios combinados (ADR 0024)
+
+- **No se cambia la hora de una cita con varios servicios** ni desde el enlace del cliente ni desde la agenda: se cancela y se reserva de nuevo (o se llama al salón). Mejora futura: mover todos los servicios juntos con el mismo motor (`findComboSlots`).
+- **El salón no apunta citas combinadas desde la agenda**: solo por la reserva pública. Mejora futura: la misma elección de varios servicios en «Apuntar cita».
+- **La cita combinada se dibuja en la columna del primer profesional** de la agenda del día; los demás ven los tramos como ocupados, pero no el bloque.
+- El motor prueba todos los órdenes (hasta 24) y hasta 24 combinaciones de profesionales por hora ofrecida: suficiente para salones de 1 a 5 personas.

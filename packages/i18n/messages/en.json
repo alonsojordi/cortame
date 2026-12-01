@@ -543,7 +543,18 @@
     "nextFree": "Next free slot for {service}",
     "seeTimes": "See times",
     "bookSoonest": "Book the soonest slot",
-    "popular": "most popular"
+    "popular": "most popular",
+    "severalLink": "Book more than one service",
+    "severalTitle": "Choose your services",
+    "severalHint": "Pick two to four. We show the times when all of them fit.",
+    "severalLegend": "Services",
+    "severalSubmit": "Continue",
+    "severalMin": "Pick at least two services.",
+    "severalMax": "You can pick up to four services.",
+    "summaryServices": "Services",
+    "summaryDuration": "Duration",
+    "summaryPrice": "Price",
+    "anyStaffSeveralHint": "If needed, each part is done by a different professional."
   },
   "privacy": {
     "title": "Privacy information for bookings",
@@ -606,7 +617,8 @@
     },
     "cancelling": "Cancelling…",
     "when": "On {date} at {time} with {staff}.",
-    "whenAny": "On {date} at {time}."
+    "whenAny": "On {date} at {time}.",
+    "comboHint": "This appointment has several services. To change the time, cancel it and book again, or call the salon."
   },
   "agenda": {
     "title": "Agenda",
@@ -697,7 +709,8 @@
       "error": "It couldn't be saved. Please try again."
     },
     "minutes": "{minutes} min",
-    "clientFile": "View client file"
+    "clientFile": "View client file",
+    "comboHint": "This appointment has several services: to change the time, cancel it and add a new one."
   },
   "nav": {
     "main": "Main",
