@@ -18,3 +18,4 @@ export * from "./schemas/client";
 export * from "./csv";
 export * from "./schemas/push";
 export * from "./import/plan";
+export * from "./agenda/series";

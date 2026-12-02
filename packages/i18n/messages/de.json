@@ -706,7 +706,8 @@
       "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
       "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
       "review": "Prüfe die markierten Felder.",
-      "contact": "Gib die Handynummer oder die E-Mail des Kunden an, mindestens eins."
+      "contact": "Gib die Handynummer oder die E-Mail des Kunden an, mindestens eins.",
+      "repeat": "Wähle die Anzahl der Termine oder ein Enddatum (2 bis 52 Termine)."
     },
     "notice": {
       "created": "Termin eingetragen.",
@@ -718,7 +719,39 @@
     "minutes": "{minutes} Min.",
     "clientFile": "Kundenakte ansehen",
     "comboHint": "Dieser Termin hat mehrere Leistungen: Um die Zeit zu ändern, storniere ihn und trage einen neuen ein.",
-    "contactHint": "Gib die Handynummer, die E-Mail oder beides an: eins reicht."
+    "contactHint": "Gib die Handynummer, die E-Mail oder beides an: eins reicht.",
+    "repeatTitle": "Wiederholen",
+    "repeatEvery": "Wiederholen alle",
+    "repeatNone": "Nicht wiederholen",
+    "repeatWeeks": "{count, plural, one {# Woche} other {# Wochen}}",
+    "repeatCount": "Anzahl der Termine",
+    "repeatUntil": "Bis zum Tag (optional)",
+    "repeatHint": "Belegte Termine oder Schließtage werden nie erzwungen: Wir zeigen sie dir, damit du eine andere Zeit wählen kannst.",
+    "series": {
+      "title": "Terminserie",
+      "client": "Kunde",
+      "service": "Leistung",
+      "staff": "Mitarbeiter",
+      "every": "Wiederholt sich alle",
+      "created": "Erstellte Termine: {created} von {total}",
+      "conflictsTitle": "Termine, die nicht gebucht werden konnten",
+      "conflictsHint": "Diese Zeiten waren belegt oder der Salon war geschlossen. Wähle für jede eine andere Zeit.",
+      "pickOther": "Andere Zeit wählen",
+      "appointmentsTitle": "Termine der Serie",
+      "inSeries": "Dieser Termin gehört zu einer Serie.",
+      "view": "Serie ansehen",
+      "cancel": "Serie absagen",
+      "cancelTitle": "Ganze Serie absagen?",
+      "cancelHint": "Alle zukünftigen Termine der Serie werden abgesagt. Vergangene bleiben unverändert.",
+      "cancelSubmit": "Ja, Serie absagen",
+      "back": "Nein, zurück",
+      "notices": {
+        "creada": "Serie erstellt.",
+        "cancelada": "Serie abgesagt.",
+        "serieVacia": "Kein Termin der Serie war frei."
+      },
+      "errorGeneric": "Die Serie konnte nicht abgesagt werden. Bitte versuche es erneut."
+    }
   },
   "nav": {
     "main": "Hauptmenü",
