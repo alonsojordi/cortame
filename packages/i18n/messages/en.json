@@ -35,7 +35,6 @@
       "error": "We couldn't send the link. Try again in a minute.",
       "linkInvalid": "That link no longer works: it has expired or was already used. Request a new one.",
       "salonBody": "For whoever runs the salon and for each professional on the team.",
-      "otherWays": "Other ways to sign in",
       "withPassword": "Sign in with a password",
       "createAccount": "Create an account with a password"
     },
@@ -77,7 +76,7 @@
     },
     "remember": {
       "label": "Remember me on this device",
-      "hint": "If you tick it, we store a cookie so you don't have to sign in again for 400 days. Otherwise, your session ends when you close the browser. Don't tick it on a shared computer.",
+      "hint": "We keep a cookie for 400 days. Don't tick it on a shared computer.",
       "link": "Cookie policy"
     }
   },

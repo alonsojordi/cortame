@@ -35,7 +35,6 @@
       "error": "No hemos podido enviar el enlace. Prueba de nuevo en un minuto.",
       "linkInvalid": "Ese enlace ya no sirve: ha caducado o ya se usó. Pide uno nuevo.",
       "salonBody": "Para quien lleva el salón y para cada profesional del equipo.",
-      "otherWays": "Otras formas de entrar",
       "withPassword": "Entrar con contraseña",
       "createAccount": "Crear una cuenta con contraseña"
     },
@@ -77,7 +76,7 @@
     },
     "remember": {
       "label": "Recordarme en este dispositivo",
-      "hint": "Si la marcas, guardamos una cookie para que no tengas que entrar de nuevo durante 400 días. Si no, la sesión se cierra al cerrar el navegador. No la marques en un ordenador compartido.",
+      "hint": "Guardamos una cookie durante 400 días. No la marques en un ordenador compartido.",
       "link": "Política de cookies"
     }
   },
