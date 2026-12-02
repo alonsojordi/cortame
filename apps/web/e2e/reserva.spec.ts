@@ -26,11 +26,18 @@ test.describe("reserva pública (RF-31)", () => {
 
     // Paso 1: servicio, con la portada del salón (propuesta C1)
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
-    await expect(client.getByText("Paso 1 de 4")).toBeVisible();
+    await expect(client.getByText("Paso 1 de 4: Servicio")).toBeVisible();
     const hero = client.getByRole("region", { name: salonName });
     await expect(hero.getByRole("listitem").filter({ hasText: "2 profesionales" })).toBeVisible();
     await expect(hero.getByText(/^Próximo hueco libre para /)).toBeVisible();
-    await expect(hero.getByRole("link", { name: "Ver huecos" })).toBeVisible();
+    // Una sola acción principal: el botón fijo; el hero no repite otro botón para lo mismo.
+    await expect(hero.getByRole("link")).toHaveCount(0);
+    // «Si no puedes venir» va después de los servicios, para que el primer paso sea lo primero.
+    const policyY =
+      (await client.getByRole("heading", { name: "Si no puedes venir" }).boundingBox())?.y ?? 0;
+    const firstServiceY =
+      (await client.getByRole("link", { name: /Corte/ }).first().boundingBox())?.y ?? 0;
+    expect(policyY).toBeGreaterThan(firstServiceY);
     await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
@@ -131,7 +138,7 @@ test.describe("reserva pública (RF-31)", () => {
     const first = await clientPage(browser, page, randomIp());
     await first.goto(`/s/${slug}`);
     await first.getByRole("link", { name: /Corte/ }).click();
-    await expect(first.getByText("Paso 2 de 3")).toBeVisible();
+    await expect(first.getByText("Paso 2 de 3: Día y hora")).toBeVisible();
     await first.locator(".times a").first().click();
     await expect(first.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
 
@@ -200,7 +207,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(initial).toHaveAttribute("aria-hidden", "true");
 
     // El paso es solo texto: sin adornos que el lector de pantalla tenga que saltar.
-    await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4");
+    await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4: Servicio");
 
     await expectNoA11yViolations(client);
     await client.emulateMedia({ colorScheme: "dark" });
