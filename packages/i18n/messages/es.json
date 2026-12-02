@@ -623,7 +623,8 @@
     "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón.",
     "keepLinkNoEmail": "No nos has dado un email, así que no te enviaremos nada. Guarda este enlace: es la única forma de cambiar o cancelar la cita desde aquí. Si lo pierdes, llama al salón.",
     "copyLink": "Copiar el enlace de mi cita",
-    "copied": "Enlace copiado"
+    "copied": "Enlace copiado",
+    "repeat": "Repetir esta cita"
   },
   "agenda": {
     "title": "Agenda",
@@ -705,7 +706,8 @@
       "forbidden": "No puedes cambiar la agenda de este profesional.",
       "generic": "No se ha podido guardar. Inténtalo de nuevo.",
       "review": "Revisa los campos marcados.",
-      "contact": "Escribe el móvil o el email del cliente, al menos uno."
+      "contact": "Escribe el móvil o el email del cliente, al menos uno.",
+      "repeat": "Elige cuántas citas o hasta qué día (entre 2 y 52 citas)."
     },
     "notice": {
       "created": "Cita apuntada.",
@@ -717,7 +719,39 @@
     "minutes": "{minutes} min",
     "clientFile": "Ver ficha del cliente",
     "comboHint": "Esta cita tiene varios servicios: para cambiar la hora, cancélala y apunta otra.",
-    "contactHint": "Escribe el móvil, el email o los dos: con uno basta."
+    "contactHint": "Escribe el móvil, el email o los dos: con uno basta.",
+    "repeatTitle": "Repetir",
+    "repeatEvery": "Repetir cada",
+    "repeatNone": "No repetir",
+    "repeatWeeks": "{count, plural, one {# semana} other {# semanas}}",
+    "repeatCount": "Número de citas",
+    "repeatUntil": "Hasta el día (opcional)",
+    "repeatHint": "Las fechas ocupadas o con el salón cerrado no se fuerzan: te las mostramos para que elijas otra hora.",
+    "series": {
+      "title": "Serie de citas",
+      "client": "Cliente",
+      "service": "Servicio",
+      "staff": "Profesional",
+      "every": "Se repite cada",
+      "created": "Citas creadas: {created} de {total}",
+      "conflictsTitle": "Fechas que no se han podido reservar",
+      "conflictsHint": "Esas horas ya estaban ocupadas o el salón estaba cerrado. Elige otra hora para cada una.",
+      "pickOther": "Elegir otra hora",
+      "appointmentsTitle": "Citas de la serie",
+      "inSeries": "Esta cita forma parte de una serie.",
+      "view": "Ver la serie",
+      "cancel": "Cancelar la serie",
+      "cancelTitle": "¿Cancelar toda la serie?",
+      "cancelHint": "Se cancelarán todas las citas futuras de la serie. Las pasadas no cambian.",
+      "cancelSubmit": "Sí, cancelar la serie",
+      "back": "No, volver",
+      "notices": {
+        "creada": "Serie creada.",
+        "cancelada": "Serie cancelada.",
+        "serieVacia": "Ninguna fecha de la serie estaba libre."
+      },
+      "errorGeneric": "No se ha podido cancelar la serie. Inténtalo de nuevo."
+    }
   },
   "nav": {
     "main": "Principal",

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useId, type FormEvent } from "react";
+import { SERIES_INTERVALS } from "@cortame/core";
 import { ErrorSummary } from "@/components/form/error-summary";
 import { createAppointment, type ManualField, type ManualState } from "@/server/agenda/actions";
 
@@ -126,6 +127,41 @@ export function ManualAppointmentForm(props: Props) {
         <input id={`${id}-walk-in`} name="walkIn" type="checkbox" />
         <label htmlFor={`${id}-walk-in`}>{t("walkIn")}</label>
       </div>
+
+      <fieldset className="field">
+        <legend>{t("repeatTitle")}</legend>
+        <label htmlFor={`${id}-repeat-every`}>{t("repeatEvery")}</label>
+        <select
+          id={`${id}-repeat-every`}
+          name="repeatEvery"
+          defaultValue=""
+          aria-invalid={invalid.includes("repeat") ? true : undefined}
+          aria-describedby={describedBy("repeat", `${id}-repeat-hint`)}
+        >
+          <option value="">{t("repeatNone")}</option>
+          {SERIES_INTERVALS.map((weeks) => (
+            <option key={weeks} value={weeks}>
+              {t("repeatWeeks", { count: weeks })}
+            </option>
+          ))}
+        </select>
+        <label htmlFor={`${id}-repeat-count`}>{t("repeatCount")}</label>
+        <input
+          id={`${id}-repeat-count`}
+          name="repeatCount"
+          type="number"
+          inputMode="numeric"
+          min={2}
+          max={52}
+          defaultValue={8}
+        />
+        <label htmlFor={`${id}-repeat-until`}>{t("repeatUntil")}</label>
+        <input id={`${id}-repeat-until`} name="repeatUntil" type="date" />
+        <p className="hint" id={`${id}-repeat-hint`}>
+          {t("repeatHint")}
+        </p>
+        {fieldError("repeat")}
+      </fieldset>
 
       <button className="button-primary booking-submit" type="submit" disabled={pending}>
         {pending ? t("submitting") : t("submit", { time: props.time })}

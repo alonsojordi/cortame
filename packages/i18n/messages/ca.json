@@ -623,7 +623,8 @@
     "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló.",
     "keepLinkNoEmail": "No ens has donat cap correu, així que no t’enviarem res. Desa aquest enllaç: és l’única manera de canviar o cancel·lar la cita des d’aquí. Si el perds, truca al saló.",
     "copyLink": "Copia l’enllaç de la meva cita",
-    "copied": "Enllaç copiat"
+    "copied": "Enllaç copiat",
+    "repeat": "Repetir aquesta cita"
   },
   "agenda": {
     "title": "Agenda",
@@ -705,7 +706,8 @@
       "forbidden": "No pots canviar l'agenda d'aquest professional.",
       "generic": "No s'ha pogut desar. Torna-ho a provar.",
       "review": "Revisa els camps marcats.",
-      "contact": "Escriu el mòbil o el correu del client, almenys un."
+      "contact": "Escriu el mòbil o el correu del client, almenys un.",
+      "repeat": "Tria quantes cites o fins a quin dia (entre 2 i 52 cites)."
     },
     "notice": {
       "created": "Cita apuntada.",
@@ -717,7 +719,39 @@
     "minutes": "{minutes} min",
     "clientFile": "Veure la fitxa del client",
     "comboHint": "Aquesta cita té diversos serveis: per canviar l'hora, cancel·la-la i apunta'n una altra.",
-    "contactHint": "Escriu el mòbil, el correu o tots dos: amb un n’hi ha prou."
+    "contactHint": "Escriu el mòbil, el correu o tots dos: amb un n’hi ha prou.",
+    "repeatTitle": "Repetir",
+    "repeatEvery": "Repetir cada",
+    "repeatNone": "No repetir",
+    "repeatWeeks": "{count, plural, one {# setmana} other {# setmanes}}",
+    "repeatCount": "Nombre de cites",
+    "repeatUntil": "Fins al dia (opcional)",
+    "repeatHint": "Les dates ocupades o amb el saló tancat no es forcen: te les mostrem perquè triïs una altra hora.",
+    "series": {
+      "title": "Sèrie de cites",
+      "client": "Client",
+      "service": "Servei",
+      "staff": "Professional",
+      "every": "Es repeteix cada",
+      "created": "Cites creades: {created} de {total}",
+      "conflictsTitle": "Dates que no s'han pogut reservar",
+      "conflictsHint": "Aquestes hores ja estaven ocupades o el saló era tancat. Tria una altra hora per a cadascuna.",
+      "pickOther": "Triar una altra hora",
+      "appointmentsTitle": "Cites de la sèrie",
+      "inSeries": "Aquesta cita forma part d'una sèrie.",
+      "view": "Veure la sèrie",
+      "cancel": "Cancel·lar la sèrie",
+      "cancelTitle": "Cancel·lar tota la sèrie?",
+      "cancelHint": "Es cancel·laran totes les cites futures de la sèrie. Les passades no canvien.",
+      "cancelSubmit": "Sí, cancel·lar la sèrie",
+      "back": "No, tornar",
+      "notices": {
+        "creada": "Sèrie creada.",
+        "cancelada": "Sèrie cancel·lada.",
+        "serieVacia": "Cap data de la sèrie estava lliure."
+      },
+      "errorGeneric": "No s'ha pogut cancel·lar la sèrie. Torna-ho a provar."
+    }
   },
   "nav": {
     "main": "Principal",

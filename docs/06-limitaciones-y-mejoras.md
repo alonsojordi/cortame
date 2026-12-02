@@ -179,6 +179,11 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La cita combinada se dibuja en la columna del primer profesional** de la agenda del día; los demás ven los tramos como ocupados, pero no el bloque.
 - El motor prueba todos los órdenes (hasta 24) y hasta 24 combinaciones de profesionales por hora ofrecida: suficiente para salones de 1 a 5 personas.
 
+## Repetir mi última cita (RF-39)
+
+- El botón «Repetir esta cita» sale en la página del enlace de una cita **pasada o cancelada** (la activa se cambia o se cancela). Lleva el mismo servicio (o servicios) y profesional como parámetros de la página de reserva, sin datos personales.
+- No se prerrellenan nombre, móvil ni email: el cliente los escribe de nuevo (sin cuenta y sin guardar nada que no haya escrito él). Mejora futura: recordar los datos en su navegador con su permiso.
+
 ## Reservar con móvil o con email (ADR 0025)
 
 - **Quien reserva solo con el móvil no recibe confirmación ni recordatorio**: no hay envío de SMS ni de WhatsApp (de pago y pendientes del dominio y del prompt 4). Para gestionar su cita depende de guardar el enlace de la pantalla de confirmación. Mejora: SMS o WhatsApp automáticos y botón «Añadir al calendario».
@@ -186,3 +191,14 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Las fichas sin móvil no se pueden reimportar** desde la exportación del salón hasta que la importación admita filas solo con email.
 - **Una ficha con móvil y otra solo con email de la misma persona no se unen solas**: el salón las une a mano («Unir con otra ficha»).
 - **El email de la reserva no se verifica**: quien escribe el email de otra persona sin móvil mete su cita en la ficha de esa persona (igual que ya pasaba con el móvil). Mejora: verificar el email o el móvil.
+
+## Citas recurrentes (RF-29, ADR 0027)
+
+- **Solo se crean desde «Apuntar cita» de la agenda**, no desde la reserva pública. Mejora: que el cliente reserve una serie con su enlace.
+- **Las fechas que no se pueden reservar no se guardan**: se ven en la página de resultado y se pierden al salir de ella. Mejora: lista de «pendientes de recolocar» en la ficha del cliente.
+- **Mover una cita de la serie no recalcula las siguientes.** Mejora: «mover esta y las siguientes».
+- **No se pueden añadir más citas a una serie ya creada** (se crea otra). Mejora: ampliar la serie.
+
+## Lista de espera (RF-38): pendiente
+
+- Depende del prompt 4 (infraestructura de correo con dominio propio), que no se hace hasta que Jordi compre el dominio: el aviso «se ha liberado un hueco» necesita enviar correos a quien está en la lista. Sin ese envío, la lista no sirve. Queda anotada para cuando exista el dominio y el SMTP propio.

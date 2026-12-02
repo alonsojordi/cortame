@@ -158,6 +158,12 @@ export const cancelAppointmentSchema = z.object({
   appointmentId: z.uuid(),
 });
 
+/** Cancelar las citas futuras de una serie desde la agenda (RF-29). */
+export const cancelSeriesSchema = z.object({
+  salonId: z.uuid(),
+  seriesId: z.uuid(),
+});
+
 /** Ha llegado, no ha venido o deshacer (RF-26), y adónde volver después. */
 export const ATTENDANCE_ACTIONS = ["arrived", "no_show", "undo"] as const;
 export type AttendanceAction = (typeof ATTENDANCE_ACTIONS)[number];
