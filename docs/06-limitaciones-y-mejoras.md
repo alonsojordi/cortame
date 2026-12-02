@@ -208,3 +208,12 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La vista rápida enseña las horas del primer servicio del salón**, con cualquiera del equipo, en los próximos 7 días. Mejora: elegir el servicio y el día desde el propio resultado.
 - **Solo los 10 primeros salones de cada página llevan horas**: cada uno cuesta varias consultas. Mejora: calcular las horas en la base de datos o guardarlas unos minutos en caché cuando haya muchos salones.
 - **El buscador se actualiza al escribir** con una pausa de 350 ms y sin guardar nada del texto (RNF-41); cada pausa es una petición al servidor. Mejora: límite de peticiones por IP si hace falta.
+
+## Informes sencillos (RF-72, ADR 0028)
+
+- **Sin ingresos ni propinas**: no hay cobros registrados. Llegarán con el depósito y la suscripción (prompt 13, de pago y pendiente de decisiones de Jordi).
+- **Las cancelaciones tardías no distinguen quién canceló**: si cancela el salón con menos de 24 horas, también cuenta. Mejora: guardar quién canceló (`cancelled_by`) y contar solo las del cliente.
+- **El umbral de 24 horas es fijo** (no es el aviso mínimo configurable del salón). Mejora: usar el aviso mínimo del salón.
+- **La ocupación no descuenta las exposiciones como horas libres del profesional** (se cuenta solo el tiempo activo) y no distingue las citas de varios profesionales de un mismo servicio: cada tramo cuenta en el suyo.
+- **Los clientes que no vuelven**: máximo 20 y sin teléfono en la lista (el enlace lleva a la ficha, donde está el botón de llamar). Mejora: exportar la lista y enviar un aviso (necesita el correo del prompt 4).
+- **Sin comparación con el periodo anterior ni exportación** de los informes. Mejora futura.
