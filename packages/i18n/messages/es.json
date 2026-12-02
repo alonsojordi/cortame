@@ -623,8 +623,7 @@
     "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón.",
     "keepLinkNoEmail": "No nos has dado un email, así que no te enviaremos nada. Guarda este enlace: es la única forma de cambiar o cancelar la cita desde aquí. Si lo pierdes, llama al salón.",
     "copyLink": "Copiar el enlace de mi cita",
-    "copied": "Enlace copiado",
-    "repeat": "Repetir esta cita"
+    "copied": "Enlace copiado"
   },
   "agenda": {
     "title": "Agenda",

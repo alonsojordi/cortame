@@ -151,22 +151,9 @@ export default async function ManageAppointmentPage({
       ) : appointment.state === "locked" ? (
         <p>{t("lockedHint", { hours: Math.ceil(appointment.salon.noticeMinutes / 60) })}</p>
       ) : (
-        <div className="manage-actions">
-          {appointment.repeat ? (
-            <Link
-              className="button-primary"
-              href={{ pathname: `/s/${appointment.salon.slug}`, query: appointment.repeat }}
-            >
-              {t("repeat")}
-            </Link>
-          ) : null}
-          <Link
-            className={appointment.repeat ? "button-secondary" : "button-primary"}
-            href={`/s/${appointment.salon.slug}`}
-          >
-            {tb("doneAgain")}
-          </Link>
-        </div>
+        <p>
+          <Link href={`/s/${appointment.salon.slug}`}>{tb("doneAgain")}</Link>
+        </p>
       )}
 
       {appointment.salon.phone && appointment.state !== "cancelled" ? (

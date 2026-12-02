@@ -623,8 +623,7 @@
     "comboHint": "This appointment has several services. To change the time, cancel it and book again, or call the salon.",
     "keepLinkNoEmail": "You did not give us an email, so we will not send you anything. Save this link: it is the only way to change or cancel the appointment from here. If you lose it, call the salon.",
     "copyLink": "Copy my appointment link",
-    "copied": "Link copied",
-    "repeat": "Book this again"
+    "copied": "Link copied"
   },
   "agenda": {
     "title": "Agenda",
