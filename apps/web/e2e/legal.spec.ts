@@ -207,6 +207,20 @@ test.describe("alta del salón con el contrato de encargo (RNF-52)", () => {
 });
 
 test.describe("«Recordarme en este dispositivo» (ADR 0018)", () => {
+  test("la pantalla de entrar es corta: el formulario primero y la información legal al final", async ({
+    page,
+  }) => {
+    await page.goto("/entrar");
+    const button = await page.getByRole("button", { name: "Enviarme el enlace" }).boundingBox();
+    const password = await page.getByRole("link", { name: "Entrar con contraseña" }).boundingBox();
+    const privacy = await page.getByRole("link", { name: "Política de privacidad" }).boundingBox();
+    expect(button && password && privacy).toBeTruthy();
+    expect(password?.y).toBeGreaterThan(button?.y ?? 0);
+    expect(privacy?.y).toBeGreaterThan(password?.y ?? 0);
+    // La cookie sigue explicada: cuánto dura y cuándo no marcarla.
+    await expect(page.getByText("Guardamos una cookie durante 400 días.")).toBeVisible();
+  });
+
   test("con la casilla, la sesión dura 400 días; al salir se retira", async ({
     page,
   }, testInfo) => {
