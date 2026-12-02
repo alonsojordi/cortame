@@ -19,7 +19,9 @@ export function CopyLink({
         type="button"
         className="button-secondary"
         onClick={() => {
-          navigator.clipboard?.writeText(url).then(
+          // Una dirección relativa (/cita/…) se completa con la del sitio en el navegador.
+          const absolute = new URL(url, window.location.href).toString();
+          navigator.clipboard?.writeText(absolute).then(
             () => setCopied(true),
             () => setCopied(false),
           );

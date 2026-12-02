@@ -63,16 +63,21 @@ test.describe("reserva pública (RF-31)", () => {
     const summary = client.locator(".error-summary");
     await expect(summary.getByRole("alert")).toHaveText("Revisa los campos marcados.");
     await expect(summary).toBeFocused();
+    // Sin móvil ni email, el error es uno solo (con uno basta) y lleva al primer campo.
     await expect(summary.getByRole("link")).toHaveText([
-      /^Revisa el móvil/,
-      "Revisa el email: falta algo, como la @.",
+      "Escribe tu móvil o tu email, al menos uno.",
       "Marca la casilla para poder reservar.",
     ]);
-    await expect(client.getByLabel("Móvil")).toHaveAccessibleDescription(/Revisa el móvil/);
+    await expect(client.getByLabel("Móvil")).toHaveAccessibleDescription(
+      /Escribe tu móvil o tu email, al menos uno\./,
+    );
+    await expect(client.getByLabel("Email")).toHaveAccessibleDescription(
+      /Escribe tu móvil o tu email, al menos uno\./,
+    );
     await expect(
       client.getByLabel("He leído la información de privacidad"),
     ).toHaveAccessibleDescription(/Marca la casilla para poder reservar\./);
-    await summary.getByRole("link", { name: /^Revisa el móvil/ }).click();
+    await summary.getByRole("link", { name: /^Escribe tu móvil o tu email/ }).click();
     await expect(client.getByLabel("Móvil")).toBeFocused();
     // No se pierde lo escrito.
     await expect(client.getByLabel("Nombre")).toHaveValue("Ana López");

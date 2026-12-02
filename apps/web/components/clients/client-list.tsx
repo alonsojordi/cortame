@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 export interface ClientListRow {
   id: string;
   name: string;
-  phone: string;
+  phone: string | null;
   erased: boolean;
   visits: number;
   noShows: number;
@@ -70,7 +70,7 @@ export function ClientList({ salonId, rows }: { salonId: string; rows: ClientLis
               <p className="service-meta">
                 {client.erased ? null : (
                   <span dir="ltr" className="numeric">
-                    {client.phone}
+                    {client.phone ?? t("noPhone")}
                   </span>
                 )}
                 <span>{t("visits", { count: client.visits })}</span>
