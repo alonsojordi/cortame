@@ -182,6 +182,8 @@ export interface AgendaAppointmentDetail extends AgendaAppointment {
   staffName: string;
   /** Más de un servicio (RF-15): no se mueve desde la agenda. */
   isCombo: boolean;
+  /** Serie de citas repetidas a la que pertenece, si la hay (RF-29). */
+  seriesId: string | null;
   serviceId: string | null;
   clientEmail: string | null;
   cancelledAt: Temporal.Instant | null;
@@ -197,7 +199,7 @@ export async function getAgendaAppointment(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, client_id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, client_id, series_id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("salon_id", salonId)
     .eq("id", appointmentId)
@@ -218,6 +220,7 @@ export async function getAgendaAppointment(
     source: data.source,
     serviceName: describeItems(data.appointment_items).serviceName,
     isCombo: data.appointment_items.length > 1,
+    seriesId: data.series_id,
     clientName: data.contact_name,
     clientPhone: data.clients?.phone ?? "",
     locale: data.locale,
@@ -239,4 +242,48 @@ export async function getAgendaTeam(
     .order("sort_order")
     .order("created_at");
   return (data ?? []).map((s) => ({ id: s.id, name: s.name, isMe: s.user_id === session.userId }));
+}
+
+export interface AgendaSeries {
+  id: string;
+  everyWeeks: number;
+  serviceName: string;
+  staffName: string;
+  clientName: string;
+  appointments: { id: string; start: Temporal.Instant; status: string }[];
+}
+
+/** Una serie de citas del salón (RF-29). null si no existe o no es de este salón. */
+export async function getAgendaSeries(
+  session: PanelSession,
+  salonId: string,
+  seriesId: string,
+): Promise<AgendaSeries | null> {
+  if (!uuidSchema.safeParse(seriesId).success) return null;
+  const { data: series } = await session.supabase
+    .from("appointment_series")
+    .select("id, every_weeks, services(name), staff(name)")
+    .eq("salon_id", salonId)
+    .eq("id", seriesId)
+    .maybeSingle();
+  if (!series) return null;
+  const { data: rows } = await session.supabase
+    .from("appointments")
+    .select("id, status, starts_at, contact_name")
+    .eq("salon_id", salonId)
+    .eq("series_id", seriesId)
+    .order("starts_at")
+    .limit(100);
+  return {
+    id: series.id,
+    everyWeeks: series.every_weeks,
+    serviceName: series.services?.name ?? "",
+    staffName: series.staff?.name ?? "",
+    clientName: rows?.[0]?.contact_name ?? "",
+    appointments: (rows ?? []).map((r) => ({
+      id: r.id,
+      start: Temporal.Instant.from(r.starts_at),
+      status: r.status,
+    })),
+  };
 }

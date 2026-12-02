@@ -3,8 +3,11 @@
 import {
   attendanceSchema,
   cancelAppointmentSchema,
+  cancelSeriesSchema,
   manualAppointmentSchema,
   moveAppointmentSchema,
+  seriesOccurrences,
+  seriesRuleSchema,
   Temporal,
 } from "@cortame/core";
 import { getLocale } from "next-intl/server";
@@ -12,6 +15,7 @@ import { after } from "next/server";
 import { redirect } from "@/i18n/navigation";
 import { localDate } from "../../components/booking/format";
 import { requirePanelSession } from "../auth/guard";
+import { getAgendaBookingSalon, getAvailability } from "../booking/queries";
 import { sendAppointmentEmail } from "../email/appointment-emails";
 import { getSalonAccess } from "../salons/queries";
 
@@ -21,7 +25,7 @@ import { getSalonAccess } from "../salons/queries";
  * restricción de exclusión impide el solape (RF-22). Sin datos personales en errores.
  */
 
-export type ManualField = "name" | "phone" | "email" | "contact";
+export type ManualField = "name" | "phone" | "email" | "contact" | "repeat";
 
 export type ManualState =
   | { status: "idle" }
@@ -78,6 +82,17 @@ export async function createAppointment(
   const input = parsed.data;
   const salon = await getSalonAccess(session, input.salonId);
   if (!salon) return { status: "error" };
+
+  // Repetir cada N semanas (RF-29): el mismo formulario crea una serie de citas.
+  if (text(formData, "repeatEvery") !== "") {
+    const rule = seriesRuleSchema.safeParse({
+      everyWeeks: text(formData, "repeatEvery"),
+      count: text(formData, "repeatCount"),
+      until: text(formData, "repeatUntil"),
+    });
+    if (!rule.success) return { status: "invalid", fields: ["repeat"] };
+    return createSeries(session, salon, input, rule.data);
+  }
 
   const { error } = await session.supabase.rpc("create_manual_appointment", {
     p_salon_id: input.salonId,
@@ -181,4 +196,127 @@ export async function setAttendance(formData: FormData): Promise<void> {
       : "error"
     : ATTENDANCE_NOTICES[action];
   return redirect({ href: { pathname, query: { aviso } }, locale });
+}
+
+type Session = Awaited<ReturnType<typeof requirePanelSession>>;
+
+/**
+ * Serie de citas (RF-29). Las fechas se calculan a la misma hora local del salón; las que no
+ * están libres (cerrado, ausencia, otra cita) no se fuerzan: se listan para elegir otra hora.
+ * Después Postgres vuelve a comprobar cada una con la restricción de exclusión (RF-22).
+ */
+async function createSeries(
+  session: Session,
+  salon: NonNullable<Awaited<ReturnType<typeof getSalonAccess>>>,
+  input: {
+    salonId: string;
+    serviceId: string;
+    staffId: string;
+    startsAt: string;
+    name: string;
+    phone?: string | undefined;
+    email?: string | undefined;
+  },
+  rule: { everyWeeks: number; count?: number | undefined; until?: string | undefined },
+): Promise<ManualState> {
+  const booking = await getAgendaBookingSalon(input.salonId);
+  const service = booking?.services.find((s) => s.id === input.serviceId);
+  if (!booking || !service) return { status: "error" };
+
+  const occurrences = seriesOccurrences({
+    first: Temporal.Instant.from(input.startsAt),
+    timeZone: salon.timeZone,
+    everyWeeks: rule.everyWeeks,
+    count: rule.count,
+    until: rule.until,
+  });
+  const firstDay = localDate(occurrences[0] ?? Temporal.Now.instant(), salon.timeZone);
+  const lastDay = localDate(occurrences.at(-1) ?? Temporal.Now.instant(), salon.timeZone);
+  const free = new Set(
+    (
+      await getAvailability(booking, service, input.staffId, firstDay, lastDay, {
+        minLeadMinutes: 0,
+        maxDaysAhead: 400,
+      })
+    )
+      .flatMap((d) => d.slots)
+      .map((slot) => slot.start.epochNanoseconds.toString()),
+  );
+  const fits = occurrences.filter((i) => free.has(i.epochNanoseconds.toString()));
+  const conflicts = occurrences.filter((i) => !free.has(i.epochNanoseconds.toString()));
+  const locale = await getLocale();
+
+  if (fits.length === 0) {
+    return redirect({
+      href: {
+        pathname: `/panel/salones/${input.salonId}/agenda/nueva`,
+        query: { servicio: input.serviceId, profesional: input.staffId, aviso: "serieVacia" },
+      },
+      locale,
+    });
+  }
+
+  const { data, error } = await session.supabase.rpc("create_appointment_series", {
+    p_salon_id: input.salonId,
+    p_service_id: input.serviceId,
+    p_staff_id: input.staffId,
+    p_starts_at: fits.map(String),
+    p_every_weeks: rule.everyWeeks,
+    p_client_name: input.name,
+    ...(input.phone ? { p_client_phone: input.phone } : {}),
+    ...(input.email ? { p_client_email: input.email } : {}),
+  });
+  if (error || !data) return { status: failure(error?.code) };
+
+  const seriesId = data.find((row) => row.series_id)?.series_id;
+  const created = data.filter((row) => row.appointment_id);
+  const clashed = [
+    ...conflicts.map(String),
+    ...data
+      .filter((row) => !row.appointment_id)
+      .map((row) => Temporal.Instant.from(row.starts_at).toString()),
+  ].sort();
+  for (const row of created) {
+    after(() => sendAppointmentEmail("confirmed", row.appointment_id, null));
+  }
+  if (!seriesId) {
+    return redirect({
+      href: {
+        pathname: `/panel/salones/${input.salonId}/agenda/nueva`,
+        query: { servicio: input.serviceId, profesional: input.staffId, aviso: "serieVacia" },
+      },
+      locale,
+    });
+  }
+  return redirect({
+    href: {
+      pathname: `/panel/salones/${input.salonId}/agenda/serie/${seriesId}`,
+      query: { aviso: "creada", ...(clashed.length > 0 ? { c: clashed.join(",") } : {}) },
+    },
+    locale,
+  });
+}
+
+/** Cancelar las citas futuras de una serie (RF-29); cada cliente con email recibe su aviso. */
+export async function cancelSeries(formData: FormData): Promise<void> {
+  const session = await requirePanelSession();
+  const locale = await getLocale();
+  const parsed = cancelSeriesSchema.safeParse({
+    salonId: text(formData, "salonId"),
+    seriesId: text(formData, "seriesId"),
+  });
+  if (!parsed.success) return redirect({ href: "/panel", locale });
+  const { salonId, seriesId } = parsed.data;
+  const page = `/panel/salones/${salonId}/agenda/serie/${seriesId}`;
+
+  const { data, error } = await session.supabase.rpc("cancel_appointment_series", {
+    p_series_id: seriesId,
+  });
+  if (error) {
+    return redirect({ href: { pathname: page, query: { aviso: failure(error.code) } }, locale });
+  }
+  for (const row of data ?? []) {
+    after(() => sendAppointmentEmail("cancelled", row.appointment_id, null));
+  }
+  return redirect({ href: { pathname: page, query: { aviso: "cancelada" } }, locale });
 }

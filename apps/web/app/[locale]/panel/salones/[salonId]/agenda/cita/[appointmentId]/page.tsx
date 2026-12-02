@@ -125,6 +125,14 @@ export default async function AgendaAppointmentPage({
           </div>
         ) : null}
       </dl>
+      {appointment.seriesId && !confirmCancel ? (
+        <p className="hint" data-testid="serie-aviso">
+          {t("series.inSeries")}{" "}
+          <Link href={`/panel/salones/${salon.id}/agenda/serie/${appointment.seriesId}`}>
+            {t("series.view")}
+          </Link>
+        </p>
+      ) : null}
       {confirmCancel ? (
         <>
           <p>{t("cancelHint")}</p>

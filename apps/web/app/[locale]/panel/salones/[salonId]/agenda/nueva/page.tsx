@@ -129,6 +129,11 @@ export default async function NewAppointmentPage({
     return (
       <div className="booking">
         {back}
+        {first(raw.aviso) === "serieVacia" ? (
+          <p className="error" role="alert">
+            {t("series.notices.serieVacia")}
+          </p>
+        ) : null}
         <h1>{t("newTitle")}</h1>
         <p className="hint">{t("newHint")}</p>
         <h2>{t("chooseService")}</h2>

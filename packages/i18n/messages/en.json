@@ -706,7 +706,8 @@
       "forbidden": "You can't change this team member's diary.",
       "generic": "It couldn't be saved. Please try again.",
       "review": "Check the highlighted fields.",
-      "contact": "Enter the client’s mobile or email, at least one."
+      "contact": "Enter the client’s mobile or email, at least one.",
+      "repeat": "Choose how many appointments or an end date (2 to 52 appointments)."
     },
     "notice": {
       "created": "Appointment booked.",
@@ -718,7 +719,39 @@
     "minutes": "{minutes} min",
     "clientFile": "View client file",
     "comboHint": "This appointment has several services: to change the time, cancel it and add a new one.",
-    "contactHint": "Enter the mobile, the email or both: one is enough."
+    "contactHint": "Enter the mobile, the email or both: one is enough.",
+    "repeatTitle": "Repeat",
+    "repeatEvery": "Repeat every",
+    "repeatNone": "Do not repeat",
+    "repeatWeeks": "{count, plural, one {# week} other {# weeks}}",
+    "repeatCount": "Number of appointments",
+    "repeatUntil": "Until (optional)",
+    "repeatHint": "Taken dates or days the salon is closed are never forced: we show them so you can pick another time.",
+    "series": {
+      "title": "Appointment series",
+      "client": "Client",
+      "service": "Service",
+      "staff": "Staff member",
+      "every": "Repeats every",
+      "created": "Appointments created: {created} of {total}",
+      "conflictsTitle": "Dates that could not be booked",
+      "conflictsHint": "Those times were already taken or the salon was closed. Pick another time for each.",
+      "pickOther": "Pick another time",
+      "appointmentsTitle": "Appointments in the series",
+      "inSeries": "This appointment is part of a series.",
+      "view": "View the series",
+      "cancel": "Cancel the series",
+      "cancelTitle": "Cancel the whole series?",
+      "cancelHint": "All future appointments in the series will be cancelled. Past ones do not change.",
+      "cancelSubmit": "Yes, cancel the series",
+      "back": "No, go back",
+      "notices": {
+        "creada": "Series created.",
+        "cancelada": "Series cancelled.",
+        "serieVacia": "None of the dates in the series was free."
+      },
+      "errorGeneric": "The series could not be cancelled. Please try again."
+    }
   },
   "nav": {
     "main": "Main",
