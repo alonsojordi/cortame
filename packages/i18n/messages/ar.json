@@ -733,7 +733,18 @@
     "tooShort": "اكتب حرفين على الأقل للبحث.",
     "none": "لم نجد أي صالون يطابق «{query}».",
     "noneHint": "تظهر فقط الصالونات التي اختارت الظهور. إذا كان صالونك يستخدم Cortame، فاطلب منه رابط الحجز.",
-    "count": "{count, plural, zero {لا صالونات} one {صالون واحد} two {صالونان} few {# صالونات} many {# صالونًا} other {# صالون}}"
+    "count": "{count, plural, zero {لا صالونات} one {صالون واحد} two {صالونان} few {# صالونات} many {# صالونًا} other {# صالون}}",
+    "browse": "عرض كل الصالونات",
+    "listMetaTitle": "صالونات الحلاقة في Cortame",
+    "listTitle": "صالونات الحلاقة في Cortame",
+    "listIntro": "صالونات الحلاقة التي اختارت الظهور هنا. اختر صالونًا واحجز موعدًا بدون إنشاء حساب.",
+    "citiesLabel": "المدينة",
+    "allCities": "الكل",
+    "cityOption": "{city} ({count})",
+    "listCount": "{count, plural, one {# صالون} two {# صالونان} few {# صالونات} many {# صالونًا} other {# صالون}}",
+    "listNone": "لا توجد صالونات في هذه القائمة بعد.",
+    "listNoneCity": "لا توجد صالونات في «{city}».",
+    "searchByName": "البحث بالاسم"
   },
   "staffAccess": {
     "title": "الوصول إلى Cortame",

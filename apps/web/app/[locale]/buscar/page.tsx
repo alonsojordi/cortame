@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { SalonSearchForm } from "@/components/directory/salon-search-form";
+import { Link } from "@/i18n/navigation";
 import { bookingPath } from "@/server/booking/paths";
 import { searchSalons } from "@/server/directory/queries";
 
@@ -28,6 +29,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
     <div className="stack directory">
       <h1>{t("title")}</h1>
       <SalonSearchForm defaultValue={query} />
+      <p>
+        <Link href="/peluquerias">{t("browse")}</Link>
+      </p>
       {results === null ? (
         query.trim() ? (
           <p role="status">{t("tooShort")}</p>

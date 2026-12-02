@@ -160,7 +160,7 @@ jobs:
         if: steps.secretos.outputs.ok == 'true'
         run: |
           pnpm exec supabase db query --remote --workdir "$RUNNER_TEMP/staging" --yes \
-            "select app.demo_reset()"
+            "select app.demo_refresh()"
       - name: Función send-email y sus secretos
         # Antes de config push, para que el hook nunca apunte a una función sin desplegar.
         # La función importa packages/email, i18n y tokens: se copian dentro de su carpeta.
