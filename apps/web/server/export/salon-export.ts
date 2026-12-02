@@ -9,7 +9,7 @@ import { buildIcsCalendar, Temporal, toCsv } from "@cortame/core";
  */
 export interface ExportClient {
   name: string;
-  phone: string;
+  phone: string | null;
   email: string | null;
   locale: string;
   notes: string | null;

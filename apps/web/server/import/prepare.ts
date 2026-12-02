@@ -93,7 +93,7 @@ async function existingPhones(session: PanelSession, salonId: string): Promise<S
       .order("id")
       .range(from, from + page - 1);
     if (error || !data) return null;
-    for (const row of data) phones.add(row.phone);
+    for (const row of data) if (row.phone) phones.add(row.phone);
     if (data.length < page) return phones;
   }
   return null;

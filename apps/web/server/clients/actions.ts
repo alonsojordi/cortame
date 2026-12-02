@@ -95,13 +95,13 @@ export async function updateClientContact(formData: FormData): Promise<void> {
   });
   if (!parsed.success) {
     const fields = new Set(parsed.error.issues.map((i) => String(i.path[0])));
-    const field = ["name", "phone", "email"].find((f) => fields.has(f)) ?? "name";
+    const field = ["name", "phone", "email", "contact"].find((f) => fields.has(f)) ?? "name";
     return redirect({ href: `${edit}?error=${field}`, locale });
   }
   const { error } = await session.supabase.rpc("update_client_contact", {
     p_client_id: clientId,
     p_name: parsed.data.name,
-    p_phone: parsed.data.phone,
+    ...(parsed.data.phone ? { p_phone: parsed.data.phone } : {}),
     p_email: parsed.data.email ?? undefined,
   });
   if (error) return redirect({ href: `${edit}?error=${failure(error.code)}`, locale });

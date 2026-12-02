@@ -15,7 +15,7 @@ import { summarizeAppointments, type ClientSummary } from "./summary";
 export interface ClientListItem extends ClientSummary {
   id: string;
   name: string;
-  phone: string;
+  phone: string | null;
   erased: boolean;
 }
 
@@ -62,7 +62,7 @@ export interface ClientAppointmentRow {
 export interface ClientFile extends ClientSummary {
   id: string;
   name: string;
-  phone: string;
+  phone: string | null;
   email: string | null;
   locale: string;
   notes: string | null;

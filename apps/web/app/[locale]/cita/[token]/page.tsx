@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { localDate, longDate, timeLabel } from "@/components/booking/format";
+import { CopyLink } from "@/components/copy-link";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { cancelAppointment } from "@/server/manage/actions";
+import { managePath } from "@/server/manage/paths";
 import { getManagedAppointment, type ManagedAppointment } from "@/server/manage/queries";
 
 type Params = Promise<{ token: string }>;
@@ -49,10 +51,13 @@ export default async function ManageAppointmentPage({
 
   const raw = await searchParams;
   const isNew = first(raw.nueva) === "1";
+  // Quien reservó sin email no recibe nada: el enlace de esta página es su única llave.
+  const noEmail = isNew && first(raw.sinemail) === "1";
   const aviso = first(raw.aviso);
   const notice = isNotice(aviso) ? aviso : undefined;
   const confirmCancel = first(raw.paso) === "cancelar" && appointment.state === "active";
 
+  const locale = await getLocale();
   const t = await getTranslations("manage");
   const tb = await getTranslations("booking");
 
@@ -97,7 +102,20 @@ export default async function ManageAppointmentPage({
         <h1 id="cita">{title}</h1>
         <Details appointment={appointment} />
         {appointment.state === "cancelled" ? <p>{t("cancelledText")}</p> : null}
-        {isNew && appointment.state === "active" ? <p className="hint">{t("keepLink")}</p> : null}
+        {isNew && appointment.state === "active" ? (
+          <p className="hint" data-testid="keep-link">
+            {noEmail ? t("keepLinkNoEmail") : t("keepLink")}
+          </p>
+        ) : null}
+        {noEmail && appointment.state === "active" ? (
+          <p>
+            <CopyLink
+              url={managePath(locale, token)}
+              label={t("copyLink")}
+              copiedLabel={t("copied")}
+            />
+          </p>
+        ) : null}
       </section>
 
       {appointment.isCombo && appointment.state === "active" && !confirmCancel ? (

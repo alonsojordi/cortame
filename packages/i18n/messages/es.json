@@ -517,7 +517,8 @@
       "bot": "No hemos podido comprobar la reserva. Pulsa otra vez el botón.",
       "generic": "No se ha podido reservar. Inténtalo de nuevo en un momento.",
       "slotGone": "Esa hora ya no está libre. Elige otra.",
-      "review": "Revisa los campos marcados."
+      "review": "Revisa los campos marcados.",
+      "contact": "Escribe tu móvil o tu email, al menos uno."
     },
     "doneTitle": "Reservado",
     "doneText": "Te esperamos el {date} a las {time} con {staff}.",
@@ -554,7 +555,8 @@
     "summaryServices": "Servicios",
     "summaryDuration": "Duración",
     "summaryPrice": "Precio",
-    "anyStaffSeveralHint": "Si hace falta, cada parte la hace un profesional distinto."
+    "anyStaffSeveralHint": "Si hace falta, cada parte la hace un profesional distinto.",
+    "contactHint": "Escribe tu móvil, tu email o los dos: con uno basta."
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",
@@ -618,7 +620,10 @@
     "cancelling": "Cancelando…",
     "when": "El {date} a las {time} con {staff}.",
     "whenAny": "El {date} a las {time}.",
-    "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón."
+    "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón.",
+    "keepLinkNoEmail": "No nos has dado un email, así que no te enviaremos nada. Guarda este enlace: es la única forma de cambiar o cancelar la cita desde aquí. Si lo pierdes, llama al salón.",
+    "copyLink": "Copiar el enlace de mi cita",
+    "copied": "Enlace copiado"
   },
   "agenda": {
     "title": "Agenda",
@@ -675,7 +680,7 @@
     "name": "Nombre del cliente",
     "phone": "Móvil",
     "phoneHint": "Si no es de España, con el prefijo, por ejemplo +33 6 12 34 56 78.",
-    "email": "Email (opcional)",
+    "email": "Email",
     "walkIn": "El cliente ya está en el salón",
     "submit": "Apuntar la cita a las {time}",
     "submitting": "Apuntando…",
@@ -699,7 +704,8 @@
       "taken": "Esa hora se acaba de ocupar. Elige otra.",
       "forbidden": "No puedes cambiar la agenda de este profesional.",
       "generic": "No se ha podido guardar. Inténtalo de nuevo.",
-      "review": "Revisa los campos marcados."
+      "review": "Revisa los campos marcados.",
+      "contact": "Escribe el móvil o el email del cliente, al menos uno."
     },
     "notice": {
       "created": "Cita apuntada.",
@@ -710,7 +716,8 @@
     },
     "minutes": "{minutes} min",
     "clientFile": "Ver ficha del cliente",
-    "comboHint": "Esta cita tiene varios servicios: para cambiar la hora, cancélala y apunta otra."
+    "comboHint": "Esta cita tiene varios servicios: para cambiar la hora, cancélala y apunta otra.",
+    "contactHint": "Escribe el móvil, el email o los dos: con uno basta."
   },
   "nav": {
     "main": "Principal",
@@ -1050,20 +1057,21 @@
       "notas": "No se han podido guardar las notas. El máximo es de 2000 caracteres.",
       "nota": "Escribe la nota. El máximo es de 2000 caracteres.",
       "forbidden": "Tu rol no permite hacer esto.",
-      "phoneTaken": "Ya hay otro cliente con ese móvil. Si es la misma persona, une las dos fichas.",
+      "phoneTaken": "Ya hay otro cliente con ese móvil (o con ese email, si no tiene móvil). Si es la misma persona, une las dos fichas.",
       "blocked": "Esta ficha ya no se puede cambiar.",
       "error": "No se ha podido guardar. Inténtalo de nuevo.",
       "name": "Escribe un nombre de 80 caracteres como máximo.",
       "phone": "Escribe un móvil válido.",
       "email": "Escribe un email válido o déjalo vacío.",
       "confirm": "Marca la casilla para confirmar.",
-      "upcoming": "Tiene citas por venir. Cancélalas antes de suprimir sus datos."
+      "upcoming": "Tiene citas por venir. Cancélalas antes de suprimir sus datos.",
+      "contact": "Escribe el móvil o el email, al menos uno."
     },
     "editTitle": "Editar contacto",
     "editHint": "Esto cambia solo la ficha. Las citas ya hechas conservan los datos que se dieron al reservar.",
     "fieldName": "Nombre",
     "fieldPhone": "Móvil",
-    "fieldEmail": "Email (opcional)",
+    "fieldEmail": "Email",
     "editSave": "Guardar contacto",
     "mergeTitle": "Unir con otra ficha",
     "mergeIntro": "Elige la ficha duplicada. Sus citas y notas pasarán a la ficha de {name} y la duplicada desaparecerá.",
@@ -1078,7 +1086,9 @@
     "eraseExportFirst": "Descargar sus datos antes de suprimirlos",
     "eraseConfirmLabel": "Entiendo que no se puede deshacer",
     "eraseSubmit": "Suprimir sus datos",
-    "eraseOwnerOnly": "Solo el propietario del salón puede suprimir datos de un cliente."
+    "eraseOwnerOnly": "Solo el propietario del salón puede suprimir datos de un cliente.",
+    "noPhone": "Sin móvil",
+    "contactHint": "Hace falta al menos uno: el móvil o el email."
   },
   "push": {
     "newTitle": "Nueva cita en {salon}",

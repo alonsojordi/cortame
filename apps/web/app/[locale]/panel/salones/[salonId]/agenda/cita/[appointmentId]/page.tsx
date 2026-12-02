@@ -147,14 +147,18 @@ export default async function AgendaAppointmentPage({
             actions={attendance}
             back="cita"
           />
-          <p>
-            <a className="button-primary" href={`tel:${appointment.clientPhone}`}>
-              {t("call", { name: appointment.clientName })}
-            </a>
-          </p>
-          <p className="hint" dir="ltr">
-            {appointment.clientPhone}
-          </p>
+          {appointment.clientPhone ? (
+            <>
+              <p>
+                <a className="button-primary" href={`tel:${appointment.clientPhone}`}>
+                  {t("call", { name: appointment.clientName })}
+                </a>
+              </p>
+              <p className="hint" dir="ltr">
+                {appointment.clientPhone}
+              </p>
+            </>
+          ) : null}
           <p>
             <Link
               className="button-secondary"

@@ -66,7 +66,7 @@ test.describe("citas desde la agenda (RF-21)", () => {
     await expect(page.getByLabel("Nombre del cliente")).toHaveValue(clientName);
     await expectNoA11yViolations(page);
     await page.getByLabel("Móvil").fill("600 778 899");
-    await page.getByLabel("Email (opcional)").fill(emailFor(clientName));
+    await page.getByLabel("Email").fill(emailFor(clientName));
     await page.getByRole("button", { name: "Apuntar la cita a las 10:00" }).click();
 
     // De vuelta en la agenda, con la cita

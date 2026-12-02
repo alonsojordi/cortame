@@ -21,7 +21,7 @@ import { getSalonAccess } from "../salons/queries";
  * restricción de exclusión impide el solape (RF-22). Sin datos personales en errores.
  */
 
-export type ManualField = "name" | "phone" | "email";
+export type ManualField = "name" | "phone" | "email" | "contact";
 
 export type ManualState =
   | { status: "idle" }
@@ -66,7 +66,12 @@ export async function createAppointment(
     const fields = new Set<ManualField>();
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
-      if (key === "name" || key === "phone" || key === "email") fields.add(key);
+      if (key === "name" || key === "phone" || key === "email" || key === "contact")
+        fields.add(key);
+    }
+    // Zod no llega a comprobar el contacto si falla otro campo: se avisa igualmente.
+    if (text(formData, "phone").trim() === "" && text(formData, "email").trim() === "") {
+      fields.add("contact");
     }
     return fields.size === 0 ? { status: "error" } : { status: "invalid", fields: [...fields] };
   }
@@ -80,7 +85,7 @@ export async function createAppointment(
     p_staff_id: input.staffId,
     p_starts_at: input.startsAt,
     p_client_name: input.name,
-    p_client_phone: input.phone,
+    ...(input.phone ? { p_client_phone: input.phone } : {}),
     ...(input.email ? { p_client_email: input.email } : {}),
     p_walk_in: input.walkIn === "on",
   });

@@ -77,7 +77,7 @@ export default async function MergeClientsPage({
               </option>
               {others.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} · {c.phone}
+                  {c.name} · {c.phone ?? t("noPhone")}
                 </option>
               ))}
             </select>

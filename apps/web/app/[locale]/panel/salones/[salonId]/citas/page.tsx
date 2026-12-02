@@ -70,13 +70,19 @@ export default async function AppointmentsPage({
                     <span className="appointment-service">{a.serviceName}</span>
                     {a.staffName ? <span>{t("with", { staff: a.staffName })}</span> : null}
                     <span>
-                      {a.clientName} ·{" "}
-                      <a href={`tel:${a.clientPhone}`}>
-                        <span className="visually-hidden">
-                          {t("call", { name: a.clientName })}:{" "}
-                        </span>
-                        {a.clientPhone}
-                      </a>
+                      {a.clientName}
+                      {a.clientPhone ? (
+                        <>
+                          {" "}
+                          ·{" "}
+                          <a href={`tel:${a.clientPhone}`}>
+                            <span className="visually-hidden">
+                              {t("call", { name: a.clientName })}:{" "}
+                            </span>
+                            {a.clientPhone}
+                          </a>
+                        </>
+                      ) : null}
                     </span>
                   </span>
                 </li>
