@@ -37,6 +37,32 @@ isOneToOne: false
       referencedColumns: ["id","salon_id"]
     }
                   ]
+                },"appointment_segments": {
+                  Row: {
+                    "appointment_id": string,"during": unknown,"id": string,"is_blocking": boolean,"kind": Database["public"]['Enums']["service_phase_kind"],"salon_id": string,"staff_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id": string,"during": unknown,"id"?: string,"is_blocking"?: boolean,"kind"?: Database["public"]['Enums']["service_phase_kind"],"salon_id": string,"staff_id": string
+                  }
+                  Update: {
+                    "appointment_id"?: string,"during"?: unknown,"id"?: string,"is_blocking"?: boolean,"kind"?: Database["public"]['Enums']["service_phase_kind"],"salon_id"?: string,"staff_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointment_segments_appointment_fkey"
+      columns: ["appointment_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["id","salon_id"]
+    },{
+      foreignKeyName: "appointment_segments_staff_fkey"
+      columns: ["staff_id","salon_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id","salon_id"]
+    }
+                  ]
                 },"appointment_series": {
                   Row: {
                     "client_id": string,"created_at": string,"created_by": string | null,"every_weeks": number,"id": string,"salon_id": string,"service_id": string | null,"staff_id": string | null
@@ -73,32 +99,6 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "staff"
       referencedColumns: ["id"]
-    }
-                  ]
-                },"appointment_segments": {
-                  Row: {
-                    "appointment_id": string,"during": unknown,"id": string,"is_blocking": boolean,"kind": Database["public"]['Enums']["service_phase_kind"],"salon_id": string,"staff_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "appointment_id": string,"during": unknown,"id"?: string,"is_blocking"?: boolean,"kind"?: Database["public"]['Enums']["service_phase_kind"],"salon_id": string,"staff_id": string
-                  }
-                  Update: {
-                    "appointment_id"?: string,"during"?: unknown,"id"?: string,"is_blocking"?: boolean,"kind"?: Database["public"]['Enums']["service_phase_kind"],"salon_id"?: string,"staff_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "appointment_segments_appointment_fkey"
-      columns: ["appointment_id","salon_id"]
-isOneToOne: false
-      referencedRelation: "appointments"
-      referencedColumns: ["id","salon_id"]
-    },{
-      foreignKeyName: "appointment_segments_staff_fkey"
-      columns: ["staff_id","salon_id"]
-isOneToOne: false
-      referencedRelation: "staff"
-      referencedColumns: ["id","salon_id"]
     }
                   ]
                 },"appointments": {
@@ -559,23 +559,23 @@ isOneToOne: false
 "cancel_appointment":
 { Args: { "p_appointment_id": string }; Returns: undefined
                            },
-"cancel_appointment_series":
-{ Args: { "p_series_id": string }; Returns: {
-              "appointment_id": string
-            }[]
-                           },
-"create_appointment_series":
-{ Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_every_weeks": number,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": (string)[] }; Returns: {
-              "appointment_id": string,"series_id": string,"starts_at": string
-            }[]
-                           },
 "cancel_appointment_by_token":
 { Args: { "p_min_notice_minutes": number,"p_token_hash": string }; Returns: {
               "appointment_id": string,"starts_at": string
             }[]
                            },
+"cancel_appointment_series":
+{ Args: { "p_series_id": string }; Returns: {
+              "appointment_id": string
+            }[]
+                           },
 "cancel_salon_deletion":
 { Args: { "p_salon_id": string }; Returns: undefined
+                           },
+"create_appointment_series":
+{ Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_every_weeks": number,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": (string)[] }; Returns: {
+              "appointment_id": string,"series_id": string,"starts_at": string
+            }[]
                            },
 "create_manual_appointment":
 { Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": string,"p_walk_in"?: boolean }; Returns: string
