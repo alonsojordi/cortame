@@ -1,6 +1,6 @@
 import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
-import { rest, seedBookableSalon } from "./booking-helpers";
+import { seedBookableSalon } from "./booking-helpers";
 import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
@@ -29,15 +29,13 @@ test.describe("citas recurrentes (RF-29)", () => {
     const clientName = `Marta Fija ${testInfo.project.name}`;
 
     // El salón cierra justo la semana siguiente (festivo o vacaciones).
-    await rest("salon_closures", {
-      method: "POST",
-      body: {
-        salon_id: salonId,
-        starts_on: day.add({ weeks: 1 }).toString(),
-        ends_on: day.add({ weeks: 1 }).toString(),
-        name: "Festivo",
-      },
-    });
+    const closure = day.add({ weeks: 1 }).toString();
+    await page.goto(`/panel/salones/${salonId}/horario`);
+    await page.getByLabel("Desde").fill(closure);
+    await page.getByLabel("Hasta").fill(closure);
+    await page.getByLabel("Nombre (opcional)").fill("Festivo");
+    await page.getByRole("button", { name: "Añadir día de cierre" }).click();
+    await expect(page.getByRole("status")).toHaveText("Día de cierre añadido.");
 
     await page.goto(`/panel/salones/${salonId}/agenda/nueva?profesional=${toni}`);
     await page.getByRole("link", { name: /Corte/ }).click();
