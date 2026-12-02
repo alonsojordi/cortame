@@ -86,7 +86,7 @@ test.describe("buscador de salones (RF-3D)", () => {
     // Pulsar una hora lleva directo a «Tus datos», con esa hora ya elegida.
     await slots.first().click();
     await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
-    await expect(client.getByText(name)).toBeVisible();
+    await expect(client.getByText(name, { exact: true })).toBeVisible();
   });
 
   test("avisa si no hay resultados o si falta texto", async ({ page }, testInfo) => {
