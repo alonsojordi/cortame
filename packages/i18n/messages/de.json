@@ -35,7 +35,6 @@
       "error": "Wir konnten den Link nicht senden. Versuche es in einer Minute erneut.",
       "linkInvalid": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
       "salonBody": "Für alle, die den Salon führen, und für jede Fachkraft im Team.",
-      "otherWays": "Andere Wege zur Anmeldung",
       "withPassword": "Mit Passwort anmelden",
       "createAccount": "Konto mit Passwort erstellen"
     },
@@ -77,7 +76,7 @@
     },
     "remember": {
       "label": "Auf diesem Gerät angemeldet bleiben",
-      "hint": "Wenn du es ankreuzt, speichern wir ein Cookie, damit du dich 400 Tage lang nicht erneut anmelden musst. Andernfalls endet die Sitzung, wenn du den Browser schließt. Kreuze es nicht auf einem gemeinsam genutzten Computer an.",
+      "hint": "Wir speichern 400 Tage lang ein Cookie. Kreuze es nicht auf einem gemeinsam genutzten Computer an.",
       "link": "Cookie-Richtlinie"
     }
   },

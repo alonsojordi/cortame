@@ -35,7 +35,6 @@
       "error": "No hem pogut enviar l'enllaç. Torna-ho a provar d'aquí a un minut.",
       "linkInvalid": "Aquest enllaç ja no serveix: ha caducat o ja s'ha fet servir. Demana'n un de nou.",
       "salonBody": "Per a qui porta el saló i per a cada professional de l'equip.",
-      "otherWays": "Altres maneres d'entrar",
       "withPassword": "Entrar amb contrasenya",
       "createAccount": "Crear un compte amb contrasenya"
     },
@@ -77,7 +76,7 @@
     },
     "remember": {
       "label": "Recorda'm en aquest dispositiu",
-      "hint": "Si la marques, desem una galeta perquè no hagis de tornar a entrar durant 400 dies. Si no, la sessió es tanca en tancar el navegador. No la marquis en un ordinador compartit.",
+      "hint": "Desem una galeta durant 400 dies. No la marquis en un ordinador compartit.",
       "link": "Política de galetes"
     }
   },

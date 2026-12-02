@@ -25,11 +25,10 @@ export default async function LoginPage({
         </p>
       ) : null}
       <section className="stack">
-        <p>{t("salonBody")}</p>
-        <p>{t("intro")}</p>
+        <p>
+          {t("salonBody")} {t("intro")}
+        </p>
         <LoginForm />
-        <AccountPrivacyNotice />
-        <h2>{t("otherWays")}</h2>
         <ul className="link-list">
           <li>
             <Link href="/entrar/contrasena">{t("withPassword")}</Link>
@@ -38,6 +37,7 @@ export default async function LoginPage({
             <Link href="/entrar/crear-cuenta">{t("createAccount")}</Link>
           </li>
         </ul>
+        <AccountPrivacyNotice />
       </section>
     </>
   );
