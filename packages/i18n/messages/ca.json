@@ -733,7 +733,18 @@
     "tooShort": "Escriu almenys 2 lletres per cercar.",
     "none": "No hem trobat cap saló amb «{query}».",
     "noneHint": "Només hi surten els salons que han triat aparèixer-hi. Si la teva perruqueria fa servir Cortame, demana-li l'enllaç de reserves.",
-    "count": "{count, plural, one {# saló trobat} other {# salons trobats}}"
+    "count": "{count, plural, one {# saló trobat} other {# salons trobats}}",
+    "browse": "Veure totes les perruqueries",
+    "listMetaTitle": "Perruqueries a Cortame",
+    "listTitle": "Perruqueries a Cortame",
+    "listIntro": "Les perruqueries i barberies que han triat sortir. Tria'n una per reservar hora, sense crear cap compte.",
+    "citiesLabel": "Població",
+    "allCities": "Totes",
+    "cityOption": "{city} ({count})",
+    "listCount": "{count, plural, one {# perruqueria} other {# perruqueries}}",
+    "listNone": "Encara no hi ha perruqueries en aquesta llista.",
+    "listNoneCity": "No hi ha perruqueries a «{city}».",
+    "searchByName": "Cercar pel nom"
   },
   "staffAccess": {
     "title": "Accés a Cortame",
