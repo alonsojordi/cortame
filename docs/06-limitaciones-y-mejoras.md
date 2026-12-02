@@ -211,3 +211,8 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La ocupación no descuenta las exposiciones como horas libres del profesional** (se cuenta solo el tiempo activo) y no distingue las citas de varios profesionales de un mismo servicio: cada tramo cuenta en el suyo.
 - **Los clientes que no vuelven**: máximo 20 y sin teléfono en la lista (el enlace lleva a la ficha, donde está el botón de llamar). Mejora: exportar la lista y enviar un aviso (necesita el correo del prompt 4).
 - **Sin comparación con el periodo anterior ni exportación** de los informes. Mejora futura.
+
+## Depósito y suscripción (RF-70, RF-71): propuesta pendiente de Jordi
+
+- El MVP **no cobra nada**. La propuesta (ADR 0029) recomienda no pedir depósito de momento (política de cancelación visible y confirmación de un toque), cobrar la cuota por transferencia o SEPA con facturas de su gestor y no emitir facturas desde Cortame (evita Verifactu como productor del software).
+- Lo que requiere decisión o acción de Jordi: alta como autónomo o sociedad, IVA y facturación con un gestor, cuenta de Stripe si algún día hay depósito, y una revisión jurídica de los puntos marcados «por verificar» en el ADR.
