@@ -1968,7 +1968,6 @@ input[type="file"] {
   border-block-end: 1px solid var(--color-linea);
 }
 
-<<<<<<< HEAD
 /* Vista rápida de huecos en el buscador y el listado: las horas libres en el estilo de la marca. */
 .salon-results {
   display: flex;
@@ -2009,7 +2008,8 @@ input[type="file"] {
   align-items: center;
   min-block-size: var(--min-target);
   padding-inline: var(--space-2);
-=======
+}
+
 /* Informes (RF-72): barras de ocupación en SVG propio. */
 .chart {
   margin: 0;
@@ -2077,5 +2077,4 @@ input[type="file"] {
 }
 .report-section {
   margin-block: var(--space-8);
->>>>>>> origin/main
 }
