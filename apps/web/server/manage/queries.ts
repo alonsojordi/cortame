@@ -2,6 +2,7 @@ import "server-only";
 import { manageTokenSchema, Temporal } from "@cortame/core";
 import { describeItems } from "../appointments/items";
 import { createSupabaseAdminClient } from "../supabase/admin";
+import { repeatQuery, type RepeatQuery } from "./repeat";
 import { managedState, type ManagedState } from "./state";
 import { hashManageToken } from "./token";
 
@@ -15,6 +16,8 @@ export interface ManagedAppointment {
   serviceName: string;
   /** Más de un servicio en la cita (RF-15): no se cambia de hora desde el enlace. */
   isCombo: boolean;
+  /** Parámetros de la reserva para repetir esta cita (RF-39), si se puede. */
+  repeat: RepeatQuery | null;
   staffId: string;
   staffName: string;
   clientName: string;
@@ -74,6 +77,7 @@ export async function getManagedAppointment(
     serviceId: item.service_id,
     serviceName: described.serviceName,
     isCombo: described.count > 1,
+    repeat: repeatQuery(data.appointment_items),
     staffId: item.staff_id,
     staffName: described.staffName,
     clientName: data.contact_name,

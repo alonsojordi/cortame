@@ -623,7 +623,8 @@
     "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló.",
     "keepLinkNoEmail": "No ens has donat cap correu, així que no t’enviarem res. Desa aquest enllaç: és l’única manera de canviar o cancel·lar la cita des d’aquí. Si el perds, truca al saló.",
     "copyLink": "Copia l’enllaç de la meva cita",
-    "copied": "Enllaç copiat"
+    "copied": "Enllaç copiat",
+    "repeat": "Repetir aquesta cita"
   },
   "agenda": {
     "title": "Agenda",

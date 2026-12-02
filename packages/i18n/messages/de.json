@@ -623,7 +623,8 @@
     "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an.",
     "keepLinkNoEmail": "Du hast keine E-Mail angegeben, deshalb senden wir dir nichts. Speichere diesen Link: Nur damit kannst du den Termin von hier aus ändern oder absagen. Wenn du ihn verlierst, ruf den Salon an.",
     "copyLink": "Link zu meinem Termin kopieren",
-    "copied": "Link kopiert"
+    "copied": "Link kopiert",
+    "repeat": "Diesen Termin wiederholen"
   },
   "agenda": {
     "title": "Kalender",
