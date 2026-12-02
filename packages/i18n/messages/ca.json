@@ -788,7 +788,11 @@
     "listCount": "{count, plural, one {# perruqueria} other {# perruqueries}}",
     "listNone": "Encara no hi ha perruqueries en aquesta llista.",
     "listNoneCity": "No hi ha perruqueries a «{city}».",
-    "searchByName": "Cercar pel nom"
+    "searchByName": "Cercar pel nom",
+    "slotsFor": "Propers forats: {service}",
+    "bookSlot": "Reservar a {salon}: {day} a les {time}",
+    "moreSlots": "Veure més forats",
+    "noSlots": "Sense forats els propers dies."
   },
   "staffAccess": {
     "title": "Accés a Cortame",

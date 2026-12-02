@@ -46,16 +46,47 @@ test.describe("buscador de salones (RF-3D)", () => {
     await expect(
       client.getByRole("heading", { level: 1, name: "Busca tu peluquería" }),
     ).toBeVisible();
-    const results = client.getByRole("region", { name: "Resultados" }).getByRole("listitem");
+    const results = client.getByRole("region", { name: "Resultados" }).locator("li.salon-result");
     await expect(results).toHaveCount(1);
     await expect(results.first()).toContainText(visible);
     await expect(results.first()).toContainText("Carrer Major 1");
     await expect(client.getByText(hidden)).toHaveCount(0);
     await expectNoA11yViolations(client);
 
-    await results.first().getByRole("link").click();
+    await results.first().getByRole("link").first().click();
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
     await expect(client.getByText(visible)).toBeVisible();
+  });
+
+  test("el buscador se actualiza solo al escribir y cada salón enseña sus huecos para reservar", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const name = `Rapida ${stamp} Peluquería`;
+    const { salonId } = await seedBookableSalon({ name, staff: ["Toni"] });
+    await rest(`salons?id=eq.${salonId}`, { method: "PATCH", body: { listed: true } });
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto("/buscar");
+    // Sin pulsar «Buscar»: al escribir, los resultados salen solos.
+    await client.getByLabel("Nombre del salón o población").fill(`rapida ${stamp}`);
+    const result = client.locator("li.salon-result").filter({ hasText: name });
+    await expect(result).toHaveCount(1);
+    await expect(client).toHaveURL(/\/buscar\?q=/);
+
+    // Vista rápida: hasta tres horas libres y «Ver más huecos».
+    await expect(result.getByText(/^Próximos huecos: /)).toBeVisible();
+    const slots = result.locator("a.hour");
+    await expect(slots.first()).toBeVisible();
+    expect(await slots.count()).toBeLessThanOrEqual(3);
+    await expect(result.getByRole("link", { name: "Ver más huecos" })).toBeVisible();
+    await expectNoA11yViolations(client);
+
+    // Pulsar una hora lleva directo a «Tus datos», con esa hora ya elegida.
+    await slots.first().click();
+    await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
+    await expect(client.getByText(name)).toBeVisible();
   });
 
   test("avisa si no hay resultados o si falta texto", async ({ page }, testInfo) => {
@@ -82,7 +113,7 @@ test.describe("buscador de salones (RF-3D)", () => {
 
   test("en modo prueba salen las peluquerías de la demo", async ({ page }) => {
     await page.goto("/buscar?q=demo");
-    await expect(page.getByRole("link", { name: /Barbería Toni \(demo\)/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Barbería Toni \(demo\)/ })).toBeVisible();
   });
 
   test("el dueño activa y desactiva su salón en el buscador", async ({ page }, testInfo) => {
@@ -104,7 +135,7 @@ test.describe("buscador de salones (RF-3D)", () => {
     // navegación de vuelta aún en curso (net::ERR_ABORTED).
     const salonUrl = page.url();
     await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
-    await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
+    await expect(page.getByRole("link", { name: new RegExp(`^${name}`) })).toBeVisible();
 
     await page.goto(salonUrl);
     await section.getByRole("button", { name: "Dejar de aparecer" }).click();
@@ -113,6 +144,6 @@ test.describe("buscador de salones (RF-3D)", () => {
       "Listo: tu salón ya no sale en el buscador.",
     );
     await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
-    await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveCount(0);
   });
 });

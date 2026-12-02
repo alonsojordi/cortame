@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { SalonSearchForm } from "@/components/directory/salon-search-form";
-import { Link } from "@/i18n/navigation";
-import { bookingPath } from "@/server/booking/paths";
+import { LiveSearch } from "@/components/directory/live-search";
+import { SalonResults } from "@/components/directory/salon-results";
+import { getPathname, Link } from "@/i18n/navigation";
 import { searchSalons } from "@/server/directory/queries";
+import { withQuickSlots } from "@/server/directory/quick-slots";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -19,16 +20,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
   const raw = (await searchParams).q;
   const query = typeof raw === "string" ? raw : "";
-  const [t, locale, results] = await Promise.all([
+  const [t, locale, found] = await Promise.all([
     getTranslations("directory"),
     getLocale(),
     searchSalons(query),
   ]);
+  const results = found === null ? null : await withQuickSlots(found);
 
   return (
     <div className="stack directory">
       <h1>{t("title")}</h1>
-      <SalonSearchForm defaultValue={query} />
+      <LiveSearch defaultValue={query} action={getPathname({ href: "/buscar", locale })} />
       <p>
         <Link href="/peluquerias">{t("browse")}</Link>
       </p>
@@ -49,16 +51,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
               <p role="status" className="visually-hidden">
                 {t("count", { count: results.length })}
               </p>
-              <ul className="choice-list">
-                {results.map((salon) => (
-                  <li key={salon.slug}>
-                    <a className="choice" href={bookingPath(locale, salon.slug)}>
-                      <span className="choice-name">{salon.name}</span>
-                      {salon.address ? <span>{salon.address}</span> : null}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <SalonResults salons={results} />
             </>
           )}
         </section>

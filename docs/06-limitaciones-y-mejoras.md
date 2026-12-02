@@ -202,3 +202,9 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## Lista de espera (RF-38): pendiente
 
 - Depende del prompt 4 (infraestructura de correo con dominio propio), que no se hace hasta que Jordi compre el dominio: el aviso «se ha liberado un hueco» necesita enviar correos a quien está en la lista. Sin ese envío, la lista no sirve. Queda anotada para cuando exista el dominio y el SMTP propio.
+
+## Buscador con vista rápida de huecos (RF-3D)
+
+- **La vista rápida enseña las horas del primer servicio del salón**, con cualquiera del equipo, en los próximos 7 días. Mejora: elegir el servicio y el día desde el propio resultado.
+- **Solo los 10 primeros salones de cada página llevan horas**: cada uno cuesta varias consultas. Mejora: calcular las horas en la base de datos o guardarlas unos minutos en caché cuando haya muchos salones.
+- **El buscador se actualiza al escribir** con una pausa de 350 ms y sin guardar nada del texto (RNF-41); cada pausa es una petición al servidor. Mejora: límite de peticiones por IP si hace falta.

@@ -788,7 +788,11 @@
     "listCount": "{count, plural, one {# peluquería} other {# peluquerías}}",
     "listNone": "Aún no hay peluquerías en esta lista.",
     "listNoneCity": "No hay peluquerías en «{city}».",
-    "searchByName": "Buscar por nombre"
+    "searchByName": "Buscar por nombre",
+    "slotsFor": "Próximos huecos: {service}",
+    "bookSlot": "Reservar en {salon}: {day} a las {time}",
+    "moreSlots": "Ver más huecos",
+    "noSlots": "Sin huecos en los próximos días."
   },
   "staffAccess": {
     "title": "Acceso a Cortame",
