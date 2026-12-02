@@ -790,7 +790,7 @@
     "listNoneCity": "No hay peluquerías en «{city}».",
     "searchByName": "Buscar por nombre",
     "slotsFor": "Próximos huecos: {service}",
-    "bookSlot": "Reservar en {salon}: {day} a las {time}",
+    "bookSlot": "{day} {time}, reservar en {salon}",
     "moreSlots": "Ver más huecos",
     "noSlots": "Sin huecos en los próximos días."
   },

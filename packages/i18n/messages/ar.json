@@ -790,7 +790,7 @@
     "listNoneCity": "لا توجد صالونات في «{city}».",
     "searchByName": "البحث بالاسم",
     "slotsFor": "أقرب المواعيد المتاحة: {service}",
-    "bookSlot": "احجز في {salon}: {day} الساعة {time}",
+    "bookSlot": "{day} {time}، احجز في {salon}",
     "moreSlots": "مواعيد أخرى",
     "noSlots": "لا توجد مواعيد متاحة في الأيام القادمة."
   },

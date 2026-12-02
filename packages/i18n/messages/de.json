@@ -790,7 +790,7 @@
     "listNoneCity": "In „{city}“ gibt es keine Salons.",
     "searchByName": "Nach Namen suchen",
     "slotsFor": "Nächste freie Termine: {service}",
-    "bookSlot": "Buchen bei {salon}: {day} um {time}",
+    "bookSlot": "{day} {time}, buchen bei {salon}",
     "moreSlots": "Weitere Termine",
     "noSlots": "In den nächsten Tagen keine freien Termine."
   },

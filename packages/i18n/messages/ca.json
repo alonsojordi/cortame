@@ -790,7 +790,7 @@
     "listNoneCity": "No hi ha perruqueries a «{city}».",
     "searchByName": "Cercar pel nom",
     "slotsFor": "Propers forats: {service}",
-    "bookSlot": "Reservar a {salon}: {day} a les {time}",
+    "bookSlot": "{day} {time}, reservar a {salon}",
     "moreSlots": "Veure més forats",
     "noSlots": "Sense forats els propers dies."
   },
