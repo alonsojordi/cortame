@@ -15,8 +15,9 @@ El 1 de diciembre se midieron unos 525 minutos en un solo día:
 En `ci.yml`:
 1. **Primero lint, tipos y tests.** pgTAP y e2e esperan a que pasen. Si fallan, no se gastan los 10 minutos de e2e en un PR que de todas formas hay que arreglar. A cambio, el resultado completo tarda unos 2 minutos más.
 2. **Solo lo que el PR toca** (`.github/scripts/ci-cambios.sh`). Lint, tipos, tests y la build corren siempre, también en un PR de documentación (comprueban el formato del Markdown). pgTAP corre si cambia `supabase/`, `packages/db/`, las dependencias o la propia CI. e2e corre si cambia algo más que documentación, `.claude/`, los tests pgTAP o los otros workflows. Ante cualquier duda, lo ejecuta todo.
-3. **`main` no repite la CI tras cada fusión.** Cada PR ya pasó la CI completa contra `main`. Para detectar choques entre PR fusionados seguidos, la CI completa corre en `main` una vez cada noche (02:41 UTC), solo si hubo alguna fusión en las últimas 26 horas. También se puede lanzar a mano (Actions → ci → Run workflow).
-4. Se mantienen `concurrency` con `cancel-in-progress` por rama, la caché de pnpm y `timeout-minutes` en cada trabajo.
+3. **PR apilados: solo lo rápido** (añadido el 2026-12-02). Un PR cuya base no es `main` (depende de otro PR sin fusionar) pasa lint, tipos, tests y build, pero no pgTAP ni e2e: aún no puede fusionarse en `main`, y cada push suyo gastaría unos 10 minutos de e2e que se repetirán igual al final. Cuando se fusiona el PR anterior y se borra su rama, GitHub cambia la base del PR a `main` y lanza el evento `edited` (con `changes.base`) ([GitHub Docs, «Events that trigger workflows», `pull_request`](https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#pull_request)). El workflow `ci-cambio-de-base.yml` lo detecta y llama a `ci.yml`, que ya sí lo ejecuta todo. Regla: **antes de fusionar un PR en `main`, comprobar que ve pgTAP y e2e ejecutados** (no «skipped») en el último commit. `ci-cambios.test.sh` prueba la lógica y corre en la CI.
+4. **`main` no repite la CI tras cada fusión.** Cada PR ya pasó la CI completa contra `main`. Para detectar choques entre PR fusionados seguidos, la CI completa corre en `main` una vez cada noche (02:41 UTC), solo si hubo alguna fusión en las últimas 26 horas. También se puede lanzar a mano (Actions → ci → Run workflow).
+5. Se mantienen `concurrency` con `cancel-in-progress` por rama, la caché de pnpm y `timeout-minutes` en cada trabajo.
 
 En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizaciones agrupadas en un PR por ecosistema. Las actualizaciones de seguridad no dependen de este calendario ([GitHub Docs, «Dependabot options reference»](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)).
 
@@ -28,6 +29,7 @@ En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizac
 - Guardar en caché los navegadores de Playwright: la descarga tarda unos 28 s, y casi todo es la instalación de dependencias del sistema, que igualmente hay que hacer. Ahorra muy poco y añade pasos.
 - `paths-ignore` en el workflow: salta también lint y formato en los PR de documentación.
 - e2e solo en PR que no son borrador: ahorraría mucho, pero cambia la forma de trabajar de todos los hilos. Queda como opción si no basta.
+- Escuchar `edited` en el propio `ci.yml`: se dispara también al editar título o descripción, y una ejecución saltada con el mismo nombre de comprobación podría tapar un fallo. Por eso va en un workflow aparte.
 
 ## Consecuencias
 - Estimación con los datos del 1 de diciembre: de unos 525 a unos 400 minutos al día de trabajo intenso (unos 90 menos en `main` y entre 20 y 40 menos por saltar pgTAP y por no lanzar e2e cuando fallan lint, tipos o tests). No basta para un mes entero a ese ritmo: lo que más gasta es el número de pushes a los PR.
@@ -36,6 +38,7 @@ En `dependabot.yml`: comprobación mensual en lugar de semanal, y las actualizac
 - Opciones si sigue sin bastar: hacer público el repositorio (los ejecutores estándar son gratis en repositorios públicos) o usar un ejecutor propio (self-hosted, gratis). Ver docs/06.
 
 ## Limitaciones que aceptamos
+- **Un PR apilado puede mostrar verde sin haber pasado pgTAP ni e2e.** Es correcto mientras su base no sea `main`, pero no basta para fusionar. Si por cualquier motivo se retargetea sin que corra la CI entera, se lanza a mano (Actions → ci → Run workflow, sobre la rama del PR) o con un push nuevo.
 - **`main` solo se comprueba por la noche.** Si dos PR que pasaron la CI por separado chocan al fusionarlos, no se detecta hasta la CI nocturna. Mientras tanto, `rama-prueba` ya habrá copiado ese `main` a la web de pruebas con amigos. Si hace falta antes, se lanza a mano: Actions → ci → Run workflow.
 - **Las pruebas se eligen según los archivos cambiados.** Un PR sin cambios en la base de datos no pasa pgTAP. Un PR solo de documentación no pasa los e2e. Si un archivo afecta a algo y no está en la lista de `ci-cambios.sh` (por ejemplo, un archivo de configuración nuevo en la raíz que cambie la base de datos), esas pruebas no correrán. Al crear carpetas o archivos de configuración nuevos, hay que revisar esa lista.
 - **Si fallan lint, tipos o tests, no hay resultado de e2e** en esa ejecución. Hay que arreglar lo primero para saber si los e2e pasan.

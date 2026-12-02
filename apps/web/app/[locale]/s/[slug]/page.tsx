@@ -121,9 +121,9 @@ export default async function BookingPage({
       <div className="booking">
         <SalonCover salon={salon} />
         <SalonHero salon={salon} highlights={highlights} />
-        <CancellationPolicy salon={salon} />
         <ServiceStep salon={salon} totalSteps={4} popularServiceId={highlights.popularServiceId} />
         <SalonHoursList salon={salon} />
+        <CancellationPolicy salon={salon} />
         {highlights.next ? <SoonestBar salon={salon} next={highlights.next} /> : null}
       </div>
     );
@@ -226,12 +226,6 @@ async function SalonHero({
               })}
             </strong>
           </p>
-          <Link
-            className="button-secondary"
-            href={hrefFor(salon, { servicio: next.service.id, profesional: ANY_STAFF })}
-          >
-            {t("seeTimes")}
-          </Link>
         </div>
       ) : null}
     </section>
@@ -282,16 +276,18 @@ async function SoonestBar({
 async function StepTitle({
   current,
   total,
+  name,
   title,
 }: {
   current: number;
   total: number;
+  name: "stepService" | "stepStaff" | "stepTime" | "stepDetails";
   title: string;
 }) {
   const t = await getTranslations("booking");
   return (
     <>
-      <p className="booking-step">{t("step", { current, total })}</p>
+      <p className="booking-step">{t("step", { current, total, name: t(name) })}</p>
       <h1>{title}</h1>
     </>
   );
@@ -331,7 +327,7 @@ async function ServiceStep({
   }
   return (
     <>
-      <StepTitle current={1} total={totalSteps} title={t("serviceTitle")} />
+      <StepTitle current={1} total={totalSteps} name="stepService" title={t("serviceTitle")} />
       <ul className="choice-list">
         {salon.services.map((service) => (
           <li key={service.id}>
@@ -383,7 +379,7 @@ async function SeveralStep({
   const tooMany = submitted && chosen.length > MAX_COMBO_SERVICES;
   return (
     <>
-      <StepTitle current={1} total={4} title={t("severalTitle")} />
+      <StepTitle current={1} total={4} name="stepService" title={t("severalTitle")} />
       <p className="hint">{t("severalHint")}</p>
       {tooFew || tooMany ? (
         <p className="error" role="alert">
@@ -538,7 +534,7 @@ async function StaffStep({
   const several = services.length > 1;
   return (
     <>
-      <StepTitle current={2} total={4} title={t("staffTitle")} />
+      <StepTitle current={2} total={4} name="stepStaff" title={t("staffTitle")} />
       <Summary salon={salon} services={services} staffChangeable={false} />
       <ul className="choice-list">
         <li>
@@ -602,7 +598,12 @@ async function TimeOrDetails({
     const challenge = await newChallenge();
     return (
       <>
-        <StepTitle current={totalSteps} total={totalSteps} title={t("detailsTitle")} />
+        <StepTitle
+          current={totalSteps}
+          total={totalSteps}
+          name="stepDetails"
+          title={t("detailsTitle")}
+        />
         <Summary
           salon={salon}
           services={services}
@@ -631,7 +632,12 @@ async function TimeOrDetails({
 
   return (
     <>
-      <StepTitle current={totalSteps - 1} total={totalSteps} title={t("timeTitle")} />
+      <StepTitle
+        current={totalSteps - 1}
+        total={totalSteps}
+        name="stepTime"
+        title={t("timeTitle")}
+      />
       <Summary
         salon={salon}
         services={services}

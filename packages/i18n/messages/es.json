@@ -474,7 +474,11 @@
   },
   "booking": {
     "metaTitle": "Reservar en {salon}",
-    "step": "Paso {current} de {total}",
+    "step": "Paso {current} de {total}: {name}",
+    "stepService": "Servicio",
+    "stepStaff": "Profesional",
+    "stepTime": "Día y hora",
+    "stepDetails": "Tus datos",
     "serviceTitle": "Elige servicio",
     "staffTitle": "¿Con quién?",
     "timeTitle": "Elige día y hora",

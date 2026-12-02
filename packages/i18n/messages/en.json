@@ -474,7 +474,11 @@
   },
   "booking": {
     "metaTitle": "Book at {salon}",
-    "step": "Step {current} of {total}",
+    "step": "Step {current} of {total}: {name}",
+    "stepService": "Service",
+    "stepStaff": "Stylist",
+    "stepTime": "Day and time",
+    "stepDetails": "Your details",
     "serviceTitle": "Choose a service",
     "staffTitle": "With whom?",
     "timeTitle": "Choose a day and time",
