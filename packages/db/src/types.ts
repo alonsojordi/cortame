@@ -657,6 +657,9 @@ isOneToOne: false
 "revoke_staff_access":
 { Args: { "p_salon_id": string,"p_staff_id": string }; Returns: undefined
                            },
+"salon_report":
+{ Args: { "p_absent_weeks"?: number,"p_from": string,"p_salon_id": string,"p_to": string }; Returns: Json
+                           },
 "save_salon_hours":
 { Args: { "p_hours": Json,"p_salon_id": string }; Returns: undefined
                            },
