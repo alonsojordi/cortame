@@ -1,0 +1,94 @@
+import { expect, test } from "@playwright/test";
+import { clientPage, randomIp, rest, seedBookableSalon } from "./booking-helpers";
+import { expectNoA11yViolations } from "./helpers";
+
+/**
+ * Listado público de peluquerías con filtro por población (RF-3D, ADR 0026). Salen los salones
+ * que han elegido aparecer (y, en modo prueba, los de la demo); cada uno lleva a la reserva
+ * sin cuenta (RF-33).
+ */
+
+test.describe("listado de peluquerías (RF-3D)", () => {
+  test("filtra por población, no muestra los salones ocultos y lleva a la reserva", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const city = `Villa ${testInfo.project.name} ${Date.now()}`;
+    const first = `Listado ${stamp} Alfa`;
+    const second = `Listado ${stamp} Beta`;
+    const hidden = `Listado ${stamp} Oculta`;
+    const one = await seedBookableSalon({ name: first, staff: ["Toni"] });
+    const two = await seedBookableSalon({ name: second, staff: ["Marta"] });
+    const three = await seedBookableSalon({ name: hidden, staff: ["Pau"] });
+    for (const [salon, listed] of [
+      [one, true],
+      [two, true],
+      [three, false],
+    ] as const) {
+      await rest(`salons?id=eq.${salon.salonId}`, {
+        method: "PATCH",
+        body: { listed, address: `Carrer Major 1, 08001 ${city}` },
+      });
+    }
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto("/peluquerias");
+    await expect(
+      client.getByRole("heading", { level: 1, name: "Peluquerías en Cortame" }),
+    ).toBeVisible();
+    // La población sale con su número de salones visibles: el oculto no cuenta.
+    const chip = client.getByRole("link", { name: `${city} (2)` });
+    await expect(chip).toBeVisible();
+    await expectNoA11yViolations(client);
+
+    await chip.click();
+    await expect(client).toHaveURL(/\/peluquerias\?ciudad=/);
+    await expect(chip).toHaveAttribute("aria-current", "true");
+    const items = client.getByRole("region", { name: city }).getByRole("listitem");
+    await expect(items).toHaveCount(2);
+    await expect(items.first()).toContainText(first);
+    await expect(items.last()).toContainText(second);
+    await expect(client.getByText(hidden)).toHaveCount(0);
+    await expectNoA11yViolations(client);
+
+    await items.first().getByRole("link").click();
+    await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
+    await expect(client.getByText(first)).toBeVisible();
+  });
+
+  test("en modo prueba salen las peluquerías demo de Mallorca y Barcelona", async ({ page }) => {
+    await page.goto("/peluquerias");
+    await expect(page.getByRole("link", { name: /^Palma \(\d+\)$/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Barcelona \(\d+\)$/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Sóller \(\d+\)$/ })).toBeVisible();
+
+    await page.getByRole("link", { name: /^Palma \(\d+\)$/ }).click();
+    await expect(page).toHaveURL(/\/peluquerias\?ciudad=Palma$/);
+    await expect(page.getByRole("link", { name: /Barbería Es Born \(demo\)/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Gràcia/ })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+  });
+
+  test("avisa si la población no existe", async ({ page }) => {
+    await page.goto("/peluquerias?ciudad=Nowhere");
+    await expect(page.getByRole("status")).toHaveText("No hay peluquerías en «Nowhere».");
+  });
+
+  test("se llega desde la portada y desde el buscador, y en catalán mantiene el idioma", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Ver todas las peluquerías" }).click();
+    await expect(page).toHaveURL(/\/peluquerias$/);
+
+    await page.goto("/buscar");
+    await expect(page.getByRole("link", { name: "Ver todas las peluquerías" })).toBeVisible();
+
+    await page.goto("/ca/peluquerias");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Perruqueries a Cortame" }),
+    ).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+});

@@ -82,7 +82,7 @@ values
 update app.environment set test_mode = true;
 
 -- ---------------------------------------------------------------------------
--- Demo (ADR 0012): cuentas demo por rol y dos peluquerías con equipo, servicios, horarios y
+-- Demo (ADR 0012, 0026): cuenta demo y peluquerías de Mallorca y Barcelona con equipo, servicios, horarios y
 -- citas. Es la misma función que usan staging tras cada despliegue y el workflow diario.
 -- ---------------------------------------------------------------------------
-select app.demo_reset();
+select app.demo_refresh();

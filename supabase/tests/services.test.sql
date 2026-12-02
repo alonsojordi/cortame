@@ -46,7 +46,7 @@ select lives_ok(
 );
 select is(
   (select pg_catalog.array_agg(kind::text || ':' || duration_minutes order by position)
-   from public.service_phases p join public.services s on s.id = p.service_id where s.name = 'Tinte'),
+   from public.service_phases p join public.services s on s.id = p.service_id where s.name = 'Tinte' and s.salon_id = 'a1000000-0000-4000-8000-00000000000a'),
   array['active:20', 'processing:30', 'active:15'],
   'guarda las fases en orden'
 );
@@ -92,7 +92,7 @@ select is((select count(*)::int from public.services where name = 'Tinte'), 1, '
 
 -- Owner B
 reset role;
-select set_config('test.servicio_a', (select id::text from public.services where name = 'Tinte'), true);
+select set_config('test.servicio_a', (select id::text from public.services where name = 'Tinte' and salon_id = 'a1000000-0000-4000-8000-00000000000a'), true);
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object(
   'sub', 'b2222222-0000-4000-8000-000000000002', 'role', 'authenticated', 'aal', 'aal2')::text, true);

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
  * mismo, y quien tiene una peluquería entra en su panel. La administración no aparece.
  */
 export default async function HomePage() {
-  const t = await getTranslations("home");
+  const [t, td] = await Promise.all([getTranslations("home"), getTranslations("directory")]);
   return (
     <div className="home">
       <section aria-labelledby="home-clientes" className="home-door">
@@ -20,6 +20,9 @@ export default async function HomePage() {
         <h1 id="home-clientes">{t("clientsTitle")}</h1>
         <p className="home-lead">{t("clientsBody")}</p>
         <SalonSearchForm />
+        <p>
+          <Link href="/peluquerias">{td("browse")}</Link>
+        </p>
       </section>
       <section aria-labelledby="home-salones" className="home-door">
         <h2 id="home-salones">{t("title")}</h2>

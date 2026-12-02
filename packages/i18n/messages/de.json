@@ -740,7 +740,18 @@
     "tooShort": "Gib mindestens 2 Buchstaben ein.",
     "none": "Wir haben keinen Salon mit „{query}“ gefunden.",
     "noneHint": "Es erscheinen nur Salons, die das gewählt haben. Wenn dein Salon Cortame nutzt, frag nach dem Buchungslink.",
-    "count": "{count, plural, one {# Salon gefunden} other {# Salons gefunden}}"
+    "count": "{count, plural, one {# Salon gefunden} other {# Salons gefunden}}",
+    "browse": "Alle Friseursalons ansehen",
+    "listMetaTitle": "Friseursalons bei Cortame",
+    "listTitle": "Friseursalons bei Cortame",
+    "listIntro": "Die Friseursalons und Barbershops, die sich eintragen lassen. Wähle einen aus und buche einen Termin, ohne Konto.",
+    "citiesLabel": "Ort",
+    "allCities": "Alle",
+    "cityOption": "{city} ({count})",
+    "listCount": "{count, plural, one {# Salon} other {# Salons}}",
+    "listNone": "In dieser Liste gibt es noch keine Salons.",
+    "listNoneCity": "In „{city}“ gibt es keine Salons.",
+    "searchByName": "Nach Namen suchen"
   },
   "staffAccess": {
     "title": "Zugang zu Cortame",

@@ -740,7 +740,18 @@
     "tooShort": "Escribe al menos 2 letras para buscar.",
     "none": "No hemos encontrado ningún salón con «{query}».",
     "noneHint": "Solo salen los salones que han elegido aparecer. Si tu peluquería usa Cortame, pídele su enlace de reservas.",
-    "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}"
+    "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}",
+    "browse": "Ver todas las peluquerías",
+    "listMetaTitle": "Peluquerías en Cortame",
+    "listTitle": "Peluquerías en Cortame",
+    "listIntro": "Las peluquerías y barberías que han elegido aparecer. Elige una para reservar cita, sin crear cuenta.",
+    "citiesLabel": "Población",
+    "allCities": "Todas",
+    "cityOption": "{city} ({count})",
+    "listCount": "{count, plural, one {# peluquería} other {# peluquerías}}",
+    "listNone": "Aún no hay peluquerías en esta lista.",
+    "listNoneCity": "No hay peluquerías en «{city}».",
+    "searchByName": "Buscar por nombre"
   },
   "staffAccess": {
     "title": "Acceso a Cortame",
