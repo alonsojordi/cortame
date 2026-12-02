@@ -13,7 +13,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("editTitle") };
 }
 
-const ERRORS = ["name", "phone", "email", "phoneTaken", "forbidden", "blocked", "error"] as const;
+const ERRORS = [
+  "name",
+  "phone",
+  "email",
+  "contact",
+  "phoneTaken",
+  "forbidden",
+  "blocked",
+  "error",
+] as const;
 
 /** Editar el contacto de una ficha (RF-24; RGPD art. 16). Recepción y propietario. */
 export default async function EditClientPage({
@@ -58,6 +67,7 @@ export default async function EditClientPage({
       </p>
       <h1>{t("editTitle")}</h1>
       <p>{t("editHint")}</p>
+      <p className="hint">{t("contactHint")}</p>
       <form action={updateClientContact} className="stack">
         <input type="hidden" name="salonId" value={salon.id} />
         <input type="hidden" name="clientId" value={file.id} />
@@ -80,12 +90,13 @@ export default async function EditClientPage({
             id="phone"
             name="phone"
             type="tel"
-            required
             maxLength={30}
             autoComplete="off"
             dir="ltr"
-            defaultValue={file.phone}
-            aria-invalid={error === "phone" || error === "phoneTaken" ? true : undefined}
+            defaultValue={file.phone ?? ""}
+            aria-invalid={
+              error === "phone" || error === "phoneTaken" || error === "contact" ? true : undefined
+            }
           />
         </div>
         <div className="field">

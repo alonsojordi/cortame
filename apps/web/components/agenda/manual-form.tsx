@@ -34,7 +34,16 @@ export function ManualAppointmentForm(props: Props) {
   const invalid = state.status === "invalid" ? state.fields : [];
   const errorId = (field: ManualField) => `${id}-${field}-error`;
   const describedBy = (field: ManualField, hint?: string) =>
-    [hint, invalid.includes(field) ? errorId(field) : ""].filter(Boolean).join(" ") || undefined;
+    [
+      hint,
+      invalid.includes(field) ? errorId(field) : "",
+      (field === "phone" || field === "email") && invalid.includes("contact")
+        ? errorId("contact")
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ") || undefined;
+  const noContact = invalid.includes("contact");
   const fieldError = (field: ManualField) =>
     invalid.includes(field) ? (
       <p className="field-error error" id={errorId(field)}>
@@ -60,7 +69,7 @@ export function ManualAppointmentForm(props: Props) {
         <ErrorSummary
           title={t("errors.review")}
           items={invalid.map((field) => ({
-            target: `${id}-${field}`,
+            target: `${id}-${field === "contact" ? "phone" : field}`,
             message: t(`errors.${field}`),
           }))}
           focusKey={state}
@@ -81,6 +90,7 @@ export function ManualAppointmentForm(props: Props) {
         />
         {fieldError("name")}
       </div>
+      <p className="hint">{t("contactHint")}</p>
       <div className="field">
         <label htmlFor={`${id}-phone`}>{t("phone")}</label>
         <input
@@ -89,9 +99,8 @@ export function ManualAppointmentForm(props: Props) {
           type="tel"
           inputMode="tel"
           autoComplete="off"
-          required
           maxLength={30}
-          aria-invalid={invalid.includes("phone") ? true : undefined}
+          aria-invalid={invalid.includes("phone") || noContact ? true : undefined}
           aria-describedby={describedBy("phone", `${id}-phone-hint`)}
         />
         <p className="hint" id={`${id}-phone-hint`}>
@@ -107,10 +116,11 @@ export function ManualAppointmentForm(props: Props) {
           type="email"
           autoComplete="off"
           maxLength={254}
-          aria-invalid={invalid.includes("email") ? true : undefined}
+          aria-invalid={invalid.includes("email") || noContact ? true : undefined}
           aria-describedby={describedBy("email")}
         />
         {fieldError("email")}
+        {fieldError("contact")}
       </div>
       <div className="check">
         <input id={`${id}-walk-in`} name="walkIn" type="checkbox" />

@@ -517,7 +517,8 @@
       "bot": "Wir konnten die Buchung nicht prüfen. Drücke den Knopf noch einmal.",
       "generic": "Die Buchung hat nicht geklappt. Versuche es gleich noch einmal.",
       "slotGone": "Diese Uhrzeit ist nicht mehr frei. Wähle eine andere.",
-      "review": "Prüfe die markierten Felder."
+      "review": "Prüfe die markierten Felder.",
+      "contact": "Gib deine Handynummer oder deine E-Mail an, mindestens eins."
     },
     "doneTitle": "Gebucht",
     "doneText": "Wir erwarten dich am {date} um {time} bei {staff}.",
@@ -554,7 +555,8 @@
     "summaryServices": "Leistungen",
     "summaryDuration": "Dauer",
     "summaryPrice": "Preis",
-    "anyStaffSeveralHint": "Falls nötig, übernimmt jeden Teil eine andere Fachkraft."
+    "anyStaffSeveralHint": "Falls nötig, übernimmt jeden Teil eine andere Fachkraft.",
+    "contactHint": "Gib deine Handynummer, deine E-Mail oder beides an: eins reicht."
   },
   "privacy": {
     "title": "Datenschutzinformationen zu Buchungen",
@@ -618,7 +620,11 @@
     "cancelling": "Wird abgesagt…",
     "when": "Am {date} um {time} bei {staff}.",
     "whenAny": "Am {date} um {time}.",
-    "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an."
+    "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an.",
+    "keepLinkNoEmail": "Du hast keine E-Mail angegeben, deshalb senden wir dir nichts. Speichere diesen Link: Nur damit kannst du den Termin von hier aus ändern oder absagen. Wenn du ihn verlierst, ruf den Salon an.",
+    "copyLink": "Link zu meinem Termin kopieren",
+    "copied": "Link kopiert",
+    "repeat": "Diesen Termin wiederholen"
   },
   "agenda": {
     "title": "Kalender",
@@ -675,7 +681,7 @@
     "name": "Name der Kundin oder des Kunden",
     "phone": "Handy",
     "phoneHint": "Wenn nicht aus Spanien, mit Ländervorwahl, zum Beispiel +33 6 12 34 56 78.",
-    "email": "E-Mail (optional)",
+    "email": "E-Mail",
     "walkIn": "Die Person ist schon im Salon",
     "submit": "Termin um {time} eintragen",
     "submitting": "Wird eingetragen…",
@@ -699,7 +705,8 @@
       "taken": "Diese Uhrzeit wurde gerade vergeben. Wähle eine andere.",
       "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
       "generic": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
-      "review": "Prüfe die markierten Felder."
+      "review": "Prüfe die markierten Felder.",
+      "contact": "Gib die Handynummer oder die E-Mail des Kunden an, mindestens eins."
     },
     "notice": {
       "created": "Termin eingetragen.",
@@ -710,7 +717,8 @@
     },
     "minutes": "{minutes} Min.",
     "clientFile": "Kundenakte ansehen",
-    "comboHint": "Dieser Termin hat mehrere Leistungen: Um die Zeit zu ändern, storniere ihn und trage einen neuen ein."
+    "comboHint": "Dieser Termin hat mehrere Leistungen: Um die Zeit zu ändern, storniere ihn und trage einen neuen ein.",
+    "contactHint": "Gib die Handynummer, die E-Mail oder beides an: eins reicht."
   },
   "nav": {
     "main": "Hauptmenü",
@@ -1050,20 +1058,21 @@
       "notas": "Die Notizen konnten nicht gespeichert werden. Maximal 2000 Zeichen.",
       "nota": "Schreibe die Notiz. Maximal 2000 Zeichen.",
       "forbidden": "Deine Rolle erlaubt das nicht.",
-      "phoneTaken": "Ein anderer Kunde hat diese Handynummer bereits. Falls es dieselbe Person ist, führe die beiden Akten zusammen.",
+      "phoneTaken": "Ein anderer Kunde hat bereits diese Handynummer (oder diese E-Mail, wenn er keine Handynummer hat). Wenn es dieselbe Person ist, führe die beiden Akten zusammen.",
       "blocked": "Diese Akte kann nicht mehr geändert werden.",
       "error": "Speichern nicht möglich. Bitte versuche es erneut.",
       "name": "Gib einen Namen mit höchstens 80 Zeichen ein.",
       "phone": "Gib eine gültige Handynummer ein.",
       "email": "Gib eine gültige E-Mail ein oder lass das Feld leer.",
       "confirm": "Setze zur Bestätigung das Häkchen.",
-      "upcoming": "Es gibt kommende Termine. Sage sie ab, bevor du die Daten löschst."
+      "upcoming": "Es gibt kommende Termine. Sage sie ab, bevor du die Daten löschst.",
+      "contact": "Gib die Handynummer oder die E-Mail an, mindestens eins."
     },
     "editTitle": "Kontakt bearbeiten",
     "editHint": "Das ändert nur die Akte. Vergangene Termine behalten die bei der Buchung angegebenen Daten.",
     "fieldName": "Name",
     "fieldPhone": "Handy",
-    "fieldEmail": "E-Mail (optional)",
+    "fieldEmail": "E-Mail",
     "editSave": "Kontakt speichern",
     "mergeTitle": "Mit anderer Akte zusammenführen",
     "mergeIntro": "Wähle die doppelte Akte. Ihre Termine und Notizen gehen in die Akte von {name} über, die doppelte verschwindet.",
@@ -1078,7 +1087,9 @@
     "eraseExportFirst": "Daten vor dem Löschen herunterladen",
     "eraseConfirmLabel": "Ich weiß, dass das nicht rückgängig zu machen ist",
     "eraseSubmit": "Daten löschen",
-    "eraseOwnerOnly": "Nur die Inhaberin oder der Inhaber des Salons kann Kundendaten löschen."
+    "eraseOwnerOnly": "Nur die Inhaberin oder der Inhaber des Salons kann Kundendaten löschen.",
+    "noPhone": "Keine Handynummer",
+    "contactHint": "Mindestens eins ist nötig: Handynummer oder E-Mail."
   },
   "push": {
     "newTitle": "Neuer Termin bei {salon}",

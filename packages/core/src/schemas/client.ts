@@ -21,19 +21,32 @@ const phoneSchema = z
     return phone;
   });
 
-/** Editar el contacto de una ficha. El email vacío se guarda como «sin email». */
-export const clientContactSchema = z.object({
-  clientId: z.uuid(),
-  name: z.string().trim().min(1).max(CLIENT_NAME_MAX),
-  phone: phoneSchema,
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .max(254)
-    .refine((v) => v === "" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), "email")
-    .transform((v) => (v === "" ? null : v)),
-});
+/**
+ * Editar el contacto de una ficha. El email o el móvil vacíos se guardan como «sin email» o
+ * «sin móvil», pero la ficha necesita al menos uno de los dos (error en `contact`).
+ */
+export const clientContactSchema = z
+  .object({
+    clientId: z.uuid(),
+    name: z.string().trim().min(1).max(CLIENT_NAME_MAX),
+    phone: z
+      .string()
+      .trim()
+      .transform((v) => (v === "" ? null : v))
+      .pipe(phoneSchema.nullable()),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(254)
+      .refine((v) => v === "" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), "email")
+      .transform((v) => (v === "" ? null : v)),
+  })
+  .superRefine((value, ctx) => {
+    if (value.phone === null && value.email === null) {
+      ctx.addIssue({ code: "custom", path: ["contact"], message: "contact" });
+    }
+  });
 export type ClientContactInput = z.infer<typeof clientContactSchema>;
 
 /** Notas privadas de la ficha: vacío las borra. */
@@ -65,7 +78,8 @@ export function foldSearch(text: string): string {
 
 export interface SearchableClient {
   name: string;
-  phone: string;
+  /** Una ficha puede tener solo email: entonces no hay móvil. */
+  phone: string | null;
 }
 
 /**
@@ -83,7 +97,7 @@ export function searchClients<T extends SearchableClient>(
   const phoneQuery = query.replace(/[\d\s.\-()+]/g, "") === "" && digits.length >= 3;
   return clients.filter((client) => {
     if (phoneQuery) {
-      const phone = client.phone.replace(/\D/g, "");
+      const phone = (client.phone ?? "").replace(/\D/g, "");
       return phone.includes(digits) || (digits.startsWith("00") && phone.includes(digits.slice(2)));
     }
     const name = foldSearch(client.name);

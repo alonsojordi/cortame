@@ -38,6 +38,46 @@ describe("bookingRequestSchema", () => {
     );
   });
 
+  it("basta con el móvil: el email vacío no cuenta", () => {
+    const parsed = bookingRequestSchema.parse({ ...valid, email: "  " });
+    expect(parsed.phone).toBe("+34600112233");
+    expect(parsed.email).toBeUndefined();
+  });
+
+  it("basta con el email: el móvil vacío no cuenta", () => {
+    const parsed = bookingRequestSchema.parse({ ...valid, phone: "" });
+    expect(parsed.email).toBe("ana@example.com");
+    expect(parsed.phone).toBeUndefined();
+  });
+
+  it("sin móvil ni email falla en `contact`, no en los campos", () => {
+    const result = bookingRequestSchema.safeParse({ ...valid, phone: "", email: "" });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((i) => i.path[0])).toEqual(["contact"]);
+  });
+
+  it("un móvil o un email mal escritos siguen fallando aunque el otro sea válido", () => {
+    expect(bookingRequestSchema.safeParse({ ...valid, email: "ana@" }).success).toBe(false);
+    expect(bookingRequestSchema.safeParse({ ...valid, phone: "12" }).success).toBe(false);
+  });
+
+  it("la reserva combinada pide lo mismo: uno de los dos", () => {
+    const { serviceId: _unused, ...single } = valid;
+    void _unused;
+    const rest = {
+      ...single,
+      serviceIds: [
+        "a5000000-0000-4000-8000-000000000001",
+        "a5000000-0000-4000-8000-000000000002",
+      ].join(","),
+    };
+    expect(comboBookingRequestSchema.safeParse({ ...rest, email: "" }).success).toBe(true);
+    expect(comboBookingRequestSchema.safeParse({ ...rest, phone: "" }).success).toBe(true);
+    expect(comboBookingRequestSchema.safeParse({ ...rest, phone: "", email: "" }).success).toBe(
+      false,
+    );
+  });
+
   it.each([
     ["sin aceptar la privacidad", { privacy: undefined }],
     ["con un móvil que no lo es", { phone: "12" }],
@@ -155,6 +195,14 @@ describe("manualAppointmentSchema", () => {
     expect(
       manualAppointmentSchema.parse({ ...manual, email: " Ana@Example.com ", walkIn: "on" }),
     ).toMatchObject({ email: "ana@example.com", walkIn: "on" });
+  });
+
+  it("la cita apuntada también admite solo el email, pero no ningún contacto", () => {
+    const onlyEmail = manualAppointmentSchema.parse({ ...manual, phone: "", email: "a@b.es" });
+    expect(onlyEmail.phone).toBeUndefined();
+    expect(manualAppointmentSchema.safeParse({ ...manual, phone: "", email: "" }).success).toBe(
+      false,
+    );
   });
 
   it("rechaza un email mal escrito, un móvil roto y un profesional sin elegir", () => {

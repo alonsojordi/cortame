@@ -69,6 +69,8 @@ export function BookingForm(props: Props) {
     "aria-invalid": invalid.includes(field) ? true : undefined,
     "aria-describedby": invalid.includes(field) ? errorId(field) : undefined,
   });
+  // Falta móvil y email: el error es de los dos campos a la vez.
+  const noContact = invalid.includes("contact");
   const fieldError = (field: BookingField) =>
     invalid.includes(field) ? (
       <p className="field-error error" id={errorId(field)}>
@@ -80,6 +82,7 @@ export function BookingForm(props: Props) {
     name: `${id}-name`,
     phone: `${id}-phone`,
     email: `${id}-email`,
+    contact: `${id}-phone`,
     privacy: `${id}-privacy`,
   };
 
@@ -157,6 +160,9 @@ export function BookingForm(props: Props) {
         />
         {fieldError("name")}
       </div>
+      <p className="hint" id={`${id}-contact-hint`}>
+        {t("contactHint")}
+      </p>
       <div className="field">
         <label htmlFor={`${id}-phone`}>{t("phone")}</label>
         <input
@@ -165,12 +171,15 @@ export function BookingForm(props: Props) {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          required
           maxLength={30}
-          aria-describedby={[`${id}-phone-hint`, invalid.includes("phone") ? errorId("phone") : ""]
+          aria-describedby={[
+            `${id}-phone-hint`,
+            invalid.includes("phone") ? errorId("phone") : "",
+            noContact ? errorId("contact") : "",
+          ]
             .filter(Boolean)
             .join(" ")}
-          aria-invalid={invalid.includes("phone") ? true : undefined}
+          aria-invalid={invalid.includes("phone") || noContact ? true : undefined}
         />
         <p className="hint" id={`${id}-phone-hint`}>
           {t("phoneHint")}
@@ -184,11 +193,16 @@ export function BookingForm(props: Props) {
           name="email"
           type="email"
           autoComplete="email"
-          required
           maxLength={254}
-          {...fieldProps("email")}
+          aria-describedby={
+            [invalid.includes("email") ? errorId("email") : "", noContact ? errorId("contact") : ""]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
+          aria-invalid={invalid.includes("email") || noContact ? true : undefined}
         />
         {fieldError("email")}
+        {fieldError("contact")}
       </div>
 
       <div className="privacy">

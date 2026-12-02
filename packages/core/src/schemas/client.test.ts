@@ -31,6 +31,26 @@ describe("clientContactSchema", () => {
     expect(result.email).toBe("ana@example.com");
   });
 
+  it("una ficha puede tener solo email (sin móvil) o solo móvil", () => {
+    expect(
+      clientContactSchema.parse({ clientId: id, name: "Ana", phone: "", email: "a@b.es" }),
+    ).toMatchObject({ phone: null, email: "a@b.es" });
+    expect(
+      clientContactSchema.parse({ clientId: id, name: "Ana", phone: "600112233", email: "" }),
+    ).toMatchObject({ phone: "+34600112233", email: null });
+  });
+
+  it("la ficha necesita móvil o email: sin ninguno falla en `contact`", () => {
+    const result = clientContactSchema.safeParse({
+      clientId: id,
+      name: "Ana",
+      phone: "",
+      email: "",
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((i) => i.path[0])).toEqual(["contact"]);
+  });
+
   it.each([
     ["nombre vacío", { name: " ", phone: "600112233", email: "" }],
     ["nombre largo", { name: "a".repeat(81), phone: "600112233", email: "" }],
@@ -57,6 +77,15 @@ describe("notas y unión", () => {
 });
 
 describe("searchClients (RF-25)", () => {
+  it("una ficha sin móvil se encuentra por nombre y no rompe la búsqueda por teléfono", () => {
+    const list = [
+      { name: "Ana", phone: null },
+      { name: "Eva", phone: "+34600111222" },
+    ];
+    expect(searchClients(list, "ana").map((c) => c.name)).toEqual(["Ana"]);
+    expect(searchClients(list, "600 111").map((c) => c.name)).toEqual(["Eva"]);
+  });
+
   const clients = [
     { name: "María José Peña", phone: "+34600111222" },
     { name: "Nuria Çelik", phone: "+34611333444" },
