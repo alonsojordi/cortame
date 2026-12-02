@@ -1382,5 +1382,41 @@
     "maxOption": "{days, plural, one {# Tag} other {# Tage}}",
     "submit": "Speichern",
     "error": "Speichern nicht möglich. Bitte versuche es erneut."
+  },
+  "reports": {
+    "link": "Wie läuft der Salon",
+    "title": "Wie läuft der Salon",
+    "periodLabel": "Zeitraum",
+    "period": {
+      "semana": "Diese Woche",
+      "mes": "Dieser Monat",
+      "trimestre": "Letzte 3 Monate"
+    },
+    "range": "Vom {from} bis {to}.",
+    "error": "Die Zahlen konnten nicht berechnet werden. Bitte versuche es erneut.",
+    "occupancyTitle": "Wie voll der Kalender war",
+    "noStaff": "Im Salon gibt es noch keine Mitarbeiter.",
+    "hours": "{value} Std.",
+    "percent": "{value} %",
+    "noHours": "Keine Arbeitszeit",
+    "ofHours": "{booked} gebucht von {available} Arbeitszeit",
+    "occupancyTable": "Auslastung jedes Mitarbeiters im Zeitraum",
+    "colStaff": "Mitarbeiter",
+    "colBooked": "Gebuchte Stunden",
+    "colAvailable": "Arbeitsstunden",
+    "colPercent": "Auslastung",
+    "absencesTitle": "Wer nicht gekommen ist",
+    "absencesEmpty": "In diesem Zeitraum gibt es noch keine Termine zu zählen.",
+    "absencesSummary": "{noShow, plural, one {# Person ist nicht erschienen} other {# Personen sind nicht erschienen}} und {late, plural, one {# hat} other {# haben}} weniger als 24 Stunden vorher abgesagt. Das sind {percent} % von {base} Terminen.",
+    "absencesHint": "Gezählt werden Termine, die schon stattgefunden haben sollten, und solche, die weniger als 24 Stunden vorher abgesagt wurden. Wenn der Salon abgesagt hat, zählt das hier auch.",
+    "servicesTitle": "Was am meisten gebucht wird",
+    "servicesEmpty": "In diesem Zeitraum gibt es noch keine Termine.",
+    "times": "{count, plural, one {# Mal} other {# Mal}}",
+    "lapsedTitle": "Wen anrufen",
+    "lapsedHint": "Kunden, die seit {weeks} Wochen oder länger nicht mehr da waren und keinen Termin haben.",
+    "weeksOption": "{count} Wochen",
+    "lapsedEmpty": "Niemand ist weggeblieben. Super!",
+    "lastVisit": "Letzter Besuch: {date}",
+    "noRevenue": "Einnahmen und Trinkgeld werden nicht angezeigt: Cortame erfasst noch keine Zahlungen und erfindet keine Zahlen."
   }
 }

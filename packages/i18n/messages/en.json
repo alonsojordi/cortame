@@ -1382,5 +1382,41 @@
     "maxOption": "{days, plural, one {# day} other {# days}}",
     "submit": "Save",
     "error": "Could not save. Please try again."
+  },
+  "reports": {
+    "link": "How the salon is doing",
+    "title": "How the salon is doing",
+    "periodLabel": "Period",
+    "period": {
+      "semana": "This week",
+      "mes": "This month",
+      "trimestre": "Last 3 months"
+    },
+    "range": "From {from} to {to}.",
+    "error": "The figures could not be worked out. Please try again.",
+    "occupancyTitle": "How full the diary has been",
+    "noStaff": "There are no team members in the salon yet.",
+    "hours": "{value} h",
+    "percent": "{value}%",
+    "noHours": "No working hours",
+    "ofHours": "{booked} booked out of {available} working",
+    "occupancyTable": "Occupancy of each team member in the period",
+    "colStaff": "Team member",
+    "colBooked": "Hours booked",
+    "colAvailable": "Working hours",
+    "colPercent": "Occupancy",
+    "absencesTitle": "People who did not show up",
+    "absencesEmpty": "There are no appointments to count in this period yet.",
+    "absencesSummary": "{noShow, plural, one {# person did not show up} other {# people did not show up}} and {late, plural, one {# cancelled} other {# cancelled}} with less than 24 hours' notice. That is {percent}% of {base} appointments.",
+    "absencesHint": "This counts appointments that should already have happened and those cancelled with less than 24 hours' notice. If the salon cancelled, it counts here too.",
+    "servicesTitle": "What is booked most",
+    "servicesEmpty": "There are no appointments in this period yet.",
+    "times": "{count, plural, one {# time} other {# times}}",
+    "lapsedTitle": "Who to call",
+    "lapsedHint": "Clients who have not come for {weeks} weeks or more and have nothing booked.",
+    "weeksOption": "{count} weeks",
+    "lapsedEmpty": "Nobody has stopped coming. Great!",
+    "lastVisit": "Last visit: {date}",
+    "noRevenue": "Income and tips are not shown: Cortame does not record payments yet and we do not make up figures."
   }
 }
