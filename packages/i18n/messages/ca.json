@@ -1385,5 +1385,41 @@
     "maxOption": "{days, plural, one {# dia} other {# dies}}",
     "submit": "Desa",
     "error": "No s'ha pogut desar. Torna-ho a provar."
+  },
+  "reports": {
+    "link": "Com va el saló",
+    "title": "Com va el saló",
+    "periodLabel": "Període",
+    "period": {
+      "semana": "Aquesta setmana",
+      "mes": "Aquest mes",
+      "trimestre": "Últims 3 mesos"
+    },
+    "range": "Del {from} al {to}.",
+    "error": "No s'han pogut calcular les xifres. Torna-ho a provar.",
+    "occupancyTitle": "Quant s'ha omplert l'agenda",
+    "noStaff": "Encara no hi ha professionals al saló.",
+    "hours": "{value} h",
+    "percent": "{value} %",
+    "noHours": "Sense hores de treball",
+    "ofHours": "{booked} reservades de {available} de treball",
+    "occupancyTable": "Ocupació de cada professional en el període",
+    "colStaff": "Professional",
+    "colBooked": "Hores reservades",
+    "colAvailable": "Hores de treball",
+    "colPercent": "Ocupació",
+    "absencesTitle": "Gent que ha faltat",
+    "absencesEmpty": "Encara no hi ha cites que comptar en aquest període.",
+    "absencesSummary": "{noShow, plural, one {# persona no va venir} other {# persones no van venir}} i {late, plural, one {# va cancel·lar} other {# van cancel·lar}} amb menys de 24 hores. Són el {percent} % de {base} cites.",
+    "absencesHint": "Es compten les cites que ja havien d'haver vingut i les cancel·lades amb menys de 24 hores. Si va ser el saló qui va cancel·lar, també compta aquí.",
+    "servicesTitle": "El que més es demana",
+    "servicesEmpty": "Encara no hi ha cites en aquest període.",
+    "times": "{count, plural, one {# cop} other {# cops}}",
+    "lapsedTitle": "A qui trucar",
+    "lapsedHint": "Clients que no vénen des de fa {weeks} setmanes o més i no tenen cita.",
+    "weeksOption": "{count} setmanes",
+    "lapsedEmpty": "Ningú ha deixat de venir. Molt bé!",
+    "lastVisit": "Última visita: {date}",
+    "noRevenue": "No apareixen ingressos ni propines: Cortame encara no registra cobraments i no inventem xifres."
   }
 }

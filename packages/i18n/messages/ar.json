@@ -1385,5 +1385,41 @@
     "maxOption": "{days, plural, one {يوم} two {يومان} few {# أيام} other {# يوماً}}",
     "submit": "حفظ",
     "error": "تعذّر الحفظ. حاول مرة أخرى."
+  },
+  "reports": {
+    "link": "كيف يسير الصالون",
+    "title": "كيف يسير الصالون",
+    "periodLabel": "الفترة",
+    "period": {
+      "semana": "هذا الأسبوع",
+      "mes": "هذا الشهر",
+      "trimestre": "آخر 3 أشهر"
+    },
+    "range": "من {from} إلى {to}.",
+    "error": "تعذر حساب الأرقام. حاول مرة أخرى.",
+    "occupancyTitle": "مدى امتلاء الجدول",
+    "noStaff": "لا يوجد مختصون في الصالون بعد.",
+    "hours": "{value} س",
+    "percent": "{value}٪",
+    "noHours": "لا ساعات عمل",
+    "ofHours": "{booked} محجوزة من {available} عمل",
+    "occupancyTable": "نسبة إشغال كل مختص في الفترة",
+    "colStaff": "المختص",
+    "colBooked": "الساعات المحجوزة",
+    "colAvailable": "ساعات العمل",
+    "colPercent": "الإشغال",
+    "absencesTitle": "من لم يحضر",
+    "absencesEmpty": "لا توجد مواعيد للعد في هذه الفترة بعد.",
+    "absencesSummary": "لم يحضر {noShow} وألغى {late} قبل أقل من 24 ساعة. أي {percent}٪ من {base} موعدًا.",
+    "absencesHint": "تُحسب المواعيد التي كان يجب أن تتم وتلك الملغاة قبل أقل من 24 ساعة. وإذا ألغى الصالون فهي تُحسب هنا أيضًا.",
+    "servicesTitle": "الأكثر طلبًا",
+    "servicesEmpty": "لا توجد مواعيد في هذه الفترة بعد.",
+    "times": "{count, plural, one {# مرة} other {# مرات}}",
+    "lapsedTitle": "من تتصل به",
+    "lapsedHint": "عملاء لم يأتوا منذ {weeks} أسابيع أو أكثر وليس لديهم موعد.",
+    "weeksOption": "{count} أسابيع",
+    "lapsedEmpty": "لم ينقطع أحد. ممتاز!",
+    "lastVisit": "آخر زيارة: {date}",
+    "noRevenue": "لا تظهر الإيرادات ولا البقشيش: Cortame لا يسجل المدفوعات بعد ولا نختلق الأرقام."
   }
 }

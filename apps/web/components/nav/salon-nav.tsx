@@ -14,12 +14,13 @@ export async function SalonNav({
   salonName: string;
   isOwner: boolean;
 }) {
-  const [t, tNav, tShare, tClients, tData] = await Promise.all([
+  const [t, tNav, tShare, tClients, tData, tReports] = await Promise.all([
     getTranslations("salonHome"),
     getTranslations("nav"),
     getTranslations("share"),
     getTranslations("clients"),
     getTranslations("dataPage"),
+    getTranslations("reports"),
   ]);
   const base = `/panel/salones/${salonId}`;
   const sections = [
@@ -27,6 +28,7 @@ export async function SalonNav({
     { href: `${base}/agenda`, label: t("agenda") },
     { href: `${base}/citas`, label: t("appointments") },
     { href: `${base}/clientes`, label: tClients("title") },
+    ...(isOwner ? [{ href: `${base}/informes`, label: tReports("link") }] : []),
     { href: `${base}/servicios`, label: t("services") },
     { href: `${base}/equipo`, label: t("team") },
     { href: `${base}/horario`, label: t("hours") },

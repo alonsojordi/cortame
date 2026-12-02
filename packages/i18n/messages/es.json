@@ -1385,5 +1385,41 @@
     "maxOption": "{days, plural, one {# día} other {# días}}",
     "submit": "Guardar",
     "error": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "reports": {
+    "link": "Cómo va el salón",
+    "title": "Cómo va el salón",
+    "periodLabel": "Periodo",
+    "period": {
+      "semana": "Esta semana",
+      "mes": "Este mes",
+      "trimestre": "Últimos 3 meses"
+    },
+    "range": "Del {from} al {to}.",
+    "error": "No se han podido calcular las cifras. Inténtalo de nuevo.",
+    "occupancyTitle": "Cuánto se ha llenado la agenda",
+    "noStaff": "Todavía no hay profesionales en el salón.",
+    "hours": "{value} h",
+    "percent": "{value} %",
+    "noHours": "Sin horas de trabajo",
+    "ofHours": "{booked} reservadas de {available} de trabajo",
+    "occupancyTable": "Ocupación de cada profesional en el periodo",
+    "colStaff": "Profesional",
+    "colBooked": "Horas reservadas",
+    "colAvailable": "Horas de trabajo",
+    "colPercent": "Ocupación",
+    "absencesTitle": "Gente que ha faltado",
+    "absencesEmpty": "Todavía no hay citas que contar en este periodo.",
+    "absencesSummary": "{noShow, plural, one {# persona no vino} other {# personas no vinieron}} y {late, plural, one {# canceló} other {# cancelaron}} con menos de 24 horas. Son el {percent} % de {base} citas.",
+    "absencesHint": "Se cuentan las citas que ya tenían que haber venido y las canceladas con menos de 24 horas. Si fue el salón quien canceló, también cuenta aquí.",
+    "servicesTitle": "Lo que más se pide",
+    "servicesEmpty": "Todavía no hay citas en este periodo.",
+    "times": "{count, plural, one {# vez} other {# veces}}",
+    "lapsedTitle": "A quién llamar",
+    "lapsedHint": "Clientes que no vienen desde hace {weeks} semanas o más y no tienen cita.",
+    "weeksOption": "{count} semanas",
+    "lapsedEmpty": "Nadie ha dejado de venir. ¡Bien!",
+    "lastVisit": "Última visita: {date}",
+    "noRevenue": "No aparecen ingresos ni propinas: Cortame todavía no registra cobros y no inventamos cifras."
   }
 }
