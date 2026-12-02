@@ -734,7 +734,18 @@
     "tooShort": "Type at least 2 letters to search.",
     "none": "We could not find any salon matching “{query}”.",
     "noneHint": "Only salons that chose to appear are shown. If your salon uses Cortame, ask them for their booking link.",
-    "count": "{count, plural, one {# salon found} other {# salons found}}"
+    "count": "{count, plural, one {# salon found} other {# salons found}}",
+    "browse": "See all hair salons",
+    "listMetaTitle": "Hair salons on Cortame",
+    "listTitle": "Hair salons on Cortame",
+    "listIntro": "The hair salons and barbershops that chose to be listed. Pick one to book an appointment, no account needed.",
+    "citiesLabel": "Town or city",
+    "allCities": "All",
+    "cityOption": "{city} ({count})",
+    "listCount": "{count, plural, one {# salon} other {# salons}}",
+    "listNone": "There are no salons in this list yet.",
+    "listNoneCity": "There are no salons in “{city}”.",
+    "searchByName": "Search by name"
   },
   "staffAccess": {
     "title": "Access to Cortame",

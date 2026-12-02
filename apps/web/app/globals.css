@@ -1397,6 +1397,10 @@ main:has(.agenda-wide) {
   list-style: none;
   overflow-x: auto;
 }
+.chips-wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
 .chip {
   display: inline-flex;
   align-items: center;
