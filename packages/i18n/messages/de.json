@@ -213,6 +213,17 @@
     "invalid": "Dieser Code ist ungültig oder abgelaufen. Versuche den nächsten Code aus der App."
   },
   "salonHome": {
+    "firstSteps": {
+      "title": "Erste Schritte",
+      "done": "Erledigt",
+      "todo": "Offen",
+      "services": "Füge deine Leistungen hinzu",
+      "team": "Sag, wer im Salon arbeitet",
+      "share": "Teile deinen Buchungslink",
+      "servicesCta": "Leistungen hinzufügen",
+      "teamCta": "Zum Team hinzufügen",
+      "shareCta": "Meinen Link teilen"
+    },
     "services": "Leistungen",
     "back": "Zurück zum Dashboard",
     "team": "Team",

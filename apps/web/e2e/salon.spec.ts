@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { enrollTotp, expectNoA11yViolations, signIn } from "./helpers";
+import { seedBookableSalon } from "./booking-helpers";
+import { createOwnedSalon, enrollTotp, expectNoA11yViolations, signIn } from "./helpers";
 
 test.describe("alta del salón (RF-02, RF-04)", () => {
   test("crea el salón desde el panel con el slug generado a partir del nombre", async ({
@@ -80,5 +81,30 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
   test("sin sesión, el alta redirige a entrar", async ({ page }) => {
     await page.goto("/panel/salon/nuevo");
     await expect(page).toHaveURL(/\/entrar$/);
+  });
+});
+
+test.describe("primeros pasos de un salón nuevo", () => {
+  test("un salón sin servicios ni equipo muestra tres pasos y una acción; al completarlos desaparece", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonId = await createOwnedSalon(page, `pasos-${stamp}@example.com`, `Pasos ${stamp}`);
+
+    const steps = page.getByRole("region", { name: "Primeros pasos" });
+    await expect(steps).toBeVisible();
+    await expect(steps.getByRole("listitem")).toHaveCount(3);
+    await expectNoA11yViolations(page);
+
+    // Una sola acción grande: el primer paso pendiente.
+    await expect(steps.getByRole("link")).toHaveCount(1);
+    await steps.getByRole("link", { name: "Añadir mis servicios" }).click();
+    await expect(page).toHaveURL(new RegExp(`/panel/salones/${salonId}/servicios/nuevo$`));
+
+    // Con servicios y equipo, la tarjeta ya no sale.
+    await seedBookableSalon({ salonId, name: `Pasos ${stamp}`, staff: ["Toni"] });
+    await page.goto(`/panel/salones/${salonId}`);
+    await expect(page.getByRole("heading", { level: 1, name: `Pasos ${stamp}` })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Primeros pasos" })).toHaveCount(0);
   });
 });

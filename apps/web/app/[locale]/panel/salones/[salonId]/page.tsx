@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TodayPanel } from "@/components/agenda/today-panel";
 import { localDate } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
+import { FirstSteps } from "@/components/salon/first-steps";
 import { Link } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/submit-button";
 import { manageableStaff } from "@/server/agenda/permissions";
@@ -16,6 +17,7 @@ import { getSalonListed } from "@/server/directory/queries";
 import { serverEnv } from "@/server/env";
 import { getAcceptedAgreement } from "@/server/legal/queries";
 import { getSalonAccess } from "@/server/salons/queries";
+import { getSetupProgress } from "@/server/salons/setup";
 
 /** Inicio del salón: lo de hoy, la página de reservas y el buscador. El resto, en el menú. */
 const LISTED_NOTICES = {
@@ -45,7 +47,7 @@ export default async function SalonHomePage({
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
   const isOwner = salon.role === "owner";
-  const [t, tAppointments, tAttendance, tAgreement, agreement, slug, listed, query, day] =
+  const [t, tAppointments, tAttendance, tAgreement, agreement, slug, listed, query, day, setup] =
     await Promise.all([
       getTranslations("salonHome"),
       getTranslations("appointments"),
@@ -56,7 +58,9 @@ export default async function SalonHomePage({
       getSalonListed(session, salon.id),
       searchParams,
       getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
+      isOwner ? getSetupProgress(session, salon.id) : null,
     ]);
+  const showFirstSteps = Boolean(setup && !(setup.hasServices && setup.hasStaff));
   // Hoy (propuesta C2): el propietario y recepción ven todo el salón; cada profesional, lo suyo.
   const todayStaff = manageableStaff(salon.role, day.staff);
   const listedNotice =
@@ -100,6 +104,7 @@ export default async function SalonHomePage({
           <Link href={`/panel/salones/${salon.id}/contrato`}>{tAgreement("read")}</Link>
         </p>
       ) : null}
+      {setup && showFirstSteps ? <FirstSteps salonId={salon.id} progress={setup} /> : null}
       {todayStaff.length > 0 ? (
         <TodayPanel
           salonId={salon.id}
@@ -109,7 +114,7 @@ export default async function SalonHomePage({
           canBook
         />
       ) : null}
-      <p>{t("intro")}</p>
+      {showFirstSteps ? null : <p>{t("intro")}</p>}
       {publicUrl ? (
         <section className="share" aria-labelledby="enlace">
           <h2 id="enlace">{tAppointments("link")}</h2>
