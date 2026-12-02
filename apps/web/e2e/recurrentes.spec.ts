@@ -23,7 +23,11 @@ test.describe("citas recurrentes (RF-29)", () => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const salonName = `Barberia Serie ${stamp}`;
     const salonId = await createOwnedSalon(page, `serie-${stamp}@example.com`, salonName);
-    const { staffIds } = await seedBookableSalon({ salonId, name: salonName, staff: ["Toni"] });
+    const { staffIds, serviceId } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
     const [toni] = staffIds;
     const day = nextWorkingDay();
     const clientName = `Marta Fija ${testInfo.project.name}`;
@@ -37,9 +41,9 @@ test.describe("citas recurrentes (RF-29)", () => {
     await page.getByRole("button", { name: "Añadir día de cierre" }).click();
     await expect(page.getByRole("status")).toHaveText("Día de cierre añadido.");
 
-    await page.goto(`/panel/salones/${salonId}/agenda/nueva?profesional=${toni}`);
-    await page.getByRole("link", { name: /Corte/ }).click();
-    await page.goto(page.url() + `&dia=${day.toString()}`);
+    await page.goto(
+      `/panel/salones/${salonId}/agenda/nueva?servicio=${serviceId}&profesional=${toni}&dia=${day.toString()}`,
+    );
     await page.getByRole("link", { name: "10:00", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "¿Para quién?" })).toBeVisible();
     await expectNoA11yViolations(page);
