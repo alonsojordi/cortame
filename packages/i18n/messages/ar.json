@@ -474,7 +474,11 @@
   },
   "booking": {
     "metaTitle": "احجز في {salon}",
-    "step": "الخطوة {current} من {total}",
+    "step": "الخطوة {current} من {total}: {name}",
+    "stepService": "الخدمة",
+    "stepStaff": "المصفف",
+    "stepTime": "اليوم والوقت",
+    "stepDetails": "بياناتك",
     "serviceTitle": "اختر الخدمة",
     "staffTitle": "مع من؟",
     "timeTitle": "اختر اليوم والساعة",
