@@ -213,6 +213,17 @@
     "invalid": "Aquest codi no és vàlid o ha caducat. Prova amb el següent que mostri l'app."
   },
   "salonHome": {
+    "firstSteps": {
+      "title": "Primers passos",
+      "done": "Fet",
+      "todo": "Pendent",
+      "services": "Afegeix els teus serveis",
+      "team": "Digues qui treballa al saló",
+      "share": "Comparteix el teu enllaç de reserves",
+      "servicesCta": "Afegir els meus serveis",
+      "teamCta": "Afegir a l'equip",
+      "shareCta": "Compartir el meu enllaç"
+    },
     "services": "Serveis",
     "back": "Tornar al tauler",
     "team": "Equip",

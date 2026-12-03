@@ -2078,3 +2078,17 @@ input[type="file"] {
 .report-section {
   margin-block: var(--space-8);
 }
+
+/* Primeros pasos de un salón nuevo: tres pasos y una sola acción grande. */
+.first-steps {
+  padding: var(--space-4);
+  border: 2px solid var(--color-acento);
+  border-radius: var(--radius-pequeno);
+}
+.first-steps-list {
+  padding-inline-start: var(--space-4);
+}
+.first-steps-state {
+  font-family: var(--font-condensada);
+  font-weight: 600;
+}
