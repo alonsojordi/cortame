@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { bookingPath } from "@/server/booking/paths";
+import { LiveSearch } from "@/components/directory/live-search";
+import { SalonResults } from "@/components/directory/salon-results";
+import { getPathname, Link } from "@/i18n/navigation";
 import { listSalonCities, listSalons } from "@/server/directory/queries";
+import { withQuickSlots } from "@/server/directory/quick-slots";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -28,13 +30,15 @@ export default async function SalonListPage({ searchParams }: { searchParams: Se
   // Solo vale una población que exista en la lista: lo demás se trata como "todas".
   const current =
     cities.find((c) => c.city.toLowerCase() === requested.trim().toLowerCase())?.city ?? null;
-  const shown = current ? salons : requested.trim() ? [] : salons;
+  const visible = current ? salons : requested.trim() ? [] : salons;
+  const shown = await withQuickSlots(visible);
   const showNoMatch = !current && requested.trim() !== "";
 
   return (
     <div className="stack directory">
       <h1>{t("listTitle")}</h1>
       <p className="home-lead">{t("listIntro")}</p>
+      <LiveSearch action={getPathname({ href: "/buscar", locale })} />
 
       {cities.length > 0 ? (
         <nav aria-label={t("citiesLabel")}>
@@ -74,16 +78,7 @@ export default async function SalonListPage({ searchParams }: { searchParams: Se
             <p role="status" className="visually-hidden">
               {t("listCount", { count: shown.length })}
             </p>
-            <ul className="choice-list">
-              {shown.map((salon) => (
-                <li key={salon.slug}>
-                  <a className="choice" href={bookingPath(locale, salon.slug)}>
-                    <span className="choice-name">{salon.name}</span>
-                    {salon.address ? <span>{salon.address}</span> : null}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SalonResults salons={shown} />
           </>
         )}
       </section>

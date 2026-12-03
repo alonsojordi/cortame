@@ -45,14 +45,14 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     await chip.click();
     await expect(client).toHaveURL(/\/peluquerias\?ciudad=/);
     await expect(chip).toHaveAttribute("aria-current", "true");
-    const items = client.getByRole("region", { name: city }).getByRole("listitem");
+    const items = client.getByRole("region", { name: city }).locator("li.salon-result");
     await expect(items).toHaveCount(2);
     await expect(items.first()).toContainText(first);
     await expect(items.last()).toContainText(second);
     await expect(client.getByText(hidden)).toHaveCount(0);
     await expectNoA11yViolations(client);
 
-    await items.first().getByRole("link").click();
+    await items.first().getByRole("link").first().click();
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
     await expect(client.getByText(first)).toBeVisible();
   });
@@ -65,7 +65,7 @@ test.describe("listado de peluquerías (RF-3D)", () => {
 
     await page.getByRole("link", { name: /^Palma \(\d+\)$/ }).click();
     await expect(page).toHaveURL(/\/peluquerias\?ciudad=Palma$/);
-    await expect(page.getByRole("link", { name: /Barbería Es Born \(demo\)/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Barbería Es Born \(demo\)/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Gràcia/ })).toHaveCount(0);
     await expectNoA11yViolations(page);
   });
