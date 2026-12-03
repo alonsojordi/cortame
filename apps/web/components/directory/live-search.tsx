@@ -181,7 +181,7 @@ export function LiveSearch({
             </li>
           ))}
         </ul>
-        <p role="status" className="visually-hidden">
+        <p aria-live="polite" className="visually-hidden">
           {showList ? t("suggestionsCount", { count: items.length }) : ""}
         </p>
       </div>
