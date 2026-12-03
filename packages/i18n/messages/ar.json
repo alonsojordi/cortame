@@ -788,7 +788,11 @@
     "listCount": "{count, plural, one {# صالون} two {# صالونان} few {# صالونات} many {# صالونًا} other {# صالون}}",
     "listNone": "لا توجد صالونات في هذه القائمة بعد.",
     "listNoneCity": "لا توجد صالونات في «{city}».",
-    "searchByName": "البحث بالاسم"
+    "searchByName": "البحث بالاسم",
+    "slotsFor": "أقرب المواعيد المتاحة: {service}",
+    "bookSlot": "{day} {time}، احجز في {salon}",
+    "moreSlots": "مواعيد أخرى",
+    "noSlots": "لا توجد مواعيد متاحة في الأيام القادمة."
   },
   "staffAccess": {
     "title": "الوصول إلى Cortame",

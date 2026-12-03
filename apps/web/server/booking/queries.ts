@@ -473,3 +473,36 @@ export async function getSalonHighlights(
     next,
   };
 }
+
+export interface QuickSlots {
+  service: BookingService;
+  timeZone: string;
+  slots: { date: Temporal.PlainDate; startsAt: Temporal.Instant }[];
+}
+
+/**
+ * Vista rápida de huecos para el buscador: las próximas horas libres del primer servicio del
+ * salón con cualquiera del equipo. Solo horas, sin datos de nadie. null si no hay servicio.
+ */
+export async function getQuickSlots(
+  salon: BookingSalon,
+  options: { maxSlots?: number; days?: number; now?: Temporal.Instant } = {},
+): Promise<QuickSlots | null> {
+  const service = salon.services[0];
+  if (!service) return null;
+  const now = options.now ?? Temporal.Now.instant();
+  const maxSlots = options.maxSlots ?? 3;
+  const from = now.toZonedDateTimeISO(salon.timeZone).toPlainDate();
+  const availability = await getAvailability(
+    salon,
+    service,
+    ANY_STAFF,
+    from,
+    from.add({ days: (options.days ?? 7) - 1 }),
+    { now },
+  );
+  const slots = availability
+    .flatMap((day) => day.slots.map((slot) => ({ date: day.date, startsAt: slot.start })))
+    .slice(0, maxSlots);
+  return { service, timeZone: salon.timeZone, slots };
+}

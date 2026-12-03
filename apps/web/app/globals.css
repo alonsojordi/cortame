@@ -1968,6 +1968,48 @@ input[type="file"] {
   border-block-end: 1px solid var(--color-linea);
 }
 
+/* Vista rápida de huecos en el buscador y el listado: las horas libres en el estilo de la marca. */
+.salon-results {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--color-linea);
+}
+.salon-result {
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-linea);
+}
+.salon-result .choice {
+  border-block-end: 0;
+}
+.salon-slots {
+  margin-block: 0;
+}
+.slot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.slot-chips .hour {
+  font-size: var(--font-size-1);
+  text-decoration: none;
+}
+.slot-chips .hour:hover {
+  background: var(--color-acento-suave);
+}
+.slot-more {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-2);
+}
+
 /* Informes (RF-72): barras de ocupación en SVG propio. */
 .chart {
   margin: 0;

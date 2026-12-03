@@ -788,7 +788,11 @@
     "listCount": "{count, plural, one {# salon} other {# salons}}",
     "listNone": "There are no salons in this list yet.",
     "listNoneCity": "There are no salons in “{city}”.",
-    "searchByName": "Search by name"
+    "searchByName": "Search by name",
+    "slotsFor": "Next free times: {service}",
+    "bookSlot": "{day} {time}, book at {salon}",
+    "moreSlots": "More times",
+    "noSlots": "No free times in the next few days."
   },
   "staffAccess": {
     "title": "Access to Cortame",
