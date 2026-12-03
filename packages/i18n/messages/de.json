@@ -641,12 +641,13 @@
     "repeat": "Diesen Termin wiederholen"
   },
   "agenda": {
+    "outsideHours": "Außerhalb der Zeiten",
     "title": "Kalender",
     "weekTitle": "Wochenkalender",
     "detailTitle": "Termin",
     "viewNav": "Tag wechseln",
-    "prevDay": "Vorheriger Tag",
-    "nextDay": "Nächster Tag",
+    "prevDay": "Zurück",
+    "nextDay": "Weiter",
     "prevWeek": "Vorherige Woche",
     "nextWeek": "Nächste Woche",
     "today": "Heute",
@@ -768,6 +769,7 @@
     }
   },
   "nav": {
+    "menu": "Menü",
     "main": "Hauptmenü",
     "home": "Cortame, zur Startseite",
     "account": "Dein Konto",

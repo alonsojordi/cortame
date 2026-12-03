@@ -110,7 +110,7 @@ export async function DayGrid({
                 data-k={b.k}
                 className={b.kind === "off" ? "agenda-off" : "agenda-time-off"}
               >
-                {b.kind === "time-off" ? t("timeOff") : null}
+                {b.kind === "time-off" ? t("timeOff") : t("outsideHours")}
               </span>
             ))}
             {items.length === 0 ? (
@@ -118,7 +118,12 @@ export async function DayGrid({
             ) : (
               <ul className="agenda-list">
                 {items.map(({ appointment, k, span }) => (
-                  <li key={appointment.id} data-k={k} className="agenda-item">
+                  <li
+                    key={appointment.id}
+                    data-k={k}
+                    className="agenda-item"
+                    data-short={span === 1 ? "true" : undefined}
+                  >
                     <Link
                       className="agenda-appt"
                       data-status={appointment.status}

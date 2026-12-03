@@ -181,3 +181,17 @@ export async function deleteAuthUser(email: string): Promise<void> {
   });
   if (!deleted.ok) throw new Error(`delete user: ${deleted.status}`);
 }
+
+/**
+ * En el móvil, el menú del salón está recogido tras el botón «Menú»: lo abre antes de pulsar
+ * una sección. En escritorio el menú ya está a la vista y no hace nada.
+ */
+export async function openSalonMenu(page: Page): Promise<void> {
+  const toggle = page.getByRole("button", { name: /^Menú/ });
+  if (!(await toggle.isVisible())) return;
+  // Se reintenta por si el clic llega antes de que la página termine de cargar.
+  await expect(async () => {
+    if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+}

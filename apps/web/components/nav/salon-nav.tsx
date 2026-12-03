@@ -1,9 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import { NavLink } from "./nav-link";
+import { SalonMenu } from "./salon-menu";
 
 /**
- * Menú de las secciones de un salón. En escritorio es una columna lateral y en el móvil una
- * fila que se desliza con el dedo (globals.css, .salon-nav). Mismo orden en los dos.
+ * Secciones de un salón (el menú está en salon-menu.tsx). Mismo orden en móvil y escritorio.
  */
 export async function SalonNav({
   salonId,
@@ -37,17 +36,11 @@ export async function SalonNav({
   ];
 
   return (
-    <nav className="salon-nav" aria-label={tNav("sections")}>
-      <p className="salon-nav-name">{salonName}</p>
-      <ul>
-        {sections.map((section) => (
-          <li key={section.href}>
-            <NavLink href={section.href} exact={section.exact}>
-              {section.label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <SalonMenu
+      name={salonName}
+      navLabel={tNav("sections")}
+      menuLabel={tNav("menu")}
+      sections={sections}
+    />
   );
 }

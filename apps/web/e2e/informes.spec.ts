@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 /**
  * «Cómo va el salón» (RF-72): el propietario ve de un vistazo ocupación, ausencias, servicios
@@ -17,6 +17,7 @@ test.describe("informes sencillos (RF-72)", () => {
     await seedBookableSalon({ salonId, name: salonName, staff: ["Toni", "Bea"] });
 
     await page.goto(`/panel/salones/${salonId}`);
+    await openSalonMenu(page);
     await page
       .getByRole("navigation", { name: "Secciones del salón" })
       .getByRole("link", { name: "Cómo va el salón" })

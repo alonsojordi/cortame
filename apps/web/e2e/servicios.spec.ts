@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations, signIn } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, signIn, openSalonMenu } from "./helpers";
 
 test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
   test("añade la plantilla, crea un servicio con exposición y lo edita", async ({
@@ -12,6 +12,7 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
       `Barbería Servicios ${stamp}`,
     );
 
+    await openSalonMenu(page);
     await page.getByRole("link", { name: "Servicios", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/panel/salones/${salonId}/servicios$`));
     await expect(page.getByText("Aún no hay servicios.", { exact: false })).toBeVisible();

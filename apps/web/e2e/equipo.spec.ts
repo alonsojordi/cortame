@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 test.describe("equipo del salón (RF-11)", () => {
   test("da de alta un profesional con sus servicios y su tiempo propio, y lo edita", async ({
@@ -16,6 +16,7 @@ test.describe("equipo del salón (RF-11)", () => {
     await expect(page.getByRole("status")).toBeVisible();
 
     await page.goto(`/panel/salones/${salonId}`);
+    await openSalonMenu(page);
     await page.getByRole("link", { name: "Equipo", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Equipo" })).toBeVisible();
     await expect(page.getByText("Aún no hay nadie en el equipo.", { exact: false })).toBeVisible();

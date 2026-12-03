@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 /** Todas las peticiones de la página tienen que ir a nuestro propio dominio (RNF de privacidad). */
 function onlySameOrigin(page: Page): string[] {
@@ -42,6 +42,7 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
     const salonId = await createOwnedSalon(page, `compartir-${stamp}@example.com`, name);
 
     // Compartir: enlaces por canal, QR y cartel
+    await openSalonMenu(page);
     await page.getByRole("link", { name: "Compartir y cartel" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Compartir y cartel" })).toBeVisible();
     await expect(

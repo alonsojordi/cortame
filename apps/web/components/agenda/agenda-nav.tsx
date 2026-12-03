@@ -57,13 +57,12 @@ export async function AgendaNav({
         <Link className="button-secondary" href={href(salonId, view, date.add(step), selected)}>
           {view === "semana" ? t("nextWeek") : t("nextDay")}
         </Link>
-        <Link
-          className="button-secondary"
-          href={href(salonId, view === "semana" ? "dia" : "semana", date, selected)}
-        >
+      </nav>
+      <p className="agenda-switch">
+        <Link href={href(salonId, view === "semana" ? "dia" : "semana", date, selected)}>
           {view === "semana" ? t("dayView") : t("weekView")}
         </Link>
-      </nav>
+      </p>
       {staff.length > 1 ? (
         <nav aria-label={t("staffNav")}>
           <ul className="chips">
