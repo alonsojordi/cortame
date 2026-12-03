@@ -11,6 +11,7 @@ test.describe("navegación del panel", () => {
 
     const sections = page.getByRole("navigation", { name: "Secciones del salón" });
     await expect(sections).toBeVisible();
+    await openSalonMenu(page);
     await expect(sections.getByRole("link", { name: "Inicio" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -29,6 +30,7 @@ test.describe("navegación del panel", () => {
     await openSalonMenu(page);
     await sections.getByRole("link", { name: "Agenda" }).click();
     await expect(page).toHaveURL(new RegExp(`/panel/salones/${salonId}/agenda`));
+    await openSalonMenu(page);
     await expect(sections.getByRole("link", { name: "Agenda" })).toHaveAttribute(
       "aria-current",
       "page",

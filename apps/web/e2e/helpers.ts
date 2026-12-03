@@ -188,7 +188,10 @@ export async function deleteAuthUser(email: string): Promise<void> {
  */
 export async function openSalonMenu(page: Page): Promise<void> {
   const toggle = page.getByRole("button", { name: /^Menú/ });
-  if (!(await toggle.isVisible())) return;
+  // En pantallas estrechas (menos de 60rem) el botón existe siempre: se espera a que cargue
+  // la página del salón. En escritorio el menú ya está a la vista.
+  const narrow = (page.viewportSize()?.width ?? 1280) < 960;
+  if (!narrow && !(await toggle.isVisible())) return;
   // Se reintenta por si el clic llega antes de que la página termine de cargar.
   await expect(async () => {
     if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
