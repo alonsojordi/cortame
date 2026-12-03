@@ -24,7 +24,7 @@ test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
 
     // Sin MFA activada, el propietario ya puede guardar cambios en su salón.
     await page.getByRole("link", { name: `Salón MFA ${stamp}` }).click();
-    await page.getByRole("link", { name: "Servicios" }).click();
+    await page.getByRole("link", { name: "Servicios", exact: true }).click();
     await page.getByRole("button", { name: "Usar plantilla de peluquería" }).click();
     await expect(page.getByRole("status")).toHaveText(
       "Plantilla añadida. Revisa los precios y las duraciones.",

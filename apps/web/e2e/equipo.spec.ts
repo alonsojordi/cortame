@@ -16,7 +16,7 @@ test.describe("equipo del salón (RF-11)", () => {
     await expect(page.getByRole("status")).toBeVisible();
 
     await page.goto(`/panel/salones/${salonId}`);
-    await page.getByRole("link", { name: "Equipo" }).click();
+    await page.getByRole("link", { name: "Equipo", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Equipo" })).toBeVisible();
     await expect(page.getByText("Aún no hay nadie en el equipo.", { exact: false })).toBeVisible();
     await expectNoA11yViolations(page);
