@@ -641,12 +641,13 @@
     "repeat": "Book this again"
   },
   "agenda": {
+    "outsideHours": "Outside hours",
     "title": "Agenda",
     "weekTitle": "Week agenda",
     "detailTitle": "Appointment",
     "viewNav": "Change day",
-    "prevDay": "Previous day",
-    "nextDay": "Next day",
+    "prevDay": "Previous",
+    "nextDay": "Next",
     "prevWeek": "Previous week",
     "nextWeek": "Next week",
     "today": "Today",
@@ -768,6 +769,7 @@
     }
   },
   "nav": {
+    "menu": "Menu",
     "main": "Main",
     "home": "Cortame, go to the home page",
     "account": "Your account",

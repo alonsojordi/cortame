@@ -641,12 +641,13 @@
     "repeat": "Repetir esta cita"
   },
   "agenda": {
+    "outsideHours": "Fuera de horario",
     "title": "Agenda",
     "weekTitle": "Agenda de la semana",
     "detailTitle": "Cita",
     "viewNav": "Cambiar de día",
-    "prevDay": "Día anterior",
-    "nextDay": "Día siguiente",
+    "prevDay": "Anterior",
+    "nextDay": "Siguiente",
     "prevWeek": "Semana anterior",
     "nextWeek": "Semana siguiente",
     "today": "Hoy",
@@ -768,6 +769,7 @@
     }
   },
   "nav": {
+    "menu": "Menú",
     "main": "Principal",
     "home": "Cortame, ir a la portada",
     "account": "Tu cuenta",

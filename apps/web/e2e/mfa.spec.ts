@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { adminMagicLink, enrollTotp, expectNoA11yViolations, signIn, totp } from "./helpers";
+import {
+  adminMagicLink,
+  enrollTotp,
+  expectNoA11yViolations,
+  signIn,
+  totp,
+  openSalonMenu,
+} from "./helpers";
 
 test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
   test("deja aplazar la MFA, la recuerda en el panel y la pide al volver cuando está activada", async ({
@@ -24,6 +31,7 @@ test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
 
     // Sin MFA activada, el propietario ya puede guardar cambios en su salón.
     await page.getByRole("link", { name: `Salón MFA ${stamp}` }).click();
+    await openSalonMenu(page);
     await page.getByRole("link", { name: "Servicios", exact: true }).click();
     await page.getByRole("button", { name: "Usar plantilla de peluquería" }).click();
     await expect(page.getByRole("status")).toHaveText(
