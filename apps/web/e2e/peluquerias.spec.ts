@@ -79,11 +79,12 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Ver todas las peluquerías" }).click();
+    const menu = page.getByRole("navigation", { name: "Principal" });
+    await menu.getByRole("link", { name: "Peluquerías" }).click();
     await expect(page).toHaveURL(/\/peluquerias$/);
 
     await page.goto("/buscar");
-    await expect(page.getByRole("link", { name: "Ver todas las peluquerías" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Peluquerías" })).toBeVisible();
 
     await page.goto("/ca/peluquerias");
     await expect(

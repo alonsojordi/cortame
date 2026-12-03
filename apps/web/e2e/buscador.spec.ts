@@ -8,7 +8,7 @@ import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
  */
 
 test.describe("buscador de salones (RF-3D)", () => {
-  test("la portada tiene una puerta para clientes y otra para salones, sin la administración", async ({
+  test("la portada es para quien reserva, con un menú de tres opciones y sin la administración", async ({
     page,
   }) => {
     await page.goto("/");
@@ -16,10 +16,17 @@ test.describe("buscador de salones (RF-3D)", () => {
       page.getByRole("heading", { level: 1, name: "Reserva tu corte en un minuto" }),
     ).toBeVisible();
     await expect(page.getByRole("search")).toBeVisible();
-    await expect(
-      page.getByRole("heading", { level: 2, name: "¿Tienes una peluquería?" }),
-    ).toBeVisible();
-    await expect(page.getByRole("link", { name: "Entrar en el panel" })).toBeVisible();
+    // Menú con tres opciones: quien tiene peluquería entra desde «Soy peluquería».
+    const menu = page.getByRole("navigation", { name: "Principal" });
+    await expect(menu.getByRole("link")).toHaveCount(3);
+    await expect(menu.getByRole("link", { name: "Buscar" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(menu.getByRole("link", { name: "Soy peluquería" })).toHaveAttribute(
+      "href",
+      "/entrar",
+    );
     // La administración es invisible (ADR 0006): ningún enlace a /admin para quien no lo es.
     await expect(page.locator('a[href*="/admin"]')).toHaveCount(0);
     await expectNoA11yViolations(page);
