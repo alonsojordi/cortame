@@ -39,7 +39,9 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
     await expectNoA11yViolations(client);
     // Ninguno de los dos campos es obligatorio por sí solo.
     await expect(
-      client.getByText("Escribe tu móvil, tu email o los dos: con uno basta."),
+      client.getByText(
+        "Necesitas poner el móvil o el email: con uno basta, y puedes poner los dos. Mejor con móvil: así el salón puede avisarte por WhatsApp si cambia algo en tu cita.",
+      ),
     ).toBeVisible();
     await expect(client.getByLabel("Móvil")).not.toHaveAttribute("required");
     await expect(client.getByLabel("Email")).not.toHaveAttribute("required");

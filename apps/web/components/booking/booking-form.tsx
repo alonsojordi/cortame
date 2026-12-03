@@ -161,7 +161,7 @@ export function BookingForm(props: Props) {
         {fieldError("name")}
       </div>
       <p className="hint" id={`${id}-contact-hint`}>
-        {t("contactHint")}
+        {t("contactHint")} {t("contactMobileBetter")}
       </p>
       <div className="field">
         <label htmlFor={`${id}-phone`}>{t("phone")}</label>

@@ -570,7 +570,8 @@
     "summaryDuration": "Duration",
     "summaryPrice": "Price",
     "anyStaffSeveralHint": "If needed, each part is done by a different professional.",
-    "contactHint": "Enter your mobile, your email or both: one is enough."
+    "contactHint": "You need to enter your mobile or your email: one is enough, and you can enter both.",
+    "contactMobileBetter": "A mobile is better: the salon can message you on WhatsApp if anything changes with your appointment."
   },
   "privacy": {
     "title": "Privacy information for bookings",
@@ -784,7 +785,6 @@
     "metaTitle": "Find your salon",
     "title": "Find your salon",
     "label": "Salon name or town",
-    "hint": "For example: Barbería Toni or Lleida.",
     "submit": "Search",
     "results": "Results",
     "tooShort": "Type at least 2 letters to search.",
@@ -805,7 +805,9 @@
     "slotsFor": "Next free times: {service}",
     "bookSlot": "{day} {time}, book at {salon}",
     "moreSlots": "More times",
-    "noSlots": "No free times in the next few days."
+    "noSlots": "No free times in the next few days.",
+    "suggestions": "Suggestions",
+    "suggestionsCount": "{count, plural, one {# suggestion} other {# suggestions}}"
   },
   "staffAccess": {
     "title": "Access to Cortame",
