@@ -89,6 +89,38 @@ test.describe("buscador de salones (RF-3D)", () => {
     await expect(client.getByText(name, { exact: true })).toBeVisible();
   });
 
+  test("al escribir salen sugerencias de poblaciones y peluquerías y se elige con el teclado", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const name = `Sugerida ${stamp} Peluquería`;
+    const { salonId } = await seedBookableSalon({ name, staff: ["Toni"] });
+    await rest(`salons?id=eq.${salonId}`, { method: "PATCH", body: { listed: true } });
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto("/");
+    const input = client.getByRole("combobox", { name: "Nombre del salón o población" });
+    await input.fill(`sugerida ${stamp}`);
+    const option = client.getByRole("option", { name: new RegExp(name) });
+    await expect(option).toBeVisible();
+    await expect(input).toHaveAttribute("aria-expanded", "true");
+    await expectNoA11yViolations(client);
+
+    // Con flechas y Enter se llega directo a la reserva de esa peluquería.
+    await input.press("ArrowDown");
+    await expect(input).toHaveAttribute("aria-activedescendant", /.+/);
+    await input.press("Enter");
+    await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
+
+    // Escape cierra las sugerencias.
+    await client.goto("/");
+    await input.fill(`sugerida ${stamp}`);
+    await expect(option).toBeVisible();
+    await input.press("Escape");
+    await expect(option).toBeHidden();
+  });
+
   test("avisa si no hay resultados o si falta texto", async ({ page }, testInfo) => {
     await page.goto(
       `/buscar?q=${encodeURIComponent(`nadie-${testInfo.project.name}-${Date.now()}`)}`,

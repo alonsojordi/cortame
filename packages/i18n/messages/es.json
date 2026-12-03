@@ -570,7 +570,8 @@
     "summaryDuration": "Duración",
     "summaryPrice": "Precio",
     "anyStaffSeveralHint": "Si hace falta, cada parte la hace un profesional distinto.",
-    "contactHint": "Escribe tu móvil, tu email o los dos: con uno basta."
+    "contactHint": "Necesitas poner el móvil o el email: con uno basta, y puedes poner los dos.",
+    "contactMobileBetter": "Mejor con móvil: así el salón puede avisarte por WhatsApp si cambia algo en tu cita."
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",
@@ -784,7 +785,6 @@
     "metaTitle": "Busca tu peluquería",
     "title": "Busca tu peluquería",
     "label": "Nombre del salón o población",
-    "hint": "Por ejemplo: Barbería Toni o Lleida.",
     "submit": "Buscar",
     "results": "Resultados",
     "tooShort": "Escribe al menos 2 letras para buscar.",
@@ -805,7 +805,9 @@
     "slotsFor": "Próximos huecos: {service}",
     "bookSlot": "{day} {time}, reservar en {salon}",
     "moreSlots": "Ver más huecos",
-    "noSlots": "Sin huecos en los próximos días."
+    "noSlots": "Sin huecos en los próximos días.",
+    "suggestions": "Sugerencias",
+    "suggestionsCount": "{count, plural, one {# sugerencia} other {# sugerencias}}"
   },
   "staffAccess": {
     "title": "Acceso a Cortame",
