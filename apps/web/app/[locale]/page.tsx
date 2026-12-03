@@ -1,13 +1,17 @@
-import { getTranslations } from "next-intl/server";
-import { SalonSearchForm } from "@/components/directory/salon-search-form";
-import { Link } from "@/i18n/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { LiveSearch } from "@/components/directory/live-search";
+import { getPathname, Link } from "@/i18n/navigation";
 
 /**
  * Portada con dos puertas (ADR 0013): quien quiere cortarse el pelo busca su salón aquí
  * mismo, y quien tiene una peluquería entra en su panel. La administración no aparece.
  */
 export default async function HomePage() {
-  const [t, td] = await Promise.all([getTranslations("home"), getTranslations("directory")]);
+  const [t, td, locale] = await Promise.all([
+    getTranslations("home"),
+    getTranslations("directory"),
+    getLocale(),
+  ]);
   return (
     <div className="home">
       <section aria-labelledby="home-clientes" className="home-door">
@@ -19,7 +23,7 @@ export default async function HomePage() {
         </p>
         <h1 id="home-clientes">{t("clientsTitle")}</h1>
         <p className="home-lead">{t("clientsBody")}</p>
-        <SalonSearchForm />
+        <LiveSearch live={false} action={getPathname({ href: "/buscar", locale })} />
         <p>
           <Link href="/peluquerias">{td("browse")}</Link>
         </p>

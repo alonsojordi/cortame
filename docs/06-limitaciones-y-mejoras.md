@@ -208,6 +208,9 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **La vista rápida enseña las horas del primer servicio del salón**, con cualquiera del equipo, en los próximos 7 días. Mejora: elegir el servicio y el día desde el propio resultado.
 - **Solo los 10 primeros salones de cada página llevan horas**: cada uno cuesta varias consultas. Mejora: calcular las horas en la base de datos o guardarlas unos minutos en caché cuando haya muchos salones.
 - **El buscador se actualiza al escribir** con una pausa de 350 ms y sin guardar nada del texto (RNF-41); cada pausa es una petición al servidor. Mejora: límite de peticiones por IP si hace falta.
+- **Sugerencias al escribir, sin mapa**: el buscador sugiere poblaciones y peluquerías con los datos propios (`/api/sugerencias`, sin servicios de terceros). Un mapa interactivo necesita coordenadas de cada salón y mosaicos de mapa: los de OpenStreetMap no se pueden usar en producción sin cumplir su política de uso (https://operations.osmfoundation.org/policies/tiles/) y cargarlos desde el navegador envía la IP del cliente a un tercero (RGPD y regla «ningún recurso de terceros»). Mejora: guardar latitud y longitud al dar de alta el salón y servir los mosaicos desde un servidor propio o un proveedor europeo con contrato de encargado del tratamiento (puede tener coste).
+- **Las sugerencias leen hasta 100 peluquerías**: salen del mismo listado público (máximo 100, ADR 0026). Mejora: una función SQL con búsqueda por prefijo cuando haya más.
+- **Los recordatorios por WhatsApp todavía no existen**: hoy solo el aviso de retraso (RF-27) se envía a mano desde el móvil del salón con un enlace de WhatsApp. El paso «Tus datos» recomienda el móvil con esa promesa, sin hablar de recordatorios automáticos. Cuando haya envío automático (API de WhatsApp Business, de pago) se podrá decir.
 
 ## Informes sencillos (RF-72, ADR 0028)
 

@@ -570,7 +570,8 @@
     "summaryDuration": "Dauer",
     "summaryPrice": "Preis",
     "anyStaffSeveralHint": "Falls nötig, übernimmt jeden Teil eine andere Fachkraft.",
-    "contactHint": "Gib deine Handynummer, deine E-Mail oder beides an: eins reicht."
+    "contactHint": "Du musst Handynummer oder E-Mail angeben: eins reicht, du kannst auch beides angeben.",
+    "contactMobileBetter": "Besser mit Handynummer: So kann dir der Salon per WhatsApp Bescheid geben, wenn sich an deinem Termin etwas ändert."
   },
   "privacy": {
     "title": "Datenschutzinformationen zu Buchungen",
@@ -784,7 +785,6 @@
     "metaTitle": "Finde deinen Salon",
     "title": "Finde deinen Salon",
     "label": "Name des Salons oder Ort",
-    "hint": "Zum Beispiel: Barbería Toni oder Lleida.",
     "submit": "Suchen",
     "results": "Ergebnisse",
     "tooShort": "Gib mindestens 2 Buchstaben ein.",
@@ -805,7 +805,9 @@
     "slotsFor": "Nächste freie Termine: {service}",
     "bookSlot": "{day} {time}, buchen bei {salon}",
     "moreSlots": "Weitere Termine",
-    "noSlots": "In den nächsten Tagen keine freien Termine."
+    "noSlots": "In den nächsten Tagen keine freien Termine.",
+    "suggestions": "Vorschläge",
+    "suggestionsCount": "{count, plural, one {# Vorschlag} other {# Vorschläge}}"
   },
   "staffAccess": {
     "title": "Zugang zu Cortame",

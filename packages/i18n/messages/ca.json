@@ -570,7 +570,8 @@
     "summaryDuration": "Durada",
     "summaryPrice": "Preu",
     "anyStaffSeveralHint": "Si cal, cada part la fa un professional diferent.",
-    "contactHint": "Escriu el teu mòbil, el teu correu o tots dos: amb un n’hi ha prou."
+    "contactHint": "Has de posar el mòbil o el correu: amb un n’hi ha prou, i pots posar-los tots dos.",
+    "contactMobileBetter": "Millor amb mòbil: així la perruqueria pot avisar-te per WhatsApp si canvia res de la teva cita."
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",
@@ -784,7 +785,6 @@
     "metaTitle": "Busca la teva perruqueria",
     "title": "Busca la teva perruqueria",
     "label": "Nom del saló o població",
-    "hint": "Per exemple: Barberia Toni o Lleida.",
     "submit": "Cercar",
     "results": "Resultats",
     "tooShort": "Escriu almenys 2 lletres per cercar.",
@@ -805,7 +805,9 @@
     "slotsFor": "Propers forats: {service}",
     "bookSlot": "{day} {time}, reservar a {salon}",
     "moreSlots": "Veure més forats",
-    "noSlots": "Sense forats els propers dies."
+    "noSlots": "Sense forats els propers dies.",
+    "suggestions": "Suggeriments",
+    "suggestionsCount": "{count, plural, one {# suggeriment} other {# suggeriments}}"
   },
   "staffAccess": {
     "title": "Accés a Cortame",

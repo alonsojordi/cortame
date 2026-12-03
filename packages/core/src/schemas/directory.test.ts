@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parseCityFilter, parseSalonSearch, salonListedSchema } from "./directory";
+import {
+  buildSuggestions,
+  parseCityFilter,
+  parseSalonSearch,
+  salonListedSchema,
+  SUGGESTIONS_MAX,
+} from "./directory";
 
 describe("parseSalonSearch", () => {
   it.each([
@@ -50,4 +56,51 @@ describe("parseCityFilter", () => {
       expect(parseCityFilter(input)).toBeNull();
     },
   );
+});
+
+describe("buildSuggestions", () => {
+  const cities = [
+    { city: "Lleida", salons: 3 },
+    { city: "Tàrrega", salons: 1 },
+    { city: "Palma", salons: 5 },
+    { city: "Sant Llorenç", salons: 2 },
+  ];
+  const salons = [
+    { slug: "toni", name: "Barbería Toni", city: "Lleida" },
+    { slug: "marta", name: "Marta Estilistas", city: null },
+  ];
+
+  it("no sugiere nada con menos de 2 letras", () => {
+    expect(buildSuggestions("l", cities, salons)).toEqual([]);
+    expect(buildSuggestions("  ", cities, salons)).toEqual([]);
+  });
+
+  it("encuentra poblaciones sin tildes ni mayúsculas, antes que las peluquerías", () => {
+    expect(buildSuggestions("TARR", cities, [])).toEqual([
+      { kind: "city", city: "Tàrrega", salons: 1 },
+    ]);
+    const result = buildSuggestions("ll", cities, salons);
+    expect(result[0]).toEqual({ kind: "city", city: "Lleida", salons: 3 });
+    expect(result.map((s) => s.kind)).toEqual(["city", "city", "salon", "salon"]);
+  });
+
+  it("pone antes las poblaciones que empiezan por lo escrito", () => {
+    const result = buildSuggestions("ll", cities, []);
+    expect(result.map((s) => (s.kind === "city" ? s.city : ""))).toEqual([
+      "Lleida",
+      "Sant Llorenç",
+    ]);
+  });
+
+  it("limita el total y las poblaciones", () => {
+    const many = Array.from({ length: 10 }, (_, i) => ({ city: `Villa ${i}`, salons: i }));
+    const lots = Array.from({ length: 10 }, (_, i) => ({
+      slug: `s${i}`,
+      name: `Villa salón ${i}`,
+      city: null,
+    }));
+    const result = buildSuggestions("villa", many, lots);
+    expect(result).toHaveLength(SUGGESTIONS_MAX);
+    expect(result.filter((s) => s.kind === "city")).toHaveLength(3);
+  });
 });
