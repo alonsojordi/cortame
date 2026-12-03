@@ -213,6 +213,17 @@
     "invalid": "Ese código no es válido o ha caducado. Prueba con el siguiente que muestre la app."
   },
   "salonHome": {
+    "firstSteps": {
+      "title": "Primeros pasos",
+      "done": "Hecho",
+      "todo": "Pendiente",
+      "services": "Añade tus servicios",
+      "team": "Di quién trabaja en el salón",
+      "share": "Comparte tu enlace de reservas",
+      "servicesCta": "Añadir mis servicios",
+      "teamCta": "Añadir al equipo",
+      "shareCta": "Compartir mi enlace"
+    },
     "services": "Servicios",
     "back": "Volver al panel",
     "team": "Equipo",
