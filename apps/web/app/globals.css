@@ -852,26 +852,6 @@ thead th {
   padding-inline: var(--space-3);
   font-weight: 700;
 }
-.salon-next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.salon-next p {
-  margin: 0;
-}
-.salon-next .hint {
-  display: block;
-}
-.salon-next-time {
-  display: block;
-  font-family: var(--font-condensada);
-  font-size: var(--font-size-3);
-  font-weight: 600;
-  line-height: 1.1;
-}
 .choice-popular {
   margin-inline-start: var(--space-2);
   padding-inline: var(--space-1);
@@ -1536,25 +1516,6 @@ main:has(.agenda-wide) {
 .home-lead {
   font-size: var(--font-size-1);
   margin-block: 0 var(--space-6);
-}
-.home-points {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-8);
-  padding: 0;
-  list-style: none;
-}
-/* Cada punto lleva una barra de acento delante. */
-.home-points li {
-  display: flex;
-  gap: var(--space-3);
-}
-.home-points li::before {
-  content: "";
-  flex: none;
-  inline-size: 4px;
-  background: var(--color-desinfectante);
 }
 
 /* Lista de salones del panel */

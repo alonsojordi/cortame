@@ -10,6 +10,8 @@ import { ErrorSummary } from "@/components/form/error-summary";
 interface Props {
   /** Modo prueba (ADR 0010): la información de privacidad avisa de que es una prueba. */
   testMode: boolean;
+  /** Anunciar los recordatorios por WhatsApp (interruptor WHATSAPP_REMINDERS, ver docs/06). */
+  whatsappReminders: boolean;
   slug: string;
   salonName: string;
   /** Un servicio o, en una reserva combinada (RF-15), varios. */
@@ -161,7 +163,8 @@ export function BookingForm(props: Props) {
         {fieldError("name")}
       </div>
       <p className="hint" id={`${id}-contact-hint`}>
-        {t("contactHint")} {t("contactMobileBetter")}
+        {t("contactHint")}{" "}
+        {props.whatsappReminders ? t("contactMobileReminders") : t("contactMobileBetter")}
       </p>
       <div className="field">
         <label htmlFor={`${id}-phone`}>{t("phone")}</label>
