@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 test.describe("horario del salón y días de cierre (RF-05)", () => {
   test("viene con L-S de 9:30 a 20:00, se cambia con descanso a mediodía y se añaden cierres", async ({
@@ -12,6 +12,7 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
       `Peluquería Horario ${stamp}`,
     );
 
+    await openSalonMenu(page);
     await page.getByRole("link", { name: "Horario" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Horario" })).toBeVisible();
 

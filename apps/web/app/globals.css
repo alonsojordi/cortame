@@ -1457,11 +1457,15 @@ main:has(.agenda-wide) {
   border-block-start: 1px solid var(--color-linea);
 }
 .agenda-off {
+  display: flex;
+  align-items: start;
+  padding: var(--space-1);
   background: repeating-linear-gradient(
     135deg,
     transparent 0 6px,
     color-mix(in srgb, var(--color-texto) 12%, transparent) 6px 8px
   );
+  font-size: var(--font-size--1);
 }
 .agenda-time-off {
   display: flex;
@@ -1496,6 +1500,22 @@ main:has(.agenda-wide) {
 }
 .agenda-client {
   font-weight: 700;
+}
+/* Cita corta (15 minutos): la hora y el nombre en una sola línea, para que no se corte. */
+.agenda-item[data-short="true"] .agenda-appt {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-block-size: 0;
+  white-space: nowrap;
+}
+.agenda-item[data-short="true"] .agenda-client {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* «Ver la semana»: un enlace discreto, no un botón más. */
+.agenda-switch {
+  margin: 0 0 var(--space-2);
 }
 .agenda-service {
   font-size: var(--font-size--1);
@@ -1571,27 +1591,53 @@ main:has(.salon-shell) {
   font-weight: 600;
   font-size: var(--font-size-1);
 }
-.salon-nav ul {
+.salon-nav-toggle {
   display: flex;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0 0 var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-4);
+  border: 2px solid var(--color-texto);
+  border-radius: var(--radius-pequeno);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.salon-nav ul {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-4);
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
+}
+.salon-nav ul[data-open="true"] {
+  display: flex;
+}
+/* Sin JavaScript no hay botón que despliegue: el menú sale abierto. */
+@media (scripting: none) {
+  .salon-nav-toggle {
+    display: none;
+  }
+  .salon-nav ul {
+    display: flex;
+  }
 }
 .salon-nav a {
   padding-inline: var(--space-4);
-  border: 2px solid var(--color-texto);
-  border-radius: var(--radius-pildora);
-  white-space: nowrap;
+  border-inline-start: 4px solid transparent;
+  border-radius: var(--radius-pequeno);
 }
 .salon-nav a:hover {
-  border-color: var(--color-acento);
+  background: color-mix(in srgb, var(--color-acento) 14%, var(--color-fondo));
 }
 .salon-nav a[aria-current="page"] {
-  background: var(--color-acento);
-  border-color: var(--color-acento);
-  color: var(--color-fondo);
+  border-inline-start-color: var(--color-acento);
+  background: color-mix(in srgb, var(--color-acento) 14%, var(--color-fondo));
+  font-weight: 700;
 }
 @media (min-width: 60rem) {
   .salon-shell {
@@ -1606,28 +1652,17 @@ main:has(.salon-shell) {
   .salon-nav-name {
     padding-inline-start: calc(var(--space-3) + 4px);
   }
+  .salon-nav-toggle {
+    display: none;
+  }
   .salon-nav ul {
-    flex-direction: column;
-    gap: var(--space-1);
-    padding: 0;
-    overflow: visible;
+    display: flex;
+    margin: 0;
   }
   .salon-nav a {
     display: flex;
     padding-inline: var(--space-3);
-    border: 0;
-    border-inline-start: 4px solid transparent;
-    border-radius: var(--radius-pequeno);
     white-space: normal;
-  }
-  .salon-nav a:hover {
-    background: color-mix(in srgb, var(--color-acento) 14%, var(--color-fondo));
-  }
-  .salon-nav a[aria-current="page"] {
-    border-inline-start-color: var(--color-acento);
-    background: color-mix(in srgb, var(--color-acento) 14%, var(--color-fondo));
-    color: var(--color-texto);
-    font-weight: 700;
   }
 }
 

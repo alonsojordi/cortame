@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoA11yViolations } from "./helpers";
+import { expectNoA11yViolations, openSalonMenu } from "./helpers";
 import { ownerWithDeferredMfaGetsFirstBooking } from "./mfa-modo-helpers";
 
 /**
@@ -20,6 +20,7 @@ test("modo prueba: la MFA se puede aplazar aunque el salón tenga citas", async 
 
   // Y sigue pudiendo guardar cambios en su salón sin MFA: la base de datos también lo deja.
   await page.goto(`/panel/salones/${salonId}`);
+  await openSalonMenu(page);
   await page.getByRole("link", { name: "Horario" }).click();
   await page
     .getByRole("group", { name: "Sábado" })

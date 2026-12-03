@@ -641,12 +641,13 @@
     "repeat": "Repetir aquesta cita"
   },
   "agenda": {
+    "outsideHours": "Fora d'horari",
     "title": "Agenda",
     "weekTitle": "Agenda de la setmana",
     "detailTitle": "Cita",
     "viewNav": "Canviar de dia",
-    "prevDay": "Dia anterior",
-    "nextDay": "Dia següent",
+    "prevDay": "Anterior",
+    "nextDay": "Següent",
     "prevWeek": "Setmana anterior",
     "nextWeek": "Setmana següent",
     "today": "Avui",
@@ -768,6 +769,7 @@
     }
   },
   "nav": {
+    "menu": "Menú",
     "main": "Principal",
     "home": "Cortame, anar a la portada",
     "account": "El teu compte",

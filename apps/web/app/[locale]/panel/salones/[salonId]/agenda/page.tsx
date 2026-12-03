@@ -52,9 +52,6 @@ export default async function AgendaDayPage({
 
   return (
     <div className="agenda agenda-wide">
-      <p className="breadcrumb">
-        <Link href={`/panel/salones/${salon.id}`}>{salon.name}</Link>
-      </p>
       {created ? (
         <p className="notice" role="status">
           {t("notice.created")}

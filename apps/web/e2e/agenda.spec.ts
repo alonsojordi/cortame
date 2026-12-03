@@ -1,7 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
 import { rpc, seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 /**
  * Agenda del salón (RF-20): día con una columna por profesional, filtro por profesional,
@@ -54,6 +54,7 @@ test.describe("agenda del salón (RF-20)", () => {
 
     // Desde la ficha del salón
     await page.goto(`/panel/salones/${salonId}`);
+    await openSalonMenu(page);
     await page.getByRole("link", { name: "Agenda", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Agenda" })).toBeVisible();
 
@@ -62,6 +63,13 @@ test.describe("agenda del salón (RF-20)", () => {
     await expect(page.getByRole("heading", { level: 3, name: "Toni" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Marta" })).toBeVisible();
     await expect(page.getByText("2 citas")).toBeVisible();
+    // Los controles del día son tres botones cortos; «Ver la semana» es un enlace aparte.
+    await expect(page.getByRole("link", { name: "Anterior", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Hoy", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Siguiente", exact: true })).toBeVisible();
+    await expect(
+      page.locator(".agenda-switch").getByRole("link", { name: "Ver la semana" }),
+    ).toBeVisible();
     await expect(page.getByRole("link", { name: /10:00 Ana López/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /11:30 Berta Ruiz/ })).toBeVisible();
     await expectNoA11yViolations(page);
@@ -73,9 +81,9 @@ test.describe("agenda del salón (RF-20)", () => {
     await expect(page.getByText("1 cita", { exact: true })).toBeVisible();
 
     // Día siguiente y vuelta
-    await page.getByRole("link", { name: "Día siguiente" }).click();
+    await page.getByRole("link", { name: "Siguiente", exact: true }).click();
     await expect(page.getByRole("link", { name: /Ana López/ })).toHaveCount(0);
-    await page.getByRole("link", { name: "Día anterior" }).click();
+    await page.getByRole("link", { name: "Anterior", exact: true }).click();
     await expect(page.getByRole("link", { name: /Ana López/ })).toBeVisible();
 
     // Semana
