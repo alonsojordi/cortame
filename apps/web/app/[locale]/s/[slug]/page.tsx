@@ -12,6 +12,7 @@ import { notFound } from "next/navigation";
 import { after } from "next/server";
 import { BookingForm } from "@/components/booking/booking-form";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
+import { announcesWhatsappRemindersFromProcess } from "@/server/env/whatsapp";
 import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking/format";
 import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
@@ -123,6 +124,7 @@ export default async function BookingPage({
         <SalonHero salon={salon} highlights={highlights} />
         <ServiceStep salon={salon} totalSteps={4} popularServiceId={highlights.popularServiceId} />
         <SalonHoursList salon={salon} />
+        <SalonLinks salon={salon} />
         <CancellationPolicy salon={salon} />
         {highlights.next ? <SoonestBar salon={salon} next={highlights.next} /> : null}
       </div>
@@ -174,15 +176,13 @@ async function SalonHero({
   salon: BookingSalon;
   highlights: SalonHighlights;
 }) {
-  const [t, demo, tDemo, locale] = await Promise.all([
+  const [t, demo, tDemo] = await Promise.all([
     getTranslations("booking"),
     isDemoSalon(salon.id),
     getTranslations("demo"),
-    getLocale(),
   ]);
   const now = Temporal.Now.instant();
   const state = openState(now, salon.salonHours, salon.timeZone, highlights.closedToday);
-  const next = highlights.next;
   return (
     <section className="salon-hero" aria-labelledby="salon-name">
       <div className="booking-salon">
@@ -207,44 +207,14 @@ async function SalonHero({
               ? t("opensAt", { time: timeLabel(state.at, salon.timeZone) })
               : t("closedNow")}
         </li>
-        {salon.staff.length > 0 ? <li>{t("staffCount", { count: salon.staff.length })}</li> : null}
         {salon.phone ? (
           <li>
             <a href={`tel:${salon.phone}`}>{t("call")}</a>
           </li>
         ) : null}
       </ul>
-      <SalonLinks salon={salon} />
-      {next ? (
-        <div className="salon-next">
-          <p>
-            <span className="hint">{t("nextFree", { service: next.service.name })}</span>
-            <strong className="salon-next-time">
-              {t("soonestWhen", {
-                day: relativeDay(next.date, now, salon.timeZone, locale, t("today"), t("tomorrow")),
-                time: timeLabel(next.startsAt, salon.timeZone),
-              })}
-            </strong>
-          </p>
-        </div>
-      ) : null}
     </section>
   );
-}
-
-/** "hoy", "mañana" o el día de la semana. */
-function relativeDay(
-  date: Temporal.PlainDate,
-  now: Temporal.Instant,
-  timeZone: string,
-  locale: string,
-  todayLabel: string,
-  tomorrowLabel: string,
-): string {
-  const today = now.toZonedDateTimeISO(timeZone).toPlainDate();
-  if (date.equals(today)) return todayLabel;
-  if (date.equals(today.add({ days: 1 }))) return tomorrowLabel;
-  return longDate(date, locale);
 }
 
 /** Botón fijo abajo, a mano del pulgar: reserva el hueco más próximo (propuesta C1). */
@@ -625,6 +595,7 @@ async function TimeOrDetails({
           time={timeLabel(chosen, salon.timeZone)}
           challenge={challenge}
           testMode={isTestModeFromProcess()}
+          whatsappReminders={announcesWhatsappRemindersFromProcess()}
         />
       </>
     );

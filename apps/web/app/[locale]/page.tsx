@@ -31,11 +31,6 @@ export default async function HomePage() {
       <section aria-labelledby="home-salones" className="home-door">
         <h2 id="home-salones">{t("title")}</h2>
         <p className="home-lead">{t("body")}</p>
-        <ul className="home-points">
-          <li>{t("pointCommission")}</li>
-          <li>{t("pointBooking")}</li>
-          <li>{t("pointSimple")}</li>
-        </ul>
         <Link className="button-primary" href="/entrar">
           {t("login")}
         </Link>

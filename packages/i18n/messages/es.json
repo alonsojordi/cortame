@@ -17,9 +17,6 @@
     "title": "¿Tienes una peluquería?",
     "body": "Reservas online para tu peluquería o barbería, y tus clientes siguen siendo tuyos.",
     "login": "Entrar en el panel",
-    "pointCommission": "Sin comisión por los clientes de tu salón.",
-    "pointBooking": "Tus clientes reservan a cualquier hora desde el móvil.",
-    "pointSimple": "Agenda, equipo y horarios en un solo sitio, fácil de usar.",
     "clientsTitle": "Reserva tu corte en un minuto",
     "clientsBody": "Busca tu peluquería o barbería y elige día y hora desde el móvil, sin crear cuenta."
   },
@@ -553,9 +550,7 @@
     "openUntil": "Abierto hasta las {time}",
     "opensAt": "Abre hoy a las {time}",
     "closedNow": "Cerrado ahora",
-    "staffCount": "{count, plural, one {# profesional} other {# profesionales}}",
     "call": "Llamar",
-    "nextFree": "Próximo hueco libre para {service}",
     "seeTimes": "Ver huecos",
     "bookSoonest": "Reservar lo antes posible",
     "popular": "el más pedido",
@@ -571,7 +566,8 @@
     "summaryPrice": "Precio",
     "anyStaffSeveralHint": "Si hace falta, cada parte la hace un profesional distinto.",
     "contactHint": "Necesitas poner el móvil o el email: con uno basta, y puedes poner los dos.",
-    "contactMobileBetter": "Mejor con móvil: así el salón puede avisarte por WhatsApp si cambia algo en tu cita."
+    "contactMobileBetter": "Mejor con móvil: así el salón puede avisarte por WhatsApp si cambia algo en tu cita.",
+    "contactMobileReminders": "Mejor con móvil: recibirás recordatorios de tu cita por WhatsApp y el salón podrá avisarte si cambia algo."
   },
   "privacy": {
     "title": "Información de privacidad de las reservas",

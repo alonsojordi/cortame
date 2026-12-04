@@ -17,9 +17,6 @@
     "title": "Hast du einen Salon?",
     "body": "Online-Buchungen für deinen Salon oder Barbershop, und deine Kunden bleiben deine.",
     "login": "Zum Dashboard",
-    "pointCommission": "Keine Provision für die eigenen Kunden deines Salons.",
-    "pointBooking": "Deine Kunden buchen jederzeit mit dem Handy.",
-    "pointSimple": "Kalender, Team und Öffnungszeiten an einem Ort, einfach zu bedienen.",
     "clientsTitle": "Buche deinen Haarschnitt in einer Minute",
     "clientsBody": "Finde deinen Friseur oder Barbershop und wähle Tag und Uhrzeit am Handy, ganz ohne Konto."
   },
@@ -553,9 +550,7 @@
     "openUntil": "Geöffnet bis {time}",
     "opensAt": "Öffnet heute um {time}",
     "closedNow": "Jetzt geschlossen",
-    "staffCount": "{count, plural, one {# Friseur:in} other {# Friseur:innen}}",
     "call": "Anrufen",
-    "nextFree": "Nächster freier Termin für {service}",
     "seeTimes": "Termine ansehen",
     "bookSoonest": "So bald wie möglich buchen",
     "popular": "am beliebtesten",
@@ -571,7 +566,8 @@
     "summaryPrice": "Preis",
     "anyStaffSeveralHint": "Falls nötig, übernimmt jeden Teil eine andere Fachkraft.",
     "contactHint": "Du musst Handynummer oder E-Mail angeben: eins reicht, du kannst auch beides angeben.",
-    "contactMobileBetter": "Besser mit Handynummer: So kann dir der Salon per WhatsApp Bescheid geben, wenn sich an deinem Termin etwas ändert."
+    "contactMobileBetter": "Besser mit Handynummer: So kann dir der Salon per WhatsApp Bescheid geben, wenn sich an deinem Termin etwas ändert.",
+    "contactMobileReminders": "Besser mit Handynummer: Du bekommst Erinnerungen an deinen Termin per WhatsApp, und der Salon kann dir Bescheid geben, wenn sich etwas ändert."
   },
   "privacy": {
     "title": "Datenschutzinformationen zu Buchungen",

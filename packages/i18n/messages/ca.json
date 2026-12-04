@@ -17,9 +17,6 @@
     "title": "Tens una perruqueria?",
     "body": "Reserves en línia per a la teva perruqueria o barberia, i els teus clients continuen sent teus.",
     "login": "Entrar al tauler",
-    "pointCommission": "Sense comissió pels clients del teu saló.",
-    "pointBooking": "Els teus clients reserven a qualsevol hora des del mòbil.",
-    "pointSimple": "Agenda, equip i horaris en un sol lloc, fàcil d'usar.",
     "clientsTitle": "Reserva el teu tall en un minut",
     "clientsBody": "Busca la teva perruqueria o barberia i tria dia i hora des del mòbil, sense crear cap compte."
   },
@@ -553,9 +550,7 @@
     "openUntil": "Obert fins a les {time}",
     "opensAt": "Obre avui a les {time}",
     "closedNow": "Tancat ara",
-    "staffCount": "{count, plural, one {# professional} other {# professionals}}",
     "call": "Trucar",
-    "nextFree": "Pròxim forat lliure per a {service}",
     "seeTimes": "Veure forats",
     "bookSoonest": "Reservar com més aviat millor",
     "popular": "el més demanat",
@@ -571,7 +566,8 @@
     "summaryPrice": "Preu",
     "anyStaffSeveralHint": "Si cal, cada part la fa un professional diferent.",
     "contactHint": "Has de posar el mòbil o el correu: amb un n’hi ha prou, i pots posar-los tots dos.",
-    "contactMobileBetter": "Millor amb mòbil: així la perruqueria pot avisar-te per WhatsApp si canvia res de la teva cita."
+    "contactMobileBetter": "Millor amb mòbil: així la perruqueria pot avisar-te per WhatsApp si canvia res de la teva cita.",
+    "contactMobileReminders": "Millor amb mòbil: rebràs recordatoris de la teva cita per WhatsApp i la perruqueria podrà avisar-te si canvia res."
   },
   "privacy": {
     "title": "Informació de privacitat de les reserves",

@@ -28,8 +28,11 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
     await expect(client.getByText("Paso 1 de 4: Servicio")).toBeVisible();
     const hero = client.getByRole("region", { name: salonName });
-    await expect(hero.getByRole("listitem").filter({ hasText: "2 profesionales" })).toBeVisible();
-    await expect(hero.getByText(/^Próximo hueco libre para /)).toBeVisible();
+    // La portada es corta: nombre, si está abierto y la llamada. Ni recuento de profesionales ni
+    // el próximo hueco repetido, porque el botón fijo ya lo ofrece.
+    await expect(hero.getByRole("listitem").filter({ hasText: "profesionales" })).toHaveCount(0);
+    await expect(client.getByText(/Próximo hueco libre para /)).toHaveCount(0);
+    await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toBeVisible();
     // Una sola acción principal: el botón fijo; el hero no repite otro botón para lo mismo.
     await expect(hero.getByRole("link")).toHaveCount(0);
     // «Si no puedes venir» va después de los servicios, para que el primer paso sea lo primero.
