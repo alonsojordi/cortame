@@ -17,9 +17,6 @@
     "title": "Do you run a salon?",
     "body": "Online bookings for your salon or barbershop, and your clients stay yours.",
     "login": "Go to your dashboard",
-    "pointCommission": "No commission on your salon's own clients.",
-    "pointBooking": "Your clients book at any time from their phone.",
-    "pointSimple": "Calendar, team and opening hours in one easy place.",
     "clientsTitle": "Book your haircut in a minute",
     "clientsBody": "Find your hair salon or barbershop and pick a day and time on your phone, no account needed."
   },
@@ -553,9 +550,7 @@
     "openUntil": "Open until {time}",
     "opensAt": "Opens today at {time}",
     "closedNow": "Closed now",
-    "staffCount": "{count, plural, one {# stylist} other {# stylists}}",
     "call": "Call",
-    "nextFree": "Next free slot for {service}",
     "seeTimes": "See times",
     "bookSoonest": "Book the soonest slot",
     "popular": "most popular",
@@ -571,7 +566,8 @@
     "summaryPrice": "Price",
     "anyStaffSeveralHint": "If needed, each part is done by a different professional.",
     "contactHint": "You need to enter your mobile or your email: one is enough, and you can enter both.",
-    "contactMobileBetter": "A mobile is better: the salon can message you on WhatsApp if anything changes with your appointment."
+    "contactMobileBetter": "A mobile is better: the salon can message you on WhatsApp if anything changes with your appointment.",
+    "contactMobileReminders": "A mobile is better: you will get reminders of your appointment on WhatsApp and the salon can message you if anything changes."
   },
   "privacy": {
     "title": "Privacy information for bookings",
