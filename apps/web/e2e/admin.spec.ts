@@ -35,6 +35,17 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     const testMode = page.getByRole("region", { name: "Modo prueba" });
     await expect(testMode.getByRole("definition")).toHaveText(["Encendido", "Encendido"]);
     await expect(testMode.getByRole("button")).toHaveCount(0);
+    // Ajustes (ADR 0030): se guardan en la base de datos y se dejan como estaban.
+    const settings = page.getByRole("region", { name: "Ajustes" });
+    await expect(settings.getByRole("radio", { name: "Anunciar los recordatorios" })).toBeChecked();
+    await settings.getByRole("radio", { name: "No anunciarlos" }).check();
+    await settings.getByRole("button", { name: "Guardar ajustes" }).click();
+    await expect(settings.getByRole("status")).toHaveText("Ajustes guardados.");
+    await page.reload();
+    await expect(settings.getByRole("radio", { name: "No anunciarlos" })).toBeChecked();
+    await settings.getByRole("radio", { name: "Anunciar los recordatorios" }).check();
+    await settings.getByRole("button", { name: "Guardar ajustes" }).click();
+    await expect(settings.getByRole("status")).toHaveText("Ajustes guardados.");
     await expectNoA11yViolations(page);
   });
 

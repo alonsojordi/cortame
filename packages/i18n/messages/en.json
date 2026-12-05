@@ -376,6 +376,20 @@
       "off": "Off",
       "mismatch": "The website and the database don't match. Until they do, two-step verification follows the stricter rule.",
       "hint": "It's changed with the CORTAME_TEST_MODE variable in Vercel and with the Supabase workflow, not from here."
+    },
+    "settings": {
+      "title": "Settings",
+      "intro": "Changes that used to be made in Vercel and are not secrets. They apply immediately.",
+      "whatsapp": {
+        "legend": "WhatsApp reminders in “Your details”",
+        "hint": "They are not sent automatically yet. If you turn them off, the text only says the salon may message you on WhatsApp if something changes.",
+        "on": "Announce the reminders",
+        "off": "Do not announce them"
+      },
+      "save": "Save settings",
+      "saving": "Saving…",
+      "saved": "Settings saved.",
+      "error": "The settings could not be saved. Please try again."
     }
   },
   "hours": {

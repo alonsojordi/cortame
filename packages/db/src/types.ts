@@ -601,6 +601,11 @@ isOneToOne: false
 "execute_salon_deletion":
 { Args: { "p_salon_id": string }; Returns: string
                            },
+"get_platform_settings":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "whatsapp_reminders": boolean
+            }[]
+                           },
 "hit_rate_limit":
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
@@ -682,6 +687,9 @@ isOneToOne: false
                            },
 "set_client_notes":
 { Args: { "p_client_id": string,"p_notes": string }; Returns: undefined
+                           },
+"set_platform_settings":
+{ Args: { "p_whatsapp_reminders": boolean }; Returns: undefined
                            },
 "undo_import":
 { Args: { "p_batch_id": string,"p_salon_id": string }; Returns: Json
