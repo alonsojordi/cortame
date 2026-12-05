@@ -1505,14 +1505,6 @@ main:has(.agenda-wide) {
 .home h1 {
   font-size: var(--font-size-5);
 }
-/* Tres horas de ejemplo: libre, ocupada y elegida. Es la marca, no información. */
-.hour-sample {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-2);
-}
 .home-lead {
   font-size: var(--font-size-1);
   margin-block: 0 var(--space-6);
@@ -1666,11 +1658,6 @@ main:has(.salon-shell) {
 
 /* ---- Buscador de salones y portada con dos puertas (ADR 0013) ---- */
 /* Portada: una puerta para clientes y otra para salones (ADR 0013). */
-.home-door + .home-door {
-  margin-block-start: var(--space-8);
-  padding-block-start: var(--space-6);
-  border-block-start: 1px solid var(--color-texto);
-}
 
 /* Buscador de salones (RF-3D) */
 .salon-search {
@@ -1968,14 +1955,16 @@ input[type="file"] {
 .salon-results {
   display: flex;
   flex-direction: column;
+  gap: var(--space-3);
   padding: 0;
   margin: 0;
   list-style: none;
-  border-block-start: 1px solid var(--color-linea);
 }
+/* Cada peluquería es una tarjeta con borde fino: se ve de un vistazo dónde empieza y acaba. */
 .salon-result {
-  padding-block-end: var(--space-3);
-  border-block-end: 1px solid var(--color-linea);
+  padding: var(--space-2);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
 }
 .salon-result .choice {
   border-block-end: 0;
@@ -2130,4 +2119,84 @@ input[type="file"] {
 }
 .suggestion-detail {
   color: var(--color-texto);
+}
+
+/* Menú del cliente (portada, buscador y listado): pocas opciones, siempre a mano. Abajo y
+   fijo en el móvil; bajo la cabecera en pantallas anchas. */
+.client-nav {
+  background: var(--color-fondo);
+  border-block-end: 1px solid var(--color-linea);
+}
+.client-nav ul {
+  display: flex;
+  max-inline-size: 72rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.client-nav li {
+  flex: 1;
+}
+.client-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-block-size: 4rem;
+  padding: var(--space-2) var(--space-1);
+  color: var(--color-texto);
+  text-decoration: none;
+  border-block-start: 3px solid transparent;
+}
+.client-nav a[aria-current="page"] {
+  color: var(--color-acento);
+  font-weight: 700;
+  border-block-start-color: var(--color-acento);
+}
+.client-nav a:hover {
+  background: var(--color-acento-suave);
+}
+@media (max-width: 59.99rem) {
+  .client-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 20;
+    border-block-end: 0;
+    border-block-start: 1px solid var(--color-linea);
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  /* Que el menú fijo no tape el final de la página. */
+  body:has(.client-nav) {
+    padding-block-end: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 60rem) {
+  .client-nav ul {
+    justify-content: flex-start;
+    padding-inline: var(--space-4);
+  }
+  .client-nav li {
+    flex: none;
+  }
+  .client-nav a {
+    flex-direction: row;
+    gap: var(--space-2);
+    min-block-size: var(--min-target);
+    padding-inline: var(--space-4);
+    border-block-start: 0;
+    border-block-end: 3px solid transparent;
+  }
+  .client-nav a[aria-current="page"] {
+    border-block-end-color: var(--color-acento);
+  }
+}
+
+/* Aspecto claro de la parte del cliente (propuesta A, elegida por Jordi el 2026-12-03):
+   fondo blanco cuando el sistema está en modo claro. En modo oscuro no cambia. */
+@media (prefers-color-scheme: light) {
+  :root:has(.client-nav) {
+    --color-fondo: var(--color-blanco);
+  }
 }

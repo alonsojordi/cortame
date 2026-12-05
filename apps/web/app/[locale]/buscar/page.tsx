@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LiveSearch } from "@/components/directory/live-search";
 import { SalonResults } from "@/components/directory/salon-results";
-import { getPathname, Link } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import { searchSalons } from "@/server/directory/queries";
 import { withQuickSlots } from "@/server/directory/quick-slots";
 
@@ -31,9 +31,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
     <div className="stack directory">
       <h1>{t("title")}</h1>
       <LiveSearch defaultValue={query} action={getPathname({ href: "/buscar", locale })} />
-      <p>
-        <Link href="/peluquerias">{t("browse")}</Link>
-      </p>
       {results === null ? (
         query.trim() ? (
           <p role="status">{t("tooShort")}</p>
