@@ -1,5 +1,8 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import { AdminSettingsForm } from "@/components/admin-settings-form";
 import { Link } from "@/i18n/navigation";
+import { savePlatformSettings } from "@/server/admin/actions";
+import { getPlatformSettings } from "@/server/admin/settings";
 import { requirePlatformAdmin } from "@/server/admin/guard";
 import { getAdminOverview } from "@/server/admin/queries";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
@@ -18,11 +21,12 @@ async function databaseTestMode(): Promise<boolean> {
 export default async function AdminPage() {
   // Sesión, correo de administración y MFA (ADR 0006). Si no, 404 o a la MFA.
   await requirePlatformAdmin();
-  const [t, format, overview, dbTestMode] = await Promise.all([
+  const [t, format, overview, dbTestMode, settings] = await Promise.all([
     getTranslations("admin"),
     getFormatter(),
     getAdminOverview(),
     databaseTestMode(),
+    getPlatformSettings(),
   ]);
   const webTestMode = isTestModeFromProcess();
   const state = (on: boolean) => (on ? t("testMode.on") : t("testMode.off"));
@@ -51,6 +55,15 @@ export default async function AdminPage() {
           </p>
         ) : null}
         <p className="hint">{t("testMode.hint")}</p>
+      </section>
+
+      <section aria-labelledby="settings-title">
+        <h2 id="settings-title">{t("settings.title")}</h2>
+        <p>{t("settings.intro")}</p>
+        <AdminSettingsForm
+          action={savePlatformSettings}
+          whatsappReminders={settings.whatsappReminders}
+        />
       </section>
 
       {overview === null ? (

@@ -376,6 +376,20 @@
       "off": "Desactivat",
       "mismatch": "La web i la base de dades no coincideixen. Mentrestant, la verificació en dos passos segueix la regla més estricta.",
       "hint": "Es canvia amb la variable CORTAME_TEST_MODE de Vercel i amb el workflow de Supabase, no des d'aquí."
+    },
+    "settings": {
+      "title": "Ajustos",
+      "intro": "Canvis que abans es feien a Vercel i no són secrets. S'apliquen a l'instant.",
+      "whatsapp": {
+        "legend": "Recordatoris per WhatsApp a «Les teves dades»",
+        "hint": "Encara no s'envien automàticament. Si els treus, el text només diu que el saló pot avisar per WhatsApp si canvia alguna cosa.",
+        "on": "Anunciar els recordatoris",
+        "off": "No anunciar-los"
+      },
+      "save": "Desar ajustos",
+      "saving": "Desant…",
+      "saved": "Ajustos desats.",
+      "error": "No s'han pogut desar els ajustos. Torna-ho a provar."
     }
   },
   "hours": {

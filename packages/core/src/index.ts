@@ -20,3 +20,4 @@ export * from "./schemas/push";
 export * from "./import/plan";
 export * from "./agenda/series";
 export * from "./reports/report";
+export * from "./schemas/platform-settings";
