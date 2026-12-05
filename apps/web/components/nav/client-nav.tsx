@@ -7,11 +7,21 @@ import { Link, usePathname } from "@/i18n/navigation";
 /** Páginas de quien busca peluquería. En el resto (reserva, panel, administración) no sale. */
 const CLIENT_PAGES = ["/", "/buscar", "/peluquerias"];
 
+/**
+ * La entrada de «Soy peluquería» (y sus pasos: contraseña, crear cuenta, recuperar) también lo
+ * lleva, para que el cliente que pulsó sin querer pueda volver. Dentro del panel ya no sale.
+ */
+function showsClientNav(pathname: string): boolean {
+  return (
+    CLIENT_PAGES.includes(pathname) || pathname === "/entrar" || pathname.startsWith("/entrar/")
+  );
+}
+
 interface Item {
   href: string;
   /** Rutas en las que esta opción queda marcada. */
   match: string[];
-  label: "search" | "salons" | "forSalons";
+  label: "salons" | "forSalons";
   icon: ReactNode;
 }
 
@@ -25,19 +35,8 @@ const stroke = {
 
 const ITEMS: Item[] = [
   {
-    href: "/",
-    match: ["/", "/buscar"],
-    label: "search",
-    icon: (
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...stroke}>
-        <circle cx="11" cy="11" r="6.5" />
-        <path d="m16 16 4.5 4.5" />
-      </svg>
-    ),
-  },
-  {
     href: "/peluquerias",
-    match: ["/peluquerias"],
+    match: ["/", "/buscar", "/peluquerias"],
     label: "salons",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...stroke}>
@@ -60,13 +59,13 @@ const ITEMS: Item[] = [
 
 /**
  * Menú fijo para quien busca peluquería: pocas opciones, siempre a mano (abajo en el móvil,
- * bajo la cabecera en pantallas anchas). Solo sale en la portada, el buscador y el listado:
- * durante la reserva no hay nada que distraiga.
+ * bajo la cabecera en pantallas anchas). Sale en la portada, el listado con buscador y la
+ * entrada de peluquerías; durante la reserva y dentro del panel no hay nada que distraiga.
  */
 export function ClientNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  if (!CLIENT_PAGES.includes(pathname)) return null;
+  if (!showsClientNav(pathname)) return null;
   return (
     <nav className="client-nav" aria-label={t("main")}>
       <ul>
