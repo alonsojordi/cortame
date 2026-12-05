@@ -1,11 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
+import { platformSettingsSchema } from "@cortame/core";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { requirePlatformAdmin } from "./guard";
-
-const settingsSchema = z.object({ whatsappReminders: z.enum(["on", "off"]) });
 
 export type SaveSettingsState = "idle" | "saved" | "error";
 
@@ -19,7 +17,9 @@ export async function savePlatformSettings(
   formData: FormData,
 ): Promise<SaveSettingsState> {
   await requirePlatformAdmin();
-  const parsed = settingsSchema.safeParse({ whatsappReminders: formData.get("whatsappReminders") });
+  const parsed = platformSettingsSchema.safeParse({
+    whatsappReminders: formData.get("whatsappReminders"),
+  });
   if (!parsed.success) return "error";
   const admin = createSupabaseAdminClient();
   if (!admin) return "error";
