@@ -376,6 +376,20 @@
       "off": "Apagado",
       "mismatch": "La web y la base de datos no coinciden. Mientras tanto, la verificación en dos pasos sigue la regla más estricta.",
       "hint": "Se cambia con la variable CORTAME_TEST_MODE de Vercel y con el workflow de Supabase, no desde aquí."
+    },
+    "settings": {
+      "title": "Ajustes",
+      "intro": "Cambios que antes se hacían en Vercel y no son secretos. Se aplican al momento.",
+      "whatsapp": {
+        "legend": "Recordatorios por WhatsApp en «Tus datos»",
+        "hint": "Todavía no se envían de forma automática. Si los quitas, el texto solo dice que el salón puede avisar por WhatsApp si cambia algo.",
+        "on": "Anunciar los recordatorios",
+        "off": "No anunciarlos"
+      },
+      "save": "Guardar ajustes",
+      "saving": "Guardando…",
+      "saved": "Ajustes guardados.",
+      "error": "No se han podido guardar los ajustes. Prueba de nuevo."
     }
   },
   "hours": {

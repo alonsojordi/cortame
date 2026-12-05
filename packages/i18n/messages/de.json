@@ -376,6 +376,20 @@
       "off": "Aus",
       "mismatch": "Website und Datenbank stimmen nicht überein. Bis dahin gilt für die Zwei-Schritt-Verifizierung die strengere Regel.",
       "hint": "Er wird über die Variable CORTAME_TEST_MODE in Vercel und den Supabase-Workflow geändert, nicht hier."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "intro": "Änderungen, die früher in Vercel vorgenommen wurden und keine Geheimnisse sind. Sie gelten sofort.",
+      "whatsapp": {
+        "legend": "WhatsApp-Erinnerungen unter „Deine Daten“",
+        "hint": "Sie werden noch nicht automatisch gesendet. Wenn du sie ausschaltest, sagt der Text nur, dass der Salon dich per WhatsApp informieren kann, wenn sich etwas ändert.",
+        "on": "Erinnerungen ankündigen",
+        "off": "Nicht ankündigen"
+      },
+      "save": "Einstellungen speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Einstellungen gespeichert.",
+      "error": "Die Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut."
     }
   },
   "hours": {

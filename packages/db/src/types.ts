@@ -610,8 +610,14 @@ isOneToOne: false
 "is_demo_salon":
 { Args: { "p_salon_id": string }; Returns: boolean
                            },
+"get_platform_settings":
+{ Args: Record<PropertyKey, never>; Returns: { "whatsapp_reminders": boolean }[]
+                           },
 "is_test_mode":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"set_platform_settings":
+{ Args: { "p_whatsapp_reminders": boolean }; Returns: undefined
                            },
 "list_salon_cities":
 { Args: { "p_include_demo"?: boolean }; Returns: {
