@@ -96,6 +96,31 @@ test.describe("navegación del panel", () => {
     await expectNoA11yViolations(page);
   });
 
+  test("el menú del cliente sale en el buscador y el listado, y no durante la reserva", async ({
+    page,
+  }) => {
+    const menu = page.getByRole("navigation", { name: "Principal" });
+    await page.goto("/peluquerias");
+    await expect(menu.getByRole("link", { name: "Peluquerías" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expectNoA11yViolations(page);
+    await page.goto("/buscar");
+    await expect(menu.getByRole("link", { name: "Buscar" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    // En pantallas estrechas va fijo abajo; en anchas, bajo la cabecera.
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await menu.evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    expect(await menu.evaluate((el) => getComputedStyle(el).position)).toBe("static");
+    // En la entrada del panel no sale.
+    await page.goto("/entrar");
+    await expect(menu).toHaveCount(0);
+  });
+
   test("sin sesión, la cabecera no enseña el menú de la cuenta", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: "Cortame, ir a la portada" })).toBeVisible();

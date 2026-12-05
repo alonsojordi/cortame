@@ -14,9 +14,6 @@
     "machineNotice": "Traducció automàtica. Pot contenir errors."
   },
   "home": {
-    "title": "Tens una perruqueria?",
-    "body": "Reserves en línia per a la teva perruqueria o barberia, i els teus clients continuen sent teus.",
-    "login": "Entrar al tauler",
     "clientsTitle": "Reserva el teu tall en un minut",
     "clientsBody": "Busca la teva perruqueria o barberia i tria dia i hora des del mòbil, sense crear cap compte."
   },
@@ -772,7 +769,10 @@
     "account": "El teu compte",
     "mySalons": "Els meus salons",
     "sections": "Seccions del saló",
-    "overview": "Inici"
+    "overview": "Inici",
+    "search": "Cercar",
+    "salons": "Perruqueries",
+    "forSalons": "Sóc perruqueria"
   },
   "demo": {
     "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades."
@@ -787,7 +787,6 @@
     "none": "No hem trobat cap saló amb «{query}».",
     "noneHint": "Només hi surten els salons que han triat aparèixer-hi. Si la teva perruqueria fa servir Cortame, demana-li l'enllaç de reserves.",
     "count": "{count, plural, one {# saló trobat} other {# salons trobats}}",
-    "browse": "Veure totes les perruqueries",
     "listMetaTitle": "Perruqueries a Cortame",
     "listTitle": "Perruqueries a Cortame",
     "listIntro": "Les perruqueries i barberies que han triat sortir. Tria'n una per reservar hora, sense crear cap compte.",

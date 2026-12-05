@@ -1,3 +1,4 @@
+import { ClientNav } from "@/components/nav/client-nav";
 import { getDirection, isLocale, LOCALE_META } from "@cortame/i18n";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
@@ -74,6 +75,7 @@ export default async function LocaleLayout({
               </div>
             </div>
           </header>
+          <ClientNav />
           <main id="contenido">
             {LOCALE_META[locale].quality === "machine" ? (
               <p className="notice" role="note">

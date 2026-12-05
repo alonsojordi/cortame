@@ -14,9 +14,6 @@
     "machineNotice": "Traducción automática. Puede contener errores."
   },
   "home": {
-    "title": "¿Tienes una peluquería?",
-    "body": "Reservas online para tu peluquería o barbería, y tus clientes siguen siendo tuyos.",
-    "login": "Entrar en el panel",
     "clientsTitle": "Reserva tu corte en un minuto",
     "clientsBody": "Busca tu peluquería o barbería y elige día y hora desde el móvil, sin crear cuenta."
   },
@@ -772,7 +769,10 @@
     "account": "Tu cuenta",
     "mySalons": "Mis salones",
     "sections": "Secciones del salón",
-    "overview": "Inicio"
+    "overview": "Inicio",
+    "search": "Buscar",
+    "salons": "Peluquerías",
+    "forSalons": "Soy peluquería"
   },
   "demo": {
     "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados."
@@ -787,7 +787,6 @@
     "none": "No hemos encontrado ningún salón con «{query}».",
     "noneHint": "Solo salen los salones que han elegido aparecer. Si tu peluquería usa Cortame, pídele su enlace de reservas.",
     "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}",
-    "browse": "Ver todas las peluquerías",
     "listMetaTitle": "Peluquerías en Cortame",
     "listTitle": "Peluquerías en Cortame",
     "listIntro": "Las peluquerías y barberías que han elegido aparecer. Elige una para reservar cita, sin crear cuenta.",

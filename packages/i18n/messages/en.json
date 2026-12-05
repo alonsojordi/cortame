@@ -14,9 +14,6 @@
     "machineNotice": "Machine translation. It may contain errors."
   },
   "home": {
-    "title": "Do you run a salon?",
-    "body": "Online bookings for your salon or barbershop, and your clients stay yours.",
-    "login": "Go to your dashboard",
     "clientsTitle": "Book your haircut in a minute",
     "clientsBody": "Find your hair salon or barbershop and pick a day and time on your phone, no account needed."
   },
@@ -772,7 +769,10 @@
     "account": "Your account",
     "mySalons": "My salons",
     "sections": "Salon sections",
-    "overview": "Overview"
+    "overview": "Overview",
+    "search": "Search",
+    "salons": "Salons",
+    "forSalons": "I run a salon"
   },
   "demo": {
     "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."
@@ -787,7 +787,6 @@
     "none": "We could not find any salon matching “{query}”.",
     "noneHint": "Only salons that chose to appear are shown. If your salon uses Cortame, ask them for their booking link.",
     "count": "{count, plural, one {# salon found} other {# salons found}}",
-    "browse": "See all hair salons",
     "listMetaTitle": "Hair salons on Cortame",
     "listTitle": "Hair salons on Cortame",
     "listIntro": "The hair salons and barbershops that chose to be listed. Pick one to book an appointment, no account needed.",
