@@ -17,10 +17,6 @@
     "toDark": "Modo oscuro",
     "toLight": "Modo claro"
   },
-  "home": {
-    "clientsTitle": "Reserva tu corte en un minuto",
-    "clientsBody": "Busca tu peluquería o barbería y elige día y hora desde el móvil, sin crear cuenta."
-  },
   "auth": {
     "login": {
       "title": "Entrar",

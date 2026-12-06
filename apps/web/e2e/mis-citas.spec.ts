@@ -21,7 +21,7 @@ test.describe("mis citas (RF-3E)", () => {
     );
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: "Buscar peluquería" }).click();
-    await expect(client).toHaveURL(/\/peluquerias/);
+    await expect(client).toHaveURL(/\/$/);
   });
 
   test("la cita reservada sale en Mis citas, se cancela desde ahí y se puede quitar del dispositivo", async ({
