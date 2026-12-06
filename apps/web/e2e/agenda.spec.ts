@@ -180,6 +180,10 @@ test.describe("agenda del salón (RF-20)", () => {
     expect(sergioAfter.x + sergioAfter.width).toBeLessThanOrEqual(after.x + after.width + 1);
     expect(Math.abs(hour.x - after.x)).toBeLessThan(3);
 
+    // Se vuelve al principio: el hueco de Toni no puede quedar bajo la columna de horas.
+    await region.evaluate((el) => {
+      el.scrollTo({ left: 0, top: 150 });
+    });
     // Tocar un hueco libre abre «Nueva cita» con el profesional y la hora ya puestos.
     const noon = encodeURIComponent(at(day, "12:00"));
     await page.locator(`a.agenda-slot[href*="hora=${noon}"]`).first().click({ force: true });
