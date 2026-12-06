@@ -823,9 +823,9 @@
     "listNone": "There are no salons in this list yet.",
     "listNoneCity": "There are no salons in “{city}”.",
     "searchByName": "Search by name",
-    "slotsFor": "Next free times: {service}",
+    "firstSlot": "First free time: {day}",
+    "book": "Book",
     "bookSlot": "{day} {time}, book at {salon}",
-    "moreSlots": "More times",
     "noSlots": "No free times in the next few days.",
     "suggestions": "Suggestions",
     "suggestionsCount": "{count, plural, one {# suggestion} other {# suggestions}}"
