@@ -46,11 +46,11 @@ Inspirado en materiales reales del oficio: el azul verdoso del desinfectante de 
 | `hueco` | `#F2B84B` | Huecos libres y última hora; nunca como texto sobre claro |
 | `alerta` | `#B3261E` | Errores, no presentado, borrar |
 
-Modo oscuro: fondo `#101C24` (acero profundo), texto `#E8EEEC`, acento `#3CC2BF`, error `#F2B8B5` (`alerta` sobre el fondo oscuro no llega a 3:1).
+Modo oscuro: fondo `#101C24` (acero profundo), texto `#E8EEEC`, acento `#3CC2BF`, error `#FF7A70` (`alerta` sobre el fondo oscuro no llega a 3:1).
 
 El modo claro es el de por defecto para todos; el oscuro solo se activa con el botón de tema (ADR 0032).
 
-La variable `--color-error` vale `alerta` en claro y `#F2B8B5` en oscuro: los errores siempre la usan.
+La variable `--color-error` vale `alerta` en claro y `#FF7A70` en oscuro: los errores siempre la usan.
 
 **Contrastes medidos (WCAG 2.2):**
 | Par | Ratio | Uso permitido |
@@ -65,7 +65,7 @@ La variable `--color-error` vale `alerta` en claro y `#F2B8B5` en oscuro: los er
 | `alerta` sobre `toalla` | 6,0:1 | Mensajes de error |
 | Texto claro sobre fondo oscuro | 14,7:1 | Todo el texto en modo oscuro |
 | Acento oscuro sobre fondo oscuro | 8,0:1 | Acento en modo oscuro |
-| Error oscuro (`#F2B8B5`) sobre fondo oscuro | 10,1:1 | Mensajes y bordes de error en modo oscuro |
+| Error oscuro (`#FF7A70`) sobre fondo oscuro | 6,8:1 | Mensajes y bordes de error en modo oscuro |
 
 Estos pares se verifican automáticamente en CI; cualquier combinación nueva pasa por el mismo comprobador.
 
