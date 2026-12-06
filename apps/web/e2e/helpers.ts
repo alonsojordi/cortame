@@ -187,7 +187,7 @@ export async function deleteAuthUser(email: string): Promise<void> {
  * cabecera: lo abre. En escritorio están a la vista y no hace nada.
  */
 export async function openAccountMenu(page: Page): Promise<void> {
-  const toggle = page.getByRole("banner").getByRole("button", { name: "Cuenta y ajustes" });
+  const toggle = page.getByRole("banner").locator(".site-tools-toggle");
   const narrow = (page.viewportSize()?.width ?? 1280) < 960;
   if (!narrow && !(await toggle.isVisible())) return;
   // Se reintenta por si el clic llega antes de que la página termine de cargar.
