@@ -2229,7 +2229,7 @@ input[type="file"] {
 .booking-chips-label {
   margin: var(--space-4) 0 var(--space-2);
   font-weight: 600;
-
+}
 
 /* «i» de información: la ayuda no se ve siempre, se despliega al pulsarla (WCAG 2.2: objetivo
    de 44 px, foco visible y sin depender del ratón). */
