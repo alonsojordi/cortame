@@ -20,7 +20,10 @@ test.describe("repetir la última cita (RF-39)", () => {
 
     await client.goto(`/s/${slug}`);
     await client.getByRole("link", { name: /Corte/ }).click();
-    await client.getByRole("link", { name: /^Bea/ }).click();
+    await client
+      .getByRole("navigation", { name: "Con" })
+      .getByRole("link", { name: "Bea" })
+      .click();
     await client.locator(".times a").first().click();
     await fillDetails(client, `Rita Repetir ${stamp}`, "644 444 444");
     await client.getByRole("button", { name: /^Reservar a las/ }).click();
@@ -38,7 +41,10 @@ test.describe("repetir la última cita (RF-39)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "Elige día y hora" })).toBeVisible();
     const summary = client.locator(".booking-summary");
     await expect(summary.getByText("Corte")).toBeVisible();
-    await expect(summary.getByText("Bea")).toBeVisible();
+    // El profesional de la cita queda marcado en la fila de botones.
+    await expect(
+      client.getByRole("navigation", { name: "Con" }).getByRole("link", { name: "Bea" }),
+    ).toHaveAttribute("aria-current", "true");
     await expect(client.locator(".times a").first()).toBeVisible();
     await expectNoA11yViolations(client);
     await client.context().close();
