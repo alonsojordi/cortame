@@ -18,6 +18,7 @@ export function CopyLink({
       <button
         type="button"
         className="button-secondary"
+        data-url={url}
         onClick={() => {
           // Una dirección relativa (/cita/…) se completa con la del sitio en el navegador.
           const absolute = new URL(url, window.location.href).toString();

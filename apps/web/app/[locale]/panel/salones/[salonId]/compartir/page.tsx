@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CopyLink } from "@/components/copy-link";
+import { InfoTip } from "@/components/info-tip";
 import { QrCode } from "@/components/qr-code";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -31,8 +32,9 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
   if (!identity) notFound();
 
   const isOwner = salon.role === "owner";
-  const [t, stats] = await Promise.all([
+  const [t, tCommon, stats] = await Promise.all([
     getTranslations("share"),
+    getTranslations("common"),
     isOwner ? getVisitStats(session, salon.id, salon.timeZone) : Promise.resolve(null),
   ]);
   const site = serverEnv().SITE_URL;
@@ -58,20 +60,16 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
         <Link href={base}>{salon.name}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
 
       <section className="stack" aria-labelledby="share-links">
-        <h2 id="share-links">{t("linkTitle")}</h2>
-        <p className="hint">{t("linkHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("linkHint")}>
+          <h2 id="share-links">{t("linkTitle")}</h2>
+        </InfoTip>
         <ul className="share-list">
           {CHANNELS.map((channel) => {
             const url = urlFor(channel);
             return (
               <li key={channel}>
-                <strong>{t(`channel.${channel}`)}</strong>
-                <p className="share-url" dir="ltr">
-                  {url}
-                </p>
                 <div className="share-actions">
                   <CopyLink
                     url={url}
@@ -89,8 +87,9 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
       </section>
 
       <section className="stack" aria-labelledby="share-qr">
-        <h2 id="share-qr">{t("qrTitle")}</h2>
-        <p className="hint">{t("qrHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("qrHint")}>
+          <h2 id="share-qr">{t("qrTitle")}</h2>
+        </InfoTip>
         <QrCode url={qrUrl} label={t("qrAlt", { salon: salon.name })} />
         <p>
           <a className="button-secondary" href={`/api/qr/${salon.id}`} download>
@@ -100,8 +99,9 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
       </section>
 
       <section className="stack" aria-labelledby="share-poster">
-        <h2 id="share-poster">{t("posterTitle")}</h2>
-        <p className="hint">{t("posterHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("posterHint")}>
+          <h2 id="share-poster">{t("posterTitle")}</h2>
+        </InfoTip>
         <div className="share-actions">
           <a className="button-primary" href={`/api/cartel/${salon.id}/a4`} download>
             {t("posterA4")}
@@ -114,8 +114,9 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
 
       {stats ? (
         <section className="stack" aria-labelledby="share-stats">
-          <h2 id="share-stats">{t("statsTitle")}</h2>
-          <p className="hint">{t("statsHint")}</p>
+          <InfoTip label={tCommon("moreInfo")} text={t("statsHint")}>
+            <h2 id="share-stats">{t("statsTitle")}</h2>
+          </InfoTip>
           {total === 0 ? (
             <p>{t("statsEmpty")}</p>
           ) : (
