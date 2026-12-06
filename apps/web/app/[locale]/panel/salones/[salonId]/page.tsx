@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TodayPanel } from "@/components/agenda/today-panel";
 import { localDate } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
+import { InfoTip } from "@/components/info-tip";
 import { FirstSteps } from "@/components/salon/first-steps";
 import { Link } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/submit-button";
@@ -47,19 +48,31 @@ export default async function SalonHomePage({
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
   const isOwner = salon.role === "owner";
-  const [t, tAppointments, tAttendance, tAgreement, agreement, slug, listed, query, day, setup] =
-    await Promise.all([
-      getTranslations("salonHome"),
-      getTranslations("appointments"),
-      getTranslations("attendance"),
-      getTranslations("agreement"),
-      isOwner ? getAcceptedAgreement(session, salon.id) : null,
-      getSalonSlug(session, salon.id),
-      getSalonListed(session, salon.id),
-      searchParams,
-      getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
-      isOwner ? getSetupProgress(session, salon.id) : null,
-    ]);
+  const [
+    t,
+    tCommon,
+    tAppointments,
+    tAttendance,
+    tAgreement,
+    agreement,
+    slug,
+    listed,
+    query,
+    day,
+    setup,
+  ] = await Promise.all([
+    getTranslations("salonHome"),
+    getTranslations("common"),
+    getTranslations("appointments"),
+    getTranslations("attendance"),
+    getTranslations("agreement"),
+    isOwner ? getAcceptedAgreement(session, salon.id) : null,
+    getSalonSlug(session, salon.id),
+    getSalonListed(session, salon.id),
+    searchParams,
+    getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
+    isOwner ? getSetupProgress(session, salon.id) : null,
+  ]);
   const showFirstSteps = Boolean(setup && !(setup.hasServices && setup.hasStaff));
   // Hoy (propuesta C2): el propietario y recepción ven todo el salón; cada profesional, lo suyo.
   const todayStaff = manageableStaff(salon.role, day.staff);
@@ -114,15 +127,11 @@ export default async function SalonHomePage({
           canBook
         />
       ) : null}
-      {showFirstSteps ? null : <p>{t("intro")}</p>}
       {publicUrl ? (
         <section className="share" aria-labelledby="enlace">
-          <h2 id="enlace">{tAppointments("link")}</h2>
-          <p className="hint">{tAppointments("linkHint")}</p>
-          {/* La dirección como texto, para copiarla; el enlace lleva un nombre claro. */}
-          <p className="share-url" dir="ltr">
-            {publicUrl}
-          </p>
+          <InfoTip label={tCommon("moreInfo")} text={tAppointments("linkHint")}>
+            <h2 id="enlace">{tAppointments("link")}</h2>
+          </InfoTip>
           <div className="share-actions">
             <a className="button-primary" href={publicUrl}>
               {t("openPage")}
@@ -137,11 +146,16 @@ export default async function SalonHomePage({
       ) : null}
       {/* RF-3D, ADR 0013: cada salón decide si sale en el buscador. Apagado por defecto. */}
       <section className="stack" aria-labelledby="buscador">
-        <h2 id="buscador">{t("listedTitle")}</h2>
+        {isOwner ? (
+          <InfoTip label={tCommon("moreInfo")} text={t("listedHint")}>
+            <h2 id="buscador">{t("listedTitle")}</h2>
+          </InfoTip>
+        ) : (
+          <h2 id="buscador">{t("listedTitle")}</h2>
+        )}
         <p>{listed ? t("listedOn") : t("listedOff")}</p>
         {isOwner ? (
           <form action={setSalonListed} className="stack">
-            <p className="hint">{t("listedHint")}</p>
             <input type="hidden" name="salonId" value={salon.id} />
             <input type="hidden" name="listed" value={listed ? "false" : "true"} />
             <SubmitButton
