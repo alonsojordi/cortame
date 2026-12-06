@@ -811,9 +811,9 @@
     "listNone": "لا توجد صالونات في هذه القائمة بعد.",
     "listNoneCity": "لا توجد صالونات في «{city}».",
     "searchByName": "البحث بالاسم",
-    "slotsFor": "أقرب المواعيد المتاحة: {service}",
+    "firstSlot": "أول موعد متاح: {day}",
+    "book": "احجز",
     "bookSlot": "{day} {time}، احجز في {salon}",
-    "moreSlots": "مواعيد أخرى",
     "noSlots": "لا توجد مواعيد متاحة في الأيام القادمة.",
     "suggestions": "اقتراحات",
     "suggestionsCount": "{count, plural, one {اقتراح واحد} two {اقتراحان} few {# اقتراحات} many {# اقتراحًا} other {# اقتراح}}"

@@ -811,9 +811,9 @@
     "listNone": "Aún no hay peluquerías en esta lista.",
     "listNoneCity": "No hay peluquerías en «{city}».",
     "searchByName": "Buscar por nombre",
-    "slotsFor": "Próximos huecos: {service}",
+    "firstSlot": "Primer hueco: {day}",
+    "book": "Reservar",
     "bookSlot": "{day} {time}, reservar en {salon}",
-    "moreSlots": "Ver más huecos",
     "noSlots": "Sin huecos en los próximos días.",
     "suggestions": "Sugerencias",
     "suggestionsCount": "{count, plural, one {# sugerencia} other {# sugerencias}}"

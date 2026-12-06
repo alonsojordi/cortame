@@ -1979,37 +1979,40 @@ input[type="file"] {
 }
 /* Cada peluquería es una tarjeta con borde fino: se ve de un vistazo dónde empieza y acaba. */
 .salon-result {
-  padding: var(--space-2);
-  border: 1px solid var(--color-linea);
-  border-radius: var(--radius-pequeno);
+  padding: var(--space-3) 0;
+  border-block-end: 1px solid var(--color-linea);
 }
-.salon-result .choice {
-  border-block-end: 0;
-}
-.salon-slots {
-  margin-block: 0;
-}
-.slot-chips {
+.salon-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
-.slot-chips .hour {
+.salon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.salon-name {
+  font-weight: 700;
+  font-size: var(--font-size-2);
+  color: var(--color-acento);
+}
+.salon-address,
+.salon-first {
   font-size: var(--font-size-1);
-  text-decoration: none;
+  color: color-mix(in srgb, var(--color-texto) 75%, var(--color-fondo));
 }
-.slot-chips .hour:hover {
-  background: var(--color-acento-suave);
+.salon-time {
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  color: var(--color-acento);
 }
-.slot-more {
-  display: inline-flex;
-  align-items: center;
+.salon-book {
+  flex: none;
   min-block-size: var(--min-target);
-  padding-inline: var(--space-2);
+  text-decoration: none;
 }
 
 /* Informes (RF-72): barras de ocupación en SVG propio. */
