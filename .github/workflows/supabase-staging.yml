@@ -132,16 +132,7 @@ jobs:
         if: steps.secretos.outputs.ok == 'true'
         run: |
           LIST=$(pnpm exec supabase migration list --remote --password "$SUPABASE_DB_PASSWORD" \
-            --workdir "$RUNNER_TEMP/staging" --output-format json 2>&1)
-          # Sin la lista de migraciones (token sin permiso, contraseña errónea, cambio de la CLI),
-          # se enseña lo que respondió la CLI en lugar de fallar con un error de jq.
-          LIST=$(echo "$LIST" | grep '^{' || true)
-          if ! echo "$LIST" | jq -e '.migrations' >/dev/null 2>&1; then
-            echo "::error::La CLI de Supabase no devolvió la lista de migraciones de staging."
-            pnpm exec supabase migration list --remote --password "$SUPABASE_DB_PASSWORD" \
-              --workdir "$RUNNER_TEMP/staging" 2>&1 | sed 's/^/  /' || true
-            exit 1
-          fi
+            --workdir "$RUNNER_TEMP/staging" --output-format json | grep '^{')
           SOLO_REMOTO=$(echo "$LIST" | jq -r '[.migrations[] | select((.local // "") == "") | .remote] | join(" ")')
           SOLO_LOCAL=$(echo "$LIST" | jq -r '[.migrations[] | select((.remote // "") == "") | .local] | join(" ")')
           if [ -n "$SOLO_REMOTO" ] && [ -n "$SOLO_LOCAL" ]; then
