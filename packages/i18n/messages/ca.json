@@ -803,7 +803,7 @@
     "count": "{count, plural, one {# saló trobat} other {# salons trobats}}",
     "listMetaTitle": "Perruqueries a Cortame",
     "listTitle": "Perruqueries a Cortame",
-    "listIntro": "Les perruqueries i barberies que han triat sortir. Tria'n una per reservar hora, sense crear cap compte.",
+    "listIntro": "Tria la teva perruqueria i reserva en un minut, sense crear cap compte.",
     "citiesLabel": "Població",
     "allCities": "Totes",
     "cityOption": "{city} ({count})",
