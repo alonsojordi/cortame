@@ -133,6 +133,10 @@ jobs:
         run: |
           LIST=$(pnpm exec supabase migration list --remote --password "$SUPABASE_DB_PASSWORD" \
             --workdir "$RUNNER_TEMP/staging" --output-format json | grep '^{')
+          if ! echo "$LIST" | jq -e '.migrations | type == "array"' > /dev/null 2>&1; then
+            echo "::error::La lista de migraciones de Supabase no tiene el formato esperado. Respuesta (recortada): $(echo "$LIST" | head -c 500)"
+            exit 1
+          fi
           SOLO_REMOTO=$(echo "$LIST" | jq -r '[.migrations[] | select((.local // "") == "") | .remote] | join(" ")')
           SOLO_LOCAL=$(echo "$LIST" | jq -r '[.migrations[] | select((.remote // "") == "") | .local] | join(" ")')
           if [ -n "$SOLO_REMOTO" ] && [ -n "$SOLO_LOCAL" ]; then
@@ -173,3 +177,14 @@ jobs:
       - name: Configuración de Auth (URL, hook de correo, caducidad)
         if: steps.secretos.outputs.ok == 'true'
         run: pnpm exec supabase config push --workdir "$RUNNER_TEMP/staging" --yes
+      - name: Diagnóstico de permisos del token (solo si falla la configuración)
+        # Muestra solo el código HTTP y el mensaje de permisos que devuelve la Management API
+        # (nunca el cuerpo completo ni el token). Sirve para saber qué permiso falta.
+        if: failure() && steps.secretos.outputs.ok == 'true'
+        run: |
+          for RUTA in config/auth config/database/postgres config/database/pooler config/storage config/realtime postgrest ssl-enforcement network-restrictions billing/addons api-keys; do
+            RESP=$(curl -sS -o "$RUNNER_TEMP/resp.json" -w '%{http_code}' \
+              -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+              "https://api.supabase.com/v1/projects/$STAGING_PROJECT_REF/$RUTA" || true)
+            echo "$RUTA -> HTTP $RESP $(jq -c 'if type == "object" then (.message // empty), (.error.missing_permissions // empty) else empty end' "$RUNNER_TEMP/resp.json" 2>/dev/null | head -c 300)"
+          done
