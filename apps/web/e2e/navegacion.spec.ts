@@ -96,7 +96,7 @@ test.describe("navegación del panel", () => {
     await expectNoA11yViolations(page);
   });
 
-  test("el menú del cliente sale en el buscador y el listado, y no durante la reserva", async ({
+  test("el menú del cliente sale en el listado con buscador y en la entrada, y no durante la reserva", async ({
     page,
   }) => {
     const menu = page.getByRole("navigation", { name: "Principal" });
@@ -107,18 +107,27 @@ test.describe("navegación del panel", () => {
     );
     await expectNoA11yViolations(page);
     await page.goto("/buscar");
-    await expect(menu.getByRole("link", { name: "Buscar" })).toHaveAttribute(
+    await expect(menu.getByRole("link", { name: "Peluquerías" })).toHaveAttribute(
       "aria-current",
       "page",
     );
+    // Buscar y listar es una sola opción: ya no hay una pestaña «Buscar» aparte.
+    await expect(menu.getByRole("link", { name: "Buscar" })).toHaveCount(0);
     // En pantallas estrechas va fijo abajo; en anchas, bajo la cabecera.
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await menu.evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
     await page.setViewportSize({ width: 1280, height: 800 });
     expect(await menu.evaluate((el) => getComputedStyle(el).position)).toBe("static");
-    // En la entrada del panel no sale.
+    // En la entrada de peluquerías sigue a la vista, con «Soy peluquería» marcada.
     await page.goto("/entrar");
-    await expect(menu).toHaveCount(0);
+    await expect(menu.getByRole("link", { name: "Soy peluquería" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(menu.getByRole("link", { name: "Peluquerías" })).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.goto("/entrar/contrasena");
+    await expect(menu).toBeVisible();
   });
 
   test("sin sesión, la cabecera no enseña el menú de la cuenta", async ({ page }) => {

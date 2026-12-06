@@ -16,10 +16,10 @@ test.describe("buscador de salones (RF-3D)", () => {
       page.getByRole("heading", { level: 1, name: "Reserva tu corte en un minuto" }),
     ).toBeVisible();
     await expect(page.getByRole("search")).toBeVisible();
-    // Menú con tres opciones: quien tiene peluquería entra desde «Soy peluquería».
+    // Menú con dos opciones: quien tiene peluquería entra desde «Soy peluquería».
     const menu = page.getByRole("navigation", { name: "Principal" });
-    await expect(menu.getByRole("link")).toHaveCount(3);
-    await expect(menu.getByRole("link", { name: "Buscar" })).toHaveAttribute(
+    await expect(menu.getByRole("link")).toHaveCount(2);
+    await expect(menu.getByRole("link", { name: "Peluquerías" })).toHaveAttribute(
       "aria-current",
       "page",
     );

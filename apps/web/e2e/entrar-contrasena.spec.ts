@@ -45,8 +45,8 @@ test.describe("entrar como peluquería (ADR 0015)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Entrar" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Entrar con contraseña" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Crear una cuenta con contraseña" })).toBeVisible();
-    await expect(page.getByText("Soy cliente")).toHaveCount(0);
-    await expect(page.getByText("Soy peluquería")).toHaveCount(0);
+    await expect(page.getByRole("main").getByText("Soy cliente")).toHaveCount(0);
+    await expect(page.getByRole("main").getByText("Soy peluquería")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Buscar mi peluquería" })).toHaveCount(0);
     await expect(page.locator('main a[href*="/buscar"]')).toHaveCount(0);
     await expect(page.locator('a[href*="/admin"]')).toHaveCount(0);
