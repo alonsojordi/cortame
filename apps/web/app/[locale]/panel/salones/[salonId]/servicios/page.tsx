@@ -27,7 +27,17 @@ export default async function ServicesPage({
   ]);
   const isOwner = salon.role === "owner";
   const notice =
-    query.plantilla === "1" ? t("templateApplied") : query.guardado === "1" ? t("saved") : null;
+    query.plantilla === "1"
+      ? t("templateApplied")
+      : query.guardado === "1"
+        ? t("saved")
+        : query.eliminado === "1"
+          ? t("deleted")
+          : query.oculto === "1"
+            ? t("archived")
+            : query.error === "1"
+              ? t("deleteError")
+              : null;
   const euros = (cents: number) =>
     format.number(cents / 100, { style: "currency", currency: "EUR" });
 
@@ -87,16 +97,23 @@ export default async function ServicesPage({
             return (
               <li key={service.id}>
                 <p className="service-name">
+                  <span>{service.name}</span>
                   {isOwner ? (
-                    <Link
-                      href={`/panel/salones/${salon.id}/servicios/${service.id}`}
-                      aria-label={t("edit", { name: service.name })}
-                    >
-                      {service.name}
-                    </Link>
-                  ) : (
-                    service.name
-                  )}
+                    <span className="service-actions">
+                      <Link
+                        href={`/panel/salones/${salon.id}/servicios/${service.id}`}
+                        aria-label={t("edit", { name: service.name })}
+                      >
+                        {t("editShort")}
+                      </Link>
+                      <Link
+                        href={`/panel/salones/${salon.id}/servicios/${service.id}/eliminar`}
+                        aria-label={t("delete", { name: service.name })}
+                      >
+                        {t("deleteShort")}
+                      </Link>
+                    </span>
+                  ) : null}
                 </p>
                 <p className="service-meta">
                   <span className="numeric">

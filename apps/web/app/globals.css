@@ -582,6 +582,17 @@ h2 {
   margin: 0;
   font-weight: 700;
 }
+.service-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+.service-actions {
+  display: flex;
+  gap: var(--space-4);
+  font-weight: 400;
+}
 .service-name a {
   display: inline-flex;
   align-items: center;

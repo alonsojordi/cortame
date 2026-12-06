@@ -258,7 +258,13 @@
     "internal": "Només al saló",
     "inactive": "Desactivat",
     "edit": "Editar {name}",
-    "readOnly": "Només el propietari pot canviar els serveis."
+    "readOnly": "Només el propietari pot canviar els serveis.",
+    "editShort": "Edita",
+    "deleteShort": "Elimina",
+    "delete": "Elimina {name}",
+    "deleted": "Servei eliminat.",
+    "archived": "El servei té cites, així que s'ha amagat: ja no s'ofereix, però l'historial es conserva.",
+    "deleteError": "No s'ha pogut eliminar. Torna-ho a provar."
   },
   "serviceForm": {
     "titleNew": "Nou servei",
@@ -296,6 +302,12 @@
       "review": "Revisa els camps marcats.",
       "generic": "No hem pogut desar el servei. Torna-ho a provar."
     }
+  },
+  "serviceDelete": {
+    "title": "Vols eliminar «{name}»?",
+    "body": "Si el servei ja té cites, no s'esborra: s'amaga i deixa d'oferir-se, i l'historial es conserva. Si no en té, s'elimina del tot.",
+    "confirm": "Sí, elimina",
+    "cancel": "Cancel·la"
   },
   "templates": {
     "categories": {

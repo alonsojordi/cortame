@@ -258,7 +258,13 @@
     "internal": "Solo en el salón",
     "inactive": "Desactivado",
     "edit": "Editar {name}",
-    "readOnly": "Solo el propietario puede cambiar los servicios."
+    "readOnly": "Solo el propietario puede cambiar los servicios.",
+    "editShort": "Editar",
+    "deleteShort": "Eliminar",
+    "delete": "Eliminar {name}",
+    "deleted": "Servicio eliminado.",
+    "archived": "El servicio tiene citas, así que se ha ocultado: ya no se ofrece, pero su historial se conserva.",
+    "deleteError": "No se ha podido eliminar. Vuelve a intentarlo."
   },
   "serviceForm": {
     "titleNew": "Nuevo servicio",
@@ -296,6 +302,12 @@
       "review": "Revisa los campos marcados.",
       "generic": "No hemos podido guardar el servicio. Prueba de nuevo."
     }
+  },
+  "serviceDelete": {
+    "title": "¿Eliminar «{name}»?",
+    "body": "Si el servicio ya tiene citas, no se borra: se oculta y deja de ofrecerse, y el historial se conserva. Si no tiene citas, se elimina del todo.",
+    "confirm": "Sí, eliminar",
+    "cancel": "Cancelar"
   },
   "templates": {
     "categories": {
