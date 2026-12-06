@@ -185,7 +185,7 @@ export const legalCa: LegalTexts = {
       {
         heading: "Quines galetes fem servir",
         content: [
-          "Només galetes tècniques i pròpies. Si només mires el web o reserves una cita, Cortame no guarda cap galeta al teu navegador. Si entres al teu compte de perruqueria, són de sessió i s'esborren en tancar el navegador, tret que marquis «Recorda'm en aquest dispositiu».",
+          "Només galetes tècniques i pròpies. Si només mires el web o reserves una cita, Cortame no guarda cap galeta al teu navegador (tret de la del mode clar o fosc si el canvies tu). Si entres al teu compte de perruqueria, són de sessió i s'esborren en tancar el navegador, tret que marquis «Recorda'm en aquest dispositiu».",
           {
             list: [
               "sb-…-auth-token (pot anar dividida en sb-…-auth-token.0, .1…): guarda la sessió quan entres al teu compte de perruqueria. Pròpia. Dura fins que tanques el navegador o la sessió; amb «Recorda'm», fins a 400 dies.",
