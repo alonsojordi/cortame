@@ -789,7 +789,8 @@
     "sections": "Seccions del saló",
     "overview": "Inici",
     "salons": "Perruqueries",
-    "forSalons": "Sóc perruqueria"
+    "forSalons": "Sóc perruqueria",
+    "myAppointments": "Les meves cites"
   },
   "demo": {
     "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades."
@@ -1452,5 +1453,18 @@
     "lapsedEmpty": "Ningú ha deixat de venir. Molt bé!",
     "lastVisit": "Última visita: {date}",
     "noRevenue": "No apareixen ingressos ni propines: Cortame encara no registra cobraments i no inventem xifres."
+  },
+  "myAppointments": {
+    "title": "Les meves cites",
+    "empty": "Encara no has reservat cap cita des d'aquest dispositiu.",
+    "findSalon": "Cercar perruqueria",
+    "upcoming": "Properes",
+    "noUpcoming": "No tens cites properes.",
+    "earlier": "Anteriors",
+    "earlierHint": "Obre una cita anterior per a «{repeat}».",
+    "cancelled": "cancel·lada",
+    "deviceHint": "Aquí surten les cites que has reservat des d'aquest dispositiu. No cal compte.",
+    "forget": "Treure les cites d'aquest dispositiu",
+    "forgetting": "Traient…"
   }
 }

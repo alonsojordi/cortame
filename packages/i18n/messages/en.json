@@ -789,7 +789,8 @@
     "sections": "Salon sections",
     "overview": "Overview",
     "salons": "Salons",
-    "forSalons": "I run a salon"
+    "forSalons": "I run a salon",
+    "myAppointments": "My appointments"
   },
   "demo": {
     "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."
@@ -1452,5 +1453,18 @@
     "lapsedEmpty": "Nobody has stopped coming. Great!",
     "lastVisit": "Last visit: {date}",
     "noRevenue": "Income and tips are not shown: Cortame does not record payments yet and we do not make up figures."
+  },
+  "myAppointments": {
+    "title": "My appointments",
+    "empty": "You have not booked any appointment from this device yet.",
+    "findSalon": "Find a salon",
+    "upcoming": "Upcoming",
+    "noUpcoming": "You have no upcoming appointments.",
+    "earlier": "Earlier",
+    "earlierHint": "Open an earlier appointment to \"{repeat}\".",
+    "cancelled": "cancelled",
+    "deviceHint": "These are the appointments you booked from this device. You do not need an account.",
+    "forget": "Remove the appointments from this device",
+    "forgetting": "Removing…"
   }
 }

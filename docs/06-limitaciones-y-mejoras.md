@@ -225,6 +225,9 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - El MVP **no cobra nada**. La propuesta (ADR 0029) recomienda no pedir depósito de momento (política de cancelación visible y confirmación de un toque), cobrar la cuota por transferencia o SEPA con facturas de su gestor y no emitir facturas desde Cortame (evita Verifactu como productor del software).
 - Lo que requiere decisión o acción de Jordi: alta como autónomo o sociedad, IVA y facturación con un gestor, cuenta de Stripe si algún día hay depósito, y una revisión jurídica de los puntos marcados «por verificar» en el ADR.
 
+## «Mis citas» solo en el dispositivo (ADR 0031)
+- Hoy «Mis citas» se apoya en una cookie del navegador: no sigue a la persona entre dispositivos. Mejora futura: «Continuar con Google» opcional (falta la credencial de Google Cloud de Jordi) para ligar las citas a una cuenta.
+
 ## Token de Supabase para el despliegue a staging
 
 El secreto `SUPABASE_ACCESS_TOKEN` de GitHub debe ser un token con permisos limitados al proyecto `cortame-staging`. Para que el trabajo `supabase-staging` pase entero hacen falta, además de la contraseña de la base de datos, estos permisos ([documentación oficial](https://supabase.com/docs/guides/platform/personal-access-tokens)):
