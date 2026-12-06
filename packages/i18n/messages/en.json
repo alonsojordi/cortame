@@ -258,7 +258,13 @@
     "internal": "In-salon only",
     "inactive": "Turned off",
     "edit": "Edit {name}",
-    "readOnly": "Only the owner can change services."
+    "readOnly": "Only the owner can change services.",
+    "editShort": "Edit",
+    "deleteShort": "Delete",
+    "delete": "Delete {name}",
+    "deleted": "Service deleted.",
+    "archived": "The service has appointments, so it was hidden: it is no longer offered, but its history is kept.",
+    "deleteError": "Could not delete it. Please try again."
   },
   "serviceForm": {
     "titleNew": "New service",
@@ -296,6 +302,12 @@
       "review": "Check the highlighted fields.",
       "generic": "We couldn't save the service. Please try again."
     }
+  },
+  "serviceDelete": {
+    "title": "Delete “{name}”?",
+    "body": "If the service already has appointments it is not erased: it is hidden and no longer offered, and its history is kept. If it has none, it is deleted completely.",
+    "confirm": "Yes, delete",
+    "cancel": "Cancel"
   },
   "templates": {
     "categories": {
