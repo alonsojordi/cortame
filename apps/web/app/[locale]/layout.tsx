@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { AccountBar } from "@/components/nav/account-bar";
+import { HeaderTools } from "@/components/nav/header-tools";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { THEME_COOKIE } from "@/components/theme";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -75,7 +76,7 @@ export default async function LocaleLayout({
               <Link className="brand" href="/" aria-label={tn("home")}>
                 <span className="brand-name">{tc("appName")}</span>
               </Link>
-              <div className="site-tools">
+              <HeaderTools label={tn("accountMenu")}>
                 <AccountBar />
                 <LanguageSwitcher label={t("change")} />
                 <ThemeToggle
@@ -83,7 +84,7 @@ export default async function LocaleLayout({
                   toDarkLabel={tt("toDark")}
                   toLightLabel={tt("toLight")}
                 />
-              </div>
+              </HeaderTools>
             </div>
           </header>
           <ClientNav />

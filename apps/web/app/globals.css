@@ -142,7 +142,16 @@ a {
   font-size: var(--font-size-2);
   line-height: 1;
 }
+/* Herramientas de la cabecera (components/nav/header-tools.tsx): en fila en escritorio; en el
+   móvil, tras un botón con el icono de persona. */
 .site-tools {
+  display: flex;
+  align-items: center;
+}
+.site-tools-toggle {
+  display: none;
+}
+.site-tools-panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2214,4 +2223,232 @@ input[type="file"] {
    fondo blanco en modo claro, que es el de por defecto. En modo oscuro no cambia. */
 :root:not([data-theme="dark"]):has(.client-nav) {
   --color-fondo: var(--color-blanco);
+}
+
+/* Móvil (menos de 60rem): cabecera de una fila, menú de cuenta plegado, barra de secciones
+   abajo y escala de títulos menor (panel, cliente y administración). El escritorio no cambia. */
+.salon-tabs {
+  display: none;
+}
+@media (max-width: 59.99rem) {
+  .test-banner {
+    overflow: hidden;
+    font-size: var(--font-size--1);
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .site-bar {
+    position: relative;
+    flex-wrap: nowrap;
+    padding-block: var(--space-1);
+  }
+  .site-tools-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--min-target);
+    block-size: var(--min-target);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radius-pildora);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .site-tools-toggle svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .site-tools-toggle[aria-expanded="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento-suave);
+  }
+  .site-tools-panel {
+    position: absolute;
+    inset-inline: var(--space-3);
+    inset-block-start: calc(100% + var(--space-1));
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2);
+    border: 2px solid var(--color-texto);
+    border-radius: var(--radius-pequeno);
+    background: var(--color-fondo);
+  }
+  .site-tools-panel[data-open="true"] {
+    display: flex;
+  }
+  .site-tools-panel .account-nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .site-tools-panel .account-nav a,
+  .site-tools-panel .language-menu summary,
+  .site-tools-panel .theme-toggle,
+  .site-tools-panel .button-quiet {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-pequeno);
+    justify-content: space-between;
+    text-align: start;
+  }
+  .site-tools-panel .language-menu nav {
+    position: static;
+    min-inline-size: 0;
+    border-width: 1px;
+  }
+  /* Sin JavaScript no hay botón que despliegue: las herramientas salen a la vista. */
+  @media (scripting: none) {
+    .site-tools-toggle {
+      display: none;
+    }
+    .site-tools-panel {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      border: 0;
+      padding: 0;
+    }
+  }
+
+  /* Escala menor: lo importante cabe sin desplazarse. */
+  main {
+    padding-block-start: var(--space-4);
+  }
+  h1 {
+    font-size: var(--font-size-3);
+    margin-block-end: var(--space-3);
+  }
+  h2 {
+    font-size: var(--font-size-1);
+  }
+  .stats dd {
+    font-size: var(--font-size-2);
+  }
+  .today {
+    gap: var(--space-3);
+    margin-block: var(--space-2) var(--space-6);
+  }
+  .today-time {
+    font-size: var(--font-size-4);
+  }
+  .today-next .today-time {
+    font-size: var(--font-size-2);
+  }
+  .today-client {
+    font-size: var(--font-size-1);
+  }
+  .today-now,
+  .today-next {
+    padding: var(--space-3);
+  }
+  .today-figures {
+    gap: var(--space-1);
+  }
+  .today-figures div {
+    flex-direction: row-reverse;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+  .today-figures dd {
+    font-size: var(--font-size-2);
+  }
+
+  /* Secciones del salón: barra fija abajo (como la del cliente) con «Más» para el resto. */
+  .salon-nav {
+    display: none;
+  }
+  .salon-tabs {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 20;
+    background: var(--color-fondo);
+    border-block-start: 1px solid var(--color-linea);
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  body:has(.salon-tabs) {
+    padding-block-end: calc(4rem + env(safe-area-inset-bottom));
+  }
+  .salon-tabs > ul:not(.salon-tabs-more) {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .salon-tabs > ul:not(.salon-tabs-more) > li {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .salon-tabs a,
+  .salon-tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    inline-size: 100%;
+    min-block-size: 4rem;
+    padding: var(--space-2) var(--space-1);
+    border: 0;
+    border-block-start: 3px solid transparent;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    font-size: var(--font-size--1);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .salon-tabs a[aria-current="page"],
+  .salon-tabs button[aria-current="true"] {
+    color: var(--color-acento);
+    font-weight: 700;
+    border-block-start-color: var(--color-acento);
+  }
+  .salon-tabs-more {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    list-style: none;
+    background: var(--color-fondo);
+    border-block-start: 2px solid var(--color-texto);
+  }
+  .salon-tabs-more a {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-block-size: 3rem;
+    padding-inline: var(--space-2);
+    border-block-start: 0;
+    border-block-end: 1px solid var(--color-linea);
+    font-size: var(--font-size-0);
+  }
+  .salon-tabs-more a[aria-current="page"] {
+    border-block-end-color: var(--color-acento);
+  }
+  /* Sin JavaScript, «Más» no abriría nada: vuelve el menú desplegado de siempre. */
+  @media (scripting: none) {
+    .salon-nav {
+      display: block;
+    }
+    .salon-tabs {
+      display: none;
+    }
+    body:has(.salon-tabs) {
+      padding-block-end: 0;
+    }
+  }
 }

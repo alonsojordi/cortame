@@ -4,6 +4,7 @@ import {
   collectConsoleErrors,
   expectNoA11yViolations,
   expectTokensApplied,
+  openAccountMenu,
 } from "./helpers";
 
 test.describe("cambio de idioma", () => {
@@ -13,7 +14,9 @@ test.describe("cambio de idioma", () => {
     await expectTokensApplied(page);
 
     for (const locale of ["ca", "en", "de", "ar", "es"]) {
-      // El selector es un desplegable arriba a la derecha: primero se abre.
+      // El selector es un desplegable arriba a la derecha (en el móvil, dentro del menú de la
+      // cuenta): primero se abre.
+      await openAccountMenu(page);
       await page.getByRole("banner").locator(".language-menu summary").click();
       await page.locator(`a[hreflang=${locale}]`).first().click();
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
@@ -46,6 +49,7 @@ test.describe("cambio de idioma", () => {
 
   test("el selector de idioma es un desplegable que se cierra con Escape", async ({ page }) => {
     await page.goto("/");
+    await openAccountMenu(page);
     const toggle = page.getByRole("banner").locator(".language-menu summary");
     await expect(toggle).toHaveAccessibleName("Cambiar idioma: Español");
     // Cerrado, la lista no se ve ni se puede pulsar.
@@ -60,9 +64,8 @@ test.describe("cambio de idioma", () => {
 
     // Y se cierra al pulsar fuera.
     await toggle.click();
-    // En el borde izquierdo del título: con el botón de tema al lado, la lista desplegable cae
-    // sobre el centro del título en el móvil.
-    await page.getByRole("heading", { level: 1 }).click({ position: { x: 4, y: 4 } });
+    // En el borde de la barra de la cabecera, fuera de las listas desplegables.
+    await page.locator(".site-bar").click({ position: { x: 4, y: 2 } });
     await expect(page.getByRole("link", { name: "Català" })).toBeHidden();
   });
 

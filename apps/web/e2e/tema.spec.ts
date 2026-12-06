@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoA11yViolations } from "./helpers";
+import { expectNoA11yViolations, openAccountMenu } from "./helpers";
 
 /**
  * Botón de modo claro y oscuro (ADR 0032). Claro por defecto para todos, también con el sistema
@@ -23,6 +23,7 @@ test.describe("modo claro y oscuro", () => {
     const claro = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue("--color-fondo").trim(),
     );
+    await openAccountMenu(page);
     await page.getByRole("button", { name: "Modo oscuro" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const oscuro = await page.evaluate(() =>
@@ -39,14 +40,17 @@ test.describe("modo claro y oscuro", () => {
     const cookie = (await page.context().cookies()).find((c) => c.name === "cortame_tema");
     expect(cookie?.value).toBe("dark");
 
+    await openAccountMenu(page);
     await page.getByRole("button", { name: "Modo claro" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
   test("el botón está traducido en catalán y en árabe", async ({ page }) => {
     await page.goto("/ca");
+    await openAccountMenu(page);
     await expect(page.getByRole("button", { name: "Mode fosc" })).toBeVisible();
     await page.goto("/ar");
+    await openAccountMenu(page);
     await expect(page.getByRole("button", { name: "الوضع الداكن" })).toBeVisible();
     await expectNoA11yViolations(page);
   });

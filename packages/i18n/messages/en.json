@@ -786,7 +786,9 @@
     "overview": "Overview",
     "salons": "Salons",
     "forSalons": "I run a salon",
-    "myAppointments": "My appointments"
+    "myAppointments": "My appointments",
+    "accountMenu": "Account and settings",
+    "more": "More"
   },
   "demo": {
     "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."

@@ -4,6 +4,7 @@ import {
   enrollTotp,
   expectNoA11yViolations,
   getMagicLink,
+  openAccountMenu,
   signIn,
 } from "./helpers";
 
@@ -22,9 +23,11 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
 
     // El panel deja aplazar la MFA (ADR 0007), pero la administración no se abre sin ella.
     await expect(page).toHaveURL(/\/panel$/);
+    await openAccountMenu(page);
     await page.getByRole("link", { name: "Administración de la plataforma" }).click();
     await expect(page).toHaveURL(/\/panel\/seguridad\/activar$/);
     await enrollTotp(page);
+    await openAccountMenu(page);
     await page.getByRole("link", { name: "Administración de la plataforma" }).click();
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole("heading", { level: 1, name: "Administración" })).toBeVisible();
@@ -53,6 +56,7 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     page,
   }, testInfo) => {
     await signIn(page, `no-admin-${testInfo.project.name}-${Date.now()}@example.com`);
+    await openAccountMenu(page);
     await expect(page.getByRole("link", { name: "Administración de la plataforma" })).toHaveCount(
       0,
     );
