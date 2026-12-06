@@ -928,7 +928,6 @@
   "share": {
     "title": "Share and poster",
     "metaTitle": "Share your booking page",
-    "intro": "Your link and QR code are how you get bookings: put them where your clients see you.",
     "linkTitle": "Your booking link",
     "linkHint": "Each link carries a tag so you can see where visits come from. It is the same page.",
     "channel": {
