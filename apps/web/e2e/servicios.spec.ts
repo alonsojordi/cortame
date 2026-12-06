@@ -68,6 +68,42 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await expect(page.getByRole("listitem").filter({ hasText: "Tinte completo" })).toHaveCount(0);
   });
 
+  test("muestra Editar y Eliminar en cada servicio y elimina con confirmación", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonId = await createOwnedSalon(
+      page,
+      `servicios-borrar-${stamp}@example.com`,
+      `Barbería Borrar ${stamp}`,
+    );
+    await page.goto(`/panel/salones/${salonId}/servicios`);
+    await page.getByRole("button", { name: "Usar plantilla de barbería" }).click();
+
+    const corte = page.getByRole("listitem").filter({ hasText: "Corte de hombre" });
+    await expect(corte.getByRole("link", { name: "Editar Corte de hombre" })).toBeVisible();
+    await expect(corte.getByRole("link", { name: "Eliminar Corte de hombre" })).toBeVisible();
+    // Lo que se ve en pantalla es solo «Editar» y «Eliminar».
+    await expect(corte.getByText("Editar", { exact: true })).toBeVisible();
+    await expect(corte.getByText("Eliminar", { exact: true })).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    // Cancelar no borra nada.
+    await page.getByRole("link", { name: "Eliminar Corte de hombre" }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "¿Eliminar «Corte de hombre»?" }),
+    ).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.getByRole("link", { name: "Cancelar" }).click();
+    await expect(page.getByRole("listitem").filter({ hasText: "Corte de hombre" })).toHaveCount(1);
+
+    // Confirmar elimina el servicio (no tiene citas).
+    await page.getByRole("link", { name: "Eliminar Corte de hombre" }).click();
+    await page.getByRole("button", { name: "Sí, eliminar" }).click();
+    await expect(page.getByRole("status")).toHaveText("Servicio eliminado.");
+    await expect(page.getByRole("listitem").filter({ hasText: "Corte de hombre" })).toHaveCount(0);
+  });
+
   test("marca los errores y conserva lo escrito", async ({ page }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const salonId = await createOwnedSalon(

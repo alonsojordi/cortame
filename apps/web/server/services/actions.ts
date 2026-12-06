@@ -155,3 +155,24 @@ export async function applyServiceTemplate(formData: FormData): Promise<void> {
 
   redirect({ href: `/panel/salones/${salonId}/servicios?plantilla=1`, locale });
 }
+
+/**
+ * Eliminar un servicio (RF-10). Si ya tiene citas, public.delete_service lo desactiva en vez
+ * de borrarlo, para no perder el historial ni los informes. Solo owner con MFA (RLS).
+ */
+export async function deleteService(formData: FormData): Promise<void> {
+  const session = await requirePanelSession();
+  const locale = await getLocale();
+  const input = z
+    .object({ salonId: uuidSchema, serviceId: uuidSchema })
+    .safeParse({ salonId: formData.get("salonId"), serviceId: formData.get("serviceId") });
+  if (!input.success) return redirect({ href: "/panel", locale });
+
+  const { salonId, serviceId } = input.data;
+  const { data, error } = await session.supabase.rpc("delete_service", {
+    p_salon_id: salonId,
+    p_service_id: serviceId,
+  });
+  const result = error ? "error" : data === "archived" ? "oculto" : "eliminado";
+  redirect({ href: `/panel/salones/${salonId}/servicios?${result}=1`, locale });
+}
