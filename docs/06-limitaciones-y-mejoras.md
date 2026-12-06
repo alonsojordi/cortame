@@ -81,7 +81,6 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Una cita apuntada a mano lleva un solo servicio.** Las citas con varios servicios llegarán con la reserva de varios servicios.
 
 - **Recuperar la cuenta si se pierde el móvil de la MFA.** Por ahora solo se puede hacer a mano: Jordi borra el factor desde el panel de Supabase (Authentication → Users). Supabase tiene códigos de recuperación en fase experimental (`mfa.recoveryCodes`). Se añadirán cuando sean estables, igual que las passkeys (ADR 0002).
-- Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
 - Una fuente árabe autoalojada.
 - Que las traducciones automáticas (en, de, ar) las revise una persona nativa.
 - **Contraseñas filtradas** (ADR 0015). Supabase puede rechazar las contraseñas que aparecen en filtraciones conocidas (HaveIBeenPwned), pero solo en el plan Pro. Mientras tanto, se exigen al menos 8 caracteres con letras y números, y los dueños tienen la MFA (RNF-01).
