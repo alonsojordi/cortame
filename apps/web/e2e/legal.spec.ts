@@ -33,7 +33,6 @@ const LEGAL = {
 
 const BOOKING = {
   es: {
-    anyStaff: /Me da igual/,
     details: "Tus datos",
     privacyLink: "Información de privacidad completa",
     privacyTitle: "Información de privacidad de las reservas",
@@ -41,7 +40,6 @@ const BOOKING = {
     agreement: "Contrato de encargo",
   },
   ca: {
-    anyStaff: /M'és igual/,
     details: "Les teves dades",
     privacyLink: "Informació de privacitat completa",
     privacyTitle: "Informació de privacitat de les reserves",
@@ -79,13 +77,11 @@ for (const locale of ["es", "ca"] as const) {
     const text = BOOKING[locale];
     const { slug } = await seedBookableSalon({
       name: `Barberia Legal ${locale} ${testInfo.project.name} ${Date.now()}`,
-      // Con dos profesionales sale el paso "¿Con quién?", como en reserva.spec.ts.
       staff: ["Toni", "Marta"],
     });
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`${legal.prefix}/s/${slug}`);
     await client.getByRole("link", { name: /Corte/ }).click();
-    await client.getByRole("link", { name: text.anyStaff }).click();
     await client.locator(".times a").first().click();
     await expect(client.getByRole("heading", { level: 1, name: text.details })).toBeVisible();
 

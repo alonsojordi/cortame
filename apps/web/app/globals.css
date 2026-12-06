@@ -2215,3 +2215,7 @@ input[type="file"] {
 :root:not([data-theme="dark"]):has(.client-nav) {
   --color-fondo: var(--color-blanco);
 }
+.booking-chips-label {
+  margin: var(--space-4) 0 var(--space-2);
+  font-weight: 600;
+}

@@ -26,7 +26,7 @@ test.describe("reserva pública (RF-31)", () => {
 
     // Paso 1: servicio, con la portada del salón (propuesta C1)
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
-    await expect(client.getByText("Paso 1 de 4: Servicio")).toBeVisible();
+    await expect(client.getByText("Paso 1 de 3: Servicio")).toBeVisible();
     const hero = client.getByRole("region", { name: salonName });
     // La portada es corta: nombre, si está abierto y la llamada. Ni recuento de profesionales ni
     // el próximo hueco repetido, porque el botón fijo ya lo ofrece.
@@ -45,14 +45,25 @@ test.describe("reserva pública (RF-31)", () => {
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
 
-    // Paso 2: profesional
-    await expect(client.getByRole("heading", { level: 1, name: "¿Con quién?" })).toBeVisible();
-    await expectNoA11yViolations(client);
-    await client.getByRole("link", { name: /Me da igual/ }).click();
-
-    // Paso 3: día y hora (propuesta B3): el hueco más próximo arriba, los días con cuántas
-    // horas libres quedan y la rejilla por horas del día.
+    // Paso 2: día y hora (propuesta B3): el hueco más próximo arriba, los días con cuántas
+    // horas libres quedan y la rejilla por horas del día. El profesional se elige aquí mismo,
+    // con una fila de botones: «Me da igual» viene marcado.
     await expect(client.getByRole("heading", { level: 1, name: "Elige día y hora" })).toBeVisible();
+    await expect(client.getByText("Paso 2 de 3: Día y hora")).toBeVisible();
+    const staffRow = client.getByRole("navigation", { name: "Con" });
+    await expect(staffRow.getByRole("link", { name: "Me da igual" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(client.getByRole("heading", { name: "¿Con quién?" })).toHaveCount(0);
+    // Elegir a una persona se queda en la misma pantalla y deja marcado su botón.
+    await staffRow.getByRole("link", { name: "Toni" }).click();
+    await expect(client.getByRole("heading", { level: 1, name: "Elige día y hora" })).toBeVisible();
+    await expect(staffRow.getByRole("link", { name: "Toni" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await staffRow.getByRole("link", { name: "Me da igual" }).click();
     await expect(client.getByText("Libre: pulsa para reservar")).toBeVisible();
     await expect(
       client.getByRole("navigation", { name: "Días" }).getByRole("link").first(),
@@ -64,7 +75,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("link", { name: /^Lo antes posible/ })).toContainText(time);
     await firstTime.click();
 
-    // Paso 4: datos. Enviar vacío marca los errores junto a cada campo.
+    // Paso 3: datos. Enviar vacío marca los errores junto a cada campo.
     await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByLabel("Nombre").fill("Ana López");
@@ -143,6 +154,7 @@ test.describe("reserva pública (RF-31)", () => {
     await first.goto(`/s/${slug}`);
     await first.getByRole("link", { name: /Corte/ }).click();
     await expect(first.getByText("Paso 2 de 3: Día y hora")).toBeVisible();
+    await expect(first.getByRole("navigation", { name: "Con" })).toHaveCount(0);
     await first.locator(".times a").first().click();
     await expect(first.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
 
@@ -211,7 +223,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(initial).toHaveAttribute("aria-hidden", "true");
 
     // El paso es solo texto: sin adornos que el lector de pantalla tenga que saltar.
-    await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4: Servicio");
+    await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 3: Servicio");
 
     await expectNoA11yViolations(client);
     await chooseDarkMode(client);
