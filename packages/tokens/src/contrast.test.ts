@@ -55,7 +55,7 @@ describe("contrastRatio: valores documentados en 05-diseno.md sección 4", () =>
       name: "error oscuro sobre fondo oscuro",
       a: darkColors.error,
       b: darkColors.fondo,
-      expected: 10.1,
+      expected: 6.8,
     },
   ];
 

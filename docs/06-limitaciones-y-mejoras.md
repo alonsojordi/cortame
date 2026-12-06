@@ -81,7 +81,6 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Una cita apuntada a mano lleva un solo servicio.** Las citas con varios servicios llegarán con la reserva de varios servicios.
 
 - **Recuperar la cuenta si se pierde el móvil de la MFA.** Por ahora solo se puede hacer a mano: Jordi borra el factor desde el panel de Supabase (Authentication → Users). Supabase tiene códigos de recuperación en fase experimental (`mfa.recoveryCodes`). Se añadirán cuando sean estables, igual que las passkeys (ADR 0002).
-- Un token rojo de error para el modo oscuro (`docs/05-diseno.md`).
 - Una fuente árabe autoalojada.
 - Que las traducciones automáticas (en, de, ar) las revise una persona nativa.
 - **Contraseñas filtradas** (ADR 0015). Supabase puede rechazar las contraseñas que aparecen en filtraciones conocidas (HaveIBeenPwned), pero solo en el plan Pro. Mientras tanto, se exigen al menos 8 caracteres con letras y números, y los dueños tienen la MFA (RNF-01).
@@ -228,3 +227,12 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 
 ## «Mis citas» solo en el dispositivo (ADR 0031)
 - Hoy «Mis citas» se apoya en una cookie del navegador: no sigue a la persona entre dispositivos. Mejora futura: «Continuar con Google» opcional (falta la credencial de Google Cloud de Jordi) para ligar las citas a una cuenta.
+
+## Token de Supabase para el despliegue a staging
+
+El secreto `SUPABASE_ACCESS_TOKEN` de GitHub debe ser un token con permisos limitados al proyecto `cortame-staging`. Para que el trabajo `supabase-staging` pase entero hacen falta, además de la contraseña de la base de datos, estos permisos ([documentación oficial](https://supabase.com/docs/guides/platform/personal-access-tokens)):
+
+- Lectura y escritura: Edge Functions, Edge Function secrets y Auth config.
+- Solo lectura: Add-ons, Connection pooling, Database, Database config, SSL enforcement, Network restrictions, Data API config, Realtime config y Storage config.
+
+Si falta alguno, el trabajo imprime al final qué endpoint devuelve 403 y qué permiso pide.
