@@ -803,7 +803,7 @@
     "count": "{count, plural, one {# Salon gefunden} other {# Salons gefunden}}",
     "listMetaTitle": "Friseursalons bei Cortame",
     "listTitle": "Friseursalons bei Cortame",
-    "listIntro": "Die Friseursalons und Barbershops, die sich eintragen lassen. Wähle einen aus und buche einen Termin, ohne Konto.",
+    "listIntro": "Wähle deinen Salon und buche in einer Minute, ohne Konto.",
     "citiesLabel": "Ort",
     "allCities": "Alle",
     "cityOption": "{city} ({count})",

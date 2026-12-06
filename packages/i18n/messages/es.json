@@ -803,7 +803,7 @@
     "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}",
     "listMetaTitle": "Peluquerías en Cortame",
     "listTitle": "Peluquerías en Cortame",
-    "listIntro": "Las peluquerías y barberías que han elegido aparecer. Elige una para reservar cita, sin crear cuenta.",
+    "listIntro": "Elige tu peluquería y reserva en un minuto, sin crear cuenta.",
     "citiesLabel": "Población",
     "allCities": "Todas",
     "cityOption": "{city} ({count})",
