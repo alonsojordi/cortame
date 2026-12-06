@@ -5,6 +5,7 @@
   },
   "common": {
     "appName": "Cortame",
+    "moreInfo": "Més informació",
     "skipToContent": "Saltar al contingut",
     "testBanner": "Versió de prova: no facis servir dades reals d'altres persones."
   },
@@ -224,11 +225,10 @@
     "hours": "Horari",
     "appointments": "Properes cites",
     "agenda": "Agenda",
-    "intro": "Tria al menú què vols fer. El primer: comparteix la teva pàgina de reserves amb els teus clients.",
     "openPage": "Obrir la meva pàgina de reserves",
     "listedTitle": "Cercador de Cortame",
     "listedOn": "El teu saló surt al cercador. Els clients el troben pel nom o per la població.",
-    "listedOff": "El teu saló no surt al cercador. Només reserven els qui tenen el teu enllaç.",
+    "listedOff": "El teu saló no surt al cercador.",
     "listedHint": "Es mostren el nom, l'adreça i la teva pàgina de reserves. Res més.",
     "listedShow": "Aparèixer al cercador",
     "listedHide": "Deixar d'aparèixer",

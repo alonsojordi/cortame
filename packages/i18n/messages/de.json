@@ -5,6 +5,7 @@
   },
   "common": {
     "appName": "Cortame",
+    "moreInfo": "Mehr Informationen",
     "skipToContent": "Zum Inhalt springen",
     "testBanner": "Testversion: Verwende keine echten Daten anderer Personen."
   },
@@ -224,11 +225,10 @@
     "hours": "Öffnungszeiten",
     "appointments": "Nächste Termine",
     "agenda": "Kalender",
-    "intro": "Wähle im Menü, was du tun möchtest. Als Erstes: Teile deine Buchungsseite mit deinen Kunden.",
     "openPage": "Meine Buchungsseite öffnen",
     "listedTitle": "Cortame-Suche",
     "listedOn": "Dein Salon erscheint in der Suche. Kunden finden ihn über Namen oder Ort.",
-    "listedOff": "Dein Salon erscheint nicht in der Suche. Nur wer deinen Link hat, kann buchen.",
+    "listedOff": "Dein Salon erscheint nicht in der Suche.",
     "listedHint": "Gezeigt werden nur Name, Adresse und deine Buchungsseite.",
     "listedShow": "In der Suche erscheinen",
     "listedHide": "Nicht mehr erscheinen",
