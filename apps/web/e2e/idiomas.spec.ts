@@ -60,7 +60,9 @@ test.describe("cambio de idioma", () => {
 
     // Y se cierra al pulsar fuera.
     await toggle.click();
-    await page.getByRole("heading", { level: 1 }).click();
+    // En el borde izquierdo del título: con el botón de tema al lado, la lista desplegable cae
+    // sobre el centro del título en el móvil.
+    await page.getByRole("heading", { level: 1 }).click({ position: { x: 4, y: 4 } });
     await expect(page.getByRole("link", { name: "Català" })).toBeHidden();
   });
 
