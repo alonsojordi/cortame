@@ -17,10 +17,6 @@
     "toDark": "Dunkler Modus",
     "toLight": "Heller Modus"
   },
-  "home": {
-    "clientsTitle": "Buche deinen Haarschnitt in einer Minute",
-    "clientsBody": "Finde deinen Friseur oder Barbershop und wähle Tag und Uhrzeit am Handy, ganz ohne Konto."
-  },
   "auth": {
     "login": {
       "title": "Anmelden",

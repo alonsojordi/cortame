@@ -11,7 +11,7 @@ El buscador del ADR 0013 ya permite encontrar un salón, pero hay que saber qué
 
 ## Decisión
 
-### Listado público en `/peluquerias`
+### Listado público (página de inicio `/`; `/peluquerias` redirige)
 - Una página normal (sin JavaScript) con todas las peluquerías visibles y un filtro por población: cada población es un enlace `?ciudad=…` con el número de salones. Cada salón lleva a su reserva, sin cuenta (RF-33). Se llega desde la portada y desde el buscador.
 - **Mismos salones y mismos datos que el buscador.** Sale quien ha activado «Aparecer en el buscador» (`salons.listed`, apagado por defecto, ADR 0013) y, en modo prueba, los de la demo. Solo nombre, dirección, población y enlace. Nada de teléfonos, profesionales ni clientes (RGPD art. 5.1.c).
   - El ADR 0013 limitaba el buscador a 20 resultados y 2 letras «para que no se pueda sacar el directorio entero de golpe». Aquí sí se muestra todo, porque lo pide el producto y porque cada salón ha elegido salir. Lo que no cambia es el control de quien aparece: el dueño.

@@ -50,7 +50,7 @@ export default async function MyAppointmentsPage() {
         <>
           <p role="status">{t("empty")}</p>
           <p>
-            <Link className="button-primary" href="/peluquerias">
+            <Link className="button-primary" href="/">
               {t("findSalon")}
             </Link>
           </p>
