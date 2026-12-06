@@ -13,10 +13,6 @@
     "change": "Sprache ändern",
     "machineNotice": "Maschinelle Übersetzung. Sie kann Fehler enthalten."
   },
-  "home": {
-    "clientsTitle": "Buche deinen Haarschnitt in einer Minute",
-    "clientsBody": "Finde deinen Friseur oder Barbershop und wähle Tag und Uhrzeit am Handy, ganz ohne Konto."
-  },
   "auth": {
     "login": {
       "title": "Anmelden",

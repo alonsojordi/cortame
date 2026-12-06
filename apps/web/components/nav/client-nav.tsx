@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /** Páginas de quien busca peluquería. En el resto (reserva, panel, administración) no sale. */
-const CLIENT_PAGES = ["/", "/buscar", "/peluquerias"];
+const CLIENT_PAGES = ["/", "/buscar"];
 
 /**
  * La entrada de «Soy peluquería» (y sus pasos: contraseña, crear cuenta, recuperar) también lo
@@ -35,8 +35,8 @@ const stroke = {
 
 const ITEMS: Item[] = [
   {
-    href: "/peluquerias",
-    match: ["/", "/buscar", "/peluquerias"],
+    href: "/",
+    match: ["/", "/buscar"],
     label: "salons",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...stroke}>

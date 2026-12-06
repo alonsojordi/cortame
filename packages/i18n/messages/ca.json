@@ -13,10 +13,6 @@
     "change": "Canviar d'idioma",
     "machineNotice": "Traducció automàtica. Pot contenir errors."
   },
-  "home": {
-    "clientsTitle": "Reserva el teu tall en un minut",
-    "clientsBody": "Busca la teva perruqueria o barberia i tria dia i hora des del mòbil, sense crear cap compte."
-  },
   "auth": {
     "login": {
       "title": "Entrar",

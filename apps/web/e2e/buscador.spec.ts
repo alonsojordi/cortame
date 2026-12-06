@@ -3,17 +3,17 @@ import { clientPage, randomIp, rest, seedBookableSalon } from "./booking-helpers
 import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
- * Portada con dos puertas y buscador de salones (RF-3D, ADR 0013). Solo salen los salones
+ * Portada (el listado de peluquerías) y buscador de salones (RF-3D, ADR 0013). Solo salen los salones
  * que lo han activado; el resultado lleva a la reserva sin cuenta de siempre (RF-31, RF-33).
  */
 
 test.describe("buscador de salones (RF-3D)", () => {
-  test("la portada es para quien reserva, con un menú de tres opciones y sin la administración", async ({
+  test("la portada es el listado de peluquerías, con un menú de dos opciones y sin la administración", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { level: 1, name: "Reserva tu corte en un minuto" }),
+      page.getByRole("heading", { level: 1, name: "Peluquerías en Cortame" }),
     ).toBeVisible();
     await expect(page.getByRole("search")).toBeVisible();
     // Menú con dos opciones: quien tiene peluquería entra desde «Soy peluquería».

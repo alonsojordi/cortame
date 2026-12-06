@@ -100,7 +100,7 @@ test.describe("navegación del panel", () => {
     page,
   }) => {
     const menu = page.getByRole("navigation", { name: "Principal" });
-    await page.goto("/peluquerias");
+    await page.goto("/");
     await expect(menu.getByRole("link", { name: "Peluquerías" })).toHaveAttribute(
       "aria-current",
       "page",

@@ -87,7 +87,7 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 | RF-3B | Integración con Reserve with Google (exige ser partner del Actions Center de Google) | C | 3 |
 | RF-3C | Política de cancelación del salón visible antes de reservar | M | 1 |
 | RF-3D | Buscador de salones en la portada, por nombre o población. Solo salen los salones que lo activan (apagado por defecto); muestra nombre, dirección y enlace de reserva (ADR 0013) | S | 1 |
-| RF-3E | Listado público de peluquerías en `/peluquerias`, con filtro por población y enlace de reserva de cada salón. Mismos salones y datos que el buscador (ADR 0026) | S | 1 |
+| RF-3E | Listado público de peluquerías en la página de inicio `/` (`/peluquerias` redirige), con filtro por población y enlace de reserva de cada salón. Mismos salones y datos que el buscador (ADR 0026) | S | 1 |
 
 ### 1.5 Notificaciones y confirmación
 | ID | Requisito | Prio | Fase |

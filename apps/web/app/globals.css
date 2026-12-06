@@ -1501,10 +1501,7 @@ main:has(.agenda-wide) {
   font-size: var(--font-size--1);
 }
 
-/* Portada */
-.home h1 {
-  font-size: var(--font-size-5);
-}
+/* Introducción de la portada */
 .home-lead {
   font-size: var(--font-size-1);
   margin-block: 0 var(--space-6);

@@ -33,7 +33,7 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     }
 
     const client = await clientPage(browser, page, randomIp());
-    await client.goto("/peluquerias");
+    await client.goto("/");
     await expect(
       client.getByRole("heading", { level: 1, name: "Peluquerías en Cortame" }),
     ).toBeVisible();
@@ -43,7 +43,7 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     await expectNoA11yViolations(client);
 
     await chip.click();
-    await expect(client).toHaveURL(/\/peluquerias\?ciudad=/);
+    await expect(client).toHaveURL(/\/\?ciudad=/);
     await expect(chip).toHaveAttribute("aria-current", "true");
     const items = client.getByRole("region", { name: city }).locator("li.salon-result");
     await expect(items).toHaveCount(2);
@@ -58,21 +58,32 @@ test.describe("listado de peluquerías (RF-3D)", () => {
   });
 
   test("en modo prueba salen las peluquerías demo de Mallorca y Barcelona", async ({ page }) => {
-    await page.goto("/peluquerias");
+    await page.goto("/");
     await expect(page.getByRole("link", { name: /^Palma \(\d+\)$/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /^Barcelona \(\d+\)$/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /^Sóller \(\d+\)$/ })).toBeVisible();
 
     await page.getByRole("link", { name: /^Palma \(\d+\)$/ }).click();
-    await expect(page).toHaveURL(/\/peluquerias\?ciudad=Palma$/);
+    await expect(page).toHaveURL(/\/\?ciudad=Palma$/);
     await expect(page.getByRole("link", { name: /^Barbería Es Born \(demo\)/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Gràcia/ })).toHaveCount(0);
     await expectNoA11yViolations(page);
   });
 
   test("avisa si la población no existe", async ({ page }) => {
-    await page.goto("/peluquerias?ciudad=Nowhere");
+    await page.goto("/?ciudad=Nowhere");
     await expect(page.getByRole("status")).toHaveText("No hay peluquerías en «Nowhere».");
+  });
+
+  test("la dirección antigua /peluquerias redirige a la portada y conserva la población", async ({
+    page,
+  }) => {
+    await page.goto("/peluquerias");
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/peluquerias?ciudad=Palma");
+    await expect(page).toHaveURL(/\/\?ciudad=Palma$/);
+    await page.goto("/ca/peluquerias");
+    await expect(page).toHaveURL(/\/ca$/);
   });
 
   test("se llega desde la portada y desde el buscador, y en catalán mantiene el idioma", async ({
@@ -81,12 +92,12 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     await page.goto("/");
     const menu = page.getByRole("navigation", { name: "Principal" });
     await menu.getByRole("link", { name: "Peluquerías" }).click();
-    await expect(page).toHaveURL(/\/peluquerias$/);
+    await expect(page).toHaveURL(/\/$/);
 
     await page.goto("/buscar");
     await expect(menu.getByRole("link", { name: "Peluquerías" })).toBeVisible();
 
-    await page.goto("/ca/peluquerias");
+    await page.goto("/ca");
     await expect(
       page.getByRole("heading", { level: 1, name: "Perruqueries a Cortame" }),
     ).toBeVisible();
