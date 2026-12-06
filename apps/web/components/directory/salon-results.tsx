@@ -40,7 +40,7 @@ export async function SalonResults({ salons }: { salons: readonly SalonWithSlots
         return (
           <li key={salon.slug} className="salon-result">
             <div className="salon-row">
-              <div className="salon-info">
+              <div className="salon-text">
                 <a className="salon-name" href={bookingPath(locale, salon.slug)}>
                   {salon.name}
                 </a>

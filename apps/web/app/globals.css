@@ -1972,7 +1972,7 @@ input[type="file"] {
 .salon-results {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 0;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -1982,13 +1982,16 @@ input[type="file"] {
   padding: var(--space-3) 0;
   border-block-end: 1px solid var(--color-linea);
 }
+.salon-result:last-child {
+  border-block-end: 0;
+}
 .salon-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
 }
-.salon-info {
+.salon-text {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1996,22 +1999,25 @@ input[type="file"] {
 }
 .salon-name {
   font-weight: 700;
-  font-size: var(--font-size-2);
+  font-size: var(--font-size-1);
   color: var(--color-acento);
+  text-decoration: none;
+}
+.salon-name:hover {
+  text-decoration: underline;
 }
 .salon-address,
 .salon-first {
-  font-size: var(--font-size-1);
+  font-size: var(--font-size--1);
   color: color-mix(in srgb, var(--color-texto) 75%, var(--color-fondo));
 }
 .salon-time {
-  font-family: var(--font-condensada);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-acento);
 }
 .salon-book {
-  flex: none;
-  min-block-size: var(--min-target);
+  min-inline-size: 6rem;
+  justify-content: center;
   text-decoration: none;
 }
 
