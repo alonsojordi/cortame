@@ -81,8 +81,11 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await page.getByRole("button", { name: "Usar plantilla de barbería" }).click();
 
     const corte = page.getByRole("listitem").filter({ hasText: "Corte de hombre" });
-    await expect(corte.getByRole("link", { name: "Editar", exact: true })).toBeVisible();
-    await expect(corte.getByRole("link", { name: "Eliminar", exact: true })).toBeVisible();
+    await expect(corte.getByRole("link", { name: "Editar Corte de hombre" })).toBeVisible();
+    await expect(corte.getByRole("link", { name: "Eliminar Corte de hombre" })).toBeVisible();
+    // Lo que se ve en pantalla es solo «Editar» y «Eliminar».
+    await expect(corte.getByText("Editar", { exact: true })).toBeVisible();
+    await expect(corte.getByText("Eliminar", { exact: true })).toBeVisible();
     await expectNoA11yViolations(page);
 
     // Cancelar no borra nada.
