@@ -162,7 +162,8 @@ test.describe("agenda del salón (RF-20)", () => {
     const sergio = page.getByRole("heading", { level: 3, name: "Sergio" });
     if (testInfo.project.name === "movil" && box) {
       const hidden = await sergio.boundingBox();
-      expect(hidden && hidden.x >= box.x + box.width - 1).toBe(true);
+      // Con un margen de 3 px por los decimales: la tercera columna empieza justo en el borde.
+      expect(hidden?.x ?? 0).toBeGreaterThanOrEqual(box.x + box.width - 3);
     }
 
     // Al desplazar, la cabecera y la columna de horas siguen a la vista.
