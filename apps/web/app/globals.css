@@ -2006,14 +2006,17 @@ input[type="file"] {
 .salon-name:hover {
   text-decoration: underline;
 }
-.salon-address,
-.salon-first {
+.salon-address {
   font-size: var(--font-size--1);
   color: color-mix(in srgb, var(--color-texto) 75%, var(--color-fondo));
 }
+.salon-first {
+  font-size: var(--font-size--1);
+  color: var(--color-texto);
+}
 .salon-time {
   font-weight: 700;
-  color: var(--color-acento);
+  color: var(--color-texto);
 }
 .salon-book {
   min-inline-size: 6rem;
