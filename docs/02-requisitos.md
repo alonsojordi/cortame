@@ -79,6 +79,7 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 | RF-33 | Reserva sin cuenta: nombre, al menos un medio de contacto (móvil o email; el otro es opcional) y aceptación de la política de privacidad | M | 1 |
 | RF-34 | Email de confirmación con archivo de calendario (.ics) y enlace para gestionar la cita | M | 1 |
 | RF-35 | Cancelar o cambiar desde el enlace, respetando la antelación mínima del salón | M | 1 |
+| RF-3E | «Mis citas»: las citas reservadas desde este dispositivo, próximas y anteriores, sin cuenta; cada una lleva a cambiar, cancelar o repetir (ADR 0031) | S | 1 |
 | RF-36 | Antelación mínima y máxima de reserva configurables | M | 1 |
 | RF-37 | Dos clientes no pueden reservar el mismo hueco a la vez | M | 1 |
 | RF-38 | **Lista de espera** ★: apuntarse a un día lleno; al liberarse un hueco se avisa por orden con plazo para aceptar | S | 2 |

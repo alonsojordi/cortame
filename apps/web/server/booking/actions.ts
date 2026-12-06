@@ -17,6 +17,7 @@ import { sendAppointmentEmail } from "../email/appointment-emails";
 import { notifyAppointment } from "../push/send";
 import { createSupabaseAdminClient } from "../supabase/admin";
 import { managePath } from "../manage/paths";
+import { rememberAppointment } from "../manage/my-appointments";
 import { newManageToken } from "../manage/token";
 import { clientIp } from "./ip";
 import { BOOKING_LIMITS } from "./limits";
@@ -221,6 +222,7 @@ async function bookCombo(
   const appointmentId = data.appointment_id;
   after(() => sendAppointmentEmail("confirmed", appointmentId, token));
   after(() => notifyAppointment("booked", appointmentId));
+  await rememberAppointment(token);
   redirect(
     managePath(locale, token, "", { nueva: "1", sinemail: request.email ? undefined : "1" }),
   );
@@ -281,6 +283,7 @@ async function book(
 
   // La página del enlace hace de confirmación: así el cliente ya tiene a mano cómo
   // cambiar o cancelar, llegue o no el correo.
+  await rememberAppointment(token);
   redirect(
     managePath(locale, token, "", { nueva: "1", sinemail: request.email ? undefined : "1" }),
   );

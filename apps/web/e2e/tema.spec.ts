@@ -34,7 +34,7 @@ test.describe("modo claro y oscuro", () => {
     // La elección llega ya en el HTML del servidor: al recargar y al cambiar de zona sigue oscuro.
     const html = await (await page.request.get("/entrar")).text();
     expect(html).toContain('data-theme="dark"');
-    await page.goto("/peluquerias");
+    await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const cookie = (await page.context().cookies()).find((c) => c.name === "cortame_tema");
     expect(cookie?.value).toBe("dark");

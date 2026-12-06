@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /** Páginas de quien busca peluquería. En el resto (reserva, panel, administración) no sale. */
-const CLIENT_PAGES = ["/", "/buscar"];
+const CLIENT_PAGES = ["/", "/buscar", "/mis-citas"];
 
 /**
  * La entrada de «Soy peluquería» (y sus pasos: contraseña, crear cuenta, recuperar) también lo
@@ -21,7 +21,7 @@ interface Item {
   href: string;
   /** Rutas en las que esta opción queda marcada. */
   match: string[];
-  label: "salons" | "forSalons";
+  label: "salons" | "myAppointments" | "forSalons";
   icon: ReactNode;
 }
 
@@ -41,6 +41,17 @@ const ITEMS: Item[] = [
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...stroke}>
         <path d="M5 6h14M5 12h14M5 18h14" />
+      </svg>
+    ),
+  },
+  {
+    href: "/mis-citas",
+    match: ["/mis-citas"],
+    label: "myAppointments",
+    icon: (
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...stroke}>
+        <rect x="4" y="5" width="16" height="15" rx="2" />
+        <path d="M4 10h16M9 3v4M15 3v4" />
       </svg>
     ),
   },
