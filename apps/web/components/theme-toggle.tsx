@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { THEME_COOKIE } from "./theme";
 
 type Theme = "light" | "dark";
 
-/** Nombre de la cookie de preferencia de aspecto (ADR 0032). */
-export const THEME_COOKIE = "cortame_tema";
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 /**
