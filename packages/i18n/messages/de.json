@@ -785,7 +785,8 @@
     "sections": "Bereiche des Salons",
     "overview": "Übersicht",
     "salons": "Salons",
-    "forSalons": "Ich habe einen Salon"
+    "forSalons": "Ich habe einen Salon",
+    "myAppointments": "Meine Termine"
   },
   "demo": {
     "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten."
@@ -1448,5 +1449,18 @@
     "lapsedEmpty": "Niemand ist weggeblieben. Super!",
     "lastVisit": "Letzter Besuch: {date}",
     "noRevenue": "Einnahmen und Trinkgeld werden nicht angezeigt: Cortame erfasst noch keine Zahlungen und erfindet keine Zahlen."
+  },
+  "myAppointments": {
+    "title": "Meine Termine",
+    "empty": "Von diesem Gerät aus hast du noch keinen Termin gebucht.",
+    "findSalon": "Friseur suchen",
+    "upcoming": "Anstehend",
+    "noUpcoming": "Du hast keine anstehenden Termine.",
+    "earlier": "Frühere",
+    "earlierHint": "Öffne einen früheren Termin, um ihn zu „{repeat}“.",
+    "cancelled": "storniert",
+    "deviceHint": "Hier siehst du die Termine, die du von diesem Gerät aus gebucht hast. Ein Konto ist nicht nötig.",
+    "forget": "Termine von diesem Gerät entfernen",
+    "forgetting": "Wird entfernt…"
   }
 }
