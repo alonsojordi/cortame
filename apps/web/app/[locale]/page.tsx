@@ -38,7 +38,7 @@ export default async function HomePage({ searchParams }: { searchParams: Search 
     <div className="stack directory">
       <h1>{t("listTitle")}</h1>
       <p className="home-lead">{t("listIntro")}</p>
-      <LiveSearch action={getPathname({ href: "/buscar", locale })} />
+      <LiveSearch live={false} action={getPathname({ href: "/buscar", locale })} />
 
       {cities.length > 0 ? (
         <nav aria-label={t("citiesLabel")}>
