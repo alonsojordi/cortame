@@ -789,7 +789,8 @@
     "sections": "Secciones del salón",
     "overview": "Inicio",
     "salons": "Peluquerías",
-    "forSalons": "Soy peluquería"
+    "forSalons": "Soy peluquería",
+    "myAppointments": "Mis citas"
   },
   "demo": {
     "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados."
@@ -1452,5 +1453,18 @@
     "lapsedEmpty": "Nadie ha dejado de venir. ¡Bien!",
     "lastVisit": "Última visita: {date}",
     "noRevenue": "No aparecen ingresos ni propinas: Cortame todavía no registra cobros y no inventamos cifras."
+  },
+  "myAppointments": {
+    "title": "Mis citas",
+    "empty": "Aún no has reservado ninguna cita desde este dispositivo.",
+    "findSalon": "Buscar peluquería",
+    "upcoming": "Próximas",
+    "noUpcoming": "No tienes citas próximas.",
+    "earlier": "Anteriores",
+    "earlierHint": "Abre una cita anterior para «{repeat}».",
+    "cancelled": "cancelada",
+    "deviceHint": "Aquí salen las citas que has reservado desde este dispositivo. No necesitas cuenta.",
+    "forget": "Quitar las citas de este dispositivo",
+    "forgetting": "Quitando…"
   }
 }

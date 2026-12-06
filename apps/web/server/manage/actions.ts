@@ -11,6 +11,7 @@ import { bookingSecret, hmacHex } from "../booking/secret";
 import { sendAppointmentEmail } from "../email/appointment-emails";
 import { notifyAppointment } from "../push/send";
 import { createSupabaseAdminClient } from "../supabase/admin";
+import { forgetAppointments } from "./my-appointments";
 import { managePath } from "./paths";
 import { getManagedAppointment } from "./queries";
 import { hashManageToken } from "./token";
@@ -130,4 +131,11 @@ export async function rescheduleAppointment(formData: FormData): Promise<void> {
     redirect(managePath(locale, token, "", { aviso: error.code === "22023" ? "tarde" : "error" }));
   }
   redirect(managePath(locale, token, "", { aviso: "cambiada" }));
+}
+
+/** «Quitar las citas de este dispositivo» (ADR 0031): borra solo la lista, no cancela nada. */
+export async function forgetMyAppointments(): Promise<void> {
+  await forgetAppointments();
+  const locale = await getLocale();
+  redirect(locale === "es" ? "/mis-citas" : `/${locale}/mis-citas`);
 }
