@@ -774,7 +774,8 @@
         "serieVacia": "Ninguna fecha de la serie estaba libre."
       },
       "errorGeneric": "No se ha podido cancelar la serie. Inténtalo de nuevo."
-    }
+    },
+    "calendar": "Calendario de citas"
   },
   "nav": {
     "menu": "Menú",

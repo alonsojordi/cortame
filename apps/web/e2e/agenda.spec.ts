@@ -112,6 +112,91 @@ test.describe("agenda del salón (RF-20)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Agenda" })).toBeVisible();
   });
 
+  test("el calendario pone una columna por profesional, con cabecera y horas fijas", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Calendario ${stamp}`;
+    const salonId = await createOwnedSalon(page, `calendario-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni", "Marta", "Sergio"],
+    });
+    const day = nextWorkingDay();
+    const book = (staff: string | undefined, time: string, name: string, phone: string) =>
+      rpc("book_appointment", {
+        p_salon_id: salonId,
+        p_service_id: serviceId,
+        p_staff_ids: [staff],
+        p_starts_at: at(day, time),
+        p_client_name: name,
+        p_client_phone: phone,
+        p_client_email: `${phone.slice(1)}@example.com`,
+      });
+    await book(staffIds[0], "10:00", "Ana López", "+34600112233");
+    await book(staffIds[1], "11:30", "Berta Ruiz", "+34600445566");
+
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
+    const region = page.getByRole("region", { name: "Calendario de citas" });
+    await expect(region).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    // Cada profesional tiene su columna y la cita cae en su hora: la de las 11:30 va más abajo.
+    const toni = await page.getByRole("heading", { level: 3, name: "Toni" }).boundingBox();
+    const marta = await page.getByRole("heading", { level: 3, name: "Marta" }).boundingBox();
+    const ana = await page.getByRole("link", { name: /10:00 Ana López/ }).boundingBox();
+    const berta = await page.getByRole("link", { name: /11:30 Berta Ruiz/ }).boundingBox();
+    expect(toni && marta && ana && berta).toBeTruthy();
+    if (!toni || !marta || !ana || !berta) return;
+    expect(marta.x).toBeGreaterThan(toni.x + toni.width - 2);
+    expect(ana.x).toBeGreaterThanOrEqual(toni.x - 1);
+    expect(ana.x + ana.width).toBeLessThanOrEqual(toni.x + toni.width + 1);
+    expect(berta.x).toBeGreaterThanOrEqual(marta.x - 1);
+    expect(berta.y).toBeGreaterThan(ana.y);
+    // Una cita de 30 minutos mide lo mismo que dos filas de 15 minutos.
+    expect(Math.abs(ana.height - berta.height)).toBeLessThan(2);
+
+    // En el móvil caben dos columnas; la tercera queda a un lado y se llega deslizando.
+    const box = await region.boundingBox();
+    const sergio = page.getByRole("heading", { level: 3, name: "Sergio" });
+    if (testInfo.project.name === "movil" && box) {
+      const hidden = await sergio.boundingBox();
+      expect(hidden && hidden.x >= box.x + box.width - 1).toBe(true);
+    }
+
+    // Al desplazar, la cabecera y la columna de horas siguen a la vista.
+    await region.evaluate((el) => {
+      el.scrollTo({ left: el.scrollWidth, top: 400 });
+    });
+    const after = await region.boundingBox();
+    const sergioAfter = await sergio.boundingBox();
+    const hour = await page.locator(".agenda-hour").first().boundingBox();
+    expect(after && sergioAfter && hour).toBeTruthy();
+    if (!after || !sergioAfter || !hour) return;
+    expect(Math.abs(sergioAfter.y - after.y)).toBeLessThan(3);
+    expect(sergioAfter.x).toBeGreaterThanOrEqual(after.x);
+    expect(sergioAfter.x + sergioAfter.width).toBeLessThanOrEqual(after.x + after.width + 1);
+    expect(Math.abs(hour.x - after.x)).toBeLessThan(3);
+
+    // Tocar un hueco libre abre «Nueva cita» con el profesional y la hora ya puestos.
+    const noon = encodeURIComponent(at(day, "12:00"));
+    await page.locator(`a.agenda-slot[href*="hora=${noon}"]`).first().click({ force: true });
+    await expect(page.getByRole("heading", { level: 1, name: "Nueva cita" })).toBeVisible();
+    await expect(page).toHaveURL(/profesional=/);
+    await page.getByRole("link", { name: /Corte/ }).click();
+    await expect(page.getByRole("button", { name: /Apuntar la cita a las 12:00/ })).toBeVisible();
+
+    // La semana usa el mismo calendario: una columna por día.
+    await page.goto(
+      `/panel/salones/${salonId}/agenda/semana?dia=${day.toString()}&profesional=todos`,
+    );
+    await expect(region.getByRole("heading", { level: 3 })).toHaveCount(7);
+    await expect(page.getByRole("link", { name: /Ana López/ })).toBeVisible();
+    await expect(page.getByText("Con Marta")).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
   test("funciona en árabe, de derecha a izquierda y en modo oscuro", async ({ page }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const salonName = `Salon Agenda Ar ${stamp}`;

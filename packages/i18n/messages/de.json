@@ -774,7 +774,8 @@
         "serieVacia": "Kein Termin der Serie war frei."
       },
       "errorGeneric": "Die Serie konnte nicht abgesagt werden. Bitte versuche es erneut."
-    }
+    },
+    "calendar": "Terminkalender"
   },
   "nav": {
     "menu": "Menü",

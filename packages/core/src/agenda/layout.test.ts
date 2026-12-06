@@ -5,6 +5,7 @@ import {
   agendaRows,
   agendaTimeLabels,
   agendaWindow,
+  assignLanes,
   DEFAULT_AGENDA_WINDOW,
   placeOnAgenda,
   weekStart,
@@ -101,5 +102,38 @@ describe("weekStart", () => {
     expect(weekStart(Temporal.PlainDate.from("2026-12-03")).toString()).toBe("2026-11-30");
     expect(weekStart(Temporal.PlainDate.from("2026-11-30")).toString()).toBe("2026-11-30");
     expect(weekStart(Temporal.PlainDate.from("2026-12-06")).toString()).toBe("2026-11-30");
+  });
+});
+
+describe("assignLanes", () => {
+  it("una cita sola ocupa todo el ancho", () => {
+    expect(assignLanes([span("2026-12-03T09:00:00Z", "2026-12-03T10:00:00Z")])).toEqual([
+      { lane: 0, lanes: 1 },
+    ]);
+  });
+
+  it("las citas seguidas, sin solape, no se parten", () => {
+    expect(
+      assignLanes([
+        span("2026-12-03T09:00:00Z", "2026-12-03T10:00:00Z"),
+        span("2026-12-03T10:00:00Z", "2026-12-03T11:00:00Z"),
+      ]),
+    ).toEqual([
+      { lane: 0, lanes: 1 },
+      { lane: 0, lanes: 1 },
+    ]);
+  });
+
+  it("las que se solapan van en carriles distintos y comparten el ancho del grupo", () => {
+    const lanes = assignLanes([
+      span("2026-12-03T10:00:00Z", "2026-12-03T11:00:00Z"),
+      span("2026-12-03T09:00:00Z", "2026-12-03T10:30:00Z"),
+      span("2026-12-03T15:00:00Z", "2026-12-03T16:00:00Z"),
+    ]);
+    expect(lanes).toEqual([
+      { lane: 1, lanes: 2 },
+      { lane: 0, lanes: 2 },
+      { lane: 0, lanes: 1 },
+    ]);
   });
 });

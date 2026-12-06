@@ -774,7 +774,8 @@
         "serieVacia": "Cap data de la sèrie estava lliure."
       },
       "errorGeneric": "No s'ha pogut cancel·lar la sèrie. Torna-ho a provar."
-    }
+    },
+    "calendar": "Calendari de cites"
   },
   "nav": {
     "menu": "Menú",

@@ -114,3 +114,47 @@ export function agendaRowInstant(
 export function weekStart(date: Temporal.PlainDate): Temporal.PlainDate {
   return date.subtract({ days: date.dayOfWeek - 1 });
 }
+
+export interface AgendaLane {
+  /** Carril del elemento dentro de su grupo de solapes, desde 0. */
+  lane: number;
+  /** Carriles que tiene ese grupo: el ancho de cada elemento es 1/lanes. */
+  lanes: number;
+}
+
+/**
+ * Reparte en carriles las citas que se solapan en una misma columna (la semana con «Todos»:
+ * dos profesionales a la misma hora). Las que no se solapan con nadie ocupan todo el ancho.
+ * Devuelve un resultado por elemento, en el mismo orden que la entrada.
+ */
+export function assignLanes(items: Span[]): AgendaLane[] {
+  const order = items
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (a, b) =>
+        Temporal.Instant.compare(a.item.start, b.item.start) ||
+        Temporal.Instant.compare(a.item.end, b.item.end) ||
+        a.index - b.index,
+    );
+  const result: AgendaLane[] = items.map(() => ({ lane: 0, lanes: 1 }));
+  let group: number[] = [];
+  let laneEnds: Temporal.Instant[] = [];
+  const closeGroup = () => {
+    for (const index of group)
+      result[index] = { lane: result[index]?.lane ?? 0, lanes: laneEnds.length };
+    group = [];
+    laneEnds = [];
+  };
+  for (const { item, index } of order) {
+    const isFree = (end: Temporal.Instant) => Temporal.Instant.compare(end, item.start) <= 0;
+    // Si todos los carriles ya han acabado, el grupo de solapes anterior se cierra.
+    if (laneEnds.every(isFree)) closeGroup();
+    const free = laneEnds.findIndex(isFree);
+    const lane = free === -1 ? laneEnds.length : free;
+    laneEnds[lane] = item.end;
+    result[index] = { lane, lanes: 1 };
+    group.push(index);
+  }
+  closeGroup();
+  return result;
+}
