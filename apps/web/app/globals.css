@@ -1426,6 +1426,9 @@ main:has(.agenda-wide) {
  * están en agenda-grid.css.
  */
 .agenda-scroll {
+  /* Aquí y no en la rejilla: scroll-padding también la necesita, para que al encajar la
+     primera columna no quede bajo la columna de horas. */
+  --agenda-hour-w: 3.25rem;
   container-type: inline-size;
   overflow: auto;
   min-block-size: 18rem;
@@ -1436,7 +1439,6 @@ main:has(.agenda-wide) {
   scroll-padding-inline-start: var(--agenda-hour-w);
 }
 .agenda-grid {
-  --agenda-hour-w: 3.25rem;
   --agenda-col-min: max(7rem, calc((100cqw - var(--agenda-hour-w)) / 2));
   display: grid;
   grid-template-columns: var(--agenda-hour-w);
