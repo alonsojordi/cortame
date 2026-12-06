@@ -14,8 +14,8 @@ export const darkColors = {
   fondo: "#101C24",
   texto: "#E8EEEC",
   acento: "#3CC2BF",
-  /** Rojo de error en modo oscuro: `alerta` sobre fondo oscuro no llega a 3:1. */
-  error: "#F2B8B5",
+  /** Rojo de error en modo oscuro: rojo coral; `alerta` sobre fondo oscuro no llega a 3:1. */
+  error: "#FF7A70",
 } as const;
 
 /** Escala modular 1,25 sobre 16 px. Valores en rem redondeados a 4 decimales. */
