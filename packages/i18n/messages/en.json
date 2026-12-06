@@ -13,6 +13,10 @@
     "change": "Change language",
     "machineNotice": "Machine translation. It may contain errors."
   },
+  "theme": {
+    "toDark": "Dark mode",
+    "toLight": "Light mode"
+  },
   "home": {
     "clientsTitle": "Book your haircut in a minute",
     "clientsBody": "Find your hair salon or barbershop and pick a day and time on your phone, no account needed."

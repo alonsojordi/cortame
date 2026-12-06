@@ -10,8 +10,8 @@ function declarations(prefix: string, values: Readonly<Record<string, string>>):
 
 /**
  * Devuelve las variables CSS de los tokens: bloque :root con los tokens
- * y variables semánticas en modo claro, más los valores de modo oscuro
- * bajo prefers-color-scheme.
+ * y variables semánticas en modo claro (el de por defecto para todos), más los
+ * valores de modo oscuro bajo [data-theme="dark"], que el usuario elige con el botón de tema.
  */
 export function cssVariables(): string {
   const root = [
@@ -28,22 +28,11 @@ export function cssVariables(): string {
   ];
 
   const dark = [
-    `    --color-fondo: ${darkColors.fondo};`,
-    `    --color-texto: ${darkColors.texto};`,
-    `    --color-acento: ${darkColors.acento};`,
-    `    --color-error: ${darkColors.error};`,
+    `  --color-fondo: ${darkColors.fondo};`,
+    `  --color-texto: ${darkColors.texto};`,
+    `  --color-acento: ${darkColors.acento};`,
+    `  --color-error: ${darkColors.error};`,
   ];
 
-  return [
-    ":root {",
-    ...root,
-    "}",
-    "",
-    "@media (prefers-color-scheme: dark) {",
-    "  :root {",
-    ...dark,
-    "  }",
-    "}",
-    "",
-  ].join("\n");
+  return [":root {", ...root, "}", "", ':root[data-theme="dark"] {', ...dark, "}", ""].join("\n");
 }

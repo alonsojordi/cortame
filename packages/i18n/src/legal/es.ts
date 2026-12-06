@@ -187,11 +187,12 @@ export const legalEs: LegalTexts = {
       {
         heading: "Qué cookies usamos",
         content: [
-          "Solo cookies técnicas y propias. Si solo miras la web o reservas una cita, Cortame no guarda ninguna cookie en tu navegador. Si entras en tu cuenta de peluquería, son de sesión y se borran al cerrar el navegador, salvo que marques «Recordarme en este dispositivo».",
+          "Solo cookies técnicas y propias. Si solo miras la web o reservas una cita, Cortame no guarda ninguna cookie en tu navegador (salvo la del modo claro u oscuro si tú la cambias). Si entras en tu cuenta de peluquería, son de sesión y se borran al cerrar el navegador, salvo que marques «Recordarme en este dispositivo».",
           {
             list: [
               "sb-…-auth-token (puede ir dividida en sb-…-auth-token.0, .1…): guarda la sesión cuando entras en tu cuenta de peluquería. Propia. Dura hasta que cierras el navegador o la sesión; con «Recordarme», hasta 400 días.",
               "cortame_recordar: guarda que pediste que te recordemos en este navegador. Propia. Solo existe si marcas la casilla. Mientras esperas el enlace de acceso dura 15 minutos, y solo vale si lo abres en este mismo navegador; después, 400 días o hasta que cierras la sesión.",
+              "cortame_tema: guarda si prefieres el modo claro o el oscuro. Propia. Solo existe si pulsas el botón de modo oscuro o claro. Dura 1 año. Es una cookie de personalización de la interfaz que eliges tú, exenta de consentimiento según la Guía de la AEPD (2024); no se usa para nada más.",
               "sb-…-auth-token-code-verifier: comprueba que el enlace de acceso que te enviamos por correo lo abres tú (flujo PKCE). Propia. Se borra al terminar de entrar o al cerrar el navegador.",
             ],
           },
