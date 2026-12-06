@@ -605,7 +605,12 @@ async function TimeOrDetails({
         name="stepTime"
         title={t("timeTitle")}
       />
-      <Summary salon={salon} services={services} staffChangeable={false} />
+      <Summary
+        salon={salon}
+        services={services}
+        {...(skipStaff ? { staffName } : {})}
+        staffChangeable={false}
+      />
       {skipStaff ? null : (
         <StaffChips
           salon={salon}
