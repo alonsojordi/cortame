@@ -5,6 +5,7 @@
   },
   "common": {
     "appName": "Cortame",
+    "moreInfo": "Més informació",
     "skipToContent": "Saltar al contingut",
     "testBanner": "Versió de prova: no facis servir dades reals d'altres persones."
   },
@@ -224,11 +225,10 @@
     "hours": "Horari",
     "appointments": "Properes cites",
     "agenda": "Agenda",
-    "intro": "Tria al menú què vols fer. El primer: comparteix la teva pàgina de reserves amb els teus clients.",
     "openPage": "Obrir la meva pàgina de reserves",
     "listedTitle": "Cercador de Cortame",
     "listedOn": "El teu saló surt al cercador. Els clients el troben pel nom o per la població.",
-    "listedOff": "El teu saló no surt al cercador. Només reserven els qui tenen el teu enllaç.",
+    "listedOff": "El teu saló no surt al cercador.",
     "listedHint": "Es mostren el nom, l'adreça i la teva pàgina de reserves. Res més.",
     "listedShow": "Aparèixer al cercador",
     "listedHide": "Deixar d'aparèixer",
@@ -258,7 +258,13 @@
     "internal": "Només al saló",
     "inactive": "Desactivat",
     "edit": "Editar {name}",
-    "readOnly": "Només el propietari pot canviar els serveis."
+    "readOnly": "Només el propietari pot canviar els serveis.",
+    "editShort": "Edita",
+    "deleteShort": "Elimina",
+    "delete": "Elimina {name}",
+    "deleted": "Servei eliminat.",
+    "archived": "El servei té cites, així que s'ha amagat: ja no s'ofereix, però l'historial es conserva.",
+    "deleteError": "No s'ha pogut eliminar. Torna-ho a provar."
   },
   "serviceForm": {
     "titleNew": "Nou servei",
@@ -296,6 +302,12 @@
       "review": "Revisa els camps marcats.",
       "generic": "No hem pogut desar el servei. Torna-ho a provar."
     }
+  },
+  "serviceDelete": {
+    "title": "Vols eliminar «{name}»?",
+    "body": "Si el servei ja té cites, no s'esborra: s'amaga i deixa d'oferir-se, i l'historial es conserva. Si no en té, s'elimina del tot.",
+    "confirm": "Sí, elimina",
+    "cancel": "Cancel·la"
   },
   "templates": {
     "categories": {
@@ -804,7 +816,7 @@
     "count": "{count, plural, one {# saló trobat} other {# salons trobats}}",
     "listMetaTitle": "Perruqueries a Cortame",
     "listTitle": "Perruqueries a Cortame",
-    "listIntro": "Les perruqueries i barberies que han triat sortir. Tria'n una per reservar hora, sense crear cap compte.",
+    "listIntro": "Tria la teva perruqueria i reserva en un minut, sense crear cap compte.",
     "citiesLabel": "Població",
     "allCities": "Totes",
     "cityOption": "{city} ({count})",

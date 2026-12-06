@@ -586,6 +586,9 @@ isOneToOne: false
 "delete_client_note":
 { Args: { "p_note_id": string }; Returns: undefined
                            },
+"delete_service":
+{ Args: { "p_salon_id": string,"p_service_id": string }; Returns: string
+                           },
 "demo_account_kind":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
