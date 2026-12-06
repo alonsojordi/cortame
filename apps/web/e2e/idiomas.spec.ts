@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { collectConsoleErrors, expectNoA11yViolations, expectTokensApplied } from "./helpers";
+import {
+  chooseDarkMode,
+  collectConsoleErrors,
+  expectNoA11yViolations,
+  expectTokensApplied,
+} from "./helpers";
 
 test.describe("cambio de idioma", () => {
   test("mantiene los estilos al cambiar de idioma sin recargar", async ({ page }) => {
@@ -76,19 +81,19 @@ test.describe("accesibilidad (axe, WCAG 2.2 AA)", () => {
   }
 
   test("sin infracciones en modo oscuro", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(page);
     await page.goto("/entrar");
     await expectNoA11yViolations(page);
   });
 
   test("los controles del navegador siguen el modo oscuro", async ({ page }) => {
     // Las opciones de un <select> salían blancas con texto claro en modo oscuro.
-    await page.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(page);
     await page.goto("/");
     const scheme = await page.evaluate(
       () => getComputedStyle(document.documentElement).colorScheme,
     );
-    expect(scheme).toBe("light dark");
+    expect(scheme).toBe("dark");
     const colors = await page.evaluate(() => {
       const select = document.createElement("select");
       const option = document.createElement("option");

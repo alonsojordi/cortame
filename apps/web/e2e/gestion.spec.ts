@@ -8,7 +8,7 @@ import {
   seedBookableSalon,
   waitForAppointmentEmail,
 } from "./booking-helpers";
-import { expectNoA11yViolations } from "./helpers";
+import { chooseDarkMode, expectNoA11yViolations } from "./helpers";
 
 /**
  * Gestionar la cita sin cuenta con el enlace secreto (RF-35): la página de confirmación
@@ -142,7 +142,7 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
     const token = client.url().match(/\/cita\/([A-Za-z0-9_-]{43})/)?.[1] ?? "";
     expect(token).toHaveLength(43);
 
-    await client.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(client);
     await client.goto(`/ar/cita/${token}`);
     await expect(client.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(client.getByRole("heading", { level: 1, name: "موعدك" })).toBeVisible();

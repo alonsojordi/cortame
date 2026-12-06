@@ -1,7 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
 import { emailFor, rpc, seedBookableSalon, waitForAppointmentEmail } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
  * Citas desde la agenda (RF-21, RF-22, RF-28): apuntar una cita por teléfono, moverla a
@@ -163,7 +163,7 @@ test.describe("citas desde la agenda (RF-21)", () => {
     const salonName = `Salon Citas Ar ${stamp}`;
     const salonId = await createOwnedSalon(page, `citas-ar-${stamp}@example.com`, salonName);
     const { serviceId } = await seedBookableSalon({ salonId, name: salonName, staff: ["Toni"] });
-    await page.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(page);
     await page.goto(`/ar/panel/salones/${salonId}/agenda/nueva?servicio=${serviceId}`);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1, name: "موعد جديد" })).toBeVisible();

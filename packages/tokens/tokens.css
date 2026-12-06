@@ -37,11 +37,9 @@
   --color-error: #B3261E;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-fondo: #101C24;
-    --color-texto: #E8EEEC;
-    --color-acento: #3CC2BF;
-    --color-error: #F2B8B5;
-  }
+:root[data-theme="dark"] {
+  --color-fondo: #101C24;
+  --color-texto: #E8EEEC;
+  --color-acento: #3CC2BF;
+  --color-error: #F2B8B5;
 }

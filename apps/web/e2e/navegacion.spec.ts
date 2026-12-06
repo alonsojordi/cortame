@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 test.describe("navegación del panel", () => {
   test("el salón tiene su menú de secciones y la cabecera el de la cuenta", async ({
@@ -90,7 +90,9 @@ test.describe("navegación del panel", () => {
   test("sin infracciones en modo oscuro, con desplegables", async ({ page }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     await createOwnedSalon(page, `menu-oscuro-${stamp}@example.com`, `Barbería Oscura ${stamp}`);
-    await page.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(page);
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expectNoA11yViolations(page);
     await page.goto("/panel/salon/nuevo");
     await expectNoA11yViolations(page);

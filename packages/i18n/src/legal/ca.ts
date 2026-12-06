@@ -190,6 +190,7 @@ export const legalCa: LegalTexts = {
             list: [
               "sb-…-auth-token (pot anar dividida en sb-…-auth-token.0, .1…): guarda la sessió quan entres al teu compte de perruqueria. Pròpia. Dura fins que tanques el navegador o la sessió; amb «Recorda'm», fins a 400 dies.",
               "cortame_recordar: guarda que vas demanar que et recordem en aquest navegador. Pròpia. Només existeix si marques la casella. Mentre esperes l'enllaç d'accés dura 15 minuts, i només val si l'obres en aquest mateix navegador; després, 400 dies o fins que tanques la sessió.",
+              "cortame_tema: guarda si prefereixes el mode clar o el fosc. Pròpia. Només existeix si prems el botó de mode fosc o clar. Dura 1 any. És una galeta de personalització de la interfície que tries tu, exempta de consentiment segons la Guia de l'AEPD (2024); no s'utilitza per a res més.",
               "sb-…-auth-token-code-verifier: comprova que l'enllaç d'accés que t'enviem per correu l'obres tu (flux PKCE). Pròpia. S'esborra en acabar d'entrar o en tancar el navegador.",
             ],
           },

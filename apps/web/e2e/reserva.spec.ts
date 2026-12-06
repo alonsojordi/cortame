@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clientPage, fillDetails, randomIp, seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 /**
  * Reserva pública de extremo a extremo (RF-30, RF-31, RF-32, RF-33, RF-37, RF-22,
@@ -183,7 +183,7 @@ test.describe("reserva pública (RF-31)", () => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const { slug } = await seedBookableSalon({ name: `Salon Idiomas ${stamp}`, staff: ["Toni"] });
     const client = await clientPage(browser, page, randomIp());
-    await client.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(client);
     await client.goto(`/ar/s/${slug}`);
     await expect(client.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(client.getByRole("heading", { level: 1, name: "اختر الخدمة" })).toBeVisible();
@@ -214,7 +214,9 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.locator(".booking-step")).toHaveText("Paso 1 de 4: Servicio");
 
     await expectNoA11yViolations(client);
-    await client.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(client);
+    await client.reload();
+    await expect(client.locator("html")).toHaveAttribute("data-theme", "dark");
     await expectNoA11yViolations(client);
     await client.context().close();
   });

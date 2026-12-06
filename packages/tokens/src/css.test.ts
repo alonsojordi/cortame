@@ -36,10 +36,11 @@ describe("cssVariables", () => {
     expect(css).toContain(`--color-error: ${colors.alerta};`);
   });
 
-  it("define el modo oscuro bajo prefers-color-scheme", () => {
-    const mediaStart = css.indexOf("@media (prefers-color-scheme: dark)");
+  it('define el modo oscuro solo cuando el usuario lo elige (data-theme="dark")', () => {
+    const mediaStart = css.indexOf('[data-theme="dark"]');
     expect(mediaStart).toBeGreaterThan(-1);
     const darkBlock = css.slice(mediaStart);
+    expect(css).not.toContain("prefers-color-scheme");
     expect(darkBlock).toContain(`--color-fondo: ${darkColors.fondo};`);
     expect(darkBlock).toContain(`--color-texto: ${darkColors.texto};`);
     expect(darkBlock).toContain(`--color-acento: ${darkColors.acento};`);

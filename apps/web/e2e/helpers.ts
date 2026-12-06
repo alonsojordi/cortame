@@ -198,3 +198,13 @@ export async function openSalonMenu(page: Page): Promise<void> {
     await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
   }).toPass({ timeout: 10_000 });
 }
+
+/**
+ * Deja el modo oscuro elegido, como si la persona hubiera pulsado el botón de tema.
+ * Hay que cargar la página (o recargarla) después. El claro es el de por defecto.
+ */
+export async function chooseDarkMode(page: Page) {
+  await page
+    .context()
+    .addCookies([{ name: "cortame_tema", value: "dark", domain: "localhost", path: "/" }]);
+}
