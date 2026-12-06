@@ -928,7 +928,6 @@
   "share": {
     "title": "Compartir i cartell",
     "metaTitle": "Compartir la teva pàgina de reserves",
-    "intro": "El teu enllaç i el teu QR són la manera de aconseguir reserves: posa'ls on et veuen els clients.",
     "linkTitle": "El teu enllaç de reserva",
     "linkHint": "Cada enllaç porta una marca per veure d'on arriben les visites. És la mateixa pàgina.",
     "channel": {
