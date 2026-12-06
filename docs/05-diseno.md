@@ -48,6 +48,8 @@ Inspirado en materiales reales del oficio: el azul verdoso del desinfectante de 
 
 Modo oscuro: fondo `#101C24` (acero profundo), texto `#E8EEEC`, acento `#3CC2BF`, error `#FF7A70` (`alerta` sobre el fondo oscuro no llega a 3:1).
 
+El modo claro es el de por defecto para todos; el oscuro solo se activa con el botón de tema (ADR 0032).
+
 La variable `--color-error` vale `alerta` en claro y `#FF7A70` en oscuro: los errores siempre la usan.
 
 **Contrastes medidos (WCAG 2.2):**

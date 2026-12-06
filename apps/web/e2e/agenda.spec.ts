@@ -1,7 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
 import { rpc, seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 /**
  * Agenda del salón (RF-20): día con una columna por profesional, filtro por profesional,
@@ -117,7 +117,7 @@ test.describe("agenda del salón (RF-20)", () => {
     const salonName = `Salon Agenda Ar ${stamp}`;
     const salonId = await createOwnedSalon(page, `agenda-ar-${stamp}@example.com`, salonName);
     await seedBookableSalon({ salonId, name: salonName, staff: ["Toni"] });
-    await page.emulateMedia({ colorScheme: "dark" });
+    await chooseDarkMode(page);
     await page.goto(`/ar/panel/salones/${salonId}/agenda`);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1, name: "جدول المواعيد" })).toBeVisible();

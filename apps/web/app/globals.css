@@ -54,7 +54,7 @@
    claro u oscuro que la página: sin esto, las opciones de un <select> salían blancas con
    texto claro en modo oscuro (https://www.w3.org/TR/css-color-adjust-1/#color-scheme-prop). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /* Tonos derivados de los tokens (no son colores nuevos): una superficie apenas más
      marcada que el fondo para agrupar, una línea suave para separar y el borde de los
      campos, que mantiene 3:1 con el fondo en claro y en oscuro (WCAG 1.4.11). */
@@ -178,6 +178,26 @@ a {
   margin: 0;
 }
 .button-quiet {
+  min-block-size: var(--min-target);
+  padding-inline: var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pildora);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Modo oscuro: lo elige el usuario con el botón de tema (components/theme-toggle.tsx).
+   Los controles del navegador (desplegables, calendario) siguen el mismo modo. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Botón de tema: mismo tamaño y forma que el selector de idioma. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
   min-block-size: var(--min-target);
   padding-inline: var(--space-3);
   border: 1px solid currentColor;
@@ -2191,9 +2211,7 @@ input[type="file"] {
 }
 
 /* Aspecto claro de la parte del cliente (propuesta A, elegida por Jordi el 2026-12-03):
-   fondo blanco cuando el sistema está en modo claro. En modo oscuro no cambia. */
-@media (prefers-color-scheme: light) {
-  :root:has(.client-nav) {
-    --color-fondo: var(--color-blanco);
-  }
+   fondo blanco en modo claro, que es el de por defecto. En modo oscuro no cambia. */
+:root:not([data-theme="dark"]):has(.client-nav) {
+  --color-fondo: var(--color-blanco);
 }

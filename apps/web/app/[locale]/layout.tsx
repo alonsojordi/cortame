@@ -3,11 +3,14 @@ import { getDirection, isLocale, LOCALE_META } from "@cortame/i18n";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { AccountBar } from "@/components/nav/account-bar";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { THEME_COOKIE } from "@/components/theme";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Link } from "@/i18n/navigation";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
 import "@cortame/tokens/tokens.css";
@@ -50,9 +53,12 @@ export default async function LocaleLayout({
   const tc = await getTranslations({ locale, namespace: "common" });
   const tn = await getTranslations({ locale, namespace: "nav" });
   const tl = await getTranslations({ locale, namespace: "legal" });
+  const tt = await getTranslations({ locale, namespace: "theme" });
+  // Claro por defecto para todos; solo es oscuro si la persona lo eligió con el botón.
+  const theme = (await cookies()).get(THEME_COOKIE)?.value === "dark" ? "dark" : "light";
 
   return (
-    <html lang={locale} dir={getDirection(locale)}>
+    <html lang={locale} dir={getDirection(locale)} data-theme={theme}>
       <body>
         <a className="skip-link" href="#contenido">
           {tc("skipToContent")}
@@ -72,6 +78,11 @@ export default async function LocaleLayout({
               <div className="site-tools">
                 <AccountBar />
                 <LanguageSwitcher label={t("change")} />
+                <ThemeToggle
+                  initial={theme}
+                  toDarkLabel={tt("toDark")}
+                  toLightLabel={tt("toLight")}
+                />
               </div>
             </div>
           </header>

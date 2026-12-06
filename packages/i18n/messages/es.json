@@ -13,6 +13,10 @@
     "change": "Cambiar idioma",
     "machineNotice": "Traducción automática. Puede contener errores."
   },
+  "theme": {
+    "toDark": "Modo oscuro",
+    "toLight": "Modo claro"
+  },
   "auth": {
     "login": {
       "title": "Entrar",

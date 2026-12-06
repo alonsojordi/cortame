@@ -13,6 +13,10 @@
     "change": "Change language",
     "machineNotice": "Machine translation. It may contain errors."
   },
+  "theme": {
+    "toDark": "Dark mode",
+    "toLight": "Light mode"
+  },
   "auth": {
     "login": {
       "title": "Sign in",
