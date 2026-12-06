@@ -24,10 +24,20 @@ export async function expectNoA11yViolations(page: Page) {
   // Next.js envía los metadatos en streaming en las páginas dinámicas: el <title> puede
   // llegar justo después del contenido. Se exige que exista antes de analizar (WCAG 2.4.2).
   await expect(page).toHaveTitle(/\S/);
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  // Tras una acción del servidor la página se refresca y el <title> puede desaparecer un
+  // instante. Se repite el análisis hasta que la página se asienta; si la infracción es real,
+  // sigue fallando al agotar el tiempo.
+  await expect
+    .poll(
+      async () => {
+        const results = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        return results.violations.map((v) => `${v.id}: ${v.help}`);
+      },
+      { timeout: 5000 },
+    )
+    .toEqual([]);
 }
 
 const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
