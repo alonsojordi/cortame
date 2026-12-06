@@ -14,6 +14,10 @@ test("el inicio del salón esconde la ayuda tras una «i»", async ({ page }, te
   // El texto de presentación que repetía el menú ya no está.
   await expect(page.getByText("Elige en el menú qué quieres hacer.")).toHaveCount(0);
 
+  // Con el botón «Copiar enlace» no hace falta enseñar la dirección: saldría duplicada.
+  await expect(page.locator(".share-url")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Copiar enlace" })).toBeVisible();
+
   const button = page.getByRole("button", { name: "Más información" }).first();
   await expect(button).toHaveAttribute("aria-expanded", "false");
   const box = await button.boundingBox();

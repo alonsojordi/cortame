@@ -132,10 +132,6 @@ export default async function SalonHomePage({
           <InfoTip label={tCommon("moreInfo")} text={tAppointments("linkHint")}>
             <h2 id="enlace">{tAppointments("link")}</h2>
           </InfoTip>
-          {/* La dirección como texto, para copiarla; el enlace lleva un nombre claro. */}
-          <p className="share-url" dir="ltr">
-            {publicUrl}
-          </p>
           <div className="share-actions">
             <a className="button-primary" href={publicUrl}>
               {t("openPage")}
