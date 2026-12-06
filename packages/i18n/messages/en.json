@@ -803,7 +803,7 @@
     "count": "{count, plural, one {# salon found} other {# salons found}}",
     "listMetaTitle": "Hair salons on Cortame",
     "listTitle": "Hair salons on Cortame",
-    "listIntro": "The hair salons and barbershops that chose to be listed. Pick one to book an appointment, no account needed.",
+    "listIntro": "Pick your salon and book in a minute, no account needed.",
     "citiesLabel": "Town or city",
     "allCities": "All",
     "cityOption": "{city} ({count})",
