@@ -799,7 +799,9 @@
     "overview": "Übersicht",
     "salons": "Salons",
     "forSalons": "Ich habe einen Salon",
-    "myAppointments": "Meine Termine"
+    "myAppointments": "Meine Termine",
+    "accountMenu": "Konto und Einstellungen",
+    "more": "Mehr"
   },
   "demo": {
     "salonNotice": "Demo-Salon: Was du hier eingibst, sieht jede Person, die Cortame ausprobiert. Verwende erfundene Daten."

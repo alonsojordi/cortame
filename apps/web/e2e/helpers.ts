@@ -193,11 +193,28 @@ export async function deleteAuthUser(email: string): Promise<void> {
 }
 
 /**
- * En el móvil, el menú del salón está recogido tras el botón «Menú»: lo abre antes de pulsar
- * una sección. En escritorio el menú ya está a la vista y no hace nada.
+ * En el móvil, cuenta, idioma y modo oscuro están tras el botón con el icono de persona de la
+ * cabecera: lo abre. En escritorio están a la vista y no hace nada.
+ */
+export async function openAccountMenu(page: Page): Promise<void> {
+  const toggle = page.getByRole("banner").locator(".site-tools-toggle");
+  const narrow = (page.viewportSize()?.width ?? 1280) < 960;
+  if (!narrow && !(await toggle.isVisible())) return;
+  // Se reintenta por si el clic llega antes de que la página termine de cargar.
+  await expect(async () => {
+    if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+}
+
+/**
+ * En el móvil, las secciones del salón son una barra fija abajo con las más usadas y un botón
+ * «Más» con el resto: abre «Más». En escritorio el menú ya está a la vista y no hace nada.
  */
 export async function openSalonMenu(page: Page): Promise<void> {
-  const toggle = page.getByRole("button", { name: /^Menú/ });
+  const toggle = page
+    .getByRole("navigation", { name: "Secciones del salón" })
+    .getByRole("button", { name: "Más" });
   // En pantallas estrechas (menos de 60rem) el botón existe siempre: se espera a que cargue
   // la página del salón. En escritorio el menú ya está a la vista.
   const narrow = (page.viewportSize()?.width ?? 1280) < 960;
