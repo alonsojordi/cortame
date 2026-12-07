@@ -145,7 +145,12 @@ export default async function NewAppointmentPage({
               <li key={s.id}>
                 <Link
                   className="choice"
-                  href={href({ servicio: s.id, profesional: keepStaff, dia: step.dia })}
+                  href={href({
+                    servicio: s.id,
+                    profesional: keepStaff,
+                    dia: step.dia,
+                    hora: step.hora,
+                  })}
                 >
                   <span className="choice-name">{s.name}</span>
                   <span className="choice-meta numeric">
@@ -172,7 +177,12 @@ export default async function NewAppointmentPage({
             <li key={member.id}>
               <Link
                 className="choice"
-                href={href({ servicio: service.id, profesional: member.id, dia: step.dia })}
+                href={href({
+                  servicio: service.id,
+                  profesional: member.id,
+                  dia: step.dia,
+                  hora: step.hora,
+                })}
               >
                 <span className="choice-name">{member.name}</span>
               </Link>

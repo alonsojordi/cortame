@@ -15,6 +15,7 @@ import { Link } from "@/i18n/navigation";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
 import "@cortame/tokens/tokens.css";
 import "../globals.css";
+import "../agenda-grid.css";
 
 const LEGAL_LINKS = [
   { href: "/privacidad", key: "privacy" },
