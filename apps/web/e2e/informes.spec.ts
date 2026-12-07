@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openInfoTip, openSalonMenu } from "./helpers";
 
 /**
  * «Cómo va el salón» (RF-72): el propietario ve de un vistazo ocupación, ausencias, servicios
@@ -55,12 +55,7 @@ test.describe("informes sencillos (RF-72)", () => {
     // La ayuda refleja la elección, pero está tras una «i» (la de «no vuelven» es la segunda).
     const lapsedHelp = page.getByText(/12 semanas o más/);
     await expect(lapsedHelp).toBeHidden();
-    const infoButton = page.getByRole("button", { name: "Más información" }).nth(1);
-    await expect(async () => {
-      if ((await infoButton.getAttribute("aria-expanded")) !== "true") await infoButton.click();
-      await expect(infoButton).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
-    }).toPass({ timeout: 10_000 });
-    await expect(lapsedHelp).toBeVisible();
+    await openInfoTip(page, /12 semanas o más/, 1);
     await expectNoA11yViolations(page);
 
     // Un periodo inventado en la URL vuelve a la semana.

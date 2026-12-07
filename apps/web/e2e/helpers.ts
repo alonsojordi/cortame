@@ -237,13 +237,15 @@ export async function chooseDarkMode(page: Page) {
 }
 
 /**
- * Abre una «i» de ayuda. Reintenta hasta que quede abierta: si se pulsa antes de que la página
- * esté lista, el primer clic no hace nada.
+ * Abre una «i» de ayuda y espera a que se vea su texto. Reintenta todo junto: si se pulsa antes
+ * de que la página esté lista, el clic no hace nada, y si la página se vuelve a montar después,
+ * la «i» se cierra sola.
  */
-export async function openInfoTip(page: Page, index = 0) {
+export async function openInfoTip(page: Page, helpText: string | RegExp, index = 0) {
   const button = page.getByRole("button", { name: "Más información" }).nth(index);
+  const help = page.getByText(helpText);
   await expect(async () => {
     if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
-    await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    await expect(help).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 10_000 });
 }

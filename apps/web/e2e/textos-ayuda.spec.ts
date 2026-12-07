@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openInfoTip } from "./helpers";
 
 /**
  * Textos de ayuda escondidos tras una «i» (reducir textos): la ayuda no se ve siempre, se abre
@@ -48,12 +48,6 @@ test("crear salón esconde la ayuda de la dirección tras una «i»", async ({ p
 
   const help = page.getByText("Solo minúsculas, números y guiones.");
   await expect(help).toBeHidden();
-  const button = page.getByRole("button", { name: "Más información" }).first();
-  // Si se pulsa antes de que la página esté lista, el primer clic no hace nada: se reintenta.
-  await expect(async () => {
-    if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
-    await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
-  }).toPass({ timeout: 10_000 });
-  await expect(help).toBeVisible();
+  await openInfoTip(page, "Solo minúsculas, números y guiones.");
   await expectNoA11yViolations(page);
 });

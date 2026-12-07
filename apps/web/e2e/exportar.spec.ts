@@ -2,7 +2,7 @@ import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { readZip, rest, rpc, seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openInfoTip } from "./helpers";
 
 /**
  * Exportación completa y registro de actividad (RF-62, RF-64; RGPD art. 20): el propietario
@@ -42,12 +42,7 @@ test.describe("exportar datos y registro de actividad (RF-62, RF-64)", () => {
     // Las ayudas están tras una «i»: no se ven hasta abrirla.
     const exportHelp = page.getByText("Un archivo ZIP con tus clientes");
     await expect(exportHelp).toBeHidden();
-    const infoButton = page.getByRole("button", { name: "Más información" }).first();
-    await expect(async () => {
-      if ((await infoButton.getAttribute("aria-expanded")) !== "true") await infoButton.click();
-      await expect(infoButton).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
-    }).toPass({ timeout: 10_000 });
-    await expect(exportHelp).toBeVisible();
+    await openInfoTip(page, "Un archivo ZIP con tus clientes");
     await expectNoA11yViolations(page);
 
     const [download] = await Promise.all([
