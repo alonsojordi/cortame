@@ -84,7 +84,8 @@ export default async function ServicesPage({
       ) : (
         <ul className="service-list">
           {services.map((service) => {
-            const total = totalMinutes(service.phases, service.bufferMinutes);
+            // Lo que ve el cliente al reservar; el margen de limpieza se añade aparte (RF-13).
+            const total = totalMinutes(service.phases, 0);
             const busy = activeMinutes(service.phases);
             const hasProcessing = service.phases.some((p) => p.kind === "processing");
             const price =
@@ -120,6 +121,11 @@ export default async function ServicesPage({
                       ? t("durationWithProcessing", { minutes: total, active: busy })
                       : t("duration", { minutes: total })}
                   </span>
+                  {service.bufferMinutes > 0 ? (
+                    <span className="numeric">
+                      {t("buffer", { minutes: service.bufferMinutes })}
+                    </span>
+                  ) : null}
                   <span>{price}</span>
                   {service.category ? <span>{service.category}</span> : null}
                   {!service.onlineBookable ? <span>{t("internal")}</span> : null}
