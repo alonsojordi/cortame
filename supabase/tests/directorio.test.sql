@@ -105,9 +105,10 @@ update app.environment set test_mode = true;
 select app.demo_refresh();
 
 select is(
-  (select pg_catalog.count(*)::int from public.list_salons(null, true) where slug like 'demo-%'),
+  (select pg_catalog.count(*)::int from public.list_salons(null, true)
+   where slug like 'demo-%' and slug not like 'demo-manacor-%'),
   11,
-  'con el modo prueba salen las once peluquerías demo'
+  'con el modo prueba salen las once peluquerías demo inventadas (las de Manacor se cuentan aparte)'
 );
 select is(
   (select pg_catalog.count(*)::int from public.list_salons(null, false) where slug like 'demo-%'),
