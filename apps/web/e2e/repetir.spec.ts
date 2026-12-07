@@ -24,6 +24,10 @@ test.describe("repetir la última cita (RF-39)", () => {
       .getByRole("navigation", { name: "Con" })
       .getByRole("link", { name: "Bea" })
       .click();
+    // Se espera a que la página nueva marque a Bea, o se reservaría con «Me da igual».
+    await expect(
+      client.getByRole("navigation", { name: "Con" }).getByRole("link", { name: "Bea" }),
+    ).toHaveAttribute("aria-current", "true");
     await client.locator(".times a").first().click();
     await fillDetails(client, `Rita Repetir ${stamp}`, "644 444 444");
     await client.getByRole("button", { name: /^Reservar a las/ }).click();
