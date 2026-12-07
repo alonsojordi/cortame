@@ -820,9 +820,9 @@
     "listNone": "There are no salons in this list yet.",
     "listNoneCity": "There are no salons in “{city}”.",
     "searchByName": "Search by name",
-    "slotsFor": "Next free times: {service}",
+    "firstSlot": "First free time: {day}",
+    "book": "Book",
     "bookSlot": "{day} {time}, book at {salon}",
-    "moreSlots": "More times",
     "noSlots": "No free times in the next few days.",
     "suggestions": "Suggestions",
     "suggestionsCount": "{count, plural, one {# suggestion} other {# suggestions}}"
@@ -925,7 +925,6 @@
   "share": {
     "title": "Share and poster",
     "metaTitle": "Share your booking page",
-    "intro": "Your link and QR code are how you get bookings: put them where your clients see you.",
     "linkTitle": "Your booking link",
     "linkHint": "Each link carries a tag so you can see where visits come from. It is the same page.",
     "channel": {

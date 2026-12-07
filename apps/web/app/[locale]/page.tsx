@@ -42,7 +42,7 @@ export default async function HomePage({ searchParams }: { searchParams: Search 
 
       {cities.length > 0 ? (
         <nav aria-label={t("citiesLabel")}>
-          <ul className="chips chips-wrap">
+          <ul className="chips">
             <li>
               <Link className="chip" href="/" aria-current={current ? undefined : "true"}>
                 {t("allCities")}

@@ -69,7 +69,7 @@ test.describe("buscador de salones (RF-3D)", () => {
     await expect(client.getByText(visible)).toBeVisible();
   });
 
-  test("el buscador se actualiza solo al escribir y cada salón enseña sus huecos para reservar", async ({
+  test("el buscador se actualiza solo al escribir y cada salón enseña su primer hueco y un botón para reservar", async ({
     page,
     browser,
   }, testInfo) => {
@@ -86,16 +86,14 @@ test.describe("buscador de salones (RF-3D)", () => {
     await expect(result).toHaveCount(1);
     await expect(client).toHaveURL(/\/buscar\?q=/);
 
-    // Vista rápida: hasta tres horas libres y «Ver más huecos».
-    await expect(result.getByText(/^Próximos huecos: /)).toBeVisible();
-    const slots = result.locator("a.hour");
-    await expect(slots.first()).toBeVisible();
-    expect(await slots.count()).toBeLessThanOrEqual(3);
-    await expect(result.getByRole("link", { name: "Ver más huecos" })).toBeVisible();
+    // Vista simple: una línea con el primer hueco y un botón «Reservar».
+    await expect(result.getByText(/^Primer hueco: /)).toBeVisible();
+    const book = result.getByRole("link", { name: `Reservar: ${name}` });
+    await expect(book).toBeVisible();
     await expectNoA11yViolations(client);
 
-    // Pulsar una hora lleva directo a «Tus datos», con esa hora ya elegida.
-    await slots.first().click();
+    // «Reservar» lleva directo a «Tus datos», con ese primer hueco ya elegido.
+    await book.click();
     await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
     await expect(client.getByText(name, { exact: true })).toBeVisible();
   });

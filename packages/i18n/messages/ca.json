@@ -820,9 +820,9 @@
     "listNone": "Encara no hi ha perruqueries en aquesta llista.",
     "listNoneCity": "No hi ha perruqueries a «{city}».",
     "searchByName": "Cercar pel nom",
-    "slotsFor": "Propers forats: {service}",
+    "firstSlot": "Primer forat: {day}",
+    "book": "Reserva",
     "bookSlot": "{day} {time}, reservar a {salon}",
-    "moreSlots": "Veure més forats",
     "noSlots": "Sense forats els propers dies.",
     "suggestions": "Suggeriments",
     "suggestionsCount": "{count, plural, one {# suggeriment} other {# suggeriments}}"
@@ -925,7 +925,6 @@
   "share": {
     "title": "Compartir i cartell",
     "metaTitle": "Compartir la teva pàgina de reserves",
-    "intro": "El teu enllaç i el teu QR són la manera de aconseguir reserves: posa'ls on et veuen els clients.",
     "linkTitle": "El teu enllaç de reserva",
     "linkHint": "Cada enllaç porta una marca per veure d'on arriben les visites. És la mateixa pàgina.",
     "channel": {

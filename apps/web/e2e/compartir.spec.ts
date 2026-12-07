@@ -49,10 +49,22 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
       page.getByRole("img", { name: `Código QR de la página de reservas de ${name}` }),
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Copiar enlace de Instagram" })).toBeVisible();
-    await expect(page.locator(".share-url").nth(1)).toContainText("?o=instagram");
+    // Los botones de copiar ya llevan el enlace: no se escribe la dirección, saldría duplicada.
+    await expect(page.locator(".share-url")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Copiar enlace de Instagram" })).toHaveAttribute(
+      "data-url",
+      /\?o=instagram/,
+    );
+    // Las ayudas están tras una «i» y no se ven hasta abrirla.
+    await expect(page.getByText("Apunta con la cámara del móvil")).toBeHidden();
+    await page.getByRole("button", { name: "Más información" }).nth(1).click();
+    await expect(page.getByText("Apunta con la cámara del móvil")).toBeVisible();
     await expectNoA11yViolations(page);
 
-    const generalUrl = (await page.locator(".share-url").first().textContent())?.trim() ?? "";
+    const generalUrl =
+      (await page
+        .getByRole("button", { name: "Copiar enlace de Enlace general" })
+        .getAttribute("data-url")) ?? "";
     const slug = new URL(generalUrl).pathname.split("/").at(-1) ?? "";
     expect(slug).not.toBe("");
 
