@@ -366,7 +366,6 @@
   "admin": {
     "link": "Platform administration",
     "title": "Administration",
-    "intro": "Cortame overview. For data protection, no emails or salon client data are shown here.",
     "accounts": "Accounts",
     "salons": "Salons",
     "tableCaption": "Registered salons, newest first",
@@ -1071,7 +1070,6 @@
     "back": "Clients",
     "backToFile": "Back to the file",
     "searchLabel": "Search by name or phone",
-    "searchHint": "Capital letters and accents don't matter.",
     "empty": "No clients yet. They appear here when someone books or when you add an appointment.",
     "noResults": "No client matches “{query}”.",
     "count": "{count, plural, one {# client} other {# clients}}",

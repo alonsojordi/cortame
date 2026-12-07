@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { InfoTip } from "@/components/info-tip";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -38,7 +39,11 @@ export default async function EditClientPage({
   if (!salon) notFound();
   const file = await getClientFile(session, salon.id, clientId);
   if (!file) notFound();
-  const [t, query] = await Promise.all([getTranslations("clients"), searchParams]);
+  const [t, tCommon, query] = await Promise.all([
+    getTranslations("clients"),
+    getTranslations("common"),
+    searchParams,
+  ]);
   const raw = Array.isArray(query.error) ? query.error[0] : query.error;
   const error = ERRORS.find((e) => e === raw);
   const back = `/panel/salones/${salon.id}/clientes/${file.id}`;
@@ -65,8 +70,9 @@ export default async function EditClientPage({
       <p className="breadcrumb">
         <Link href={back}>{t("backToFile")}</Link>
       </p>
-      <h1>{t("editTitle")}</h1>
-      <p>{t("editHint")}</p>
+      <InfoTip label={tCommon("moreInfo")} text={t("editHint")}>
+        <h1>{t("editTitle")}</h1>
+      </InfoTip>
       <p className="hint">{t("contactHint")}</p>
       <form action={updateClientContact} className="stack">
         <input type="hidden" name="salonId" value={salon.id} />
