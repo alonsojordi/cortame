@@ -1,6 +1,6 @@
 "use server";
 
-import { staffSchema } from "@cortame/core";
+import { staffColorSchema, staffSchema } from "@cortame/core";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
@@ -12,6 +12,8 @@ export type StaffError = "name" | "limit" | "generic";
 export interface StaffFormValues {
   name: string;
   active: boolean;
+  /** Color en la agenda: número de la paleta, como texto del formulario. */
+  color: string;
   /** Servicios marcados y su ajuste, por id de servicio. */
   services: Record<string, string>;
 }
@@ -31,7 +33,12 @@ function readValues(formData: FormData): StaffFormValues {
   for (const id of formData.getAll("service")) {
     if (typeof id === "string") services[id] = text(formData, `extra-${id}`) || "0";
   }
-  return { name: text(formData, "name"), active: formData.get("active") === "on", services };
+  return {
+    name: text(formData, "name"),
+    active: formData.get("active") === "on",
+    color: text(formData, "color"),
+    services,
+  };
 }
 
 /**
@@ -63,7 +70,10 @@ export async function saveStaff(
     return { errors: [nameError ? "name" : "generic"], values };
   }
 
-  const { error } = await session.supabase.rpc("save_staff", {
+  const color = staffColorSchema.safeParse(values.color);
+  if (!color.success) return { errors: ["generic"], values };
+
+  const { data: savedId, error } = await session.supabase.rpc("save_staff", {
     p_salon_id: ids.data.salonId,
     p_staff_id: ids.data.staffId,
     p_name: parsed.data.name,
@@ -76,6 +86,13 @@ export async function saveStaff(
   if (error) {
     return { errors: [error.hint === "staff_limit" ? "limit" : "generic"], values };
   }
+
+  const { error: colorError } = await session.supabase.rpc("save_staff_color", {
+    p_salon_id: ids.data.salonId,
+    p_staff_id: savedId ?? ids.data.staffId ?? "",
+    p_color: color.data,
+  });
+  if (colorError) return { errors: ["generic"], values };
 
   redirect({
     href: `/panel/salones/${ids.data.salonId}/equipo?guardado=1`,

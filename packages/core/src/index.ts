@@ -21,3 +21,5 @@ export * from "./import/plan";
 export * from "./agenda/series";
 export * from "./reports/report";
 export * from "./schemas/platform-settings";
+export * from "./phone";
+export * from "./agenda/staff-colors";

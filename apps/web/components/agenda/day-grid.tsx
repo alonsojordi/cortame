@@ -62,6 +62,7 @@ export async function DayGrid({
   const columns: CalendarColumn[] = staff.map((member) => ({
     key: member.id,
     head: member.name,
+    color: member.color,
     nowRow: nowAt?.row,
     blocked: [
       ...closedGaps(date, timeZone, member.open).map((i) => ({

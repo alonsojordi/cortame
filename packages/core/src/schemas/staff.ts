@@ -22,6 +22,15 @@ export const staffServiceSchema = z.object({
   extraMinutes,
 });
 
+/** Color del profesional en la agenda: número de la paleta, de 0 a 5 (RF-20). */
+export const staffColorSchema = z.union([
+  z.number().int().min(0).max(5),
+  z
+    .string()
+    .regex(/^[0-5]$/)
+    .transform(Number),
+]);
+
 export const staffSchema = z.object({
   name: z.string().trim().min(1).max(60),
   active: z.boolean(),

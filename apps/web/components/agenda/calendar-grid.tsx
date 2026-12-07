@@ -7,6 +7,11 @@ import type { AgendaStatus } from "@/server/agenda/queries";
 
 type Href = ComponentProps<typeof Link>["href"];
 
+/** Clase con el color del profesional (globals.css: .prof-0 a .prof-5). */
+function profClass(color: number | undefined): string[] {
+  return color === undefined ? [] : [`prof-${color}`];
+}
+
 export interface CalendarItem {
   key: string;
   row: number;
@@ -20,11 +25,15 @@ export interface CalendarItem {
   service: string;
   /** Texto extra (el profesional, en la semana con «Todos»). */
   extra?: string;
+  /** Color del profesional (0 a 5) si cambia por cita (semana con «Todos»). */
+  color?: number;
 }
 
 export interface CalendarColumn {
   key: string;
   head: string;
+  /** Color del profesional de la columna (0 a 5). El nombre siempre va escrito. */
+  color?: number;
   /** Si la cabecera lleva a otra página (en la semana, al día). */
   headHref?: Href;
   current?: boolean;
@@ -73,12 +82,19 @@ export async function CalendarGrid({
           const col = `gc-${index + 2}`;
           const slots = Array.from({ length: Math.ceil(rows / 2) }, (_, i) => i * 2 + 1);
           return (
-            <section key={column.key} className="agenda-column" aria-labelledby={`h-${column.key}`}>
+            <section
+              key={column.key}
+              className={cls("agenda-column", ...profClass(column.color))}
+              aria-labelledby={`h-${column.key}`}
+            >
               <h3
                 id={`h-${column.key}`}
                 className="agenda-head"
                 aria-current={column.current ? "date" : undefined}
               >
+                {column.color !== undefined ? (
+                  <span className="staff-dot" aria-hidden="true" />
+                ) : null}
                 {column.headHref ? <Link href={column.headHref}>{column.head}</Link> : column.head}
               </h3>
               {slots.map((row) => {
@@ -127,16 +143,17 @@ export async function CalendarGrid({
                         col,
                         `gr-${item.row}`,
                         `gs-${item.span}`,
+                        ...profClass(item.color),
                         ...(item.lanes > 1
                           ? [`gl-${Math.min(item.lane, 5)}-${Math.min(item.lanes, 6)}`]
                           : []),
                       )}
-                      data-short={item.span <= 2 ? "true" : undefined}
+                      data-short={item.span <= 1 ? "true" : undefined}
                     >
                       <Link className="agenda-appt" data-status={item.status} href={item.href}>
                         <span className="numeric">{item.time}</span>{" "}
                         <span className="agenda-client">{item.title}</span>
-                        {item.span >= 3 ? (
+                        {item.span >= 2 ? (
                           <span className="agenda-service">{item.service}</span>
                         ) : (
                           <span className="visually-hidden">, {item.service}</span>

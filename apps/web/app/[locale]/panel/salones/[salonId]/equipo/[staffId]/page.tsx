@@ -7,7 +7,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { StaffInviteForm } from "@/components/staff-invite-form";
 import { cancelStaffInvitation, revokeStaffAccess } from "@/server/staff/invitation-actions";
 import { getStaffAccess } from "@/server/staff/invitations";
-import { getStaff, toStaffFormValues } from "@/server/staff/queries";
+import { getStaff, listStaff, staffColorMap, toStaffFormValues } from "@/server/staff/queries";
 import { StaffForm } from "../staff-form";
 
 const NOTICES = ["invitado", "sinCorreo", "anulada", "quitado", "limite", "error"] as const;
@@ -23,8 +23,9 @@ export default async function EditStaffPage({
   const { salonId, staffId } = await params;
   const salon = await getSalonAccess(session, salonId);
   if (!salon || salon.role !== "owner") notFound();
-  const [staff, services, t, tAccess, query] = await Promise.all([
+  const [staff, team, services, t, tAccess, query] = await Promise.all([
     getStaff(session, salon.id, staffId),
+    listStaff(session, salon.id),
     listServices(session, salon.id),
     getTranslations("staffForm"),
     getTranslations("staffAccess"),
@@ -41,7 +42,7 @@ export default async function EditStaffPage({
         salonId={salon.id}
         staffId={staff.id}
         services={services.map((s) => ({ id: s.id, name: s.name }))}
-        initial={toStaffFormValues(staff)}
+        initial={toStaffFormValues(staff, staffColorMap(team).get(staff.id) ?? staff.color ?? 0)}
       />
       {/* RF-06, ADR 0016: el profesional entra con su propia cuenta y ve su agenda. */}
       <section id="acceso" className="stack" aria-labelledby="acceso-title">

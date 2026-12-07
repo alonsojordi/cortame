@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AgendaNav } from "@/components/agenda/agenda-nav";
 import { CalendarGrid, type CalendarColumn } from "@/components/agenda/calendar-grid";
+import { WeekList } from "@/components/agenda/week-list";
 import { localDate, longDate, shortWeekday, timeLabel } from "@/components/booking/format";
 import { Link } from "@/i18n/navigation";
 import { ALL_STAFF, defaultStaff, parseAgendaParams } from "@/server/agenda/params";
@@ -47,6 +48,7 @@ export default async function AgendaWeekPage({
       ? query.staff
       : defaultStaff(day.staff);
   const staffName = new Map(day.staff.map((s) => [s.id, s.name]));
+  const staffColor = new Map(day.staff.map((s) => [s.id, s.color]));
   const days = Array.from({ length: 7 }, (_, i) => monday.add({ days: i }));
   const appointments = week.filter((a) => selected === ALL_STAFF || a.staffId === selected);
 
@@ -91,6 +93,7 @@ export default async function AgendaWeekPage({
                 time: timeLabel(a.start, salon.timeZone),
                 title: a.clientName,
                 service: a.serviceName,
+                color: selected === ALL_STAFF ? staffColor.get(a.staffId) : undefined,
                 extra:
                   selected === ALL_STAFF
                     ? t("with", { staff: staffName.get(a.staffId) ?? "" })
@@ -122,11 +125,33 @@ export default async function AgendaWeekPage({
           to: longDate(days[6] ?? monday, locale),
         })}
       </p>
-      <CalendarGrid
-        corner={monday.toLocaleString(locale, { month: "short" })}
-        window={window}
-        columns={columns}
+      <WeekList
+        days={dayItems.map(({ date, list }) => ({
+          key: date.toString(),
+          head: longDate(date, locale),
+          headHref: {
+            pathname: `/panel/salones/${salon.id}/agenda`,
+            query: { dia: date.toString(), profesional: selected },
+          },
+          current: date.equals(today),
+          items: list.map((a) => ({
+            key: a.id,
+            href: `/panel/salones/${salon.id}/agenda/cita/${a.id}`,
+            time: timeLabel(a.start, salon.timeZone),
+            client: a.clientName,
+            service: a.serviceName,
+            staff: selected === ALL_STAFF ? (staffName.get(a.staffId) ?? "") : undefined,
+            color: selected === ALL_STAFF ? staffColor.get(a.staffId) : undefined,
+          })),
+        }))}
       />
+      <div className="week-grid-only">
+        <CalendarGrid
+          corner={monday.toLocaleString(locale, { month: "short" })}
+          window={window}
+          columns={columns}
+        />
+      </div>
     </div>
   );
 }

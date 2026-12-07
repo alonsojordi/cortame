@@ -345,6 +345,15 @@
     "titleEdit": "Teammitglied bearbeiten",
     "name": "Name",
     "active": "Aktiv (erscheint im Kalender und bei Buchungen)",
+    "color": "Farbe im Kalender",
+    "colors": {
+      "0": "Petrol",
+      "1": "Blau",
+      "2": "Orange",
+      "3": "Violett",
+      "4": "Grün",
+      "5": "Rosa"
+    },
     "services": "Leistungen dieser Person",
     "servicesHint": "Wähle die Leistungen dieser Person. Braucht sie mehr oder weniger Zeit als angegeben, passe es an: Nur die Zeit mit dir ändert sich, die Einwirkzeit nicht.",
     "noServices": "Noch keine Leistungen. Du kannst sie zuweisen, sobald du sie anlegst.",
@@ -686,6 +695,7 @@
     "summarySource": "Wie gebucht",
     "summaryEmail": "E-Mail",
     "call": "{name} anrufen",
+    "whatsapp": "{name} per WhatsApp schreiben",
     "status": {
       "pending": "Wartet auf Bestätigung",
       "confirmed": "Bestätigt",

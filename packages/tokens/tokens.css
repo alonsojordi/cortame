@@ -35,6 +35,12 @@
   --color-texto: #1D2B36;
   --color-acento: #0F6E6E;
   --color-error: #B3261E;
+  --color-prof-0: #0F6E6E;
+  --color-prof-1: #2B5FA8;
+  --color-prof-2: #B4501E;
+  --color-prof-3: #7A4AA8;
+  --color-prof-4: #4F7A1E;
+  --color-prof-5: #A8325E;
 }
 
 :root[data-theme="dark"] {
@@ -42,4 +48,10 @@
   --color-texto: #E8EEEC;
   --color-acento: #3CC2BF;
   --color-error: #FF7A70;
+  --color-prof-0: #3CC2BF;
+  --color-prof-1: #7BA7E8;
+  --color-prof-2: #E8935F;
+  --color-prof-3: #C39AE8;
+  --color-prof-4: #9CC85A;
+  --color-prof-5: #E8799F;
 }

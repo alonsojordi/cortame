@@ -1,4 +1,4 @@
-import { Temporal } from "@cortame/core";
+import { formatPhone, Temporal, whatsappUrl } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -67,6 +67,7 @@ export default async function AgendaAppointmentPage({
   const confirmCancel = changeable && first(raw.paso) === "cancelar";
   const avisoKey = first(raw.aviso);
   const notice = avisoKey && avisoKey in NOTICES ? NOTICES[avisoKey as keyof typeof NOTICES] : null;
+  const whatsapp = appointment.clientPhone ? whatsappUrl(appointment.clientPhone) : null;
   const detail = `/panel/salones/${salon.id}/agenda/cita/${appointment.id}`;
   const date = localDate(appointment.start, salon.timeZone);
   const back = {
@@ -157,14 +158,24 @@ export default async function AgendaAppointmentPage({
           />
           {appointment.clientPhone ? (
             <>
-              <p>
+              <p dir="ltr" className="client-phone" data-testid="client-phone">
+                {formatPhone(appointment.clientPhone)}
+              </p>
+              <div className="manage-actions">
                 <a className="button-primary" href={`tel:${appointment.clientPhone}`}>
                   {t("call", { name: appointment.clientName })}
                 </a>
-              </p>
-              <p className="hint" dir="ltr">
-                {appointment.clientPhone}
-              </p>
+                {whatsapp ? (
+                  <a
+                    className="button-secondary"
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("whatsapp", { name: appointment.clientName })}
+                  </a>
+                ) : null}
+              </div>
             </>
           ) : null}
           <p>
