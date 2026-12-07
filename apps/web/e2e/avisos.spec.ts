@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { rest } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openAccountMenu } from "./helpers";
 
 /**
  * Avisos push y app instalable (RF-44, ADR 0022): manifiesto, service worker, CSP y la
@@ -85,6 +85,7 @@ test.describe("app instalable y avisos (RF-44)", () => {
     );
 
     await createOwnedSalon(page, `avisos-${stamp}@example.com`, `Peluqueria Avisos ${stamp}`);
+    await openAccountMenu(page);
     await page
       .getByRole("navigation", { name: "Tu cuenta" })
       .getByRole("link", { name: "Avisos" })

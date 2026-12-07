@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import {
+  chooseDarkMode,
+  createOwnedSalon,
+  expectNoA11yViolations,
+  openAccountMenu,
+  openSalonMenu,
+} from "./helpers";
 
 test.describe("navegación del panel", () => {
   test("el salón tiene su menú de secciones y la cabecera el de la cuenta", async ({
@@ -46,8 +52,10 @@ test.describe("navegación del panel", () => {
 
     // Menú de la cuenta: vuelve a la lista de salones.
     const account = page.getByRole("navigation", { name: "Tu cuenta" });
+    await openAccountMenu(page);
     await account.getByRole("link", { name: "Mis salones" }).click();
     await expect(page).toHaveURL(/\/panel$/);
+    await openAccountMenu(page);
     await expect(account.getByRole("link", { name: "Mis salones" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -56,7 +64,7 @@ test.describe("navegación del panel", () => {
     await expect(page.getByRole("link", { name })).toBeVisible();
   });
 
-  test("en el móvil el menú del salón se despliega con un botón y en escritorio está a la vista", async ({
+  test("en el móvil el salón tiene una barra abajo con «Más» y en escritorio el menú está a la vista", async ({
     page,
   }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
@@ -64,25 +72,41 @@ test.describe("navegación del panel", () => {
     const sections = page.getByRole("navigation", { name: "Secciones del salón" });
 
     await page.setViewportSize({ width: 390, height: 844 });
-    const toggle = page.getByRole("button", { name: "Menú: Inicio" });
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    // Lo más usado está siempre a mano; el resto, tras «Más».
+    for (const label of ["Inicio", "Agenda", "Citas", "Clientes"]) {
+      await expect(sections.getByRole("link", { name: label })).toBeVisible();
+    }
+    const more = sections.getByRole("button", { name: "Más" });
+    await expect(more).toHaveAttribute("aria-expanded", "false");
     await expect(sections.getByRole("link", { name: "Servicios" })).toBeHidden();
+    expect(await sections.evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
     await openSalonMenu(page);
     await expect(sections.getByRole("link", { name: "Servicios" })).toBeVisible();
     await expect(sections.getByRole("link", { name: "Equipo" })).toBeVisible();
     await expectNoA11yViolations(page);
 
-    // Al elegir una sección, el menú se recoge y el botón dice dónde estás.
+    // Al elegir una sección, «Más» se recoge y queda marcado como donde estás.
     await sections.getByRole("link", { name: "Servicios" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Servicios" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Menú: Servicios" })).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await expect(more).toHaveAttribute("aria-current", "true");
 
-    // En escritorio no hay botón: el menú ya está a la vista.
+    // La cabecera es de una fila y el nombre del salón no se repite fuera del título.
+    const header = page.getByRole("banner");
+    await expect(header.getByRole("button", { name: "Cuenta y ajustes" })).toBeVisible();
+    await expect(header.getByRole("button", { name: "Cerrar sesión" })).toBeHidden();
+    await openAccountMenu(page);
+    await expect(header.getByRole("button", { name: "Cerrar sesión" })).toBeVisible();
+    await expect(header.getByRole("button", { name: "Modo oscuro" })).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.keyboard.press("Escape");
+    await expect(header.getByRole("button", { name: "Cerrar sesión" })).toBeHidden();
+
+    // En escritorio no hay barra ni icono de cuenta: todo está a la vista como siempre.
     await page.setViewportSize({ width: 1280, height: 800 });
-    await expect(page.getByRole("button", { name: /^Menú/ })).toBeHidden();
+    await expect(sections.getByRole("button", { name: "Más" })).toBeHidden();
+    await expect(header.getByRole("button", { name: "Cuenta y ajustes" })).toBeHidden();
+    await expect(header.getByRole("button", { name: "Cerrar sesión" })).toBeVisible();
     await expect(sections.getByRole("link", { name: "Equipo" })).toBeVisible();
     await expectNoA11yViolations(page);
   });

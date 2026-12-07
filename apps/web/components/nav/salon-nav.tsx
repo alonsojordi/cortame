@@ -23,10 +23,10 @@ export async function SalonNav({
   ]);
   const base = `/panel/salones/${salonId}`;
   const sections = [
-    { href: base, label: tNav("overview"), exact: true },
-    { href: `${base}/agenda`, label: t("agenda") },
-    { href: `${base}/citas`, label: t("appointments") },
-    { href: `${base}/clientes`, label: tClients("title") },
+    { href: base, label: tNav("overview"), exact: true, icon: "home" as const },
+    { href: `${base}/agenda`, label: t("agenda"), icon: "agenda" as const },
+    { href: `${base}/citas`, label: t("appointments"), icon: "appointments" as const },
+    { href: `${base}/clientes`, label: tClients("title"), icon: "clients" as const },
     ...(isOwner ? [{ href: `${base}/informes`, label: tReports("link") }] : []),
     { href: `${base}/servicios`, label: t("services") },
     { href: `${base}/equipo`, label: t("team") },
@@ -40,6 +40,7 @@ export async function SalonNav({
       name={salonName}
       navLabel={tNav("sections")}
       menuLabel={tNav("menu")}
+      moreLabel={tNav("more")}
       sections={sections}
     />
   );

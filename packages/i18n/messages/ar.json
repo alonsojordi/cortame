@@ -799,7 +799,9 @@
     "overview": "نظرة عامة",
     "salons": "الصالونات",
     "forSalons": "أنا صالون",
-    "myAppointments": "مواعيدي"
+    "myAppointments": "مواعيدي",
+    "accountMenu": "الحساب والإعدادات",
+    "more": "المزيد"
   },
   "demo": {
     "salonNotice": "صالون تجريبي: ما تكتبه هنا سيراه كل من يجرّب Cortame. استخدم بيانات مختلقة."
