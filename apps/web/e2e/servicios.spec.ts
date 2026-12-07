@@ -24,8 +24,9 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
       "Plantilla añadida. Revisa los precios y las duraciones.",
     );
     const corte = page.getByRole("listitem").filter({ hasText: "Corte de hombre" });
-    // 30 min de corte más 5 de margen (RF-13).
-    await expect(corte).toContainText("35 min");
+    // El cliente ve 30 min; los 5 de margen (RF-13) se muestran aparte.
+    await expect(corte).toContainText("30 min");
+    await expect(corte).toContainText("+ 5 min de margen");
     await expect(corte).toContainText(/14,00\s€/);
     await expect(page.getByRole("button", { name: /Usar plantilla/ })).toHaveCount(0);
     await expectNoA11yViolations(page);
@@ -47,12 +48,13 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await page.getByRole("button", { name: "Añadir fase" }).click();
     await page.getByLabel("Duración de la fase 3").fill("15");
     await page.getByLabel("Margen después (limpieza o preparación)").selectOption("10");
-    await expect(page.getByText("Duración total: 85 min")).toBeVisible();
+    await expect(page.getByText("Duración total: 75 min, más 10 min de margen")).toBeVisible();
     await page.getByRole("button", { name: "Guardar servicio" }).click();
 
     await expect(page.getByRole("status")).toHaveText("Servicio guardado.");
     const tinte = page.getByRole("listitem").filter({ hasText: "Tinte completo" });
-    await expect(tinte).toContainText("85 min, 45 contigo");
+    await expect(tinte).toContainText("75 min, 45 contigo");
+    await expect(tinte).toContainText("+ 10 min de margen");
     await expect(tinte).toContainText(/35,50\s€/);
 
     // RF-16: un servicio que solo se reserva desde el salón.
@@ -67,7 +69,7 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await page.getByRole("button", { name: "Guardar servicio" }).click();
 
     const editado = page.getByRole("listitem").filter({ hasText: "Tinte y peinado" });
-    await expect(editado).toContainText("70 min");
+    await expect(editado).toContainText("60 min");
     await expect(editado).toContainText("Solo en el salón");
     await expect(page.getByRole("listitem").filter({ hasText: "Tinte completo" })).toHaveCount(0);
   });

@@ -1,4 +1,11 @@
-import { bookingStepSchema, DEFAULT_MAX_DAYS_AHEAD, Temporal } from "@cortame/core";
+import {
+  ANY_STAFF,
+  bookingStepSchema,
+  DEFAULT_MAX_DAYS_AHEAD,
+  pickSlotStaff,
+  resolveStaffChoice,
+  Temporal,
+} from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -22,9 +29,10 @@ function first(value: string | string[] | undefined): string | undefined {
 }
 
 /**
- * Apuntar una cita desde la agenda (RF-21, RF-28): por teléfono o en el mostrador. Los
- * mismos pasos que la reserva online (servicio, profesional, hora y datos) y el mismo
- * motor de huecos, pero sin antelación mínima y con los servicios que no se reservan online.
+ * Apuntar una cita desde la agenda (RF-21, RF-28): por teléfono o en el mostrador. Dos
+ * pantallas: servicio, profesional («me da igual» por defecto) y horas juntos, y los datos
+ * del cliente. Mismo motor de huecos que la reserva online, pero sin antelación mínima y con
+ * los servicios que no se reservan online.
  */
 export default async function NewAppointmentPage({
   params,
@@ -37,8 +45,9 @@ export default async function NewAppointmentPage({
   const { salonId } = await params;
   const access = await getSalonAccess(session, salonId);
   if (!access) notFound();
-  const [t, locale, team, salon] = await Promise.all([
+  const [t, tBooking, locale, team, salon] = await Promise.all([
     getTranslations("agenda"),
+    getTranslations("booking"),
     getLocale(),
     getAgendaTeam(session, access.id),
     getAgendaBookingSalon(access.id),
@@ -60,10 +69,13 @@ export default async function NewAppointmentPage({
   const staffOptions = service
     ? staffForService(salon, service).filter((s) => allowed.has(s.id))
     : [];
-  const staff =
-    staffOptions.length === 1
-      ? staffOptions[0]
-      : staffOptions.find((s) => s.id === step.profesional);
+  // Con una sola persona no hay nada que elegir. Si no, «me da igual» salvo que se haya
+  // elegido a alguien (por ejemplo, desde su columna de la agenda).
+  const onlyStaff = staffOptions.length === 1 ? staffOptions[0] : undefined;
+  const staffChoice = resolveStaffChoice(
+    staffOptions.map((s) => s.id),
+    step.profesional,
+  );
 
   const base = `/panel/salones/${salon.id}/agenda/nueva`;
   const href = (query: Record<string, string | undefined>) => {
@@ -80,7 +92,7 @@ export default async function NewAppointmentPage({
           pathname: `/panel/salones/${salon.id}/agenda`,
           query: {
             ...(step.dia ? { dia: step.dia } : {}),
-            ...(keepStaff ? { profesional: keepStaff } : {}),
+            ...(keepStaff && keepStaff !== ANY_STAFF ? { profesional: keepStaff } : {}),
           },
         }}
       >
@@ -89,124 +101,34 @@ export default async function NewAppointmentPage({
     </p>
   );
 
-  const chosen = step.hora ? Temporal.Instant.from(step.hora) : undefined;
-  const summary = (
-    <dl className="booking-summary">
-      {service ? (
-        <div>
-          <dt>{t("summaryService")}</dt>
-          <dd>
-            {service.name}{" "}
-            <Link
-              href={href({ profesional: keepStaff, dia: step.dia })}
-              aria-label={`${t("changeChoice")}: ${t("summaryService")}`}
-            >
-              {t("changeChoice")}
-            </Link>
-          </dd>
-        </div>
-      ) : null}
-      {service && staff ? (
-        <div>
-          <dt>{t("summaryStaff")}</dt>
-          <dd>
-            {staff.name}{" "}
-            {staffOptions.length > 1 ? (
-              <Link
-                href={href({ servicio: service.id, dia: step.dia })}
-                aria-label={`${t("changeChoice")}: ${t("summaryStaff")}`}
-              >
-                {t("changeChoice")}
-              </Link>
-            ) : null}
-          </dd>
-        </div>
-      ) : null}
-    </dl>
-  );
-
-  if (!service) {
-    return (
-      <div className="booking">
-        {back}
-        {first(raw.aviso) === "serieVacia" ? (
-          <p className="error" role="alert">
-            {t("series.notices.serieVacia")}
-          </p>
-        ) : null}
-        <h1>{t("newTitle")}</h1>
-        <h2>{t("chooseService")}</h2>
-        {services.length === 0 ? (
-          <p>{t("noServices")}</p>
-        ) : (
-          <ul className="choice-list">
-            {services.map((s) => (
-              <li key={s.id}>
-                <Link
-                  className="choice"
-                  href={href({
-                    servicio: s.id,
-                    profesional: keepStaff,
-                    dia: step.dia,
-                    hora: step.hora,
-                  })}
-                >
-                  <span className="choice-name">{s.name}</span>
-                  <span className="choice-meta numeric">
-                    {t("minutes", { minutes: s.minutes })}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+  let days: Awaited<ReturnType<typeof getAvailability>> = [];
+  let chosen: Temporal.Instant | undefined;
+  let chosenStaffId: string | undefined;
+  if (service) {
+    const now = Temporal.Now.instant();
+    const today = localDate(now, salon.timeZone);
+    days = await getAvailability(
+      salon,
+      service,
+      staffChoice,
+      today,
+      today.add({ days: DAYS_SHOWN - 1 }),
+      { now, minLeadMinutes: 0, maxDaysAhead: DEFAULT_MAX_DAYS_AHEAD, onlyStaff: allowed },
     );
+    const wanted = step.hora ? Temporal.Instant.from(step.hora) : undefined;
+    chosen = wanted;
+    const slot = wanted
+      ? days
+          .flatMap((d) => d.slots)
+          .find((s) => s.start.epochNanoseconds === wanted.epochNanoseconds)
+      : undefined;
+    // Con «me da igual», la cita va a la primera persona libre a esa hora a quien se puede apuntar.
+    chosenStaffId = slot ? pickSlotStaff(slot.staffIds, allowed) : undefined;
   }
+  const chosenStaff = staffOptions.find((s) => s.id === chosenStaffId);
 
-  if (!staff) {
-    return (
-      <div className="booking">
-        {back}
-        <h1>{t("newTitle")}</h1>
-        {summary}
-        <h2>{t("chooseStaff")}</h2>
-        <ul className="choice-list">
-          {staffOptions.map((member) => (
-            <li key={member.id}>
-              <Link
-                className="choice"
-                href={href({
-                  servicio: service.id,
-                  profesional: member.id,
-                  dia: step.dia,
-                  hora: step.hora,
-                })}
-              >
-                <span className="choice-name">{member.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
-
-  const now = Temporal.Now.instant();
-  const today = localDate(now, salon.timeZone);
-  const days = await getAvailability(
-    salon,
-    service,
-    staff.id,
-    today,
-    today.add({ days: DAYS_SHOWN - 1 }),
-    { now, minLeadMinutes: 0, maxDaysAhead: DEFAULT_MAX_DAYS_AHEAD },
-  );
-  const chosenFree =
-    chosen &&
-    days.some((d) => d.slots.some((s) => s.start.epochNanoseconds === chosen.epochNanoseconds));
-
-  if (chosen && chosenFree) {
+  // Segunda pantalla: los datos del cliente.
+  if (service && chosen && chosenStaff) {
     return (
       <div className="booking">
         {back}
@@ -218,7 +140,7 @@ export default async function NewAppointmentPage({
           </div>
           <div>
             <dt>{t("summaryStaff")}</dt>
-            <dd>{staff.name}</dd>
+            <dd>{chosenStaff.name}</dd>
           </div>
           <div>
             <dt>{t("summaryTime")}</dt>
@@ -228,7 +150,7 @@ export default async function NewAppointmentPage({
               <Link
                 href={href({
                   servicio: service.id,
-                  profesional: staff.id,
+                  profesional: staffChoice,
                   dia: localDate(chosen, salon.timeZone).toString(),
                 })}
                 aria-label={`${t("changeChoice")}: ${t("summaryTime")}`}
@@ -241,7 +163,7 @@ export default async function NewAppointmentPage({
         <ManualAppointmentForm
           salonId={salon.id}
           serviceId={service.id}
-          staffId={staff.id}
+          staffId={chosenStaff.id}
           startsAt={chosen.toString()}
           time={timeLabel(chosen, salon.timeZone)}
         />
@@ -249,24 +171,82 @@ export default async function NewAppointmentPage({
     );
   }
 
+  // Primera pantalla: servicio, profesional y horas.
+  const staffChips = [{ id: ANY_STAFF, name: tBooking("anyStaff") }, ...staffOptions];
   return (
     <div className="booking">
       {back}
-      <h1>{t("newTitle")}</h1>
-      {summary}
-      <h2>{t("chooseTime")}</h2>
-      {chosen ? (
+      {first(raw.aviso) === "serieVacia" ? (
         <p className="error" role="alert">
-          {t("errors.taken")}
+          {t("series.notices.serieVacia")}
         </p>
       ) : null}
-      <TimePicker
-        timeZone={salon.timeZone}
-        salonHours={salon.staffHours.get(staff.id) ?? salon.salonHours}
-        days={days}
-        day={step.dia}
-        hrefFor={(query) => href({ servicio: service.id, profesional: staff.id, ...query })}
-      />
+      <h1>{t("newTitle")}</h1>
+      {services.length === 0 ? (
+        <p>{t("noServices")}</p>
+      ) : (
+        <nav aria-labelledby="nueva-servicio">
+          <h2 id="nueva-servicio">{t("chooseService")}</h2>
+          <ul className="chips chips-wrap">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link
+                  className="chip"
+                  href={href({
+                    servicio: s.id,
+                    profesional: keepStaff,
+                    dia: step.dia,
+                    hora: step.hora,
+                  })}
+                  {...(s.id === service?.id ? { "aria-current": "true" as const } : {})}
+                >
+                  {s.name}
+                  <span className="numeric chip-meta">{t("minutes", { minutes: s.minutes })}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {service ? (
+        <>
+          {onlyStaff ? null : (
+            <nav aria-labelledby="nueva-profesional">
+              <h2 id="nueva-profesional">{t("chooseStaff")}</h2>
+              <ul className="chips chips-wrap">
+                {staffChips.map((option) => (
+                  <li key={option.id}>
+                    <Link
+                      className="chip"
+                      href={href({ servicio: service.id, profesional: option.id, dia: step.dia })}
+                      {...(option.id === staffChoice ? { "aria-current": "true" as const } : {})}
+                    >
+                      {option.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          <h2>{t("chooseTime")}</h2>
+          {chosen ? (
+            <p className="error" role="alert">
+              {t("errors.taken")}
+            </p>
+          ) : null}
+          <TimePicker
+            timeZone={salon.timeZone}
+            salonHours={
+              staffChoice === ANY_STAFF
+                ? salon.salonHours
+                : (salon.staffHours.get(staffChoice) ?? salon.salonHours)
+            }
+            days={days}
+            day={step.dia}
+            hrefFor={(query) => href({ servicio: service.id, profesional: staffChoice, ...query })}
+          />
+        </>
+      ) : null}
     </div>
   );
 }

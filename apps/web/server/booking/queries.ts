@@ -277,6 +277,8 @@ export interface AvailabilityOptions {
   minLeadMinutes?: number;
   /** Días por delante. La reserva online usa los del salón; la agenda, los de siempre. */
   maxDaysAhead?: number;
+  /** Solo estos profesionales (la agenda: aquellos a quienes la persona puede apuntar citas). */
+  onlyStaff?: ReadonlySet<string>;
 }
 
 /**
@@ -294,7 +296,9 @@ export async function getAvailability(
   const now = options.now ?? Temporal.Now.instant();
   const ignoreAppointmentId = options.ignoreAppointmentId;
   const candidates = staffForService(salon, service).filter(
-    (s) => staffChoice === ANY_STAFF || s.id === staffChoice,
+    (s) =>
+      (staffChoice === ANY_STAFF || s.id === staffChoice) &&
+      (!options.onlyStaff || options.onlyStaff.has(s.id)),
   );
   if (candidates.length === 0) return [];
   const loaded = await loadBusy(
