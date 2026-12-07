@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { localDate, timeLabel } from "@/components/booking/format";
+import { InfoTip } from "@/components/info-tip";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -39,8 +40,9 @@ export default async function ClientFilePage({
   if (!salon) notFound();
   const file = await getClientFile(session, salon.id, clientId);
   if (!file) notFound();
-  const [t, locale, query] = await Promise.all([
+  const [t, tCommon, locale, query] = await Promise.all([
     getTranslations("clients"),
+    getTranslations("common"),
     getLocale(),
     searchParams,
   ]);
@@ -127,8 +129,9 @@ export default async function ClientFilePage({
       {file.erased ? null : (
         <>
           <section className="stack" aria-labelledby="notas">
-            <h2 id="notas">{t("notesTitle")}</h2>
-            <p className="hint">{t("notesHint")}</p>
+            <InfoTip label={tCommon("moreInfo")} text={t("notesHint")}>
+              <h2 id="notas">{t("notesTitle")}</h2>
+            </InfoTip>
             <form action={saveClientNotes} className="stack">
               <input type="hidden" name="salonId" value={salon.id} />
               <input type="hidden" name="clientId" value={file.id} />
@@ -148,8 +151,9 @@ export default async function ClientFilePage({
           </section>
 
           <section className="stack" aria-labelledby="tecnicas">
-            <h2 id="tecnicas">{t("techTitle")}</h2>
-            <p className="hint">{t("techHint")}</p>
+            <InfoTip label={tCommon("moreInfo")} text={t("techHint")}>
+              <h2 id="tecnicas">{t("techTitle")}</h2>
+            </InfoTip>
             <form action={addClientNote} className="stack">
               <input type="hidden" name="salonId" value={salon.id} />
               <input type="hidden" name="clientId" value={file.id} />

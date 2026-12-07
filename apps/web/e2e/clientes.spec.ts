@@ -77,6 +77,11 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     // Ficha: notas privadas y técnicas con fecha
     await page.goto(fileUrl);
     await expect(page.getByText("+34600111222")).toBeVisible();
+    // Las ayudas están tras una «i»: no se ven hasta abrirla.
+    await expect(page.getByText("Solo las ve tu equipo. El cliente nunca las ve.")).toBeHidden();
+    await page.getByRole("button", { name: "Más información" }).first().click();
+    await expect(page.getByText("Solo las ve tu equipo. El cliente nunca las ve.")).toBeVisible();
+    await expectNoA11yViolations(page);
     await page.getByRole("textbox", { name: "Notas privadas" }).fill("Prefiere por la tarde");
     await page.getByRole("button", { name: "Guardar notas" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Notas guardadas." })).toBeVisible();

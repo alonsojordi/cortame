@@ -37,7 +37,8 @@ test.describe("administración de la plataforma (ADR 0006)", () => {
     // Estado del modo prueba (ADR 0010), solo para consultarlo: la CI lo enciende en los dos.
     const testMode = page.getByRole("region", { name: "Modo prueba" });
     await expect(testMode.getByRole("definition")).toHaveText(["Encendido", "Encendido"]);
-    await expect(testMode.getByRole("button")).toHaveCount(0);
+    // Solo puede haber la «i» de ayuda: ningún botón para cambiar el modo prueba desde aquí.
+    await expect(testMode.getByRole("button", { name: /^(?!Más información$)/ })).toHaveCount(0);
     // Ajustes (ADR 0030): se guardan en la base de datos y se dejan como estaban.
     const settings = page.getByRole("region", { name: "Ajustes" });
     await expect(settings.getByRole("radio", { name: "Anunciar los recordatorios" })).toBeChecked();
