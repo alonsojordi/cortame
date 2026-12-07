@@ -99,9 +99,7 @@ export default async function BookingPage({
     onlyStaff?.id ??
     (services.length > 1 && staffOptions.length === 0
       ? ANY_STAFF
-      : step.profesional === ANY_STAFF || staffOptions.some((s) => s.id === step.profesional)
-        ? step.profesional
-        : undefined);
+      : (staffOptions.find((s) => s.id === step.profesional)?.id ?? ANY_STAFF));
 
   if (services.length === 0 && wantsSeveral) {
     return (
@@ -122,7 +120,7 @@ export default async function BookingPage({
       <div className="booking">
         <SalonCover salon={salon} />
         <SalonHero salon={salon} highlights={highlights} />
-        <ServiceStep salon={salon} totalSteps={4} popularServiceId={highlights.popularServiceId} />
+        <ServiceStep salon={salon} totalSteps={3} popularServiceId={highlights.popularServiceId} />
         <SalonHoursList salon={salon} />
         <SalonLinks salon={salon} />
         <CancellationPolicy salon={salon} />
@@ -134,18 +132,15 @@ export default async function BookingPage({
   return (
     <div className="booking">
       <SalonHeader salon={salon} />
-      {!staffChoice ? (
-        <StaffStep salon={salon} services={services} />
-      ) : (
-        <TimeOrDetails
-          salon={salon}
-          services={services}
-          staffChoice={staffChoice}
-          skipStaff={skipStaff}
-          day={step.dia}
-          startsAt={step.hora}
-        />
-      )}
+      <TimeOrDetails
+        salon={salon}
+        services={services}
+        staffChoice={staffChoice}
+        staffOptions={staffOptions}
+        skipStaff={skipStaff}
+        day={step.dia}
+        startsAt={step.hora}
+      />
     </div>
   );
 }
@@ -251,7 +246,7 @@ async function StepTitle({
 }: {
   current: number;
   total: number;
-  name: "stepService" | "stepStaff" | "stepTime" | "stepDetails";
+  name: "stepService" | "stepTime" | "stepDetails";
   title: string;
 }) {
   const t = await getTranslations("booking");
@@ -349,7 +344,7 @@ async function SeveralStep({
   const tooMany = submitted && chosen.length > MAX_COMBO_SERVICES;
   return (
     <>
-      <StepTitle current={1} total={4} name="stepService" title={t("severalTitle")} />
+      <StepTitle current={1} total={3} name="stepService" title={t("severalTitle")} />
       <p className="hint">{t("severalHint")}</p>
       {tooFew || tooMany ? (
         <p className="error" role="alert">
@@ -458,7 +453,10 @@ async function Summary({
             {staffName}{" "}
             {staffChangeable ? (
               <Link
-                href={hrefFor(salon, serviceQuery(services))}
+                href={hrefFor(salon, {
+                  ...serviceQuery(services),
+                  ...(staffChoice ? { profesional: staffChoice } : {}),
+                })}
                 aria-label={`${t("change")}: ${t("summaryStaff")}`}
               >
                 {t("change")}
@@ -492,42 +490,38 @@ async function Summary({
   );
 }
 
-async function StaffStep({
+async function StaffChips({
   salon,
   services,
+  staffOptions,
+  staffChoice,
 }: {
   salon: BookingSalon;
   services: readonly BookingService[];
+  staffOptions: readonly { id: string; name: string }[];
+  staffChoice: string;
 }) {
   const t = await getTranslations("booking");
-  const staff = staffForServices(salon, services);
-  const several = services.length > 1;
+  const options = [{ id: ANY_STAFF, name: t("anyStaff") }, ...staffOptions];
   return (
-    <>
-      <StepTitle current={2} total={4} name="stepStaff" title={t("staffTitle")} />
-      <Summary salon={salon} services={services} staffChangeable={false} />
-      <ul className="choice-list">
-        <li>
-          <Link
-            className="choice"
-            href={hrefFor(salon, { ...serviceQuery(services), profesional: ANY_STAFF })}
-          >
-            <span className="choice-name">{t("anyStaff")}</span>
-            <span className="hint">{several ? t("anyStaffSeveralHint") : t("anyStaffHint")}</span>
-          </Link>
-        </li>
-        {staff.map((member) => (
-          <li key={member.id}>
+    <nav aria-labelledby="staff-chips-label">
+      <p id="staff-chips-label" className="booking-chips-label">
+        {t("summaryStaff")}
+      </p>
+      <ul className="chips chips-wrap">
+        {options.map((option) => (
+          <li key={option.id}>
             <Link
-              className="choice"
-              href={hrefFor(salon, { ...serviceQuery(services), profesional: member.id })}
+              className="chip"
+              href={hrefFor(salon, { ...serviceQuery(services), profesional: option.id })}
+              {...(option.id === staffChoice ? { "aria-current": "true" as const } : {})}
             >
-              <span className="choice-name">{member.name}</span>
+              {option.name}
             </Link>
           </li>
         ))}
       </ul>
-    </>
+    </nav>
   );
 }
 
@@ -535,6 +529,7 @@ async function TimeOrDetails({
   salon,
   services,
   staffChoice,
+  staffOptions,
   skipStaff,
   day,
   startsAt,
@@ -542,12 +537,13 @@ async function TimeOrDetails({
   salon: BookingSalon;
   services: readonly BookingService[];
   staffChoice: string;
+  staffOptions: readonly { id: string; name: string }[];
   skipStaff: boolean;
   day?: string;
   startsAt?: string;
 }) {
   const t = await getTranslations("booking");
-  const totalSteps = skipStaff ? 3 : 4;
+  const totalSteps = 3;
   const now = Temporal.Now.instant();
   const today = localDate(now, salon.timeZone);
   const last = today.add({ days: DAYS_SHOWN - 1 });
@@ -612,9 +608,17 @@ async function TimeOrDetails({
       <Summary
         salon={salon}
         services={services}
-        staffName={staffName}
-        staffChangeable={!skipStaff}
+        {...(skipStaff ? { staffName } : {})}
+        staffChangeable={false}
       />
+      {skipStaff ? null : (
+        <StaffChips
+          salon={salon}
+          services={services}
+          staffOptions={staffOptions}
+          staffChoice={staffChoice}
+        />
+      )}
       {chosen ? (
         <p className="error" role="alert">
           {t("errors.slotGone")}
