@@ -812,7 +812,6 @@
     "count": "{count, plural, one {# salon found} other {# salons found}}",
     "listMetaTitle": "Hair salons on Cortame",
     "listTitle": "Hair salons on Cortame",
-    "listIntro": "Pick your salon and book in a minute, no account needed.",
     "citiesLabel": "Town or city",
     "allCities": "All",
     "cityOption": "{city} ({count})",
@@ -1194,7 +1193,6 @@
     "link": "Your data",
     "metaTitle": "Your data and activity log",
     "title": "Your data",
-    "intro": "Your salon's data is yours. You can take it with you whenever you like, without asking anyone.",
     "exportTitle": "Download all your data",
     "exportHint": "A ZIP file with your clients, appointments, services, team and technical notes as CSV (opens in Excel) and your upcoming appointments as .ics. It contains your clients' personal data: keep it somewhere safe.",
     "exportButton": "Download my data",
@@ -1239,7 +1237,6 @@
   "importPage": {
     "metaTitle": "Bring data from another diary",
     "title": "Bring data from another diary",
-    "intro": "Import your clients and future appointments from a CSV file (exported from Excel or your previous diary). You'll see a preview before anything is created, and you can undo it.",
     "ownerOnly": "Only the salon owner can import data.",
     "step1Title": "1. Choose what to bring and the file",
     "kindLabel": "What do you want to bring?",

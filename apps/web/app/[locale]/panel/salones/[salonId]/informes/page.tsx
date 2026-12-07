@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { localDate, longDate } from "@/components/booking/format";
+import { InfoTip } from "@/components/info-tip";
 import { OccupancyChart } from "@/components/reports/occupancy-chart";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -47,8 +48,9 @@ export default async function ReportsPage({
   const weeks = parseLapsedWeeks(first(raw.semanas));
   const today = localDate(Temporal.Now.instant(), salon.timeZone);
   const range = reportRange(period, today);
-  const [t, locale, report] = await Promise.all([
+  const [t, tCommon, locale, report] = await Promise.all([
     getTranslations("reports"),
+    getTranslations("common"),
     getLocale(),
     getSalonReport(session, salon.id, range.from.toString(), range.to.toString(), weeks),
   ]);
@@ -105,7 +107,9 @@ export default async function ReportsPage({
           </section>
 
           <section className="report-section" aria-labelledby="ausencias">
-            <h2 id="ausencias">{t("absencesTitle")}</h2>
+            <InfoTip label={tCommon("moreInfo")} text={t("absencesHint")}>
+              <h2 id="ausencias">{t("absencesTitle")}</h2>
+            </InfoTip>
             {report.absences.base === 0 ? (
               <p>{t("absencesEmpty")}</p>
             ) : (
@@ -118,7 +122,6 @@ export default async function ReportsPage({
                     percent: report.absences.percent ?? 0,
                   })}
                 </p>
-                <p className="hint">{t("absencesHint")}</p>
               </>
             )}
           </section>
@@ -140,8 +143,9 @@ export default async function ReportsPage({
           </section>
 
           <section className="report-section" aria-labelledby="no-vuelven">
-            <h2 id="no-vuelven">{t("lapsedTitle")}</h2>
-            <p className="hint">{t("lapsedHint", { weeks })}</p>
+            <InfoTip label={tCommon("moreInfo")} text={t("lapsedHint", { weeks })}>
+              <h2 id="no-vuelven">{t("lapsedTitle")}</h2>
+            </InfoTip>
             <ul className="report-periods">
               {LAPSED_WEEK_OPTIONS.map((n) => (
                 <li key={n}>

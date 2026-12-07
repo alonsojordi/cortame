@@ -39,6 +39,15 @@ test.describe("exportar datos y registro de actividad (RF-62, RF-64)", () => {
     await page.goto(`/panel/salones/${salonId}/datos`);
     await expect(page.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
     await expect(page.getByText("Todavía no hay actividad.")).toHaveCount(0);
+    // Las ayudas están tras una «i»: no se ven hasta abrirla.
+    const exportHelp = page.getByText("Un archivo ZIP con tus clientes");
+    await expect(exportHelp).toBeHidden();
+    const infoButton = page.getByRole("button", { name: "Más información" }).first();
+    await expect(async () => {
+      if ((await infoButton.getAttribute("aria-expanded")) !== "true") await infoButton.click();
+      await expect(infoButton).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
+    await expect(exportHelp).toBeVisible();
     await expectNoA11yViolations(page);
 
     const [download] = await Promise.all([

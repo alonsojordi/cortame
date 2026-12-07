@@ -812,7 +812,6 @@
     "count": "{count, plural, one {# Salon gefunden} other {# Salons gefunden}}",
     "listMetaTitle": "Friseursalons bei Cortame",
     "listTitle": "Friseursalons bei Cortame",
-    "listIntro": "Wähle deinen Salon und buche in einer Minute, ohne Konto.",
     "citiesLabel": "Ort",
     "allCities": "Alle",
     "cityOption": "{city} ({count})",
@@ -1194,7 +1193,6 @@
     "link": "Deine Daten",
     "metaTitle": "Deine Daten und Aktivitätsprotokoll",
     "title": "Deine Daten",
-    "intro": "Die Daten deines Salons gehören dir. Du kannst sie jederzeit mitnehmen, ohne jemanden zu fragen.",
     "exportTitle": "Alle deine Daten herunterladen",
     "exportHint": "Eine ZIP-Datei mit deinen Kunden, Terminen, Leistungen, deinem Team und technischen Notizen als CSV (öffnet sich in Excel) und deinen kommenden Terminen als .ics. Sie enthält personenbezogene Daten deiner Kunden: Bewahre sie sicher auf.",
     "exportButton": "Meine Daten herunterladen",
@@ -1239,7 +1237,6 @@
   "importPage": {
     "metaTitle": "Daten aus einem anderen Kalender übernehmen",
     "title": "Daten aus einem anderen Kalender übernehmen",
-    "intro": "Importiere deine Kunden und kommenden Termine aus einer CSV-Datei (aus Excel oder deinem bisherigen Kalender). Du siehst vorab eine Vorschau, bevor etwas angelegt wird, und kannst alles rückgängig machen.",
     "ownerOnly": "Nur die Inhaberin oder der Inhaber des Salons kann Daten importieren.",
     "step1Title": "1. Wähle, was du übernehmen willst, und die Datei",
     "kindLabel": "Was möchtest du übernehmen?",

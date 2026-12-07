@@ -812,7 +812,6 @@
     "count": "{count, plural, one {# salón encontrado} other {# salones encontrados}}",
     "listMetaTitle": "Peluquerías en Cortame",
     "listTitle": "Peluquerías en Cortame",
-    "listIntro": "Elige tu peluquería y reserva en un minuto, sin crear cuenta.",
     "citiesLabel": "Población",
     "allCities": "Todas",
     "cityOption": "{city} ({count})",
@@ -1194,7 +1193,6 @@
     "link": "Tus datos",
     "metaTitle": "Tus datos y registro de actividad",
     "title": "Tus datos",
-    "intro": "Los datos de tu salón son tuyos. Puedes llevártelos cuando quieras, sin pedir permiso a nadie.",
     "exportTitle": "Descargar todos tus datos",
     "exportHint": "Un archivo ZIP con tus clientes, citas, servicios, equipo y notas técnicas en CSV (se abre en Excel) y tus citas futuras en .ics. Contiene datos personales de tus clientes: guárdalo en un sitio seguro.",
     "exportButton": "Descargar mis datos",
@@ -1239,7 +1237,6 @@
   "importPage": {
     "metaTitle": "Traer datos de otra agenda",
     "title": "Traer datos de otra agenda",
-    "intro": "Importa tus clientes y tus citas futuras desde un archivo CSV (se saca de Excel o de tu agenda anterior). Antes de crear nada verás una vista previa, y podrás deshacerlo.",
     "ownerOnly": "Solo el propietario del salón puede importar datos.",
     "step1Title": "1. Elige qué traer y el archivo",
     "kindLabel": "¿Qué quieres traer?",

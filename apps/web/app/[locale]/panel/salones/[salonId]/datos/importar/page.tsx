@@ -43,7 +43,6 @@ export default async function ImportPage({
         <Link href={`${base}/datos`}>{tData("title")}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
     </>
   );
   if (salon.role !== "owner") {
