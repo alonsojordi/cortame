@@ -77,7 +77,9 @@ export function ServiceForm({
     const n = Number(value);
     return Number.isFinite(n) && n > 0 ? n : 0;
   };
-  const total = phases.reduce((sum, p) => sum + minutes(p.durationMinutes), 0) + minutes(buffer);
+  // Lo que ve el cliente; el margen de limpieza va aparte (RF-13).
+  const total = phases.reduce((sum, p) => sum + minutes(p.durationMinutes), 0);
+  const bufferTotal = minutes(buffer);
 
   const fieldError = (field: ServiceField) =>
     FIELD_ERRORS[field].find((e) => state.errors.includes(e));
@@ -261,7 +263,9 @@ export function ServiceForm({
       </div>
 
       <p className="numeric" aria-live="polite">
-        {t("total", { minutes: total })}
+        {bufferTotal > 0
+          ? t("totalWithBuffer", { minutes: total, buffer: bufferTotal })
+          : t("total", { minutes: total })}
       </p>
 
       <div className="check">

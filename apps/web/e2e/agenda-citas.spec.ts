@@ -45,12 +45,19 @@ test.describe("citas desde la agenda (RF-21)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Nueva cita" })).toBeVisible();
     await expectNoA11yViolations(page);
 
-    // Servicio; el profesional ya viene de la agenda
+    // Servicio, profesional y horas en una sola pantalla; el profesional ya viene de la agenda
     await page.getByRole("link", { name: /Corte/ }).click();
     await expect(
       page.getByRole("heading", { level: 2, name: "¿Qué día y a qué hora?" }),
     ).toBeVisible();
-    await expect(page.getByRole("definition").filter({ hasText: /^Toni/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Toni", exact: true })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(page.getByRole("link", { name: "Me da igual" })).not.toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     await expectNoA11yViolations(page);
     await page.getByRole("link", { name: "10:00", exact: true }).click();
 
@@ -111,6 +118,59 @@ test.describe("citas desde la agenda (RF-21)", () => {
     // El hueco de Marta vuelve a estar libre
     await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
     await expect(page.getByRole("link", { name: new RegExp(clientName) })).toHaveCount(0);
+  });
+
+  test("«me da igual» es la opción por defecto y la cita va a quien tiene el hueco", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Igual ${stamp}`;
+    const salonId = await createOwnedSalon(page, `igual-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni", "Marta"],
+    });
+    const [toni] = staffIds;
+    const day = nextWorkingDay();
+    // Toni ya tiene las 10:00 ocupadas: esa hora solo puede ser de Marta.
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [toni],
+      p_starts_at: at(day, "10:00"),
+      p_client_name: "Eva Online",
+      p_client_phone: "+34600220033",
+      p_client_email: "eva.igual@example.com",
+    });
+
+    await page.goto(`/panel/salones/${salonId}/agenda/nueva`);
+    // Sin servicio elegido solo se ve la lista de servicios
+    await expect(page.getByRole("heading", { level: 2, name: "¿Con quién?" })).toHaveCount(0);
+    await page.getByRole("link", { name: /Corte/ }).click();
+    // Nadie sale elegido si no se ha elegido: «Me da igual» es la opción marcada
+    await expect(page.getByRole("link", { name: "Me da igual" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(page.getByRole("link", { name: "Toni", exact: true })).not.toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(page.getByRole("link", { name: "Marta", exact: true })).not.toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await page.goto(
+      `/panel/salones/${salonId}/agenda/nueva?servicio=${serviceId}&dia=${day.toString()}`,
+    );
+    await page.getByRole("link", { name: "10:00", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "¿Para quién?" })).toBeVisible();
+    await expect(page.getByRole("definition").filter({ hasText: /^Marta$/ })).toBeVisible();
+    await page.getByLabel("Nombre del cliente").fill("Lola Igual");
+    await page.getByLabel("Móvil").fill("600 112 244");
+    await page.getByRole("button", { name: "Apuntar la cita a las 10:00" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Cita apuntada." })).toBeVisible();
   });
 
   test("si la hora se ocupa mientras se apunta, avisa y no la solapa", async ({
