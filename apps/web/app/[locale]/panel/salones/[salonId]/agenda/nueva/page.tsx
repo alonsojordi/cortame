@@ -135,7 +135,6 @@ export default async function NewAppointmentPage({
           </p>
         ) : null}
         <h1>{t("newTitle")}</h1>
-        <p className="hint">{t("newHint")}</p>
         <h2>{t("chooseService")}</h2>
         {services.length === 0 ? (
           <p>{t("noServices")}</p>

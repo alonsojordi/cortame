@@ -242,7 +242,6 @@
     "new": "Leistung erstellen",
     "empty": "Noch keine Leistungen. Beginne mit einer Vorlage oder erstelle die erste.",
     "templatesTitle": "Mit einer Vorlage beginnen",
-    "templatesHint": "Füge die üblichsten Leistungen mit Richtpreisen hinzu. Prüfe sie danach: Sie gehören dir.",
     "applyTemplate": "Vorlage {kind} verwenden",
     "kinds": {
       "peluqueria": "Friseursalon",
@@ -703,7 +702,6 @@
     },
     "new": "Neuer Termin",
     "newTitle": "Neuer Termin",
-    "newHint": "Für einen Termin per Telefon oder für jemanden, der vorbeikommt.",
     "chooseService": "Welche Leistung?",
     "chooseStaff": "Bei wem?",
     "chooseTime": "An welchem Tag und um wie viel Uhr?",
