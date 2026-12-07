@@ -1613,7 +1613,8 @@ a.agenda-slot:hover {
   font-weight: 700;
   text-overflow: ellipsis;
 }
-/* Cita de 15 o 30 minutos: la hora y el nombre en una sola línea, para que no se corte. */
+/* Cita de 15 minutos: la hora y el nombre en una sola línea, para que no se corte. De 30 minutos
+   en adelante caben dos líneas y se ve también el servicio. */
 .agenda-item[data-short="true"] .agenda-appt {
   flex-direction: row;
   align-items: baseline;

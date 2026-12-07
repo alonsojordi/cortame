@@ -148,12 +148,12 @@ export async function CalendarGrid({
                           ? [`gl-${Math.min(item.lane, 5)}-${Math.min(item.lanes, 6)}`]
                           : []),
                       )}
-                      data-short={item.span <= 2 ? "true" : undefined}
+                      data-short={item.span <= 1 ? "true" : undefined}
                     >
                       <Link className="agenda-appt" data-status={item.status} href={item.href}>
                         <span className="numeric">{item.time}</span>{" "}
                         <span className="agenda-client">{item.title}</span>
-                        {item.span >= 3 ? (
+                        {item.span >= 2 ? (
                           <span className="agenda-service">{item.service}</span>
                         ) : (
                           <span className="visually-hidden">, {item.service}</span>

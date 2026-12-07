@@ -291,7 +291,9 @@ test.describe("agenda del salón (RF-20)", () => {
     await expect(
       page.locator("section.prof-1").getByRole("link", { name: /Berta Ruiz/ }),
     ).toBeVisible();
-    // El servicio se ve en la cita cuando el bloque es lo bastante alto (Corte dura 30 min o más)
+    // El servicio se ve en la propia cita (bloque de 30 minutos o más), no solo para lectores
+    const appt = page.locator("section.prof-1").getByRole("link", { name: /Berta Ruiz/ });
+    await expect(appt.locator(".agenda-service").first()).toBeVisible();
     await expectNoA11yViolations(page);
   });
 
