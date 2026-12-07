@@ -783,7 +783,8 @@
         "serieVacia": "None of the dates in the series was free."
       },
       "errorGeneric": "The series could not be cancelled. Please try again."
-    }
+    },
+    "calendar": "Appointments calendar"
   },
   "nav": {
     "menu": "Menu",
@@ -795,7 +796,9 @@
     "overview": "Overview",
     "salons": "Salons",
     "forSalons": "I run a salon",
-    "myAppointments": "My appointments"
+    "myAppointments": "My appointments",
+    "accountMenu": "Account and settings",
+    "more": "More"
   },
   "demo": {
     "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."

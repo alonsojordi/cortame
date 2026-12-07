@@ -39,6 +39,8 @@ function LanguageMenu({ label, pathname }: { label: string; pathname: string }) 
     if (event.key === "Escape" && element?.open) {
       element.open = false;
       element.querySelector("summary")?.focus();
+      // Solo cierra la lista de idiomas, no el menú de la cabecera que la contiene.
+      event.stopPropagation();
     }
   }
 

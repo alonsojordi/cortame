@@ -4,6 +4,7 @@ import {
   expectNoA11yViolations,
   getMagicLink,
   getMagicLinkEmail,
+  openAccountMenu,
 } from "./helpers";
 
 test.describe("acceso con enlace mágico", () => {
@@ -29,6 +30,7 @@ test.describe("acceso con enlace mágico", () => {
     await expect(page).toHaveURL(/\/entrar\?error=enlace$/);
 
     await page.goto("/panel");
+    await openAccountMenu(page);
     await page.getByRole("button", { name: "Cerrar sesión" }).click();
     await expect(page).toHaveURL(/\/entrar$/);
     await page.goto("/panel");

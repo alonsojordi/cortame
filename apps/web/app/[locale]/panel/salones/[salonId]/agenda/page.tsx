@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Agenda del día (RF-20): una columna por profesional. En el móvil se elige un profesional
- * con las pastillas de arriba; con "Todos" las columnas se deslizan de lado.
+ * Agenda del día (RF-20): calendario con una columna por profesional. Con muchos, se desliza
+ * de lado; la fecha y las horas quedan fijas. Las pastillas de arriba dejan ver solo a uno.
  */
 export default async function AgendaDayPage({
   params,
@@ -108,6 +108,8 @@ export default async function AgendaDayPage({
             timeZone={salon.timeZone}
             staff={shown}
             appointments={appointments}
+            bookableStaff={manageableStaff(salon.role, day.staff).map((s) => s.id)}
+            now={Temporal.Now.instant()}
           />
         </>
       )}

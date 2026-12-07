@@ -1,6 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clientPage, randomIp, seedBookableSalon } from "./booking-helpers";
-import { createOwnedSalon, expectNoA11yViolations, getMagicLink, signIn } from "./helpers";
+import {
+  createOwnedSalon,
+  expectNoA11yViolations,
+  getMagicLink,
+  openAccountMenu,
+  signIn,
+} from "./helpers";
 
 /**
  * Textos legales (RF-61, ADR 0018): enlaces en el pie, en la reserva y en el alta, en
@@ -252,6 +258,7 @@ test.describe("«Recordarme en este dispositivo» (ADR 0018)", () => {
 
     // Se sale desde una ruta en catalán: la cookie se borra igual (mismo path "/").
     await page.goto("/ca/panel");
+    await openAccountMenu(page);
     await page.getByRole("button", { name: "Tancar la sessió" }).click();
     await expect(page).toHaveURL(/\/ca\/entrar$/);
     const after = await page.context().cookies();

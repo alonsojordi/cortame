@@ -783,7 +783,8 @@
         "serieVacia": "Ninguna fecha de la serie estaba libre."
       },
       "errorGeneric": "No se ha podido cancelar la serie. Inténtalo de nuevo."
-    }
+    },
+    "calendar": "Calendario de citas"
   },
   "nav": {
     "menu": "Menú",
@@ -795,7 +796,9 @@
     "overview": "Inicio",
     "salons": "Peluquerías",
     "forSalons": "Soy peluquería",
-    "myAppointments": "Mis citas"
+    "myAppointments": "Mis citas",
+    "accountMenu": "Cuenta y ajustes",
+    "more": "Más"
   },
   "demo": {
     "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados."

@@ -5,6 +5,7 @@ import {
   expectNoA11yViolations,
   signIn,
   totp,
+  openAccountMenu,
   openSalonMenu,
 } from "./helpers";
 
@@ -61,6 +62,7 @@ test.describe("verificación en dos pasos para propietarios (RNF-01)", () => {
     await expect(page.getByRole("region", { name: "Protege tu cuenta" })).toHaveCount(0);
 
     // Nuevo acceso: tras el enlace mágico, pide el código.
+    await openAccountMenu(page);
     await page.getByRole("button", { name: "Cerrar sesión" }).click();
     await expect(page).toHaveURL(/\/entrar$/);
     await page.goto(await adminMagicLink(email));

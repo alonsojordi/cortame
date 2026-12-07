@@ -783,7 +783,8 @@
         "serieVacia": "Cap data de la sèrie estava lliure."
       },
       "errorGeneric": "No s'ha pogut cancel·lar la sèrie. Torna-ho a provar."
-    }
+    },
+    "calendar": "Calendari de cites"
   },
   "nav": {
     "menu": "Menú",
@@ -795,7 +796,9 @@
     "overview": "Inici",
     "salons": "Perruqueries",
     "forSalons": "Sóc perruqueria",
-    "myAppointments": "Les meves cites"
+    "myAppointments": "Les meves cites",
+    "accountMenu": "Compte i ajustos",
+    "more": "Més"
   },
   "demo": {
     "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades."
