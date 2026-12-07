@@ -242,7 +242,6 @@
     "new": "Crear servicio",
     "empty": "Aún no hay servicios. Empieza con una plantilla o crea el primero.",
     "templatesTitle": "Empezar con una plantilla",
-    "templatesHint": "Añade los servicios más habituales con precios orientativos. Revísalos después: son tuyos.",
     "applyTemplate": "Usar plantilla de {kind}",
     "kinds": {
       "peluqueria": "peluquería",
@@ -706,7 +705,6 @@
     },
     "new": "Nueva cita",
     "newTitle": "Nueva cita",
-    "newHint": "Para una cita por teléfono o para alguien que llega al salón.",
     "chooseService": "¿Qué servicio?",
     "chooseStaff": "¿Con quién?",
     "chooseTime": "¿Qué día y a qué hora?",

@@ -242,7 +242,6 @@
     "new": "Create service",
     "empty": "No services yet. Start with a template or create the first one.",
     "templatesTitle": "Start with a template",
-    "templatesHint": "Add the most common services with suggested prices. Review them afterwards: they're yours.",
     "applyTemplate": "Use the {kind} template",
     "kinds": {
       "peluqueria": "hair salon",
@@ -706,7 +705,6 @@
     },
     "new": "New appointment",
     "newTitle": "New appointment",
-    "newHint": "For a booking by phone or for someone who walks in.",
     "chooseService": "Which service?",
     "chooseStaff": "With whom?",
     "chooseTime": "Which day and time?",

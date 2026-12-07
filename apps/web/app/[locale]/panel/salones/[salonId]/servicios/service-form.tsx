@@ -2,6 +2,7 @@
 
 import { DURATION_STEP, MAX_PHASES, PHASE_KINDS } from "@cortame/core";
 import { useTranslations } from "next-intl";
+import { InfoTip } from "@/components/info-tip";
 import { startTransition, useActionState, useId, useState, type FormEvent } from "react";
 import { ErrorSummary } from "@/components/form/error-summary";
 import { Link } from "@/i18n/navigation";
@@ -49,6 +50,7 @@ export function ServiceForm({
   initial?: ServiceFormValues;
 }) {
   const t = useTranslations("serviceForm");
+  const tCommon = useTranslations("common");
   const formId = useId();
   const [state, formAction, pending] = useActionState<ServiceFormState, FormData>(saveService, {
     errors: [],
@@ -153,10 +155,9 @@ export function ServiceForm({
       </div>
 
       <div className="field">
-        <label htmlFor="price">{t("price")}</label>
-        <p id="price-hint" className="hint">
-          {t("priceHint")}
-        </p>
+        <InfoTip label={tCommon("moreInfo")} text={t("priceHint")}>
+          <label htmlFor="price">{t("price")}</label>
+        </InfoTip>
         <input
           id="price"
           name="price"
@@ -166,7 +167,7 @@ export function ServiceForm({
           dir="ltr"
           defaultValue={values.price}
           aria-invalid={fieldError("price") ? true : undefined}
-          aria-describedby={describedBy("price", "price-hint")}
+          aria-describedby={describedBy("price")}
         />
         {errorFor("price")}
       </div>
