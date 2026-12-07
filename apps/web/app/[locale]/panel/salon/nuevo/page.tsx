@@ -8,7 +8,6 @@ export default async function NewSalonPage() {
   return (
     <>
       <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
       <CreateSalonForm locale={session.locale} />
     </>
   );

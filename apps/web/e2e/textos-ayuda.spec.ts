@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openInfoTip } from "./helpers";
 
 /**
  * Textos de ayuda escondidos tras una «i» (reducir textos): la ayuda no se ve siempre, se abre
@@ -37,5 +37,17 @@ test("el inicio del salón esconde la ayuda tras una «i»", async ({ page }, te
   // Con toque o clic también se abre.
   await button.click();
   await expect(help).toBeVisible();
+  await expectNoA11yViolations(page);
+});
+
+test("crear salón esconde la ayuda de la dirección tras una «i»", async ({ page }, testInfo) => {
+  const stamp = `${testInfo.project.name}-${Date.now()}`;
+  await createOwnedSalon(page, `ayuda-nuevo-${stamp}@example.com`, `Barberia Nueva ${stamp}`);
+  await page.goto("/panel/salon/nuevo");
+  await expect(page.getByText("Con estos datos preparamos tu página")).toHaveCount(0);
+
+  const help = page.getByText("Solo minúsculas, números y guiones.");
+  await expect(help).toBeHidden();
+  await openInfoTip(page, "Solo minúsculas, números y guiones.");
   await expectNoA11yViolations(page);
 });

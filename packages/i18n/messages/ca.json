@@ -147,7 +147,6 @@
   "salon": {
     "create": {
       "title": "Crea el teu saló",
-      "intro": "Amb aquestes dades preparem la teva pàgina de reserves. Les podràs canviar després.",
       "name": "Nom del saló",
       "slug": "Adreça de la teva pàgina (opcional)",
       "slugHint": "Només minúscules, números i guions. Si la deixes buida, la creem a partir del nom.",

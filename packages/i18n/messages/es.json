@@ -147,7 +147,6 @@
   "salon": {
     "create": {
       "title": "Crea tu salón",
-      "intro": "Con estos datos preparamos tu página de reservas. Podrás cambiarlos después.",
       "name": "Nombre del salón",
       "slug": "Dirección de tu página (opcional)",
       "slugHint": "Solo minúsculas, números y guiones. Si lo dejas vacío, la creamos a partir del nombre.",

@@ -5,6 +5,7 @@ import { LOCALE_META, isLocale } from "@cortame/i18n/locales";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { ErrorSummary } from "@/components/form/error-summary";
+import { InfoTip } from "@/components/info-tip";
 import { Link } from "@/i18n/navigation";
 import {
   createSalon,
@@ -32,6 +33,7 @@ const FIELD_ERRORS: Record<SalonField, CreateSalonError[]> = {
 
 export function CreateSalonForm({ locale }: { locale: string }) {
   const t = useTranslations("salon.create");
+  const tCommon = useTranslations("common");
   const [state, formAction, pending] = useActionState(createSalon, initialState);
   const value = (key: string) => state.values[key];
 
@@ -85,10 +87,9 @@ export function CreateSalonForm({ locale }: { locale: string }) {
       </div>
 
       <div className="field">
-        <label htmlFor="slug">{t("slug")}</label>
-        <p id="slug-hint" className="hint">
-          {t("slugHint")}
-        </p>
+        <InfoTip label={tCommon("moreInfo")} text={t("slugHint")}>
+          <label htmlFor="slug">{t("slug")}</label>
+        </InfoTip>
         <input
           id="slug"
           name="slug"
@@ -99,7 +100,7 @@ export function CreateSalonForm({ locale }: { locale: string }) {
           dir="ltr"
           defaultValue={value("slug")}
           aria-invalid={fieldError("slug") ? true : undefined}
-          aria-describedby={describedBy("slug", "slug-hint")}
+          aria-describedby={describedBy("slug")}
         />
         {errorFor("slug")}
       </div>
