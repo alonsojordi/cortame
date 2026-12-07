@@ -16,6 +16,12 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     await page.getByRole("link", { name: "Horario" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Horario" })).toBeVisible();
 
+    // Las ayudas están tras una «i»: no se ven hasta abrirla.
+    const weekHelp = page.getByText("Marca los días que abres y a qué hora.");
+    await expect(weekHelp).toBeHidden();
+    await page.getByRole("button", { name: "Más información" }).first().click();
+    await expect(weekHelp).toBeVisible();
+
     // Horario por defecto: de lunes a sábado, de 9:30 a 20:00; domingo cerrado.
     const monday = page.getByRole("group", { name: "Lunes" });
     const tuesday = page.getByRole("group", { name: "Martes" });
