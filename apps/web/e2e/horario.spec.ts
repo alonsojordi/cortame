@@ -84,4 +84,45 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "ساعات العمل" })).toBeVisible();
     await expectNoA11yViolations(page);
   });
+
+  test("una fila por día con los tramos en una línea, y copiar a todos los días", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonId = await createOwnedSalon(
+      page,
+      `horario-copia-${stamp}@example.com`,
+      `Peluquería Copia ${stamp}`,
+    );
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/panel/salones/${salonId}/horario`);
+
+    // En el móvil la semana ya no mide 2.000 px: una fila corta por día
+    const week = page.locator(".week");
+    expect((await week.boundingBox())?.height ?? 0).toBeLessThan(1000);
+    const monday = page.getByRole("group", { name: "Lunes" });
+    expect((await monday.boundingBox())?.height ?? 0).toBeLessThan(180);
+
+    // Lunes con descanso a mediodía y copiar a todos los días
+    await monday.getByLabel("Abre", { exact: true }).selectOption("10:00");
+    await monday.getByLabel("Cierra", { exact: true }).selectOption("14:00");
+    await monday.getByLabel("Descanso a mediodía").check();
+    await monday.getByLabel("Abre por la tarde").selectOption("16:00");
+    await monday.getByLabel("Cierra por la tarde").selectOption("20:00");
+    await monday.getByRole("button", { name: "Copiar a todos los días" }).click();
+
+    const sunday = page.getByRole("group", { name: "Domingo" });
+    await expect(sunday.getByLabel("Abierto")).toBeChecked();
+    await expect(sunday.getByLabel("Abre", { exact: true })).toHaveValue("10:00");
+    await expect(sunday.getByLabel("Cierra por la tarde")).toHaveValue("20:00");
+    await expectNoA11yViolations(page);
+
+    await page.getByRole("button", { name: "Guardar horario" }).click();
+    await expect(page.getByRole("status")).toHaveText("Horario guardado.");
+    await page.reload();
+    const saturday = page.getByRole("group", { name: "Sábado" });
+    await expect(saturday.getByLabel("Descanso a mediodía")).toBeChecked();
+    await expect(saturday.getByLabel("Abre por la tarde")).toHaveValue("16:00");
+    await expect(page.getByRole("group", { name: "Domingo" }).getByLabel("Abierto")).toBeChecked();
+  });
 });

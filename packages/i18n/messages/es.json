@@ -259,15 +259,15 @@
     "edit": "Editar {name}",
     "readOnly": "Solo el propietario puede cambiar los servicios.",
     "editShort": "Editar",
-    "deleteShort": "Eliminar",
-    "delete": "Eliminar {name}",
     "deleted": "Servicio eliminado.",
     "archived": "El servicio tiene citas, así que se ha ocultado: ya no se ofrece, pero su historial se conserva.",
+    "deactivated": "Servicio desactivado: ya no se ofrece y las citas reservadas se mantienen.",
     "deleteError": "No se ha podido eliminar. Vuelve a intentarlo."
   },
   "serviceForm": {
     "titleNew": "Nuevo servicio",
     "titleEdit": "Editar servicio",
+    "deleteLink": "Eliminar este servicio",
     "name": "Nombre",
     "category": "Categoría (opcional)",
     "price": "Precio en euros (opcional)",
@@ -305,8 +305,11 @@
   },
   "serviceDelete": {
     "title": "¿Eliminar «{name}»?",
-    "body": "Si el servicio ya tiene citas, no se borra: se oculta y deja de ofrecerse, y el historial se conserva. Si no tiene citas, se elimina del todo.",
+    "titleBlocked": "No se puede eliminar «{name}»",
+    "bodyFree": "Se eliminará «{name}» y dejará de ofrecerse. No tiene citas reservadas. Si tuvo citas en el pasado, no se borra: se oculta y su historial se conserva.",
+    "bodyBlocked": "Tiene {count, plural, one {# cita reservada} other {# citas reservadas}} desde hoy y no se pueden perder. Puedes desactivarlo: deja de ofrecerse y las citas se mantienen.",
     "confirm": "Sí, eliminar",
+    "deactivate": "Desactivar el servicio",
     "cancel": "Cancelar"
   },
   "templates": {
@@ -431,6 +434,7 @@
     "opens": "Abre",
     "closes": "Cierra",
     "split": "Descanso a mediodía",
+    "copyAll": "Copiar a todos los días",
     "opensAfternoon": "Abre por la tarde",
     "closesAfternoon": "Cierra por la tarde",
     "submit": "Guardar horario",
@@ -1242,7 +1246,7 @@
     "importHint": "Importa tus clientes y tus citas futuras desde un archivo CSV, con vista previa y la posibilidad de deshacerlo.",
     "importButton": "Importar datos",
     "deletionTitle": "Dar de baja el salón",
-    "deletionHint": "Borra el salón y todos sus datos con un justificante. Antes te llevas una copia y hay un tiempo de espera para poder cancelar.",
+    "deletionHint": "Se borran el salón, los clientes, las citas, los servicios y el equipo. Antes te llevas una copia y tienes un tiempo de espera para cancelar; después no se puede deshacer.",
     "deletionButton": "Dar de baja el salón"
   },
   "importPage": {

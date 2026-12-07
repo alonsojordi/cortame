@@ -722,6 +722,38 @@ thead th {
 .closure form {
   margin-block-start: var(--space-2);
 }
+/* Horario: una fila por día, con los dos tramos en una línea. */
+.day-row {
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-block-end: 1px solid var(--color-linea);
+}
+.day-row legend {
+  padding: 0;
+  font-weight: 700;
+}
+.day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.day-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-block: var(--space-2);
+}
+.day-ranges .range {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.time-field select {
+  min-block-size: var(--min-target);
+}
 .week[hidden] {
   display: none;
 }
@@ -2002,6 +2034,11 @@ main:has(.salon-shell) {
 .attendance-actions button {
   min-block-size: 3.25rem;
   font-size: var(--font-size-1);
+}
+.danger-zone {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-linea);
 }
 .button-danger {
   border-color: var(--color-error);

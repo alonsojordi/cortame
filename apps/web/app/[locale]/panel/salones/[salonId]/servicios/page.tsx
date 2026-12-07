@@ -35,9 +35,11 @@ export default async function ServicesPage({
           ? t("deleted")
           : query.oculto === "1"
             ? t("archived")
-            : query.error === "1"
-              ? t("deleteError")
-              : null;
+            : query.desactivado === "1"
+              ? t("deactivated")
+              : query.error === "1"
+                ? t("deleteError")
+                : null;
   const euros = (cents: number) =>
     format.number(cents / 100, { style: "currency", currency: "EUR" });
 
@@ -101,16 +103,11 @@ export default async function ServicesPage({
                   {isOwner ? (
                     <span className="service-actions">
                       <Link
+                        className="button-secondary"
                         href={`/panel/salones/${salon.id}/servicios/${service.id}`}
                         aria-label={t("edit", { name: service.name })}
                       >
                         {t("editShort")}
-                      </Link>
-                      <Link
-                        href={`/panel/salones/${salon.id}/servicios/${service.id}/eliminar`}
-                        aria-label={t("delete", { name: service.name })}
-                      >
-                        {t("deleteShort")}
                       </Link>
                     </span>
                   ) : null}
