@@ -37,7 +37,6 @@ export default async function HomePage({ searchParams }: { searchParams: Search 
   return (
     <div className="stack directory">
       <h1>{t("listTitle")}</h1>
-      <p className="home-lead">{t("listIntro")}</p>
       <LiveSearch live={false} action={getPathname({ href: "/buscar", locale })} />
 
       {cities.length > 0 ? (

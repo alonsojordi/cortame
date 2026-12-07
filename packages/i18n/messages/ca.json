@@ -812,7 +812,6 @@
     "count": "{count, plural, one {# saló trobat} other {# salons trobats}}",
     "listMetaTitle": "Perruqueries a Cortame",
     "listTitle": "Perruqueries a Cortame",
-    "listIntro": "Tria la teva perruqueria i reserva en un minut, sense crear cap compte.",
     "citiesLabel": "Població",
     "allCities": "Totes",
     "cityOption": "{city} ({count})",
@@ -1194,7 +1193,6 @@
     "link": "Les teves dades",
     "metaTitle": "Les teves dades i registre d'activitat",
     "title": "Les teves dades",
-    "intro": "Les dades del teu saló són teves. Te les pots endur quan vulguis, sense demanar permís a ningú.",
     "exportTitle": "Descarrega totes les teves dades",
     "exportHint": "Un arxiu ZIP amb els teus clients, cites, serveis, equip i notes tècniques en CSV (s'obre amb Excel) i les teves cites futures en .ics. Conté dades personals dels teus clients: desa'l en un lloc segur.",
     "exportButton": "Descarrega les meves dades",
@@ -1239,7 +1237,6 @@
   "importPage": {
     "metaTitle": "Porta dades d'una altra agenda",
     "title": "Porta dades d'una altra agenda",
-    "intro": "Importa els teus clients i les cites futures des d'un fitxer CSV (es treu d'Excel o de la teva agenda anterior). Abans de crear res veuràs una vista prèvia, i ho podràs desfer.",
     "ownerOnly": "Només el propietari del saló pot importar dades.",
     "step1Title": "1. Tria què vols portar i el fitxer",
     "kindLabel": "Què vols portar?",

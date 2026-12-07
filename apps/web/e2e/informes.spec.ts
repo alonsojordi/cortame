@@ -52,7 +52,15 @@ test.describe("informes sencillos (RF-72)", () => {
     );
     await page.getByRole("link", { name: "12 semanas" }).click();
     await expect(page).toHaveURL(/periodo=trimestre&semanas=12/);
-    await expect(page.getByText(/12 semanas o más/)).toBeVisible();
+    // La ayuda refleja la elección, pero está tras una «i» (la de «no vuelven» es la segunda).
+    const lapsedHelp = page.getByText(/12 semanas o más/);
+    await expect(lapsedHelp).toBeHidden();
+    const infoButton = page.getByRole("button", { name: "Más información" }).nth(1);
+    await expect(async () => {
+      if ((await infoButton.getAttribute("aria-expanded")) !== "true") await infoButton.click();
+      await expect(infoButton).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
+    await expect(lapsedHelp).toBeVisible();
     await expectNoA11yViolations(page);
 
     // Un periodo inventado en la URL vuelve a la semana.

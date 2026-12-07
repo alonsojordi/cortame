@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { InfoTip } from "@/components/info-tip";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
 import { AUDIT_LIMIT, getAuditEntries } from "@/server/export/audit";
@@ -21,7 +22,11 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
   const { salonId } = await params;
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
-  const [t, format] = await Promise.all([getTranslations("dataPage"), getFormatter()]);
+  const [t, tCommon, format] = await Promise.all([
+    getTranslations("dataPage"),
+    getTranslations("common"),
+    getFormatter(),
+  ]);
   const base = `/panel/salones/${salon.id}`;
 
   const header = (
@@ -30,7 +35,6 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
         <Link href={base}>{salon.name}</Link>
       </p>
       <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
     </>
   );
   if (salon.role !== "owner") {
@@ -50,8 +54,9 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
       {header}
 
       <section className="stack" aria-labelledby="data-export">
-        <h2 id="data-export">{t("exportTitle")}</h2>
-        <p className="hint">{t("exportHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("exportHint")}>
+          <h2 id="data-export">{t("exportTitle")}</h2>
+        </InfoTip>
         <p>
           <a className="button-primary" href={`/api/exportar/${salon.id}`} download>
             {t("exportButton")}
@@ -60,8 +65,9 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
       </section>
 
       <section className="stack" aria-labelledby="data-import">
-        <h2 id="data-import">{t("importTitle")}</h2>
-        <p className="hint">{t("importHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("importHint")}>
+          <h2 id="data-import">{t("importTitle")}</h2>
+        </InfoTip>
         <p>
           <Link className="button-secondary" href={`${base}/datos/importar`}>
             {t("importButton")}
@@ -70,8 +76,9 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
       </section>
 
       <section className="stack" aria-labelledby="data-deletion">
-        <h2 id="data-deletion">{t("deletionTitle")}</h2>
-        <p className="hint">{t("deletionHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("deletionHint")}>
+          <h2 id="data-deletion">{t("deletionTitle")}</h2>
+        </InfoTip>
         <p>
           <Link className="button-secondary" href={`${base}/datos/baja`}>
             {t("deletionButton")}
@@ -80,8 +87,9 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
       </section>
 
       <section className="stack" aria-labelledby="data-audit">
-        <h2 id="data-audit">{t("auditTitle")}</h2>
-        <p className="hint">{t("auditHint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("auditHint")}>
+          <h2 id="data-audit">{t("auditTitle")}</h2>
+        </InfoTip>
         {entries.length === 0 ? (
           <p>{t("auditEmpty")}</p>
         ) : (
