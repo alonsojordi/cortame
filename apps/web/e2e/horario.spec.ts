@@ -19,8 +19,7 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     // Las ayudas están tras una «i»: no se ven hasta abrirla.
     const weekHelp = page.getByText("Marca los días que abres y a qué hora.");
     await expect(weekHelp).toBeHidden();
-    await openInfoTip(page);
-    await expect(weekHelp).toBeVisible();
+    await openInfoTip(page, "Marca los días que abres y a qué hora.");
 
     // Horario por defecto: de lunes a sábado, de 9:30 a 20:00; domingo cerrado.
     const monday = page.getByRole("group", { name: "Lunes" });

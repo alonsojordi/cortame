@@ -147,7 +147,6 @@
   "salon": {
     "create": {
       "title": "Erstelle deinen Salon",
-      "intro": "Mit diesen Angaben richten wir deine Buchungsseite ein. Du kannst sie später ändern.",
       "name": "Name des Salons",
       "slug": "Adresse deiner Seite (optional)",
       "slugHint": "Nur Kleinbuchstaben, Zahlen und Bindestriche. Lässt du sie leer, erstellen wir sie aus dem Namen.",
