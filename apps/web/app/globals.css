@@ -1370,7 +1370,7 @@ main:has(.agenda-wide) {
   max-width: 72rem;
 }
 .agenda {
-  --agenda-row: 1.375rem;
+  --agenda-row: 1.5rem;
 }
 .agenda-nav {
   display: flex;
@@ -1431,69 +1431,133 @@ main:has(.agenda-wide) {
   border-color: var(--color-acento);
   color: var(--color-fondo);
 }
+/*
+ * Calendario de la agenda. Cabecera y columna de horas fijas al desplazar. En el móvil se ven
+ * dos columnas a la vez y cada una «encaja» al deslizar. Las posiciones (gr-, gs-, gc-, gl-)
+ * están en agenda-grid.css.
+ */
 .agenda-scroll {
-  overflow-x: auto;
-  padding-block-end: var(--space-2);
+  /* Aquí y no en la rejilla: scroll-padding también la necesita, para que al encajar la
+     primera columna no quede bajo la columna de horas. */
+  --agenda-hour-w: 3.25rem;
+  container-type: inline-size;
+  overflow: auto;
+  min-block-size: 18rem;
+  max-block-size: calc(100dvh - 7rem);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
+  scroll-snap-type: x proximity;
+  scroll-padding-inline-start: var(--agenda-hour-w);
 }
 .agenda-grid {
+  --agenda-col-min: max(7rem, calc((100cqw - var(--agenda-hour-w)) / 2));
   display: grid;
-  column-gap: var(--space-1);
+  grid-template-columns: var(--agenda-hour-w);
+  grid-template-rows: auto;
+  grid-auto-rows: var(--agenda-row);
+  grid-auto-columns: minmax(var(--agenda-col-min), 1fr);
+  inline-size: 100%;
 }
-.agenda-column,
-.agenda-list {
-  display: contents;
+@container (min-width: 40rem) {
+  .agenda-grid {
+    --agenda-col-min: 9rem;
+  }
 }
-.agenda-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.agenda-staff {
+.agenda-corner,
+.agenda-head {
+  grid-row: 1;
   position: sticky;
   inset-block-start: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--min-target);
   margin: 0;
-  padding: var(--space-2);
+  padding: var(--space-1) var(--space-2);
   background: var(--color-superficie);
   border-block-end: 2px solid var(--color-texto);
-  border-start-start-radius: var(--radius-pequeno);
-  border-start-end-radius: var(--radius-pequeno);
   font-size: var(--font-size-0);
   text-align: center;
 }
+.agenda-head {
+  scroll-snap-align: start;
+  border-inline-start: 1px solid var(--color-linea);
+  color: inherit;
+  text-decoration: none;
+}
+.agenda-head a:hover {
+  background: var(--color-acento-suave);
+}
+.agenda-head[aria-current] {
+  background: var(--color-acento-suave);
+}
+.agenda-corner {
+  grid-column: 1;
+  inset-inline-start: 0;
+  z-index: 5;
+  padding-inline: var(--space-1);
+  font-family: var(--font-condensada);
+  font-weight: 600;
+  line-height: 1.1;
+}
 .agenda-hour {
-  padding-inline-end: var(--space-2);
+  grid-column: 1;
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 3;
+  padding-inline-end: var(--space-1);
+  background: var(--color-fondo);
+  border-block-start: 1px solid var(--color-linea);
   font-family: var(--font-condensada);
   font-size: var(--font-size--1);
-  line-height: 1;
-  border-block-start: 1px solid var(--color-linea);
+  line-height: 1.2;
+  text-align: end;
 }
-.agenda-off {
+.agenda-slot {
+  display: block;
+  border-block-start: 1px solid var(--color-linea);
+  border-inline-start: 1px solid var(--color-linea);
+}
+a.agenda-slot:hover {
+  background: var(--color-acento-suave);
+}
+.agenda-off,
+.agenda-time-off {
+  z-index: 1;
   display: flex;
   align-items: start;
   padding: var(--space-1);
+  font-size: var(--font-size--1);
+  overflow: hidden;
+}
+.agenda-off {
   background: repeating-linear-gradient(
     135deg,
     transparent 0 6px,
     color-mix(in srgb, var(--color-texto) 12%, transparent) 6px 8px
   );
-  font-size: var(--font-size--1);
 }
 .agenda-time-off {
-  display: flex;
-  align-items: start;
-  padding: var(--space-1);
   background: color-mix(in srgb, var(--color-texto) 12%, transparent);
-  font-size: var(--font-size--1);
+}
+.agenda-now {
+  z-index: 3;
+  align-self: start;
+  border-block-start: 2px solid var(--color-acento);
+  pointer-events: none;
 }
 .agenda-item {
+  z-index: 2;
   display: flex;
   min-block-size: 0;
+  padding: 1px var(--space-1);
 }
 .agenda-appt {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-block-size: var(--min-target);
+  min-inline-size: 0;
   overflow: hidden;
   padding: var(--space-1) var(--space-2);
   border-inline-start: 4px solid var(--color-acento);
@@ -1510,19 +1574,16 @@ main:has(.agenda-wide) {
   border-inline-start-style: dashed;
 }
 .agenda-client {
+  overflow: hidden;
   font-weight: 700;
+  text-overflow: ellipsis;
 }
-/* Cita corta (15 minutos): la hora y el nombre en una sola línea, para que no se corte. */
+/* Cita de 15 o 30 minutos: la hora y el nombre en una sola línea, para que no se corte. */
 .agenda-item[data-short="true"] .agenda-appt {
   flex-direction: row;
   align-items: baseline;
   gap: var(--space-2);
-  min-block-size: 0;
   white-space: nowrap;
-}
-.agenda-item[data-short="true"] .agenda-client {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 /* «Ver la semana»: un enlace discreto, no un botón más. */
 .agenda-switch {
@@ -2237,6 +2298,24 @@ input[type="file"] {
    fondo blanco en modo claro, que es el de por defecto. En modo oscuro no cambia. */
 :root:not([data-theme="dark"]):has(.client-nav) {
   --color-fondo: var(--color-blanco);
+}
+.agenda-column,
+.agenda-list {
+  display: contents;
+}
+.agenda-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agenda-head a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: var(--min-target);
+  color: inherit;
+  text-decoration: none;
 }
 
 /* «i» de información: la ayuda no se ve siempre, se despliega al pulsarla (WCAG 2.2: objetivo

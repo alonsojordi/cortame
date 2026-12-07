@@ -786,7 +786,8 @@
         "serieVacia": "None of the dates in the series was free."
       },
       "errorGeneric": "The series could not be cancelled. Please try again."
-    }
+    },
+    "calendar": "Appointments calendar"
   },
   "nav": {
     "menu": "Menu",

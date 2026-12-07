@@ -1,16 +1,14 @@
 import {
-  agendaRows,
-  agendaTimeLabels,
+  agendaRowInstant,
   agendaWindow,
   placeOnAgenda,
   Temporal,
   type Interval,
 } from "@cortame/core";
-import { getTranslations } from "next-intl/server";
-import { headers } from "next/headers";
+import { getLocale } from "next-intl/server";
 import { timeLabel } from "@/components/booking/format";
-import { Link } from "@/i18n/navigation";
 import type { AgendaAppointment, AgendaStaff } from "@/server/agenda/queries";
+import { CalendarGrid, type CalendarColumn } from "./calendar-grid";
 
 /** Huecos de un día en los que el profesional no trabaja: lo que queda fuera de `open`. */
 function closedGaps(date: Temporal.PlainDate, timeZone: string, open: Interval[]): Interval[] {
@@ -28,9 +26,8 @@ function closedGaps(date: Temporal.PlainDate, timeZone: string, open: Interval[]
 }
 
 /**
- * Rejilla de un día de la agenda (RF-20, docs/05-diseno.md §9): una columna por profesional
- * y una fila cada 15 minutos. Las posiciones salen de @cortame/core; como la CSP no deja
- * estilos en línea, van en una hoja <style> con el nonce de la petición.
+ * Calendario de un día (RF-20, docs/05-diseno.md §9): una columna por profesional y una fila cada
+ * 15 minutos. Tocar un hueco libre de quien se puede apuntar abre «Nueva cita» con esa hora.
  */
 export async function DayGrid({
   salonId,
@@ -38,42 +35,35 @@ export async function DayGrid({
   timeZone,
   staff,
   appointments,
+  bookableStaff,
+  now,
 }: {
   salonId: string;
   date: Temporal.PlainDate;
   timeZone: string;
   staff: AgendaStaff[];
   appointments: AgendaAppointment[];
+  /** Profesionales a los que la persona puede apuntar citas. */
+  bookableStaff: string[];
+  now: Temporal.Instant;
 }) {
-  const t = await getTranslations("agenda");
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const locale = await getLocale();
   const window = agendaWindow(
     date,
     timeZone,
     staff.flatMap((s) => s.open),
     appointments,
   );
-  const rows = agendaRows(window);
-  const rules: string[] = [];
-  const place = (row: number, span: number, column: number) => {
-    const key = String(rules.length + 1);
-    // +1: la primera fila de la rejilla es la de los nombres.
-    rules.push(
-      `.agenda-grid [data-k="${key}"]{grid-row:${row + 1}/span ${span};grid-column:${column}}`,
-    );
-    return key;
-  };
+  // La línea de la hora actual solo sale al mirar hoy.
+  const nowAt = date.equals(now.toZonedDateTimeISO(timeZone).toPlainDate())
+    ? placeOnAgenda({ start: now, end: now.add({ minutes: 1 }) }, date, timeZone, window)
+    : null;
 
-  const labels = agendaTimeLabels(window).map((l) => ({ ...l, k: place(l.row, 2, 1) }));
-  const columns = staff.map((member, index) => {
-    const column = index + 2;
-    const items = appointments
-      .filter((a) => a.staffId === member.id)
-      .flatMap((a) => {
-        const at = placeOnAgenda(a, date, timeZone, window);
-        return at ? [{ appointment: a, k: place(at.row, at.span, column), span: at.span }] : [];
-      });
-    const blocked = [
+  const columns: CalendarColumn[] = staff.map((member) => ({
+    key: member.id,
+    head: member.name,
+    nowRow: nowAt?.row,
+    blocked: [
       ...closedGaps(date, timeZone, member.open).map((i) => ({
         interval: i,
         kind: "off" as const,
@@ -81,69 +71,46 @@ export async function DayGrid({
       ...member.timeOff.map((i) => ({ interval: i, kind: "time-off" as const })),
     ].flatMap(({ interval, kind }) => {
       const at = placeOnAgenda(interval, date, timeZone, window);
-      return at ? [{ kind, k: place(at.row, at.span, column) }] : [];
-    });
-    return { member, column, items, blocked, headerK: place(0, 1, column) };
-  });
-
-  rules.push(
-    `.agenda-grid{grid-template-columns:auto repeat(${staff.length},minmax(9rem,1fr));grid-template-rows:auto repeat(${rows},var(--agenda-row))}`,
-  );
+      return at ? [{ kind, row: at.row, span: at.span }] : [];
+    }),
+    items: appointments
+      .filter((a) => a.staffId === member.id)
+      .flatMap((a) => {
+        const at = placeOnAgenda(a, date, timeZone, window);
+        return at
+          ? [
+              {
+                key: a.id,
+                row: at.row,
+                span: at.span,
+                lane: 0,
+                lanes: 1,
+                href: `/panel/salones/${salonId}/agenda/cita/${a.id}`,
+                status: a.status,
+                time: timeLabel(a.start, timeZone),
+                title: a.clientName,
+                service: a.serviceName,
+              },
+            ]
+          : [];
+      }),
+    slotHref: bookableStaff.includes(member.id)
+      ? (row: number) => ({
+          pathname: `/panel/salones/${salonId}/agenda/nueva`,
+          query: {
+            dia: date.toString(),
+            profesional: member.id,
+            hora: agendaRowInstant(date, timeZone, window, row).toString(),
+          },
+        })
+      : undefined,
+  }));
 
   return (
-    <div className="agenda-scroll">
-      <style nonce={nonce}>{rules.join("\n")}</style>
-      <div className="agenda-grid">
-        {labels.map((label) => (
-          <span key={label.k} data-k={label.k} className="agenda-hour numeric" aria-hidden="true">
-            {label.label}
-          </span>
-        ))}
-        {columns.map(({ member, items, blocked, headerK }) => (
-          <section key={member.id} className="agenda-column" aria-labelledby={`p-${member.id}`}>
-            <h3 id={`p-${member.id}`} data-k={headerK} className="agenda-staff">
-              {member.name}
-            </h3>
-            {blocked.map((b) => (
-              <span
-                key={b.k}
-                data-k={b.k}
-                className={b.kind === "off" ? "agenda-off" : "agenda-time-off"}
-              >
-                {b.kind === "time-off" ? t("timeOff") : t("outsideHours")}
-              </span>
-            ))}
-            {items.length === 0 ? (
-              <p className="visually-hidden">{t("emptyStaff")}</p>
-            ) : (
-              <ul className="agenda-list">
-                {items.map(({ appointment, k, span }) => (
-                  <li
-                    key={appointment.id}
-                    data-k={k}
-                    className="agenda-item"
-                    data-short={span === 1 ? "true" : undefined}
-                  >
-                    <Link
-                      className="agenda-appt"
-                      data-status={appointment.status}
-                      href={`/panel/salones/${salonId}/agenda/cita/${appointment.id}`}
-                    >
-                      <span className="numeric">{timeLabel(appointment.start, timeZone)}</span>{" "}
-                      <span className="agenda-client">{appointment.clientName}</span>
-                      {span > 1 ? (
-                        <span className="agenda-service">{appointment.serviceName}</span>
-                      ) : (
-                        <span className="visually-hidden">, {appointment.serviceName}</span>
-                      )}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
-      </div>
-    </div>
+    <CalendarGrid
+      corner={date.toLocaleString(locale, { weekday: "short", day: "numeric" })}
+      window={window}
+      columns={columns}
+    />
   );
 }
