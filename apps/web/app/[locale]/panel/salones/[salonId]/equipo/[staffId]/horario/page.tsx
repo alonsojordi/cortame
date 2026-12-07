@@ -1,6 +1,7 @@
 import { formatDate, type Weekday } from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { InfoTip } from "@/components/info-tip";
 import { WeekHoursForm } from "@/components/week-hours-form";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -28,10 +29,11 @@ export default async function StaffHoursPage({
   const staff = await getStaff(session, salon.id, staffId);
   if (!staff) notFound();
 
-  const [t, th, tStaff, salonHours, staffHours, timeOff, query] = await Promise.all([
+  const [t, th, tStaff, tCommon, salonHours, staffHours, timeOff, query] = await Promise.all([
     getTranslations("timeOff"),
     getTranslations("hours"),
     getTranslations("staff"),
+    getTranslations("common"),
     getSalonHours(session, salon.id),
     getStaffHours(session, salon.id, staff.id),
     listUpcomingTimeOff(session, salon.id, staff.id, salon.timeZone),
@@ -85,8 +87,9 @@ export default async function StaffHoursPage({
       </section>
 
       <section aria-labelledby="timeoff-title" className="stack">
-        <h2 id="timeoff-title">{t("listTitle")}</h2>
-        <p className="hint">{t("hint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={t("hint")}>
+          <h2 id="timeoff-title">{t("listTitle")}</h2>
+        </InfoTip>
         {timeOff.length === 0 ? (
           <p>{t("empty")}</p>
         ) : (

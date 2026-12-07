@@ -6,6 +6,7 @@ import {
 } from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { InfoTip } from "@/components/info-tip";
 import { WeekHoursForm } from "@/components/week-hours-form";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -30,10 +31,11 @@ export default async function SalonHoursPage({
   const salon = await getSalonAccess(session, salonId);
   if (!salon) notFound();
 
-  const [t, tc, tw, hours, window, closures, query] = await Promise.all([
+  const [t, tc, tw, tCommon, hours, window, closures, query] = await Promise.all([
     getTranslations("hours"),
     getTranslations("closures"),
     getTranslations("bookingWindow"),
+    getTranslations("common"),
     getSalonHours(session, salon.id),
     getBookingWindow(session, salon.id),
     listUpcomingClosures(session, salon.id, salon.timeZone),
@@ -69,10 +71,15 @@ export default async function SalonHoursPage({
       <h1>{t("title")}</h1>
 
       <section aria-labelledby="week-title" className="stack">
-        <h2 id="week-title">{t("weekTitle")}</h2>
+        {isOwner ? (
+          <InfoTip label={tCommon("moreInfo")} text={t("weekHint")}>
+            <h2 id="week-title">{t("weekTitle")}</h2>
+          </InfoTip>
+        ) : (
+          <h2 id="week-title">{t("weekTitle")}</h2>
+        )}
         {isOwner ? (
           <>
-            <p className="hint">{t("weekHint")}</p>
             <WeekHoursForm
               action={saveSalonHours}
               hidden={{ salonId: salon.id }}
@@ -100,8 +107,9 @@ export default async function SalonHoursPage({
       </section>
 
       <section aria-labelledby="window-title" className="stack">
-        <h2 id="window-title">{tw("title")}</h2>
-        <p className="hint">{tw("hint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={tw("hint")}>
+          <h2 id="window-title">{tw("title")}</h2>
+        </InfoTip>
         {isOwner ? (
           <form action={saveBookingWindow} className="stack">
             <input type="hidden" name="salonId" value={salon.id} />
@@ -162,8 +170,9 @@ export default async function SalonHoursPage({
       </section>
 
       <section aria-labelledby="closures-title" className="stack">
-        <h2 id="closures-title">{tc("title")}</h2>
-        <p className="hint">{tc("hint")}</p>
+        <InfoTip label={tCommon("moreInfo")} text={tc("hint")}>
+          <h2 id="closures-title">{tc("title")}</h2>
+        </InfoTip>
         {closures.length === 0 ? (
           <p>{tc("empty")}</p>
         ) : (
