@@ -5,7 +5,7 @@
 --   solapes, y se niega a ejecutarse sin el modo prueba.
 begin;
 
-select plan(28);
+select plan(30);
 
 -- Población de una dirección
 select is(app.salon_city('Carrer del Born 12, 07012 Palma'), 'Palma', 'quita el código postal');
@@ -105,9 +105,10 @@ update app.environment set test_mode = true;
 select app.demo_refresh();
 
 select is(
-  (select pg_catalog.count(*)::int from public.list_salons(null, true) where slug like 'demo-%'),
+  (select pg_catalog.count(*)::int from public.list_salons(null, true)
+   where slug like 'demo-%' and slug not like 'demo-manacor-%'),
   11,
-  'con el modo prueba salen las once peluquerías demo'
+  'con el modo prueba salen las once peluquerías demo inventadas (las de Manacor se cuentan aparte)'
 );
 select is(
   (select pg_catalog.count(*)::int from public.list_salons(null, false) where slug like 'demo-%'),
@@ -136,6 +137,7 @@ select ok(
     select 1
     from public.salons s
     where app.is_demo_salon(s.id)
+      and s.slug not like 'demo-manacor-%'
       and not exists (
         select 1 from public.appointments a
         where a.salon_id = s.id
@@ -143,7 +145,7 @@ select ok(
           and a.starts_at < timestamptz '2027-01-01 00:00+01'
       )
   ),
-  'todas las peluquerías demo tienen citas en diciembre de 2026'
+  'todas las peluquerías demo inventadas tienen citas en diciembre de 2026'
 );
 select ok(
   exists (select 1 from public.appointments a where a.starts_at >= timestamptz '2026-12-28 00:00+01'
@@ -168,6 +170,23 @@ select ok(
      and x.kind = 'active' and y.kind = 'active' and x.is_blocking and y.is_blocking
   ),
   'ningún profesional tiene dos citas a la vez'
+);
+
+-- Peluquerías de Manacor (nombres de OpenStreetMap): sin citas ni nombres de personas
+select is(
+  (select pg_catalog.count(*)::int from public.list_salons('Manacor', true) where slug like 'demo-manacor-%'),
+  18,
+  'la demo trae las dieciocho peluquerías de Manacor'
+);
+select ok(
+  not exists (
+    select 1 from public.appointments a join public.salons s on s.id = a.salon_id
+    where s.slug like 'demo-manacor-%'
+  )
+  and not exists (
+    select 1 from public.salons s where s.slug like 'demo-manacor-%' and s.name not like '% (demo)'
+  ),
+  'las de Manacor no tienen citas y todas llevan (demo)'
 );
 
 select * from finish();
