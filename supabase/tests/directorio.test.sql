@@ -175,8 +175,8 @@ select ok(
 -- Peluquerías de Manacor (nombres de OpenStreetMap): sin citas ni nombres de personas
 select is(
   (select pg_catalog.count(*)::int from public.list_salons('Manacor', true) where slug like 'demo-manacor-%'),
-  14,
-  'la demo trae las catorce peluquerías de Manacor'
+  18,
+  'la demo trae las dieciocho peluquerías de Manacor'
 );
 select ok(
   not exists (

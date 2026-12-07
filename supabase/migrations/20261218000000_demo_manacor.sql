@@ -3,8 +3,10 @@
 -- Fuente: © colaboradores de OpenStreetMap, licencia ODbL (https://www.openstreetmap.org/copyright).
 -- Consulta: etiqueta shop=hairdresser|barber dentro del límite administrativo de Manacor
 -- (descargada el 2026-12-07). De cada negocio solo se usa su nombre comercial y la zona.
--- Se dejan fuera: los que OpenStreetMap no tiene con nombre y los que llevan nombre y apellidos
--- de una persona (no se publican datos personales). Si OpenStreetMap añade alguno, se suma aquí.
+-- Cuatro de los 18 negocios no tienen nombre en OpenStreetMap: su nombre lo aportó Jordi tras
+-- mirarlo en el mapa (Lapsus, Bigudí, Peluquería Balear y Anita Nails&Beauty). Se dejan fuera dos
+-- sin nombre que Jordi no pudo identificar y dos con nombre y apellidos de una persona (no se
+-- publican datos personales). Si OpenStreetMap añade alguno, se suma aquí.
 --
 -- Todo lo demás es inventado: el equipo, los servicios, los precios, el horario y el teléfono. No
 -- hay citas: estos negocios no usan Cortame y la demo no debe dar a entender que sí.
@@ -34,7 +36,7 @@ begin
 
   select pg_catalog.array_agg(pg_catalog.format('de5a0000-0000-4000-8000-%s', pg_catalog.lpad(n::text, 12, '0'))::uuid)
   into v_ids
-  from pg_catalog.generate_series(12, 25) n;
+  from pg_catalog.generate_series(12, 29) n;
 
   delete from public.salons s where s.id = any (v_ids);
 
@@ -59,7 +61,11 @@ begin
     (22, 'V&M', 'v-m', 'Porto Cristo, 07680 Manacor'),
     (23, 'Varela', 'varela', 'Porto Cristo, 07680 Manacor'),
     (24, 'Azabaxe', 'azabaxe', 'Porto Cristo, 07680 Manacor'),
-    (25, 'Actualitat', 'actualitat', 'S''Illot, Manacor')
+    (25, 'Actualitat', 'actualitat', 'S''Illot, Manacor'),
+    (26, 'Lapsus', 'lapsus', 'Centro, 07500 Manacor'),
+    (27, 'Salón de peluquería y estética Bigudí', 'bigudi', 'Centro, 07500 Manacor'),
+    (28, 'Peluquería Balear', 'balear', 'Centro, 07500 Manacor'),
+    (29, 'Anita Nails&Beauty', 'anita-nails-beauty', 'Centro, 07500 Manacor')
   ) as x (n, name, slug, address);
 
   insert into public.memberships (salon_id, user_id, role)
