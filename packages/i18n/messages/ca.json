@@ -345,6 +345,15 @@
     "titleEdit": "Editar professional",
     "name": "Nom",
     "active": "Actiu (apareix a l'agenda i a les reserves)",
+    "color": "Color a l'agenda",
+    "colors": {
+      "0": "Verd blavós",
+      "1": "Blau",
+      "2": "Taronja",
+      "3": "Violeta",
+      "4": "Verd",
+      "5": "Rosa"
+    },
     "services": "Serveis que fa",
     "servicesHint": "Marca els serveis d'aquesta persona. Si triga més o menys del que s'indica, ajusta-ho: només canvia el temps amb tu, l'exposició no.",
     "noServices": "Encara no hi ha serveis. Els podràs assignar quan els creïs.",
@@ -686,6 +695,7 @@
     "summarySource": "Com es va demanar",
     "summaryEmail": "Correu electrònic",
     "call": "Trucar a {name}",
+    "whatsapp": "Escriure per WhatsApp a {name}",
     "status": {
       "pending": "Pendent de confirmar",
       "confirmed": "Confirmada",

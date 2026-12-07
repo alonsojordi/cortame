@@ -54,4 +54,43 @@ test.describe("equipo del salón (RF-11)", () => {
       "Desactivado",
     );
   });
+
+  test("cada profesional tiene su color en la agenda: se asigna solo y se puede cambiar", async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(60_000);
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonId = await createOwnedSalon(
+      page,
+      `equipo-color-${stamp}@example.com`,
+      `Barbería Color ${stamp}`,
+    );
+
+    // El primero recibe el primer color de la paleta; el segundo, el siguiente libre.
+    await page.goto(`/panel/salones/${salonId}/equipo/nuevo`);
+    await expect(page.getByRole("radio", { name: "Verde azulado" })).toBeChecked();
+    await expectNoA11yViolations(page);
+    await page.getByLabel("Nombre").fill("Toni");
+    await page.getByRole("button", { name: "Guardar profesional" }).click();
+    await expect(page.getByRole("status")).toHaveText("Profesional guardado.");
+
+    await page.goto(`/panel/salones/${salonId}/equipo/nuevo`);
+    await expect(page.getByRole("radio", { name: "Azul", exact: true })).toBeChecked();
+    await page.getByLabel("Nombre").fill("Marta");
+    // Marta elige naranja
+    await page.getByRole("radio", { name: "Naranja" }).check();
+    await page.getByRole("button", { name: "Guardar profesional" }).click();
+    await expect(page.getByRole("status")).toHaveText("Profesional guardado.");
+
+    // El color elegido se conserva al editar
+    await page.getByRole("link", { name: "Editar Marta" }).click();
+    await expect(page.getByRole("radio", { name: "Naranja" })).toBeChecked();
+    await expectNoA11yViolations(page);
+
+    // En la agenda, la cabecera de cada columna lleva su nombre (el color nunca va solo)
+    await page.goto(`/panel/salones/${salonId}/agenda`);
+    await expect(page.getByRole("heading", { level: 3, name: "Toni" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "Marta" })).toBeVisible();
+    await expect(page.locator("section.agenda-column.prof-2 .agenda-head")).toHaveText("Marta");
+  });
 });

@@ -345,6 +345,15 @@
     "titleEdit": "Editar profesional",
     "name": "Nombre",
     "active": "Activo (aparece en la agenda y en las reservas)",
+    "color": "Color en la agenda",
+    "colors": {
+      "0": "Verde azulado",
+      "1": "Azul",
+      "2": "Naranja",
+      "3": "Violeta",
+      "4": "Verde",
+      "5": "Rosa"
+    },
     "services": "Servicios que hace",
     "servicesHint": "Marca los servicios de esta persona. Si tarda más o menos de lo indicado, ajústalo: solo cambia el tiempo contigo, la exposición no.",
     "noServices": "Aún no hay servicios. Podrás asignarlos cuando los crees.",
@@ -686,6 +695,7 @@
     "summarySource": "Cómo se pidió",
     "summaryEmail": "Email",
     "call": "Llamar a {name}",
+    "whatsapp": "Escribir por WhatsApp a {name}",
     "status": {
       "pending": "Pendiente de confirmar",
       "confirmed": "Confirmada",

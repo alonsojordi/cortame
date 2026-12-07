@@ -1,4 +1,5 @@
 import "server-only";
+import { assignStaffColors } from "@cortame/core";
 import type { PanelSession } from "../auth/guard";
 import { uuidSchema } from "../salons/queries";
 import type { StaffFormValues } from "./actions";
@@ -7,15 +8,18 @@ export interface StaffRow {
   id: string;
   name: string;
   active: boolean;
+  /** Color elegido (0 a 5); null = automático. */
+  color: number | null;
   services: { serviceId: string; extraMinutes: number }[];
 }
 
-const STAFF_COLUMNS = "id, name, active, staff_services(service_id, extra_minutes)";
+const STAFF_COLUMNS = "id, name, active, color, staff_services(service_id, extra_minutes)";
 
 interface StaffRecord {
   id: string;
   name: string;
   active: boolean;
+  color: number | null;
   staff_services: { service_id: string; extra_minutes: number }[];
 }
 
@@ -24,6 +28,7 @@ function toRow(record: StaffRecord): StaffRow {
     id: record.id,
     name: record.name,
     active: record.active,
+    color: record.color,
     services: record.staff_services.map((s) => ({
       serviceId: s.service_id,
       extraMinutes: s.extra_minutes,
@@ -57,10 +62,16 @@ export async function getStaff(
   return data ? toRow(data) : null;
 }
 
-export function toStaffFormValues(staff: StaffRow): StaffFormValues {
+/** Color de cada profesional activo en la agenda (el elegido o el que le toca por orden). */
+export function staffColorMap(staff: StaffRow[]): Map<string, number> {
+  return assignStaffColors(staff.filter((s) => s.active));
+}
+
+export function toStaffFormValues(staff: StaffRow, color: number): StaffFormValues {
   return {
     name: staff.name,
     active: staff.active,
+    color: String(color),
     services: Object.fromEntries(staff.services.map((s) => [s.serviceId, String(s.extraMinutes)])),
   };
 }

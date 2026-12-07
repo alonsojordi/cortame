@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { activeMinutes, type ServicePhase } from "./service";
-import { EXTRA_MINUTES_OPTIONS, phasesForStaff, staffInviteSchema, staffSchema } from "./staff";
+import {
+  EXTRA_MINUTES_OPTIONS,
+  phasesForStaff,
+  staffColorSchema,
+  staffInviteSchema,
+  staffSchema,
+} from "./staff";
 
 const tinte: ServicePhase[] = [
   { kind: "active", durationMinutes: 20 },
@@ -97,5 +103,18 @@ describe("staffInviteSchema", () => {
     expect(staffInviteSchema.safeParse({ ...ids, staffId: "1", email: "m@e.es" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("staffColorSchema", () => {
+  it("acepta de 0 a 5, también como texto de un formulario", () => {
+    expect(staffColorSchema.parse("0")).toBe(0);
+    expect(staffColorSchema.parse("5")).toBe(5);
+    expect(staffColorSchema.parse(3)).toBe(3);
+  });
+  it("rechaza lo que no es de la paleta", () => {
+    for (const bad of ["6", "-1", "1.5", "azul", "", null]) {
+      expect(staffColorSchema.safeParse(bad).success, String(bad)).toBe(false);
+    }
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colors, darkColors } from "./index";
+import { colors, darkColors, staffColors } from "./index";
 import { contrastRatio, relativeLuminance } from "./contrast";
 
 const TOLERANCE = 0.05;
@@ -143,4 +143,19 @@ describe("relativeLuminance y validación de hex", () => {
       expect(() => contrastRatio("#FFFFFF", invalid)).toThrow(Error);
     },
   );
+});
+
+describe("colores de profesionales (05-diseno.md, agenda)", () => {
+  it("son distintos y superan 4,5:1 sobre el fondo claro", () => {
+    expect(new Set(staffColors.light).size).toBe(staffColors.light.length);
+    for (const hex of staffColors.light) {
+      expect(contrastRatio(hex, colors.toalla), hex).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+  it("son distintos y superan 4,5:1 sobre el fondo oscuro", () => {
+    expect(new Set(staffColors.dark).size).toBe(staffColors.dark.length);
+    for (const hex of staffColors.dark) {
+      expect(contrastRatio(hex, darkColors.fondo), hex).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });

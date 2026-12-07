@@ -96,7 +96,7 @@ test.describe("agenda del salón (RF-20)", () => {
     await expectNoA11yViolations(page);
     await page.getByRole("link", { name: "Todos", exact: true }).click();
     await expect(page.getByRole("link", { name: "Berta Ruiz" })).toBeVisible();
-    await expect(page.getByText("Con Marta")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Con Marta/ })).toBeVisible();
 
     // Ficha de la cita
     await page.getByRole("link", { name: "Ana López" }).click();
@@ -192,14 +192,170 @@ test.describe("agenda del salón (RF-20)", () => {
     await page.getByRole("link", { name: /Corte/ }).click();
     await expect(page.getByRole("button", { name: /Apuntar la cita a las 12:00/ })).toBeVisible();
 
-    // La semana usa el mismo calendario: una columna por día.
+    // La semana usa el mismo calendario en pantalla ancha: una columna por día.
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(
       `/panel/salones/${salonId}/agenda/semana?dia=${day.toString()}&profesional=todos`,
     );
     await expect(region.getByRole("heading", { level: 3 })).toHaveCount(7);
     await expect(page.getByRole("link", { name: /Ana López/ })).toBeVisible();
-    await expect(page.getByText("Con Marta")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Con Marta/ })).toBeVisible();
     await expectNoA11yViolations(page);
+  });
+
+  test("la semana es una lista por día en el móvil y una rejilla en escritorio (RF-20)", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Semana ${stamp}`;
+    const salonId = await createOwnedSalon(page, `semana-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni", "Marta"],
+    });
+    const [toni, marta] = staffIds;
+    const day = nextWorkingDay();
+    // Dos citas a la vez en la misma hora: en la rejilla se encogerían.
+    for (const [staff, name, phone] of [
+      [toni, "Ana López", "+34600112233"],
+      [marta, "Berta Ruiz", "+34600445566"],
+    ] as const) {
+      await rpc("book_appointment", {
+        p_salon_id: salonId,
+        p_service_id: serviceId,
+        p_staff_ids: [staff],
+        p_starts_at: at(day, "13:00"),
+        p_client_name: name,
+        p_client_phone: phone,
+        p_client_email: `${phone.slice(1)}@example.com`,
+      });
+    }
+    const url = `/panel/salones/${salonId}/agenda/semana?dia=${day.toString()}&profesional=todos`;
+
+    // Móvil: un día debajo de otro, con la hora entera y el nombre completo
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(url);
+    await expect(page.getByRole("region", { name: "Calendario" })).toBeHidden();
+    const list = page.locator(".week-list-only");
+    await expect(list.getByRole("heading", { level: 2 })).toHaveCount(7);
+    const ana = list.getByRole("link", { name: /Ana López/ });
+    await expect(ana).toContainText("13:00");
+    await expect(ana).toContainText("Con Toni");
+    const box = await ana.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await expect(list.getByRole("link", { name: /Berta Ruiz/ })).toContainText("Con Marta");
+    // Nada se sale de la pantalla hacia los lados
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      375,
+    );
+    await expectNoA11yViolations(page);
+    await ana.click();
+    await expect(page.getByRole("heading", { level: 1, name: "Ana López" })).toBeVisible();
+
+    // Escritorio: la rejilla de siempre
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(url);
+    await expect(page.locator(".week-list-only")).toBeHidden();
+    await expect(page.getByRole("region", { name: "Calendario" })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test("las citas de la agenda llevan el color y el nombre de su profesional", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Colores ${stamp}`;
+    const salonId = await createOwnedSalon(page, `colores-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni", "Marta"],
+    });
+    const [, marta] = staffIds;
+    const day = nextWorkingDay();
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [marta],
+      p_starts_at: at(day, "10:00"),
+      p_client_name: "Berta Ruiz",
+      p_client_phone: "+34600445566",
+      p_client_email: "600445566@example.com",
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    // Toni es el primero (color 0) y Marta el segundo (color 1); cada columna dice su nombre
+    await expect(page.locator("section.agenda-column.prof-0 .agenda-head")).toHaveText("Toni");
+    await expect(page.locator("section.agenda-column.prof-1 .agenda-head")).toHaveText("Marta");
+    await expect(
+      page.locator("section.prof-1").getByRole("link", { name: /Berta Ruiz/ }),
+    ).toBeVisible();
+    // El servicio se ve en la propia cita (bloque de 30 minutos o más), no solo para lectores
+    const appt = page.locator("section.prof-1").getByRole("link", { name: /Berta Ruiz/ });
+    await expect(appt.locator(".agenda-service").first()).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test("la ficha de la cita muestra el teléfono legible y escribe por WhatsApp a un móvil", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Ficha ${stamp}`;
+    const salonId = await createOwnedSalon(page, `ficha-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    const [toni] = staffIds;
+    const day = nextWorkingDay();
+    const book = (time: string, name: string, phone: string) =>
+      rpc("book_appointment", {
+        p_salon_id: salonId,
+        p_service_id: serviceId,
+        p_staff_ids: [toni],
+        p_starts_at: at(day, time),
+        p_client_name: name,
+        p_client_phone: phone,
+        p_client_email: `${phone.slice(1)}@example.com`,
+      });
+    await book("10:00", "Ana López", "+34600112233");
+    await book("12:00", "Fija Gómez", "+34971112233");
+
+    // Próximas citas: toda la fila abre la ficha, con una zona táctil de 44 px
+    await page.goto(`/panel/salones/${salonId}/citas`);
+    await expect(page.getByText("Tu enlace de reservas")).toHaveCount(0);
+    const row = page.getByRole("listitem").filter({ hasText: "Ana López" });
+    expect((await row.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await expect(row.getByRole("link", { name: /Llamar a Ana López/ })).toHaveAttribute(
+      "href",
+      "tel:+34600112233",
+    );
+    await expectNoA11yViolations(page);
+    await row.getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "Ana López" })).toBeVisible();
+
+    // Ficha: teléfono con espacios y WhatsApp solo para móviles
+    await expect(page.getByTestId("client-phone")).toHaveText("600 11 22 33");
+    await expect(
+      page.getByRole("link", { name: "Escribir por WhatsApp a Ana López" }),
+    ).toHaveAttribute("href", "https://wa.me/34600112233");
+    const back = page.getByRole("link", { name: "Volver a la agenda" });
+    expect((await back.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await expectNoA11yViolations(page);
+
+    // Un fijo no tiene WhatsApp
+    await page.goto(`/panel/salones/${salonId}/citas`);
+    await page
+      .getByRole("listitem")
+      .filter({ hasText: "Fija Gómez" })
+      .getByRole("link")
+      .first()
+      .click();
+    await expect(page.getByTestId("client-phone")).toHaveText("971 11 22 33");
+    await expect(page.getByRole("link", { name: /WhatsApp/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Llamar a Fija Gómez" })).toBeVisible();
   });
 
   test("funciona en árabe, de derecha a izquierda y en modo oscuro", async ({ page }, testInfo) => {
