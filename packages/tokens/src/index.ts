@@ -18,6 +18,15 @@ export const darkColors = {
   error: "#FF7A70",
 } as const;
 
+/**
+ * Colores de los profesionales en la agenda (RF-20, RF-11). Seis, que se asignan por orden;
+ * todos superan 4,5:1 sobre el fondo de su modo. El color nunca va solo: lo acompaña el nombre.
+ */
+export const staffColors = {
+  light: ["#0F6E6E", "#2B5FA8", "#B4501E", "#7A4AA8", "#4F7A1E", "#A8325E"],
+  dark: ["#3CC2BF", "#7BA7E8", "#E8935F", "#C39AE8", "#9CC85A", "#E8799F"],
+} as const;
+
 /** Escala modular 1,25 sobre 16 px. Valores en rem redondeados a 4 decimales. */
 export const fontSize = {
   "-2": "0.64rem",

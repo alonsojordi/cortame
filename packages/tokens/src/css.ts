@@ -1,4 +1,13 @@
-import { colors, darkColors, fontFamily, fontSize, minTarget, radius, space } from "./index.ts";
+import {
+  colors,
+  darkColors,
+  fontFamily,
+  fontSize,
+  minTarget,
+  radius,
+  space,
+  staffColors,
+} from "./index.ts";
 
 function toKebab(name: string): string {
   return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
@@ -25,6 +34,7 @@ export function cssVariables(): string {
     `  --color-texto: ${colors.acero};`,
     `  --color-acento: ${colors.desinfectanteTexto};`,
     `  --color-error: ${colors.alerta};`,
+    ...staffColors.light.map((hex, i) => `  --color-prof-${i}: ${hex};`),
   ];
 
   const dark = [
@@ -32,6 +42,7 @@ export function cssVariables(): string {
     `  --color-texto: ${darkColors.texto};`,
     `  --color-acento: ${darkColors.acento};`,
     `  --color-error: ${darkColors.error};`,
+    ...staffColors.dark.map((hex, i) => `  --color-prof-${i}: ${hex};`),
   ];
 
   return [":root {", ...root, "}", "", ':root[data-theme="dark"] {', ...dark, "}", ""].join("\n");

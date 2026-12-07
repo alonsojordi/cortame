@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
-import { listStaff } from "@/server/staff/queries";
+import { listStaff, staffColorMap } from "@/server/staff/queries";
 
 export default async function TeamPage({
   params,
@@ -23,6 +23,7 @@ export default async function TeamPage({
     searchParams,
   ]);
   const isOwner = salon.role === "owner";
+  const colors = staffColorMap(staff);
 
   return (
     <>
@@ -52,7 +53,10 @@ export default async function TeamPage({
         <ul className="service-list">
           {staff.map((person) => (
             <li key={person.id}>
-              <p className="service-name">
+              <p
+                className={`service-name${colors.has(person.id) ? ` prof-${colors.get(person.id)}` : ""}`}
+              >
+                {colors.has(person.id) ? <span className="staff-dot" aria-hidden="true" /> : null}
                 {isOwner ? (
                   <Link
                     href={`/panel/salones/${salon.id}/equipo/${person.id}`}

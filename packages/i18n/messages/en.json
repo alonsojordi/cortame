@@ -345,6 +345,15 @@
     "titleEdit": "Edit team member",
     "name": "Name",
     "active": "Active (shown in the calendar and in bookings)",
+    "color": "Colour in the calendar",
+    "colors": {
+      "0": "Teal",
+      "1": "Blue",
+      "2": "Orange",
+      "3": "Purple",
+      "4": "Green",
+      "5": "Pink"
+    },
     "services": "Services they do",
     "servicesHint": "Tick this person's services. If they take more or less time than listed, adjust it: only the hands-on time changes, not the processing time.",
     "noServices": "There are no services yet. You can assign them once you create them.",
@@ -686,6 +695,7 @@
     "summarySource": "How it was booked",
     "summaryEmail": "Email",
     "call": "Call {name}",
+    "whatsapp": "Message {name} on WhatsApp",
     "status": {
       "pending": "Waiting for confirmation",
       "confirmed": "Confirmed",

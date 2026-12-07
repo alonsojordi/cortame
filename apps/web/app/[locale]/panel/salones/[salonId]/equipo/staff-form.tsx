@@ -1,11 +1,20 @@
 "use client";
 
-import { EXTRA_MINUTES_OPTIONS } from "@cortame/core";
+import { EXTRA_MINUTES_OPTIONS, STAFF_COLOR_COUNT } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
 import { ErrorSummary } from "@/components/form/error-summary";
 import { saveStaff, type StaffFormState, type StaffFormValues } from "@/server/staff/actions";
+
+const COLOR_NAMES = [
+  "colors.0",
+  "colors.1",
+  "colors.2",
+  "colors.3",
+  "colors.4",
+  "colors.5",
+] as const;
 
 export function StaffForm({
   salonId,
@@ -90,6 +99,27 @@ export function StaffForm({
         <input id="active" name="active" type="checkbox" defaultChecked={values.active} />
         <label htmlFor="active">{t("active")}</label>
       </div>
+
+      <fieldset className="color-choice">
+        <legend>{t("color")}</legend>
+        <ul className="color-list">
+          {Array.from({ length: STAFF_COLOR_COUNT }, (_, i) => (
+            <li key={i} className={`prof-${i}`}>
+              <input
+                id={`color-${i}`}
+                name="color"
+                type="radio"
+                value={String(i)}
+                defaultChecked={values.color === String(i)}
+              />
+              <label htmlFor={`color-${i}`}>
+                <span className="staff-dot" aria-hidden="true" />
+                {t(COLOR_NAMES[i] ?? "colors.0")}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </fieldset>
 
       <fieldset className="phases" aria-describedby="services-hint">
         <legend>{t("services")}</legend>

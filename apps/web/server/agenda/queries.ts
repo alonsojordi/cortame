@@ -1,5 +1,6 @@
 import "server-only";
 import {
+  assignStaffColors,
   parseTstzRange,
   Temporal,
   weeklyRangesOnDate,
@@ -37,6 +38,8 @@ export interface AgendaAppointment {
 export interface AgendaStaff {
   id: string;
   name: string;
+  /** Color en la agenda: número de la paleta (0 a 5). */
+  color: number;
   /** Ese día: tramos en que trabaja, según su horario o el del salón. */
   open: Interval[];
   /** Ese día: ausencias. */
@@ -117,7 +120,7 @@ export async function getAgendaDay(
     [
       session.supabase
         .from("staff")
-        .select("id, name, custom_hours, user_id")
+        .select("id, name, color, custom_hours, user_id")
         .eq("salon_id", salon.id)
         .eq("active", true)
         .order("sort_order")
@@ -146,6 +149,7 @@ export async function getAgendaDay(
   const hours = hoursResult.data ?? [];
   const salonHours = hours.filter((h) => h.staff_id === null).map(toWeeklyRange);
 
+  const colors = assignStaffColors(staffResult.data ?? []);
   const staff: AgendaStaff[] = (staffResult.data ?? []).map((member) => {
     const weekly = member.custom_hours
       ? hours.filter((h) => h.staff_id === member.id).map(toWeeklyRange)
@@ -153,6 +157,7 @@ export async function getAgendaDay(
     return {
       id: member.id,
       name: member.name,
+      color: colors.get(member.id) ?? 0,
       open: closed ? [] : weeklyRangesOnDate(date, weekly, salon.timeZone),
       timeOff: (timeOffResult.data ?? [])
         .filter((t) => t.staff_id === member.id)

@@ -104,7 +104,9 @@ Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las ho
 2. **Selector de hora** (propuesta B3, elegida por Jordi el 2026-11-30): arriba el hueco más próximo con un botón; después los días con cuántas horas libres quedan ("8 libres", "completo", "cerrado"); y, para el día elegido, una rejilla por horas partida en mañana y tarde, con cada hora en una fila de cuatro cuartos: libre con borde y texto de acento, ocupada con borde discontinuo y tachada, y la hora elegida con fondo `hueco`.
 3. **Confirmación:** la hora reservada, grande y como hora elegida; botón "Añadir al calendario".
 4. **Modo silla:** "Ahora" y "Siguiente" a pantalla completa, botones de llegada, fin, no presentado y retraso, todos a una mano.
-5. **Agenda semanal:** rejilla por profesional con su color; las fases de exposición se ven rayadas (el profesional queda libre).
+5. **Agenda semanal:** rejilla por profesional con su color; las fases de exposición se ven rayadas (el profesional queda libre). En el móvil (menos de 768 px) la semana es una lista por día, con la hora grande (ADR 0033).
+
+**Color de los profesionales** (ADR 0033): seis colores fijos (`staffColors` en `packages/tokens`, `--color-prof-0` a `--color-prof-5`), todos con al menos 4,5:1 sobre el fondo. Es un punto junto al nombre y el filo de la cita; el nombre siempre va escrito.
 
 ## 10. Lista de control anti-plantilla
 Revisar en cada pantalla antes de dar por buena:
