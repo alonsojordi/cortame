@@ -192,7 +192,12 @@ export default async function NewAppointmentPage({
               <li key={s.id}>
                 <Link
                   className="chip"
-                  href={href({ servicio: s.id, profesional: keepStaff, dia: step.dia })}
+                  href={href({
+                    servicio: s.id,
+                    profesional: keepStaff,
+                    dia: step.dia,
+                    hora: step.hora,
+                  })}
                   {...(s.id === service?.id ? { "aria-current": "true" as const } : {})}
                 >
                   {s.name}
