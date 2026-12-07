@@ -35,6 +35,10 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Nuevo servicio" })).toBeVisible();
     await expectNoA11yViolations(page);
     await page.getByLabel("Nombre").fill("Tinte completo");
+    // La ayuda del precio está tras una «i» y no se ve hasta abrirla.
+    await expect(page.getByText("Por ejemplo, 15 o 12,50.")).toBeHidden();
+    await page.getByRole("button", { name: "Más información" }).click();
+    await expect(page.getByText("Por ejemplo, 15 o 12,50.")).toBeVisible();
     await page.getByLabel("Precio en euros (opcional)").fill("35,5");
     await page.getByLabel("Duración de la fase 1").fill("30");
     await page.getByRole("button", { name: "Añadir fase" }).click();

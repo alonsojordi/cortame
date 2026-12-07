@@ -69,7 +69,6 @@ export default async function ServicesPage({
           {isOwner ? (
             <section aria-labelledby="templates-title" className="stack">
               <h2 id="templates-title">{t("templatesTitle")}</h2>
-              <p className="hint">{t("templatesHint")}</p>
               {SALON_KINDS.map((kind) => (
                 <form key={kind} action={applyServiceTemplate}>
                   <input type="hidden" name="salonId" value={salon.id} />

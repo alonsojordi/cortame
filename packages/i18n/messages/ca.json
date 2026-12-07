@@ -242,7 +242,6 @@
     "new": "Crear un servei",
     "empty": "Encara no hi ha serveis. Comença amb una plantilla o crea el primer.",
     "templatesTitle": "Començar amb una plantilla",
-    "templatesHint": "Afegeix els serveis més habituals amb preus orientatius. Revisa'ls després: són teus.",
     "applyTemplate": "Fer servir la plantilla de {kind}",
     "kinds": {
       "peluqueria": "perruqueria",
@@ -703,7 +702,6 @@
     },
     "new": "Nova cita",
     "newTitle": "Nova cita",
-    "newHint": "Per a una cita per telèfon o per a algú que arriba al saló.",
     "chooseService": "Quin servei?",
     "chooseStaff": "Amb qui?",
     "chooseTime": "Quin dia i a quina hora?",
