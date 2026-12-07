@@ -105,14 +105,14 @@ export function StaffForm({
         <ul className="color-list">
           {Array.from({ length: STAFF_COLOR_COUNT }, (_, i) => (
             <li key={i} className={`prof-${i}`}>
-              <input
-                id={`color-${i}`}
-                name="color"
-                type="radio"
-                value={String(i)}
-                defaultChecked={values.color === String(i)}
-              />
               <label htmlFor={`color-${i}`}>
+                <input
+                  id={`color-${i}`}
+                  name="color"
+                  type="radio"
+                  value={String(i)}
+                  defaultChecked={values.color === String(i)}
+                />
                 <span className="staff-dot" aria-hidden="true" />
                 {t(COLOR_NAMES[i] ?? "colors.0")}
               </label>

@@ -96,7 +96,7 @@ test.describe("agenda del salón (RF-20)", () => {
     await expectNoA11yViolations(page);
     await page.getByRole("link", { name: "Todos", exact: true }).click();
     await expect(page.getByRole("link", { name: "Berta Ruiz" })).toBeVisible();
-    await expect(page.getByText("Con Marta")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Con Marta/ })).toBeVisible();
 
     // Ficha de la cita
     await page.getByRole("link", { name: "Ana López" }).click();
@@ -199,7 +199,7 @@ test.describe("agenda del salón (RF-20)", () => {
     );
     await expect(region.getByRole("heading", { level: 3 })).toHaveCount(7);
     await expect(page.getByRole("link", { name: /Ana López/ })).toBeVisible();
-    await expect(page.getByText("Con Marta")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Con Marta/ })).toBeVisible();
     await expectNoA11yViolations(page);
   });
 

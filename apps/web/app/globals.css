@@ -1663,33 +1663,26 @@ a.agenda-slot:hover {
   margin: var(--space-2) 0 0;
   list-style: none;
 }
-.color-list li {
-  position: relative;
-}
-.color-list input {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
 .color-list label {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-block-size: var(--min-target);
   padding-inline: var(--space-3);
   border: 2px solid var(--color-borde-campo);
   border-radius: var(--radius-pildora);
+  cursor: pointer;
 }
-.color-list input:checked + label {
+.color-list label:has(input:checked) {
   border-color: var(--prof);
   font-weight: 700;
 }
-.color-list input:focus-visible + label {
+.color-list label:has(input:focus-visible) {
   outline: 3px solid var(--color-texto);
   outline-offset: 2px;
+}
+.color-list .staff-dot {
+  margin-inline-end: 0;
 }
 /* Semana: lista por día en el móvil, rejilla desde 48 rem (768 px). */
 .week-grid-only {

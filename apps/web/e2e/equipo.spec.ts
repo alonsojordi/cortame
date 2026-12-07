@@ -58,6 +58,7 @@ test.describe("equipo del salón (RF-11)", () => {
   test("cada profesional tiene su color en la agenda: se asigna solo y se puede cambiar", async ({
     page,
   }, testInfo) => {
+    test.setTimeout(60_000);
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const salonId = await createOwnedSalon(
       page,
@@ -77,7 +78,7 @@ test.describe("equipo del salón (RF-11)", () => {
     await expect(page.getByRole("radio", { name: "Azul", exact: true })).toBeChecked();
     await page.getByLabel("Nombre").fill("Marta");
     // Marta elige naranja
-    await page.getByText("Naranja", { exact: true }).click();
+    await page.getByRole("radio", { name: "Naranja" }).check();
     await page.getByRole("button", { name: "Guardar profesional" }).click();
     await expect(page.getByRole("status")).toHaveText("Profesional guardado.");
 

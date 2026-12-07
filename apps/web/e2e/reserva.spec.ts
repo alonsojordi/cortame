@@ -135,8 +135,11 @@ test.describe("reserva pública (RF-31)", () => {
       "href",
       "tel:+34600112233",
     );
-    await expect(page.getByText(`/s/${slug}`)).toBeVisible();
+    // Toda la fila abre la ficha de la cita; el enlace de reservas ya no se repite aquí.
+    await expect(page.getByText(`/s/${slug}`)).toHaveCount(0);
     await expectNoA11yViolations(page);
+    await appointment.getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "Ana López" })).toBeVisible();
   });
 
   test("dos personas a la vez en el mismo hueco: una reserva y la otra elige otro", async ({
