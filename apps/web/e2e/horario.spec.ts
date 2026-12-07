@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { createOwnedSalon, expectNoA11yViolations, openInfoTip, openSalonMenu } from "./helpers";
 
 test.describe("horario del salón y días de cierre (RF-05)", () => {
   test("viene con L-S de 9:30 a 20:00, se cambia con descanso a mediodía y se añaden cierres", async ({
@@ -19,7 +19,7 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     // Las ayudas están tras una «i»: no se ven hasta abrirla.
     const weekHelp = page.getByText("Marca los días que abres y a qué hora.");
     await expect(weekHelp).toBeHidden();
-    await page.getByRole("button", { name: "Más información" }).first().click();
+    await openInfoTip(page);
     await expect(weekHelp).toBeVisible();
 
     // Horario por defecto: de lunes a sábado, de 9:30 a 20:00; domingo cerrado.

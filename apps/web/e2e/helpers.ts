@@ -235,3 +235,15 @@ export async function chooseDarkMode(page: Page) {
     .context()
     .addCookies([{ name: "cortame_tema", value: "dark", domain: "localhost", path: "/" }]);
 }
+
+/**
+ * Abre una «i» de ayuda. Reintenta hasta que quede abierta: si se pulsa antes de que la página
+ * esté lista, el primer clic no hace nada.
+ */
+export async function openInfoTip(page: Page, index = 0) {
+  const button = page.getByRole("button", { name: "Más información" }).nth(index);
+  await expect(async () => {
+    if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+}
