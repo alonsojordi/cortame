@@ -25,7 +25,6 @@ export function ClientList({ salonId, rows }: { salonId: string; rows: ClientLis
   const t = useTranslations("clients");
   const [query, setQuery] = useState("");
   const inputId = useId();
-  const hintId = useId();
   const visible = searchClients(
     rows.filter((r) => query.trim() === "" || !r.erased),
     query,
@@ -35,9 +34,6 @@ export function ClientList({ salonId, rows }: { salonId: string; rows: ClientLis
     <>
       <div className="field" role="search">
         <label htmlFor={inputId}>{t("searchLabel")}</label>
-        <p id={hintId} className="hint">
-          {t("searchHint")}
-        </p>
         <input
           id={inputId}
           type="search"
@@ -46,7 +42,6 @@ export function ClientList({ salonId, rows }: { salonId: string; rows: ClientLis
           maxLength={80}
           autoComplete="off"
           enterKeyHint="search"
-          aria-describedby={hintId}
         />
       </div>
 

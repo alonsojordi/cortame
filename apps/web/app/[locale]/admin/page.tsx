@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { AdminSettingsForm } from "@/components/admin-settings-form";
+import { InfoTip } from "@/components/info-tip";
 import { Link } from "@/i18n/navigation";
 import { savePlatformSettings } from "@/server/admin/actions";
 import { getPlatformSettings } from "@/server/admin/settings";
@@ -21,8 +22,9 @@ async function databaseTestMode(): Promise<boolean> {
 export default async function AdminPage() {
   // Sesión, correo de administración y MFA (ADR 0006). Si no, 404 o a la MFA.
   await requirePlatformAdmin();
-  const [t, format, overview, dbTestMode, settings] = await Promise.all([
+  const [t, tCommon, format, overview, dbTestMode, settings] = await Promise.all([
     getTranslations("admin"),
+    getTranslations("common"),
     getFormatter(),
     getAdminOverview(),
     databaseTestMode(),
@@ -34,11 +36,12 @@ export default async function AdminPage() {
   return (
     <>
       <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
 
       {/* Solo para consultar: se cambia en Vercel y en el workflow de Supabase (ADR 0010). */}
       <section aria-labelledby="test-mode-title">
-        <h2 id="test-mode-title">{t("testMode.title")}</h2>
+        <InfoTip label={tCommon("moreInfo")} text={t("testMode.hint")}>
+          <h2 id="test-mode-title">{t("testMode.title")}</h2>
+        </InfoTip>
         <dl className="stats">
           <div>
             <dt>{t("testMode.web")}</dt>
@@ -54,7 +57,6 @@ export default async function AdminPage() {
             {t("testMode.mismatch")}
           </p>
         ) : null}
-        <p className="hint">{t("testMode.hint")}</p>
       </section>
 
       <section aria-labelledby="settings-title">

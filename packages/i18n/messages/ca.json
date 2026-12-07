@@ -367,7 +367,6 @@
   "admin": {
     "link": "Administració de la plataforma",
     "title": "Administració",
-    "intro": "Resum de Cortame. Per protecció de dades, aquí no es mostren correus ni dades dels clients de cada saló.",
     "accounts": "Comptes",
     "salons": "Salons",
     "tableCaption": "Salons donats d'alta, del més recent al més antic",
@@ -1073,7 +1072,6 @@
     "back": "Clients",
     "backToFile": "Tornar a la fitxa",
     "searchLabel": "Cerca per nom o telèfon",
-    "searchHint": "Tant se val si escrius en majúscules o sense accents.",
     "empty": "Encara no hi ha clients. Apareixen aquí quan algú reserva o quan apuntes una cita.",
     "noResults": "Cap client coincideix amb «{query}».",
     "count": "{count, plural, one {# client} other {# clients}}",

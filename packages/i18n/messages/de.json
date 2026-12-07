@@ -367,7 +367,6 @@
   "admin": {
     "link": "Plattformverwaltung",
     "title": "Verwaltung",
-    "intro": "Überblick über Cortame. Aus Datenschutzgründen werden hier keine E-Mails und keine Kundendaten der Salons angezeigt.",
     "accounts": "Konten",
     "salons": "Salons",
     "tableCaption": "Angemeldete Salons, die neuesten zuerst",
@@ -1073,7 +1072,6 @@
     "back": "Kunden",
     "backToFile": "Zurück zur Akte",
     "searchLabel": "Nach Name oder Telefon suchen",
-    "searchHint": "Groß- und Kleinschreibung und Akzente spielen keine Rolle.",
     "empty": "Noch keine Kunden. Sie erscheinen hier, sobald jemand bucht oder du einen Termin einträgst.",
     "noResults": "Kein Kunde passt zu „{query}“.",
     "count": "{count, plural, one {# Kunde} other {# Kunden}}",
