@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { clientPage, fillDetails, randomIp, seedBookableSalon } from "./booking-helpers";
+import { clientPage, fillDetails, randomIp, rest, seedBookableSalon } from "./booking-helpers";
 import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
 
 /**
@@ -118,6 +118,8 @@ test.describe("reserva pública (RF-31)", () => {
       ),
     ).toBeVisible();
 
+    // El salón tiene teléfono desde ahora (la portada de arriba se comprobó sin él).
+    await rest(`salons?id=eq.${salonId}`, { method: "PATCH", body: { phone: "+34931112233" } });
     await fillDetails(client, "Ana López", "600 11 22 33");
     await client.getByRole("button", { name: `Reservar a las ${time}` }).click();
 
