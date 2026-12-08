@@ -1,7 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { startTransition, useActionState, useEffect, useId, useRef, type FormEvent } from "react";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { solveChallenge, type PowChallenge } from "@/lib/proof-of-work";
 import { bookAppointment, type BookingField, type BookingState } from "@/server/booking/actions";
 import { Link } from "@/i18n/navigation";
@@ -54,6 +62,9 @@ export function BookingForm(props: Props) {
     };
   }, [challenge]);
 
+  // Si ya escribió el email (al enviar), el error «móvil o email, al menos uno» no marca el móvil.
+  const [emailFilled, setEmailFilled] = useState(false);
+
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -61,11 +72,15 @@ export function BookingForm(props: Props) {
     startTransition(async () => {
       await solvingRef.current;
       const data = new FormData(form, submitter);
+      setEmailFilled(String(data.get("email") ?? "").trim() !== "");
       action(data);
     });
   };
 
-  const invalid = state.status === "invalid" ? state.fields : [];
+  const reported = state.status === "invalid" ? state.fields : [];
+  // «Móvil o email, al menos uno» no se muestra si ya escribió el email: su propio error basta.
+  const withoutContact = reported.filter((field) => field !== "contact");
+  const invalid = emailFilled && withoutContact.length > 0 ? withoutContact : reported;
   const errorId = (field: BookingField) => `${id}-${field}-error`;
   const fieldProps = (field: BookingField) => ({
     "aria-invalid": invalid.includes(field) ? true : undefined,

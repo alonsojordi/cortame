@@ -16,6 +16,7 @@ import type { PowChallenge } from "../../lib/proof-of-work";
 import { sendAppointmentEmail } from "../email/appointment-emails";
 import { notifyAppointment } from "../push/send";
 import { createSupabaseAdminClient } from "../supabase/admin";
+import { markNewAppointment } from "../manage/new-appointment";
 import { managePath } from "../manage/paths";
 import { rememberAppointment } from "../manage/my-appointments";
 import { newManageToken } from "../manage/token";
@@ -223,9 +224,8 @@ async function bookCombo(
   after(() => sendAppointmentEmail("confirmed", appointmentId, token));
   after(() => notifyAppointment("booked", appointmentId));
   await rememberAppointment(token);
-  redirect(
-    managePath(locale, token, "", { nueva: "1", sinemail: request.email ? undefined : "1" }),
-  );
+  await markNewAppointment(locale, token, Boolean(request.email));
+  redirect(managePath(locale, token));
 }
 
 async function book(
@@ -284,7 +284,6 @@ async function book(
   // La página del enlace hace de confirmación: así el cliente ya tiene a mano cómo
   // cambiar o cancelar, llegue o no el correo.
   await rememberAppointment(token);
-  redirect(
-    managePath(locale, token, "", { nueva: "1", sinemail: request.email ? undefined : "1" }),
-  );
+  await markNewAppointment(locale, token, Boolean(request.email));
+  redirect(managePath(locale, token));
 }
