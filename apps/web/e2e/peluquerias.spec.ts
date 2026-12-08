@@ -40,6 +40,12 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     // La población sale con su número de salones visibles: el oculto no cuenta.
     const chip = client.getByRole("link", { name: `${city} (2)` });
     await expect(chip).toBeVisible();
+    // Sin título «Todas» repetido (ya está la ficha marcada) y con ayuda dentro del buscador.
+    await expect(client.getByRole("heading", { name: "Todas" })).toHaveCount(0);
+    await expect(client.getByLabel("Nombre del salón o población")).toHaveAttribute(
+      "placeholder",
+      "Nombre o población",
+    );
     await expectNoA11yViolations(client);
 
     await chip.click();
@@ -55,6 +61,37 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     await items.first().getByRole("link").first().click();
     await expect(client.getByRole("heading", { level: 1, name: "Elige servicio" })).toBeVisible();
     await expect(client.getByText(first)).toBeVisible();
+  });
+
+  test("los salones con hueco libre salen antes que los que no tienen horas que enseñar", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const city = `Orden ${testInfo.project.name} ${Date.now()}`;
+    // «Aaa» va antes por orden alfabético, pero no tiene servicios: sin hueco que enseñar.
+    const [empty] = await rest<{ id: string }[]>("salons", {
+      method: "POST",
+      body: {
+        name: `Aaa Sin horas ${stamp}`,
+        slug: `aaa-sin-horas-${stamp}`.toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+      },
+    });
+    const bookable = await seedBookableSalon({ name: `Orden ${stamp} Zeta`, staff: ["Toni"] });
+    for (const id of [empty?.id, bookable.salonId]) {
+      await rest(`salons?id=eq.${id}`, {
+        method: "PATCH",
+        body: { listed: true, address: `Carrer Major 1, 08001 ${city}` },
+      });
+    }
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto(`/?ciudad=${encodeURIComponent(city)}`);
+    const items = client.getByRole("region", { name: city }).locator("li.salon-result");
+    await expect(items).toHaveCount(2);
+    await expect(items.first()).toContainText(`Orden ${stamp} Zeta`);
+    await expect(items.first()).toContainText("Primer hueco");
+    await expect(items.last()).toContainText("Aaa Sin horas");
   });
 
   test("en modo prueba salen las peluquerías demo de Mallorca y Barcelona", async ({ page }) => {

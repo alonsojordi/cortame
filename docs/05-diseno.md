@@ -131,3 +131,7 @@ Revisar en cada pantalla antes de dar por buena:
 - Cabecera de una línea en los pasos 2 y 3; la tarjeta completa solo en el paso 1, con «Más información» plegada.
 - El servicio se marca (círculo) antes de reservar; sin marcar, el botón fijo está desactivado.
 - Filas de la rejilla de horas sin etiqueta repetida; mañana y tarde como enlaces de salto.
+
+## Listado de peluquerías (ADR 0038)
+- Sin títulos repetidos con las fichas de población; el buscador lleva ayuda dentro del campo además de su etiqueta.
+- Los salones con «Primer hueco» salen antes que los que no tienen hueco que enseñar.

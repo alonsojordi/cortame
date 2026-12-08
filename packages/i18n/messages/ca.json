@@ -824,6 +824,7 @@
     "metaTitle": "Busca la teva perruqueria",
     "title": "Busca la teva perruqueria",
     "label": "Nom del saló o població",
+    "placeholder": "Nom o població",
     "submit": "Cercar",
     "results": "Resultats",
     "tooShort": "Escriu almenys 2 lletres per cercar.",

@@ -824,6 +824,7 @@
     "metaTitle": "Find your salon",
     "title": "Find your salon",
     "label": "Salon name or town",
+    "placeholder": "Name or town",
     "submit": "Search",
     "results": "Results",
     "tooShort": "Type at least 2 letters to search.",

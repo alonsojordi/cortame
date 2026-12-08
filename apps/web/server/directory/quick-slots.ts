@@ -3,7 +3,7 @@ import { getBookingSalon, getQuickSlots, type QuickSlots } from "../booking/quer
 import type { DirectorySalon } from "./queries";
 
 /** Salones con vista rápida por página: cada uno cuesta unas consultas, así que hay tope. */
-export const QUICK_SLOTS_LIMIT = 10;
+export const QUICK_SLOTS_LIMIT = 30;
 
 export interface SalonWithSlots extends DirectorySalon {
   quick: QuickSlots | null;

@@ -824,6 +824,7 @@
     "metaTitle": "Busca tu peluquería",
     "title": "Busca tu peluquería",
     "label": "Nombre del salón o población",
+    "placeholder": "Nombre o población",
     "submit": "Buscar",
     "results": "Resultados",
     "tooShort": "Escribe al menos 2 letras para buscar.",
