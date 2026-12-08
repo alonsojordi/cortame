@@ -259,15 +259,15 @@
     "edit": "{name} bearbeiten",
     "readOnly": "Nur der Inhaber kann Leistungen ändern.",
     "editShort": "Bearbeiten",
-    "deleteShort": "Löschen",
-    "delete": "{name} löschen",
     "deleted": "Leistung gelöscht.",
     "archived": "Die Leistung hat Termine und wurde deshalb ausgeblendet: Sie wird nicht mehr angeboten, der Verlauf bleibt erhalten.",
+    "deactivated": "Leistung deaktiviert: Sie wird nicht mehr angeboten, gebuchte Termine bleiben erhalten.",
     "deleteError": "Löschen nicht möglich. Bitte versuche es erneut."
   },
   "serviceForm": {
     "titleNew": "Neue Leistung",
     "titleEdit": "Leistung bearbeiten",
+    "deleteLink": "Diese Leistung löschen",
     "name": "Name",
     "category": "Kategorie (optional)",
     "price": "Preis in Euro (optional)",
@@ -305,8 +305,11 @@
   },
   "serviceDelete": {
     "title": "„{name}“ löschen?",
-    "body": "Hat die Leistung schon Termine, wird sie nicht gelöscht, sondern ausgeblendet und nicht mehr angeboten; der Verlauf bleibt erhalten. Ohne Termine wird sie ganz gelöscht.",
+    "titleBlocked": "„{name}“ kann nicht gelöscht werden",
+    "bodyFree": "„{name}“ wird gelöscht und nicht mehr angeboten. Es gibt keine gebuchten Termine. Hatte sie frühere Termine, wird sie nicht gelöscht, sondern ausgeblendet; der Verlauf bleibt erhalten.",
+    "bodyBlocked": "Es gibt ab heute {count, plural, one {# gebuchten Termin} other {# gebuchte Termine}}, die nicht verloren gehen dürfen. Sie können die Leistung deaktivieren: Sie wird nicht mehr angeboten, die Termine bleiben.",
     "confirm": "Ja, löschen",
+    "deactivate": "Leistung deaktivieren",
     "cancel": "Abbrechen"
   },
   "templates": {
@@ -431,6 +434,7 @@
     "opens": "Öffnet",
     "closes": "Schließt",
     "split": "Mittagspause",
+    "copyAll": "Auf alle Tage übertragen",
     "opensAfternoon": "Öffnet am Nachmittag",
     "closesAfternoon": "Schließt am Nachmittag",
     "submit": "Öffnungszeiten speichern",
@@ -1242,7 +1246,7 @@
     "importHint": "Importiere deine Kunden und kommenden Termine aus einer CSV-Datei, mit Vorschau und der Möglichkeit, es rückgängig zu machen.",
     "importButton": "Daten importieren",
     "deletionTitle": "Salon abmelden",
-    "deletionHint": "Lösche den Salon und alle seine Daten mit einem Nachweis. Vorher nimmst du eine Kopie mit, und es gibt eine Wartezeit zum Abbrechen.",
+    "deletionHint": "Salon, Kunden, Termine, Leistungen und Team werden gelöscht. Vorher nimmst du eine Kopie mit und hast eine Wartezeit zum Abbrechen; danach lässt es sich nicht rückgängig machen.",
     "deletionButton": "Salon abmelden"
   },
   "importPage": {

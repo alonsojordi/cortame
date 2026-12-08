@@ -259,15 +259,15 @@
     "edit": "Edit {name}",
     "readOnly": "Only the owner can change services.",
     "editShort": "Edit",
-    "deleteShort": "Delete",
-    "delete": "Delete {name}",
     "deleted": "Service deleted.",
     "archived": "The service has appointments, so it was hidden: it is no longer offered, but its history is kept.",
+    "deactivated": "Service deactivated: it is no longer offered and booked appointments are kept.",
     "deleteError": "Could not delete it. Please try again."
   },
   "serviceForm": {
     "titleNew": "New service",
     "titleEdit": "Edit service",
+    "deleteLink": "Delete this service",
     "name": "Name",
     "category": "Category (optional)",
     "price": "Price in euros (optional)",
@@ -305,8 +305,11 @@
   },
   "serviceDelete": {
     "title": "Delete “{name}”?",
-    "body": "If the service already has appointments it is not erased: it is hidden and no longer offered, and its history is kept. If it has none, it is deleted completely.",
+    "titleBlocked": "\"{name}\" cannot be deleted",
+    "bodyFree": "\"{name}\" will be deleted and no longer offered. It has no booked appointments. If it had past appointments it is not erased: it is hidden and its history is kept.",
+    "bodyBlocked": "It has {count, plural, one {# booked appointment} other {# booked appointments}} from today and they cannot be lost. You can deactivate it: it is no longer offered and the appointments are kept.",
     "confirm": "Yes, delete",
+    "deactivate": "Deactivate the service",
     "cancel": "Cancel"
   },
   "templates": {
@@ -431,6 +434,7 @@
     "opens": "Opens",
     "closes": "Closes",
     "split": "Midday break",
+    "copyAll": "Copy to every day",
     "opensAfternoon": "Reopens in the afternoon",
     "closesAfternoon": "Closes in the afternoon",
     "submit": "Save opening hours",
@@ -1242,7 +1246,7 @@
     "importHint": "Import your clients and future appointments from a CSV file, with a preview and the option to undo it.",
     "importButton": "Import data",
     "deletionTitle": "Close the salon",
-    "deletionHint": "Delete the salon and all its data with a receipt. First you take a copy, and there is a waiting period so you can cancel.",
+    "deletionHint": "The salon, its clients, appointments, services and team are deleted. First you take a copy and there is a waiting period to cancel; after that it cannot be undone.",
     "deletionButton": "Close the salon"
   },
   "importPage": {

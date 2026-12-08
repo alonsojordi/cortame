@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
 import { getService, toFormValues } from "@/server/services/queries";
@@ -22,6 +23,14 @@ export default async function EditServicePage({
     <>
       <h1>{t("titleEdit")}</h1>
       <ServiceForm salonId={salon.id} serviceId={service.id} initial={toFormValues(service)} />
+      <p className="danger-zone">
+        <Link
+          className="button-secondary button-danger"
+          href={`/panel/salones/${salon.id}/servicios/${service.id}/eliminar`}
+        >
+          {t("deleteLink")}
+        </Link>
+      </p>
     </>
   );
 }
