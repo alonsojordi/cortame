@@ -1,15 +1,16 @@
 import { formatPhone } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { headers } from "next/headers";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { localDate, longDate, timeLabel } from "@/components/booking/format";
+import { ClearNewAppointment } from "@/components/clear-new-appointment";
 import { CopyLink } from "@/components/copy-link";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { cancelAppointment } from "@/server/manage/actions";
 import {
-  NEW_APPOINTMENT_HEADER,
+  NEW_APPOINTMENT_COOKIE,
   parseNewAppointmentFlag,
 } from "@/server/manage/new-appointment-flag";
 import { managePath } from "@/server/manage/paths";
@@ -56,9 +57,9 @@ export default async function ManageAppointmentPage({
   if (!appointment) notFound();
 
   const raw = await searchParams;
-  // «Cita recién reservada»: llega por una cookie de un solo uso que lee el proxy (ADR 0044),
+  // «Cita recién reservada»: llega por una cookie de un solo uso (ADR 0044),
   // no por la dirección, que no debe revelar si hubo email.
-  const flag = parseNewAppointmentFlag((await headers()).get(NEW_APPOINTMENT_HEADER));
+  const flag = parseNewAppointmentFlag((await cookies()).get(NEW_APPOINTMENT_COOKIE)?.value);
   const isNew = flag !== null;
   // Quien reservó sin email no recibe nada: el enlace de esta página es su única llave.
   const noEmail = flag === "sin-email";
@@ -83,6 +84,9 @@ export default async function ManageAppointmentPage({
 
   return (
     <div className="booking">
+      {isNew ? (
+        <ClearNewAppointment name={NEW_APPOINTMENT_COOKIE} path={managePath(locale, token)} />
+      ) : null}
       <div className="booking-salon">
         <p className="booking-salon-name">{appointment.salon.name}</p>
         {appointment.salon.address ? <p className="hint">{appointment.salon.address}</p> : null}

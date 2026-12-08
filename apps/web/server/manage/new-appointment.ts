@@ -19,7 +19,8 @@ export async function markNewAppointment(
     // Solo para la página de esa cita: el resto de la web no la recibe.
     path: managePath(locale, token),
     sameSite: "lax",
-    httpOnly: true,
+    // Sin httpOnly: la página la borra desde el navegador tras mostrar el aviso.
+    httpOnly: false,
     secure: process.env.NODE_ENV === "production" || serverEnv().SITE_URL.startsWith("https:"),
     maxAge: NEW_APPOINTMENT_MAX_AGE,
   });
