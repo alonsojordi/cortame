@@ -143,3 +143,6 @@ Título que dice qué pasó, una frase que dice qué hacer y un solo botón prin
 - Todo lo que se pulsa mide 44 px de alto útil (padding, no letra más grande). Excepción: enlaces dentro de una frase.
 - Horas y teléfonos dentro de frases y botones: Barlow Condensed, cifras tabulares. Atkinson Hyperlegible Next trae el cero tachado y no hay un cero normal en la fuente: las direcciones lo mantienen.
 - Números con decimales siempre con `formatNumber` (coma en es y ca, punto en en).
+
+## Errores del formulario y confirmación (ADR 0044)
+Un error se ve con resumen arriba (enlaces), borde del campo y mensaje corto de una línea; sin barra lateral ni etiqueta roja. La confirmación de la reserva no lleva parámetros en la URL: el aviso «Reservado» sale una sola vez.

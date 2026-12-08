@@ -1,12 +1,17 @@
 import { formatPhone } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { localDate, longDate, timeLabel } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { cancelAppointment } from "@/server/manage/actions";
+import {
+  NEW_APPOINTMENT_HEADER,
+  parseNewAppointmentFlag,
+} from "@/server/manage/new-appointment-flag";
 import { managePath } from "@/server/manage/paths";
 import { getManagedAppointment, type ManagedAppointment } from "@/server/manage/queries";
 
@@ -37,7 +42,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 /**
  * Página del enlace de gestión (RF-35). Hace de confirmación justo después de reservar
- * (?nueva=1) y de sitio para cambiar o cancelar después. Sin cuenta: el enlace es la llave.
+ * (cookie de un solo uso) y de sitio para cambiar o cancelar después. Sin cuenta: el enlace es la llave.
  */
 export default async function ManageAppointmentPage({
   params,
@@ -51,9 +56,12 @@ export default async function ManageAppointmentPage({
   if (!appointment) notFound();
 
   const raw = await searchParams;
-  const isNew = first(raw.nueva) === "1";
+  // «Cita recién reservada»: llega por una cookie de un solo uso que lee el proxy (ADR 0044),
+  // no por la dirección, que no debe revelar si hubo email.
+  const flag = parseNewAppointmentFlag((await headers()).get(NEW_APPOINTMENT_HEADER));
+  const isNew = flag !== null;
   // Quien reservó sin email no recibe nada: el enlace de esta página es su única llave.
-  const noEmail = isNew && first(raw.sinemail) === "1";
+  const noEmail = flag === "sin-email";
   const aviso = first(raw.aviso);
   const notice = isNotice(aviso) ? aviso : undefined;
   const confirmCancel = first(raw.paso) === "cancelar" && appointment.state === "active";

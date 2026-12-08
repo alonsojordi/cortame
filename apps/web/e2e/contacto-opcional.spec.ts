@@ -53,7 +53,7 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
     await client.getByRole("button", { name: `Reservar a las ${time}` }).click();
 
     await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toBeVisible();
-    await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}\?nueva=1&sinemail=1$/);
+    await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}$/);
     await expect(client.getByTestId("keep-link")).toContainText("No nos has dado un email");
     await expect(client.getByRole("button", { name: "Copiar el enlace de mi cita" })).toBeVisible();
     await expectNoA11yViolations(client);
@@ -92,7 +92,7 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
 
     await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toBeVisible();
     // Con email no hace falta el aviso del enlace: le llega por correo.
-    await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}\?nueva=1$/);
+    await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}$/);
     await expect(client.getByTestId("keep-link")).not.toContainText("No nos has dado un email");
     await expect(client.getByTestId("keep-link")).toContainText("Te hemos enviado un email");
     await expect(client.getByRole("button", { name: "Copiar el enlace de mi cita" })).toHaveCount(

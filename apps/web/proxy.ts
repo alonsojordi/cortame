@@ -10,6 +10,12 @@ import {
 } from "./server/supabase/cookie-options";
 
 import { LAST_SALON_COOKIE, lastSalonFromPath } from "./server/salons/last-salon";
+import {
+  isManagePagePath,
+  NEW_APPOINTMENT_COOKIE,
+  NEW_APPOINTMENT_HEADER,
+  parseNewAppointmentFlag,
+} from "./server/manage/new-appointment-flag";
 
 const handleI18nRouting = createIntlMiddleware(routing);
 
@@ -48,6 +54,21 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
 
+  // Aviso de «cita recién reservada» (ADR 0044): cookie de un solo uso. La cabecera interna nunca
+  // se acepta de fuera; solo la pone este proxy, en la primera lectura (GET, no precarga) de la
+  // página de esa cita, y ahí mismo se borra la cookie.
+  requestHeaders.delete(NEW_APPOINTMENT_HEADER);
+  const newAppointment = parseNewAppointmentFlag(
+    request.cookies.get(NEW_APPOINTMENT_COOKIE)?.value,
+  );
+  const consumeNewAppointment =
+    newAppointment !== null &&
+    request.method === "GET" &&
+    !request.headers.has("next-router-prefetch") &&
+    request.headers.get("purpose") !== "prefetch" &&
+    isManagePagePath(request.nextUrl.pathname);
+  if (consumeNewAppointment) requestHeaders.set(NEW_APPOINTMENT_HEADER, newAppointment);
+
   const response = request.nextUrl.pathname.startsWith("/auth/")
     ? NextResponse.next({ request: { headers: requestHeaders } })
     : handleI18nRouting(new NextRequest(request, { headers: requestHeaders }));
@@ -63,6 +84,17 @@ export async function proxy(request: NextRequest) {
       secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 24 * 180,
+    });
+  }
+  if (consumeNewAppointment) {
+    response.cookies.set(NEW_APPOINTMENT_COOKIE, "", {
+      httpOnly: true,
+      sameSite: "lax",
+      // Mismo criterio que al crearla: si no, el navegador no la sobrescribe.
+      secure: process.env.NODE_ENV === "production" || request.nextUrl.protocol === "https:",
+      // Misma ruta con la que se creó (sin barra final).
+      path: request.nextUrl.pathname.replace(/\/$/, ""),
+      maxAge: 0,
     });
   }
   for (const { name, value, options } of pendingCookies) {

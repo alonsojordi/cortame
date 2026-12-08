@@ -388,9 +388,9 @@ a.button-secondary {
   color: color-mix(in srgb, var(--color-texto) 80%, var(--color-fondo));
 }
 
-/* Errores de formulario (propuesta A1, patrón de GOV.UK): un resumen arriba con enlaces y
-   cada campo con error marcado con una barra roja, la etiqueta en rojo y el mensaje encima
-   del campo. El rojo no es la única pista: hay barra, icono y texto (WCAG 1.4.1). */
+/* Errores de formulario (propuesta A1, patrón de GOV.UK, aligerada en el ADR 0044): un resumen
+   arriba con enlaces y, en cada campo, solo el borde rojo y un mensaje corto de una línea. El
+   rojo no es la única pista: el borde es más grueso y hay texto (WCAG 1.4.1). */
 .error-summary {
   display: flex;
   flex-direction: column;
@@ -412,8 +412,7 @@ a.button-secondary {
   font-weight: 700;
   font-size: var(--font-size-1);
 }
-.error-summary-title::before,
-.field-error::before {
+.error-summary-title::before {
   content: "!" / "";
   display: inline-grid;
   place-items: center;
@@ -425,9 +424,6 @@ a.button-secondary {
   color: var(--color-fondo);
   font-weight: 700;
   line-height: 1;
-}
-.field-error::before {
-  font-size: var(--font-size--1);
 }
 .error-summary ul {
   margin: 0;
@@ -444,24 +440,12 @@ a.button-secondary {
 }
 
 .field-error {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   margin: 0;
   color: var(--color-error);
-  font-weight: 700;
 }
 .check input[aria-invalid="true"] {
   outline: 3px solid var(--color-error);
   outline-offset: 2px;
-}
-:is(.field, .privacy, .phase, fieldset):has(> .field-error) {
-  border-inline-start: 5px solid var(--color-error);
-  padding-inline-start: var(--space-3);
-}
-.field:has(> .field-error) > label {
-  color: var(--color-error);
-  font-weight: 700;
 }
 /* El mensaje se ve encima del campo, como en GOV.UK; en el DOM sigue enlazado con
    aria-describedby, así que el lector de pantalla lo lee al llegar al campo. */

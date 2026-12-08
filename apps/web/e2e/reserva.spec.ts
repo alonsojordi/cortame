@@ -125,7 +125,14 @@ test.describe("reserva pública (RF-31)", () => {
 
     // Paso 5: confirmación, en la página del enlace para gestionar la cita (RF-35)
     await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toBeVisible();
-    await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}\?nueva=1$/);
+    await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}$/);
+    // El aviso es de una sola vez: la cookie ya se ha gastado y, al recargar, no sale «Reservado».
+    expect((await client.context().cookies()).map((c) => c.name)).not.toContain(
+      "cortame_cita_nueva",
+    );
+    await client.reload();
+    await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toHaveCount(0);
+    await expect(client.getByText(new RegExp(`a las ${time} con (Toni|Marta)`))).toBeVisible();
     await expect(client.getByText(new RegExp(`a las ${time} con (Toni|Marta)`))).toBeVisible();
     // La hora reservada se ve grande, como hora elegida (ADR 0039), y es decorativa.
     await expect(client.locator(".hour-chosen")).toHaveText(time);
