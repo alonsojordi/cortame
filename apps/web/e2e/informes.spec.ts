@@ -81,8 +81,12 @@ test.describe("informes sencillos (RF-72)", () => {
     const widths = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       inner: window.innerWidth,
+      wide: [...document.querySelectorAll("body *")]
+        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1)
+        .slice(0, 6)
+        .map((el) => `${el.tagName}.${el.className}`),
     }));
-    expect(widths.scroll).toBeLessThanOrEqual(widths.inner);
+    expect(widths.scroll, widths.wide.join(" | ")).toBeLessThanOrEqual(widths.inner);
 
     // Los tres periodos caben en una sola fila.
     const tops = await page

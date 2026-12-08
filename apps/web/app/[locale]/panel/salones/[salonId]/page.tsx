@@ -181,7 +181,7 @@ export default async function SalonHomePage({
             <SubmitButton
               label={listed ? t("listedHide") : t("listedShow")}
               pendingLabel={t("listedSaving")}
-              className={listed ? "button-secondary" : "button-primary"}
+              className="button-secondary"
             />
           </form>
         ) : null}
