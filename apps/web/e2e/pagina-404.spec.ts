@@ -54,8 +54,8 @@ test.describe("página 404", () => {
     browser,
   }) => {
     for (const [acceptLanguage, lang, title] of [
-      ["ca-ES,ca;q=0.9", "ca", "No trobem aquesta pàgina"],
-      ["fr-FR,fr;q=0.9", "es", "No encontramos esta página"],
+      ["ca-ES", "ca", "No trobem aquesta pàgina"],
+      ["fr-FR", "es", "No encontramos esta página"],
     ] as const) {
       const context = await browser.newContext({
         extraHTTPHeaders: { "accept-language": acceptLanguage },
