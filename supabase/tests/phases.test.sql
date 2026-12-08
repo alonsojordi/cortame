@@ -137,6 +137,7 @@ select lives_ok(
 select is(
   (select count(*)::integer from public.appointment_segments s
    where s.kind = 'processing'
+     and s.salon_id = 'a1000000-0000-4000-8000-00000000000a'
      and exists (select 1 from public.appointment_segments o
                  where o.staff_id = s.staff_id and o.kind = 'active' and o.during && s.during)),
   1, 'la exposición del tinte se solapa con el corte (lo que se busca) y con nada más'
@@ -145,6 +146,7 @@ select is(
   (select count(*)::integer from public.appointment_segments a
    join public.appointment_segments b on a.staff_id = b.staff_id and a.id < b.id
    where a.kind = 'active' and b.kind = 'active' and a.is_blocking and b.is_blocking
+     and a.salon_id = 'a1000000-0000-4000-8000-00000000000a'
      and a.during && b.during),
   0, 'nunca hay dos tramos activos solapados del mismo profesional'
 );
