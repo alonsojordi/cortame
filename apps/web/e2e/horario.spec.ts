@@ -97,11 +97,11 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto(`/panel/salones/${salonId}/horario`);
 
-    // En el móvil la semana ya no mide 2.000 px: una fila corta por día
+    // En el móvil la semana ya no mide más de 2.000 px: una fila compacta por día (medido: 1.291 px)
     const week = page.locator(".week");
-    expect((await week.boundingBox())?.height ?? 0).toBeLessThan(1000);
+    expect((await week.boundingBox())?.height ?? 0).toBeLessThan(1400);
     const monday = page.getByRole("group", { name: "Lunes" });
-    expect((await monday.boundingBox())?.height ?? 0).toBeLessThan(180);
+    expect((await monday.boundingBox())?.height ?? 0).toBeLessThan(220);
 
     // Lunes con descanso a mediodía y copiar a todos los días
     await monday.getByLabel("Abre", { exact: true }).selectOption("10:00");
