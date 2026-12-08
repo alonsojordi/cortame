@@ -9,7 +9,7 @@ import { requirePanelSession } from "@/server/auth/guard";
 import { addClientNote, deleteClientNote, saveClientNotes } from "@/server/clients/actions";
 import { getClientFile } from "@/server/clients/queries";
 import { getSalonAccess } from "@/server/salons/queries";
-import { CLIENT_NOTES_MAX, Temporal } from "@cortame/core";
+import { CLIENT_NOTES_MAX, formatPhone, Temporal } from "@cortame/core";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("clients");
@@ -86,7 +86,7 @@ export default async function ClientFilePage({
             <dd>
               {file.phone ? (
                 <a href={`tel:${file.phone}`} dir="ltr" className="numeric">
-                  {file.phone}
+                  {formatPhone(file.phone)}
                 </a>
               ) : (
                 t("noPhone")

@@ -287,7 +287,9 @@ export function ServiceForm({
         {pending ? t("saving") : t("submit")}
       </button>
       <p>
-        <Link href={`/panel/salones/${salonId}/servicios`}>{t("cancel")}</Link>
+        <Link className="link-block" href={`/panel/salones/${salonId}/servicios`}>
+          {t("cancel")}
+        </Link>
       </p>
     </form>
   );

@@ -31,10 +31,14 @@ export default async function LoginPage({
         <LoginForm />
         <ul className="link-list">
           <li>
-            <Link href="/entrar/contrasena">{t("withPassword")}</Link>
+            <Link className="link-block" href="/entrar/contrasena">
+              {t("withPassword")}
+            </Link>
           </li>
           <li>
-            <Link href="/entrar/crear-cuenta">{t("createAccount")}</Link>
+            <Link className="link-block" href="/entrar/crear-cuenta">
+              {t("createAccount")}
+            </Link>
           </li>
         </ul>
         <AccountPrivacyNotice />

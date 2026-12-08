@@ -138,3 +138,8 @@ Revisar en cada pantalla antes de dar por buena:
 
 ## Páginas 404 y de error (ADR 0042)
 Título que dice qué pasó, una frase que dice qué hacer y un solo botón principal («Ver peluquerías»). Misma cabecera de la marca, sin ilustraciones, sin animaciones y sin detalles técnicos.
+
+## Objetivos táctiles, cifras y números (ADR 0043)
+- Todo lo que se pulsa mide 44 px de alto útil (padding, no letra más grande). Excepción: enlaces dentro de una frase.
+- Horas y teléfonos dentro de frases y botones: Barlow Condensed, cifras tabulares. Atkinson Hyperlegible Next trae el cero tachado y no hay un cero normal en la fuente: las direcciones lo mantienen.
+- Números con decimales siempre con `formatNumber` (coma en es y ca, punto en en).

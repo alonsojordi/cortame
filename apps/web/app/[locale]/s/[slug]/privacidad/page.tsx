@@ -1,3 +1,4 @@
+import { formatPhone } from "@cortame/core";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -41,7 +42,13 @@ export default async function BookingPrivacyPage({
       <p>
         <strong>{salon.name}</strong>
         {salon.address ? `, ${salon.address}` : ""}
-        {salon.phone ? `, ${salon.phone}` : ""}
+        {salon.phone ? (
+          <>
+            , <span className="numeric-inline">{formatPhone(salon.phone)}</span>
+          </>
+        ) : (
+          ""
+        )}
       </p>
       {sections.map((key) => (
         <section key={key}>
@@ -54,15 +61,21 @@ export default async function BookingPrivacyPage({
         <p>{t("moreText")}</p>
         <ul className="link-list">
           <li>
-            <Link href="/privacidad">{tl("accountNoticeLink")}</Link>
+            <Link className="link-block" href="/privacidad">
+              {tl("accountNoticeLink")}
+            </Link>
           </li>
           <li>
-            <Link href="/contrato-encargo">{tl("agreement")}</Link>
+            <Link className="link-block" href="/contrato-encargo">
+              {tl("agreement")}
+            </Link>
           </li>
         </ul>
       </section>
       <p>
-        <Link href={`/s/${salon.slug}`}>{t("back")}</Link>
+        <Link className="link-block" href={`/s/${salon.slug}`}>
+          {t("back")}
+        </Link>
       </p>
     </article>
   );

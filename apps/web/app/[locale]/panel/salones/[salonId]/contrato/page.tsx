@@ -64,7 +64,9 @@ export default async function SalonAgreementPage({
         <p>{t("pending")}</p>
       )}
       <p>
-        <Link href="/contrato-encargo">{t("read")}</Link>
+        <Link className="link-block" href="/contrato-encargo">
+          {t("read")}
+        </Link>
       </p>
       {accepted ? null : (
         <form action={acceptProcessingAgreement}>

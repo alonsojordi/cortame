@@ -164,7 +164,12 @@ export function ManualAppointmentForm(props: Props) {
       </fieldset>
 
       <button className="button-primary booking-submit" type="submit" disabled={pending}>
-        {pending ? t("submitting") : t("submit", { time: props.time })}
+        {pending
+          ? t("submitting")
+          : t.rich("submit", {
+              time: props.time,
+              hour: (chunks) => <span className="numeric-inline">{chunks}</span>,
+            })}
       </button>
       <p className="visually-hidden" aria-live="polite">
         {pending ? t("submitting") : ""}

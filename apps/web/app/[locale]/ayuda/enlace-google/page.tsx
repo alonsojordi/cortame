@@ -65,7 +65,12 @@ export default async function GoogleLinkHelpPage() {
         <ul>
           {SOURCES.map((source) => (
             <li key={source.key}>
-              <a href={source.href} target="_blank" rel="noopener noreferrer">
+              <a
+                className="link-block"
+                href={source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t(source.key)}
               </a>
             </li>

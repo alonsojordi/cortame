@@ -59,7 +59,7 @@ export default async function EraseClientPage({
       <h1>{t("eraseTitle", { name: file.name })}</h1>
       <p>{t("eraseIntro")}</p>
       <p>
-        <a href={`/api/clientes/${salon.id}/${file.id}`} download>
+        <a className="link-block" href={`/api/clientes/${salon.id}/${file.id}`} download>
           {t("eraseExportFirst")}
         </a>
       </p>
