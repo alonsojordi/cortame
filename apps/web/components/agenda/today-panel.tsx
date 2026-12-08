@@ -17,6 +17,7 @@ export async function TodayPanel({
   staff,
   appointments,
   canBook,
+  nextLater = null,
 }: {
   salonId: string;
   timeZone: string;
@@ -24,6 +25,8 @@ export async function TodayPanel({
   staff: AgendaStaff[];
   appointments: AgendaAppointment[];
   canBook: boolean;
+  /** Cuando hoy no queda nada: la próxima cita de otro día. */
+  nextLater?: AgendaAppointment | null;
 }) {
   const [t, tAttendance, locale] = await Promise.all([
     getTranslations("today"),
@@ -58,7 +61,7 @@ export async function TodayPanel({
             back="hoy"
           />
           <div className="today-actions">
-            <Link className="button-primary" href={citaHref(a)}>
+            <Link className="button-secondary" href={citaHref(a)}>
               {t("open")}
             </Link>
             {a.clientPhone ? (
@@ -93,7 +96,29 @@ export async function TodayPanel({
           />
         </article>
       ) : summary.now.length === 0 ? (
-        <p className="today-empty">{t("nothingLeft")}</p>
+        <>
+          <p className="today-empty">{t("nothingLeft")}</p>
+          {nextLater ? (
+            <article className="today-next" aria-label={t("nextLabel")}>
+              <p className="today-kicker">
+                {t("nextLater", {
+                  date: longDate(
+                    nextLater.start.toZonedDateTimeISO(timeZone).toPlainDate(),
+                    locale,
+                  ),
+                  staff: staffName(nextLater.staffId),
+                })}
+              </p>
+              <p className="today-time">{timeLabel(nextLater.start, timeZone)}</p>
+              <p>
+                <Link href={citaHref(nextLater)}>
+                  <strong>{nextLater.clientName}</strong>
+                </Link>{" "}
+                · {nextLater.serviceName}
+              </p>
+            </article>
+          ) : null}
+        </>
       ) : null}
 
       <dl className="today-figures">

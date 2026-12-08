@@ -48,12 +48,21 @@ export default async function ReportsPage({
   const weeks = parseLapsedWeeks(first(raw.semanas));
   const today = localDate(Temporal.Now.instant(), salon.timeZone);
   const range = reportRange(period, today);
-  const [t, tCommon, locale, report] = await Promise.all([
+  // Lo que queda libre de hoy al domingo, para cada profesional (4.3).
+  const sunday = today.add({ days: 7 - today.dayOfWeek });
+  const [t, tCommon, locale, report, rest] = await Promise.all([
     getTranslations("reports"),
     getTranslations("common"),
     getLocale(),
     getSalonReport(session, salon.id, range.from.toString(), range.to.toString(), weeks),
+    getSalonReport(session, salon.id, today.toString(), sunday.toString(), weeks),
   ]);
+  const freeRest = new Map(
+    (rest?.occupancy ?? []).map((o) => [
+      o.staff_id,
+      Math.max(0, o.available_minutes - o.booked_minutes),
+    ]),
+  );
   const base = `/panel/salones/${salon.id}`;
   const page = `${base}/informes`;
 
@@ -101,6 +110,7 @@ export default async function ReportsPage({
                   name: o.name,
                   bookedMinutes: o.booked_minutes,
                   availableMinutes: o.available_minutes,
+                  freeRestMinutes: rest ? freeRest.get(o.staff_id) : undefined,
                 }))}
               />
             )}

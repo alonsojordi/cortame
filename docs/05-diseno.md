@@ -121,3 +121,8 @@ Revisar en cada pantalla antes de dar por buena:
 - [ ] Usable con una mano y con el pulgar en un móvil de 6,1".
 - [ ] ¿La entendería a la primera alguien que no ha usado nunca la app? (premisa de sencillez, `01-producto.md` §3)
 - [ ] ¿Se reconocería esta pantalla como nuestra sin ver el logotipo?
+
+## Inicio, Mis salones e Informes (ADR 0036)
+- El inicio del salón tiene una sola acción principal («Nueva cita»); el resto son secundarias.
+- Los periodos de Informes van en una fila de columnas iguales; nada fuerza un ancho mayor que la pantalla.
+- «Mis salones» pone primero el último abierto y solo muestra buscador desde 9 salones.

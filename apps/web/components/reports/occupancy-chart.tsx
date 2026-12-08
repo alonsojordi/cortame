@@ -6,6 +6,8 @@ export interface OccupancyRow {
   name: string;
   bookedMinutes: number;
   availableMinutes: number;
+  /** Minutos libres de hoy al domingo (RF-72). */
+  freeRestMinutes?: number;
 }
 
 const BAR_WIDTH = 100;
@@ -19,7 +21,8 @@ const BAR_HEIGHT = 12;
  */
 export async function OccupancyChart({ rows }: { rows: OccupancyRow[] }) {
   const t = await getTranslations("reports");
-  const hours = (minutes: number) => t("hours", { value: Math.round(minutes / 6) / 10 });
+  const hoursValue = (minutes: number) => Math.round(minutes / 6) / 10;
+  const hours = (minutes: number) => t("hours", { value: hoursValue(minutes) });
 
   return (
     <figure className="chart">
@@ -62,6 +65,13 @@ export async function OccupancyChart({ rows }: { rows: OccupancyRow[] }) {
                     available: hours(row.availableMinutes),
                   })}
                 </span>
+                {row.freeRestMinutes === undefined ? null : (
+                  <span className="chart-detail hint">
+                    {t("freeRest", {
+                      hours: t("hours", { value: hoursValue(row.freeRestMinutes) }),
+                    })}
+                  </span>
+                )}
               </li>
             );
           })}

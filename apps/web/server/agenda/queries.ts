@@ -172,6 +172,28 @@ export async function getAgendaDay(
   return { date, closed, staff, appointments };
 }
 
+/**
+ * La próxima cita viva (pendiente o confirmada) de esos profesionales después de ahora,
+ * dentro de los próximos 90 días. Sirve al inicio cuando hoy ya no queda nada.
+ */
+export async function getNextAppointment(
+  session: PanelSession,
+  salonId: string,
+  staffIds: readonly string[],
+  now: Temporal.Instant,
+): Promise<AgendaAppointment | null> {
+  const ids = new Set(staffIds);
+  const list = await appointmentsBetween(session, salonId, now, now.add({ hours: 90 * 24 }));
+  return (
+    list.find(
+      (a) =>
+        ids.has(a.staffId) &&
+        (a.status === "pending" || a.status === "confirmed") &&
+        Temporal.Instant.compare(a.start, now) > 0,
+    ) ?? null
+  );
+}
+
 /** Citas de una semana (de lunes a domingo), para la vista semanal. */
 export async function getAgendaWeek(
   session: PanelSession,

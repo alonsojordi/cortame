@@ -9,6 +9,8 @@ import {
   wantsRemember,
 } from "./server/supabase/cookie-options";
 
+import { LAST_SALON_COOKIE, lastSalonFromPath } from "./server/salons/last-salon";
+
 const handleI18nRouting = createIntlMiddleware(routing);
 
 interface PendingCookie {
@@ -51,6 +53,17 @@ export async function proxy(request: NextRequest) {
     : handleI18nRouting(new NextRequest(request, { headers: requestHeaders }));
 
   response.headers.set("Content-Security-Policy", csp);
+  // «Mis salones» pone primero el último salón que se abrió (ADR 0036).
+  const lastSalon = lastSalonFromPath(request.nextUrl.pathname);
+  if (lastSalon) {
+    response.cookies.set(LAST_SALON_COOKIE, lastSalon, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 180,
+    });
+  }
   for (const { name, value, options } of pendingCookies) {
     // Solo de sesión, salvo que la persona marcara «Recordarme» (ADR 0018, RNF-54).
     response.cookies.set(name, value, authCookieOptions(options, remember));
