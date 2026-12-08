@@ -135,3 +135,6 @@ Revisar en cada pantalla antes de dar por buena:
 ## Listado de peluquerías (ADR 0038)
 - Sin títulos repetidos con las fichas de población; el buscador lleva ayuda dentro del campo además de su etiqueta.
 - Los salones con «Primer hueco» salen antes que los que no tienen hueco que enseñar.
+
+## Páginas 404 y de error (ADR 0042)
+Título que dice qué pasó, una frase que dice qué hacer y un solo botón principal («Ver peluquerías»). Misma cabecera de la marca, sin ilustraciones, sin animaciones y sin detalles técnicos.
