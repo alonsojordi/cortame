@@ -20,6 +20,7 @@ const MAILPIT = process.env["MAILPIT_URL"] ?? "http://127.0.0.1:54324";
 async function bookFirstSlot(client: Page, slug: string, name: string, phone: string) {
   await client.goto(`/s/${slug}`);
   await client.getByRole("link", { name: /Corte/ }).click();
+  await client.getByRole("link", { name: "Elegir día y hora" }).click();
   const firstTime = client.locator(".times a").first();
   const time = (await firstTime.textContent())?.trim() ?? "";
   await firstTime.click();

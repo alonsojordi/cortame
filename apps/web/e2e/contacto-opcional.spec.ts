@@ -17,6 +17,7 @@ import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
 async function startBooking(client: Page, slug: string): Promise<string> {
   await client.goto(`/s/${slug}`);
   await client.getByRole("link", { name: /Corte/ }).click();
+  await client.getByRole("link", { name: "Elegir día y hora" }).click();
   const firstTime = client.locator(".times a").first();
   const time = (await firstTime.textContent())?.trim() ?? "";
   await firstTime.click();
@@ -93,6 +94,7 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
     // Con email no hace falta el aviso del enlace: le llega por correo.
     await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}\?nueva=1$/);
     await expect(client.getByTestId("keep-link")).not.toContainText("No nos has dado un email");
+    await expect(client.getByTestId("keep-link")).toContainText("Te hemos enviado un email");
     await expect(client.getByRole("button", { name: "Copiar el enlace de mi cita" })).toHaveCount(
       0,
     );

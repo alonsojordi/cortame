@@ -1,3 +1,4 @@
+import { formatPhone } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -169,10 +170,22 @@ export default async function ManageAppointmentPage({
         </div>
       )}
 
+      {appointment.state === "active" || appointment.state === "locked" ? (
+        <p>
+          <a
+            className="button-secondary"
+            href={`/api/cita/${token}/calendario?lang=${locale}`}
+            download="cita.ics"
+          >
+            {t("addToCalendar")}
+          </a>
+        </p>
+      ) : null}
+
       {appointment.salon.phone && appointment.state !== "cancelled" ? (
         <p>
           <a href={`tel:${appointment.salon.phone}`}>
-            {tb("callSalon", { phone: appointment.salon.phone })}
+            {tb("callSalon", { phone: formatPhone(appointment.salon.phone) })}
           </a>
         </p>
       ) : null}

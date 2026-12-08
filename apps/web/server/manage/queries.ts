@@ -9,6 +9,8 @@ import { hashManageToken } from "./token";
 /** Lo que ve quien abre el enlace de gestión: su cita y nada más (RF-35). */
 export interface ManagedAppointment {
   id: string;
+  /** Versión de la cita: sube cada vez que cambia (la usa el archivo de calendario). */
+  sequence: number;
   state: ManagedState;
   startsAt: Temporal.Instant;
   endsAt: Temporal.Instant;
@@ -49,7 +51,7 @@ export async function getManagedAppointment(
   const { data } = await supabase
     .from("appointments")
     .select(
-      "id, status, starts_at, ends_at, contact_name, salons(slug, name, address, phone, time_zone, booking_min_notice_minutes), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, sequence, starts_at, ends_at, contact_name, salons(slug, name, address, phone, time_zone, booking_min_notice_minutes), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("manage_token_hash", hashManageToken(token))
     .maybeSingle();
@@ -71,6 +73,7 @@ export async function getManagedAppointment(
 
   return {
     id: data.id,
+    sequence: data.sequence,
     state,
     startsAt,
     endsAt,

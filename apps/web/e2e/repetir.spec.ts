@@ -20,6 +20,7 @@ test.describe("repetir la última cita (RF-39)", () => {
 
     await client.goto(`/s/${slug}`);
     await client.getByRole("link", { name: /Corte/ }).click();
+    await client.getByRole("link", { name: "Elegir día y hora" }).click();
     await client
       .getByRole("navigation", { name: "Con" })
       .getByRole("link", { name: "Bea" })

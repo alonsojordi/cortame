@@ -587,6 +587,8 @@
     "call": "Call",
     "seeTimes": "See times",
     "bookSoonest": "Book the soonest slot",
+    "chooseService": "Choose a service",
+    "pickDayAndTime": "Choose day and time",
     "popular": "most popular",
     "severalLink": "Book more than one service",
     "severalTitle": "Choose your services",
@@ -637,7 +639,7 @@
   "manage": {
     "metaTitle": "Your appointment at {salon}",
     "title": "Your appointment",
-    "keepLink": "Bookmark this page or take a screenshot: you can change or cancel the appointment from here.",
+    "keepLink": "We have emailed you this appointment with a file for your calendar. Also keep this page: you can change or cancel the appointment from here.",
     "change": "Change day or time",
     "cancel": "Cancel the appointment",
     "lockedHint": "It is less than {hours, plural, one {# hour} other {# hours}} away: to change or cancel, call the salon.",
@@ -666,7 +668,8 @@
     "when": "On {date} at {time} with {staff}.",
     "whenAny": "On {date} at {time}.",
     "comboHint": "This appointment has several services. To change the time, cancel it and book again, or call the salon.",
-    "keepLinkNoEmail": "You did not give us an email, so we will not send you anything. Save this link: it is the only way to change or cancel the appointment from here. If you lose it, call the salon.",
+    "keepLinkNoEmail": "You did not give us an email, so we are not sending you any confirmation. Save this link: it is the only way to change or cancel the appointment from here. If you lose it, call the salon.",
+    "addToCalendar": "Add to calendar",
     "copyLink": "Copy my appointment link",
     "copied": "Link copied",
     "repeat": "Book this again"

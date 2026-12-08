@@ -35,6 +35,7 @@ test.describe("mis citas (RF-3E)", () => {
 
     await client.goto(`/s/${slug}`);
     await client.getByRole("link", { name: /Corte/ }).click();
+    await client.getByRole("link", { name: "Elegir día y hora" }).click();
     const firstTime = client.locator(".times a").first();
     const time = (await firstTime.textContent())?.trim() ?? "";
     await firstTime.click();
