@@ -160,6 +160,7 @@ test.describe("antelación de las reservas (RF-36)", () => {
     // La reserva pública solo enseña ocho días (hoy y siete más) y avisa de la antelación.
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`/s/${slug}`);
+    await client.getByText("Más información").click();
     await expect(client.getByText(/hasta 1 día antes/).first()).toBeVisible();
     await client.goto(`/s/${slug}?servicio=${serviceId}&profesional=${staffIds[0] ?? ""}`);
     await expect(client.getByRole("heading", { level: 1, name: "Elige día y hora" })).toBeVisible();

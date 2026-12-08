@@ -88,7 +88,8 @@ for (const locale of ["es", "ca"] as const) {
     const client = await clientPage(browser, page, randomIp());
     await client.goto(`${legal.prefix}/s/${slug}`);
     await client.getByRole("link", { name: /Corte/ }).click();
-    await client.getByRole("link", { name: "Elegir día y hora" }).click();
+    // «Elegir día y hora» es el último botón fijo, en cualquier idioma
+    await client.locator(".soonest-bar a").last().click();
     await client.locator(".times a").first().click();
     await expect(client.getByRole("heading", { level: 1, name: text.details })).toBeVisible();
 

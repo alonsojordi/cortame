@@ -128,9 +128,9 @@ test.describe("reserva pública (RF-31)", () => {
     // La hora reservada se ve grande, como hora elegida (ADR 0018), y es decorativa.
     await expect(client.locator(".hour-chosen")).toHaveText(time);
     await expect(client.locator(".hour-chosen")).toHaveAttribute("aria-hidden", "true");
-    // Reservó con móvil y sin email: no se le promete ningún correo. Puede añadir la cita a su
-    // calendario con un .ics del servidor, y el teléfono del salón se lee con espacios.
-    await expect(client.getByTestId("keep-link")).not.toContainText("Te hemos enviado un email");
+    // Reservó con email: el texto dice que se le ha enviado. Puede añadir la cita a su calendario
+    // con un .ics del servidor, y el teléfono del salón se lee con espacios.
+    await expect(client.getByTestId("keep-link")).toContainText("Te hemos enviado un email");
     const calendarLink = client.getByRole("link", { name: "Añadir al calendario" });
     const ics = await client.request.get((await calendarLink.getAttribute("href")) ?? "");
     expect(ics.status()).toBe(200);
@@ -222,7 +222,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "اختر الخدمة" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
-    await client.getByRole("link", { name: "Elegir día y hora" }).click();
+    await client.locator(".soonest-bar a").last().click();
     await expect(
       client.getByRole("heading", { level: 1, name: "اختر اليوم والساعة" }),
     ).toBeVisible();
