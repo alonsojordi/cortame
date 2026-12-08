@@ -57,9 +57,8 @@ test.describe("página 404", () => {
       ["ca-ES", "ca", "No trobem aquesta pàgina"],
       ["fr-FR", "es", "No encontramos esta página"],
     ] as const) {
-      const context = await browser.newContext({
-        extraHTTPHeaders: { "accept-language": acceptLanguage },
-      });
+      // «locale» fija el idioma del navegador (cabecera Accept-Language).
+      const context = await browser.newContext({ locale: acceptLanguage });
       const page = await context.newPage();
       const violations = watchCsp(page);
       const response = await page.goto("/api/no-existe");
