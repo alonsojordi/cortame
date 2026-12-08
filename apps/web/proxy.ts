@@ -54,8 +54,9 @@ export async function proxy(request: NextRequest) {
 
   response.headers.set("Content-Security-Policy", csp);
   // «Mis salones» pone primero el último salón que se abrió (ADR 0036).
-  const lastSalon = lastSalonFromPath(request.nextUrl.pathname);
-  if (lastSalon) {
+  // Solo al abrir la página (GET) y solo si cambia: nunca en las acciones de formulario.
+  const lastSalon = request.method === "GET" ? lastSalonFromPath(request.nextUrl.pathname) : null;
+  if (lastSalon && request.cookies.get(LAST_SALON_COOKIE)?.value !== lastSalon) {
     response.cookies.set(LAST_SALON_COOKIE, lastSalon, {
       httpOnly: true,
       sameSite: "lax",

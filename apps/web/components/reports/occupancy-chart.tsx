@@ -77,30 +77,32 @@ export async function OccupancyChart({ rows }: { rows: OccupancyRow[] }) {
           })}
         </ul>
       </div>
-      <table className="visually-hidden">
-        <caption>{t("occupancyTable")}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t("colStaff")}</th>
-            <th scope="col">{t("colBooked")}</th>
-            <th scope="col">{t("colAvailable")}</th>
-            <th scope="col">{t("colPercent")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => {
-            const percent = occupancyPercent(row.bookedMinutes, row.availableMinutes);
-            return (
-              <tr key={row.id}>
-                <th scope="row">{row.name}</th>
-                <td>{hours(row.bookedMinutes)}</td>
-                <td>{hours(row.availableMinutes)}</td>
-                <td>{percent === null ? t("noHours") : t("percent", { value: percent })}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div className="visually-hidden">
+        <table>
+          <caption>{t("occupancyTable")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t("colStaff")}</th>
+              <th scope="col">{t("colBooked")}</th>
+              <th scope="col">{t("colAvailable")}</th>
+              <th scope="col">{t("colPercent")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const percent = occupancyPercent(row.bookedMinutes, row.availableMinutes);
+              return (
+                <tr key={row.id}>
+                  <th scope="row">{row.name}</th>
+                  <td>{hours(row.bookedMinutes)}</td>
+                  <td>{hours(row.availableMinutes)}</td>
+                  <td>{percent === null ? t("noHours") : t("percent", { value: percent })}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
