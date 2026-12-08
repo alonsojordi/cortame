@@ -97,7 +97,7 @@ begin
               begin
                 insert into public.appointments (salon_id, client_id, status, source, starts_at, ends_at, locale)
                 values (p_salon, v_client, v_status,
-                        (case when v_seed % 5 = 0 then 'walk_in' when v_seed % 3 = 0 then 'online' else 'manual' end)::public.appointment_source,
+                        (case when v_seed % 5 = 0 then 'walk_in' else 'manual' end)::public.appointment_source,
                         v_start, v_end, v_locale)
                 returning id into v_appointment;
 
