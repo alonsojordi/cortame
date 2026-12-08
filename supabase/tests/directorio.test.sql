@@ -5,7 +5,7 @@
 --   solapes, y se niega a ejecutarse sin el modo prueba.
 begin;
 
-select plan(30);
+select plan(35);
 
 -- Población de una dirección
 select is(app.salon_city('Carrer del Born 12, 07012 Palma'), 'Palma', 'quita el código postal');
@@ -38,7 +38,9 @@ select ok(
    where p.oid in ('public.list_salons(text, boolean)'::regprocedure,
                    'public.list_salon_cities(boolean)'::regprocedure,
                    'app.demo_seed_december()'::regprocedure,
-                   'app.demo_refresh()'::regprocedure)),
+                   'app.demo_refresh()'::regprocedure,
+                   'app.demo_history_seed()'::regprocedure,
+                   'app.demo_fill_appointments(uuid,date,date,integer)'::regprocedure)),
   'las funciones nuevas son security definer con search_path vacío'
 );
 
@@ -180,13 +182,48 @@ select is(
 );
 select ok(
   not exists (
-    select 1 from public.appointments a join public.salons s on s.id = a.salon_id
-    where s.slug like 'demo-manacor-%'
-  )
-  and not exists (
     select 1 from public.salons s where s.slug like 'demo-manacor-%' and s.name not like '% (demo)'
   ),
-  'las de Manacor no tienen citas y todas llevan (demo)'
+  'todas las de Manacor llevan (demo)'
+);
+select ok(
+  not exists (
+    select 1 from public.salons s
+    where s.slug like 'demo-manacor-%'
+      and not exists (
+        select 1 from public.appointments a
+        where a.salon_id = s.id and a.starts_at >= now() and a.status = 'confirmed'
+      )
+  ),
+  'todas las de Manacor tienen citas futuras confirmadas'
+);
+
+-- Historial demo: tres meses de citas pasadas en los 12 primeros salones del listado
+select is(
+  (select pg_catalog.count(*)::int from (
+     select s.id from public.salons s
+     where app.is_demo_salon(s.id)
+     order by app.search_fold(app.salon_city(s.address)) nulls last, s.name, s.slug
+     limit 12
+   ) f
+   where (select pg_catalog.count(*) from public.appointments a
+          where a.salon_id = f.id and a.status = 'completed' and a.starts_at < now() - interval '60 days') > 0),
+  12,
+  'los 12 primeros salones del listado tienen citas completadas de hace más de dos meses'
+);
+select ok(
+  exists (select 1 from public.appointments a where a.status = 'no_show' and a.starts_at < now())
+  and exists (select 1 from public.appointments a where a.status = 'cancelled' and a.starts_at < now()),
+  'el historial incluye faltas de asistencia y citas anuladas'
+);
+select ok(
+  not exists (select 1 from public.appointments a where a.starts_at < now() - interval '91 days'),
+  'el historial no pasa de tres meses'
+);
+select throws_ok(
+  $$ select app.demo_fill_appointments('00000000-0000-4000-8000-000000000001', current_date, current_date, 30) $$,
+  '42501', 'not a demo salon',
+  'el rellenado de citas demo se niega en un salón que no es demo'
 );
 
 select * from finish();
