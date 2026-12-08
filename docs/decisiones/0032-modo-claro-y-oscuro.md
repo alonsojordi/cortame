@@ -1,6 +1,6 @@
 # ADR 0032 · Botón de modo claro y oscuro, claro por defecto
 
-Fecha: 2026-12-06 · Estado: aceptada · Requisitos: RNF-54, RNF-60; amplía ADR 0018 y `docs/05-diseno.md`
+Fecha: 2026-12-06 · Estado: aceptada · Requisitos: RNF-54, RNF-60; amplía ADR 0039 y `docs/05-diseno.md`
 
 ## Contexto
 La web seguía el modo del sistema (`prefers-color-scheme`), así que a muchas personas les salía oscura. Jordi pidió (2026-12-06) que por defecto salga el claro para todo el mundo y que quien quiera el oscuro lo cambie con un botón. Encaja con su decisión del 2026-12-03 de un diseño claro, limpio y minimalista.

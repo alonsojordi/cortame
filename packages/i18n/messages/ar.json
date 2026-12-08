@@ -839,7 +839,6 @@
     "listCount": "{count, plural, one {# صالون} two {# صالونان} few {# صالونات} many {# صالونًا} other {# صالون}}",
     "listNone": "لا توجد صالونات في هذه القائمة بعد.",
     "listNoneCity": "لا توجد صالونات في «{city}».",
-    "searchByName": "البحث بالاسم",
     "firstSlot": "أول موعد متاح: {day}",
     "book": "احجز",
     "bookSlot": "{day} {time}، احجز في {salon}",

@@ -11,5 +11,5 @@ Apuntar a alguien que llama por teléfono pasaba por cuatro pantallas (servicio,
 - **Duración**: en todas las pantallas se muestra la que ve el cliente (suma de fases). El margen de limpieza se enseña aparte («+ 5 min de margen») en la lista de Servicios y en el formulario de servicio. La agenda sigue ocupando fases y margen.
 
 ## Consecuencias
-- Se reutiliza `TimePicker` (selector de horas de ADR 0018 y B3). No hay cambios de base de datos.
+- Se reutiliza `TimePicker` (selector de horas de ADR 0039 y B3). No hay cambios de base de datos.
 - Los e2e que seguían los cuatro pasos pasan a dos.

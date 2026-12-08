@@ -839,7 +839,6 @@
     "listCount": "{count, plural, one {# perruqueria} other {# perruqueries}}",
     "listNone": "Encara no hi ha perruqueries en aquesta llista.",
     "listNoneCity": "No hi ha perruqueries a «{city}».",
-    "searchByName": "Cercar pel nom",
     "firstSlot": "Primer forat: {day}",
     "book": "Reserva",
     "bookSlot": "{day} {time}, reservar a {salon}",

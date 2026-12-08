@@ -1,6 +1,6 @@
 # Guía: hacer público el repositorio
 
-Estado: preparada el 2026-12-06 (hilo «Preparar el repositorio para hacerlo público»). Complementa el ADR 0024.
+Estado: preparada el 2026-12-06 (hilo «Preparar el repositorio para hacerlo público»). Complementa el ADR 0040.
 
 ## Por qué
 

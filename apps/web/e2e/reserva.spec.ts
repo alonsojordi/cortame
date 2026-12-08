@@ -127,7 +127,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "Reservado" })).toBeVisible();
     await expect(client).toHaveURL(/\/cita\/[A-Za-z0-9_-]{43}\?nueva=1$/);
     await expect(client.getByText(new RegExp(`a las ${time} con (Toni|Marta)`))).toBeVisible();
-    // La hora reservada se ve grande, como hora elegida (ADR 0018), y es decorativa.
+    // La hora reservada se ve grande, como hora elegida (ADR 0039), y es decorativa.
     await expect(client.locator(".hour-chosen")).toHaveText(time);
     await expect(client.locator(".hour-chosen")).toHaveAttribute("aria-hidden", "true");
     // Reservó con email: el texto dice que se le ha enviado. Puede añadir la cita a su calendario

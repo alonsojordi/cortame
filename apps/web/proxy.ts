@@ -75,16 +75,14 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+/**
+ * Las peticiones de precarga (prefetch) también pasan por el proxy. next-intl necesita
+ * reescribir «/» a «/es» en ellas; si se saltan el proxy, devuelven 404 (la portada precarga
+ * «?ciudad=…&_rsc=…»). La guía de CSP de Next.js las excluye solo para ahorrar el nonce,
+ * pero aquí el idioma de la ruta es más importante.
+ */
 export const config = {
-  matcher: [
-    {
-      source: "/((?!api|_next/static|_next/image|fonts|favicon.ico|.*\\..*).*)",
-      missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" },
-      ],
-    },
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|fonts|favicon.ico|.*\\..*).*)"],
 };
 
 /** Refresca la sesión de Supabase (guía oficial de Supabase SSR para Next.js). */

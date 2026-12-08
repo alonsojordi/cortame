@@ -839,7 +839,6 @@
     "listCount": "{count, plural, one {# salon} other {# salons}}",
     "listNone": "There are no salons in this list yet.",
     "listNoneCity": "There are no salons in “{city}”.",
-    "searchByName": "Search by name",
     "firstSlot": "First free time: {day}",
     "book": "Book",
     "bookSlot": "{day} {time}, book at {salon}",
