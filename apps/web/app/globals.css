@@ -635,6 +635,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: var(--min-target);
+  min-inline-size: var(--min-target);
   font-size: var(--font-size-1);
   text-decoration: none;
 }
@@ -1480,6 +1481,7 @@ a.day:hover {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--min-target);
+  min-inline-size: var(--min-target);
 }
 .footer-links a {
   display: inline-flex;
