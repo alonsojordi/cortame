@@ -1,7 +1,10 @@
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { SalonPicker } from "@/components/salon-picker";
 import { SubmitButton } from "@/components/submit-button";
 import { requirePanelSession } from "@/server/auth/guard";
+import { LAST_SALON_COOKIE, salonsLastUsedFirst } from "@/server/salons/last-salon";
 import { acceptStaffInvitation } from "@/server/staff/invitation-actions";
 import { listMyInvitations } from "@/server/staff/invitations";
 
@@ -18,10 +21,13 @@ export default async function PanelPage({
   // RLS: solo devuelve los salones en los que la persona tiene membership.
   const { data: salons } = await session.supabase.from("salons").select("id, name").order("name");
   // RF-06: invitaciones a equipos para el email verificado de esta cuenta.
-  const [invitations, { invitacion }] = await Promise.all([
+  const [invitations, { invitacion }, cookieStore] = await Promise.all([
     listMyInvitations(session),
     searchParams,
+    cookies(),
   ]);
+  // El último salón que se abrió sale primero (ADR 0036).
+  const ordered = salonsLastUsedFirst(salons ?? [], cookieStore.get(LAST_SALON_COOKIE)?.value);
 
   return (
     <>
@@ -37,11 +43,11 @@ export default async function PanelPage({
       <h1>{t("title")}</h1>
       <p>{t("greeting", { email: session.email })}</p>
       {session.mfaSuggested ? (
-        <section className="reminder" aria-labelledby="mfa-reminder-title">
+        <section className="reminder reminder-compact" aria-labelledby="mfa-reminder-title">
           <h2 id="mfa-reminder-title">{t("mfaReminder.title")}</h2>
           <p>{t("mfaReminder.text")}</p>
           <p>
-            <Link className="button-primary" href="/panel/seguridad/activar">
+            <Link className="button-secondary" href="/panel/seguridad/activar">
               {t("mfaReminder.cta")}
             </Link>
           </p>
@@ -59,19 +65,7 @@ export default async function PanelPage({
           ))}
         </section>
       ) : null}
-      {salons && salons.length > 0 ? (
-        <ul className="choice-list salon-list">
-          {salons.map((salon) => (
-            <li key={salon.id}>
-              <Link className="choice" href={`/panel/salones/${salon.id}`}>
-                <span className="choice-name">{salon.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>{t("empty")}</p>
-      )}
+      {ordered.length > 0 ? <SalonPicker salons={ordered} /> : <p>{t("empty")}</p>}
       <p className="panel-actions">
         <Link className="button-primary" href="/panel/salon/nuevo">
           {tSalon("panelCta")}

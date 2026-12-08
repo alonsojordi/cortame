@@ -689,6 +689,15 @@ thead th {
   margin: 0;
 }
 
+.reminder-compact {
+  padding: var(--space-3) var(--space-4);
+  border-width: 1px;
+}
+.reminder-compact h2 {
+  margin: 0;
+  font-size: var(--font-size-1);
+}
+
 .later {
   margin-block: var(--space-6) var(--space-2);
 }
@@ -2190,6 +2199,7 @@ input[type="file"] {
 }
 .visit-list li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-4);
   padding-block: var(--space-2);
@@ -2295,18 +2305,25 @@ input[type="file"] {
   font-size: var(--font-size--1);
 }
 .report-periods {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: var(--space-2);
   margin: 0 0 var(--space-6);
   padding: 0;
   list-style: none;
 }
+.report-periods li {
+  min-inline-size: 0;
+}
 .report-periods a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  block-size: 100%;
   min-block-size: var(--min-target);
-  padding-inline: var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  text-align: center;
+  overflow-wrap: anywhere;
   border: 1px solid var(--color-borde-campo);
   border-radius: var(--radius-pequeno);
   color: inherit;

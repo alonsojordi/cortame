@@ -9,11 +9,13 @@ import { FirstSteps } from "@/components/salon/first-steps";
 import { Link } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/submit-button";
 import { manageableStaff } from "@/server/agenda/permissions";
-import { getAgendaDay } from "@/server/agenda/queries";
+import { getAgendaDay, getNextAppointment } from "@/server/agenda/queries";
+import { todaySummary } from "@/server/agenda/today";
 import { getSalonSlug } from "@/server/appointments/queries";
 import { requirePanelSession } from "@/server/auth/guard";
 import { bookingPath } from "@/server/booking/paths";
 import { setSalonListed } from "@/server/directory/actions";
+import { isDemoSalon } from "@/server/demo/queries";
 import { getSalonListed } from "@/server/directory/queries";
 import { serverEnv } from "@/server/env";
 import { getAcceptedAgreement } from "@/server/legal/queries";
@@ -56,7 +58,8 @@ export default async function SalonHomePage({
     tAgreement,
     agreement,
     slug,
-    listed,
+    listedByOwner,
+    demoSalon,
     query,
     day,
     setup,
@@ -69,13 +72,29 @@ export default async function SalonHomePage({
     isOwner ? getAcceptedAgreement(session, salon.id) : null,
     getSalonSlug(session, salon.id),
     getSalonListed(session, salon.id),
+    isDemoSalon(salon.id),
     searchParams,
     getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
     isOwner ? getSetupProgress(session, salon.id) : null,
   ]);
+  // En la web de prueba, el listado público muestra siempre los salones demo (ADR 0012):
+  // el panel dice lo mismo y no ofrece un interruptor que no cambiaría nada.
+  const listed = listedByOwner || demoSalon;
   const showFirstSteps = Boolean(setup && !(setup.hasServices && setup.hasStaff));
   // Hoy (propuesta C2): el propietario y recepción ven todo el salón; cada profesional, lo suyo.
   const todayStaff = manageableStaff(salon.role, day.staff);
+  // Si hoy no queda nada, el inicio enseña la próxima cita de otro día.
+  const nowInstant = Temporal.Now.instant();
+  const todayLeft = todaySummary(day.appointments, todayStaff, nowInstant);
+  const nextLater =
+    todayStaff.length > 0 && todayLeft.now.length === 0 && !todayLeft.next
+      ? await getNextAppointment(
+          session,
+          salon.id,
+          todayStaff.map((s) => s.id),
+          nowInstant,
+        )
+      : null;
   const listedNotice =
     query.buscador === "visible" || query.buscador === "oculto"
       ? LISTED_NOTICES[query.buscador]
@@ -125,6 +144,7 @@ export default async function SalonHomePage({
           staff={todayStaff}
           appointments={day.appointments}
           canBook
+          nextLater={nextLater}
         />
       ) : null}
       {publicUrl ? (
@@ -133,7 +153,7 @@ export default async function SalonHomePage({
             <h2 id="enlace">{tAppointments("link")}</h2>
           </InfoTip>
           <div className="share-actions">
-            <a className="button-primary" href={publicUrl}>
+            <a className="button-secondary" href={publicUrl}>
               {t("openPage")}
             </a>
             <CopyLink
@@ -154,14 +174,14 @@ export default async function SalonHomePage({
           <h2 id="buscador">{t("listedTitle")}</h2>
         )}
         <p>{listed ? t("listedOn") : t("listedOff")}</p>
-        {isOwner ? (
+        {isOwner && !demoSalon ? (
           <form action={setSalonListed} className="stack">
             <input type="hidden" name="salonId" value={salon.id} />
             <input type="hidden" name="listed" value={listed ? "false" : "true"} />
             <SubmitButton
               label={listed ? t("listedHide") : t("listedShow")}
               pendingLabel={t("listedSaving")}
-              className={listed ? "button-secondary" : "button-primary"}
+              className="button-secondary"
             />
           </form>
         ) : null}

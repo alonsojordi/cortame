@@ -70,3 +70,45 @@ test("el inicio del salón enseña la cita de ahora y las cifras de hoy", async 
   await today.getByRole("link", { name: "Nueva cita" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Nueva cita" })).toBeVisible();
 });
+
+test("si hoy no queda nada, el inicio enseña la próxima cita y solo hay un botón principal", async ({
+  page,
+}, testInfo) => {
+  const stamp = `${testInfo.project.name}-${Date.now()}`;
+  const salonName = `Barberia Proxima ${stamp}`;
+  const salonId = await createOwnedSalon(page, `proxima-${stamp}@example.com`, salonName);
+  const { serviceId, staffIds } = await seedBookableSalon({
+    salonId,
+    name: salonName,
+    staff: ["Toni"],
+  });
+  const tz = "Europe/Madrid";
+  let day = Temporal.Now.plainDateISO(tz).add({ days: 2 });
+  while (day.dayOfWeek === 7) day = day.add({ days: 1 });
+  await rpc("book_appointment", {
+    p_salon_id: salonId,
+    p_service_id: serviceId,
+    p_staff_ids: [staffIds[0]],
+    p_starts_at: day
+      .toPlainDateTime(Temporal.PlainTime.from("11:00"))
+      .toZonedDateTime(tz)
+      .toInstant()
+      .toString(),
+    p_client_name: "Lola Proxima",
+    p_client_phone: "+34600330044",
+    p_client_email: "lola.proxima@example.com",
+  });
+
+  await page.goto(`/panel/salones/${salonId}`);
+  const today = page.getByRole("region", { name: /^Hoy/ });
+  await expect(today.getByText("No quedan citas hoy.")).toBeVisible();
+  const next = today.getByRole("article", { name: "Siguiente cita" });
+  await expect(next.getByText(/Próxima cita ·/)).toBeVisible();
+  await expect(next.getByText("11:00")).toBeVisible();
+  await expect(next.getByRole("link", { name: "Lola Proxima" })).toBeVisible();
+
+  // Una sola acción principal en el inicio: «Nueva cita».
+  await expect(page.locator("main .button-primary")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Nueva cita" })).toHaveClass(/button-primary/);
+  await expectNoA11yViolations(page);
+});
