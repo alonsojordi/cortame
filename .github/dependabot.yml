@@ -1,5 +1,5 @@
 # Mensual y agrupado para gastar menos minutos de Actions: cada PR de Dependabot pasa la CI
-# completa (ADR 0024). Las actualizaciones de seguridad no esperan a este calendario.
+# completa (ADR 0040). Las actualizaciones de seguridad no esperan a este calendario.
 version: 2
 updates:
   - package-ecosystem: npm

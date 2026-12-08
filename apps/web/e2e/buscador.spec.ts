@@ -53,9 +53,9 @@ test.describe("buscador de salones (RF-3D)", () => {
     await client.getByLabel("Nombre del salón o población").fill(`BUSQUEDA ${stamp}`);
     await client.getByRole("button", { name: "Buscar" }).click();
 
-    await expect(client).toHaveURL(/\/buscar\?q=/);
+    await expect(client).toHaveURL(/\/\?q=/);
     await expect(
-      client.getByRole("heading", { level: 1, name: "Busca tu peluquería" }),
+      client.getByRole("heading", { level: 1, name: "Peluquerías en Cortame" }),
     ).toBeVisible();
     const results = client.getByRole("region", { name: "Resultados" }).locator("li.salon-result");
     await expect(results).toHaveCount(1);
@@ -79,12 +79,12 @@ test.describe("buscador de salones (RF-3D)", () => {
     await rest(`salons?id=eq.${salonId}`, { method: "PATCH", body: { listed: true } });
 
     const client = await clientPage(browser, page, randomIp());
-    await client.goto("/buscar");
+    await client.goto("/");
     // Sin pulsar «Buscar»: al escribir, los resultados salen solos.
     await client.getByLabel("Nombre del salón o población").fill(`rapida ${stamp}`);
     const result = client.locator("li.salon-result").filter({ hasText: name });
     await expect(result).toHaveCount(1);
-    await expect(client).toHaveURL(/\/buscar\?q=/);
+    await expect(client).toHaveURL(/\/\?q=/);
 
     // Vista simple: una línea con el primer hueco y un botón «Reservar».
     await expect(result.getByText(/^Primer hueco: /)).toBeVisible();
@@ -131,29 +131,43 @@ test.describe("buscador de salones (RF-3D)", () => {
   });
 
   test("avisa si no hay resultados o si falta texto", async ({ page }, testInfo) => {
-    await page.goto(
-      `/buscar?q=${encodeURIComponent(`nadie-${testInfo.project.name}-${Date.now()}`)}`,
-    );
+    await page.goto(`/?q=${encodeURIComponent(`nadie-${testInfo.project.name}-${Date.now()}`)}`);
     await expect(page.getByRole("status")).toContainText("No hemos encontrado ningún salón");
     await expectNoA11yViolations(page);
 
-    await page.goto("/buscar?q=a");
+    await page.goto("/?q=a");
     await expect(page.getByRole("status")).toHaveText("Escribe al menos 2 letras para buscar.");
     await expect(page.getByRole("region", { name: "Resultados" })).toHaveCount(0);
+  });
+
+  test("/buscar y /ayuda redirigen con 308 y conservan la búsqueda y el idioma", async ({
+    request,
+  }) => {
+    const casos: [string, string][] = [
+      ["/buscar?q=toni", "/?q=toni"],
+      ["/buscar", "/"],
+      ["/ca/buscar?q=zz", "/ca?q=zz"],
+      ["/ayuda", "/"],
+    ];
+    for (const [origen, destino] of casos) {
+      const response = await request.get(origen, { maxRedirects: 0 });
+      expect(response.status(), origen).toBe(308);
+      expect(response.headers()["location"], origen).toBe(destino);
+    }
   });
 
   test("en catalán, el buscador mantiene el idioma", async ({ page }) => {
     await page.goto("/ca");
     await page.getByLabel("Nom del saló o població").fill("zz");
     await page.getByRole("button", { name: "Cercar" }).click();
-    await expect(page).toHaveURL(/\/ca\/buscar\?q=zz$/);
+    await expect(page).toHaveURL(/\/ca\?q=zz$/);
     await expect(
-      page.getByRole("heading", { level: 1, name: "Busca la teva perruqueria" }),
+      page.getByRole("heading", { level: 1, name: "Perruqueries a Cortame" }),
     ).toBeVisible();
   });
 
   test("en modo prueba salen las peluquerías de la demo", async ({ page }) => {
-    await page.goto("/buscar?q=demo");
+    await page.goto("/?q=demo");
     await expect(page.getByRole("link", { name: /^Barbería Toni \(demo\)/ })).toBeVisible();
   });
 
@@ -175,7 +189,7 @@ test.describe("buscador de salones (RF-3D)", () => {
     // Se vuelve con goto a la dirección guardada: goBack seguido de reload podía chocar con la
     // navegación de vuelta aún en curso (net::ERR_ABORTED).
     const salonUrl = page.url();
-    await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
+    await page.goto(`/?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
     await expect(page.getByRole("link", { name: new RegExp(`^${name}`) })).toBeVisible();
 
     await page.goto(salonUrl);
@@ -184,7 +198,7 @@ test.describe("buscador de salones (RF-3D)", () => {
     await expect(page.getByRole("status").filter({ hasText: "Listo:" })).toHaveText(
       "Listo: tu salón ya no sale en el buscador.",
     );
-    await page.goto(`/buscar?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
+    await page.goto(`/?q=${encodeURIComponent(`escaparate ${stamp}`)}`);
     await expect(page.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveCount(0);
   });
 });

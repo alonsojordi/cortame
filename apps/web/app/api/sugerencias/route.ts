@@ -20,7 +20,7 @@ export async function GET(request: Request) {
           kind: "city" as const,
           label: item.city,
           salons: item.salons,
-          href: getPathname({ href: { pathname: "/buscar", query: { q: item.city } }, locale }),
+          href: getPathname({ href: { pathname: "/", query: { q: item.city } }, locale }),
         }
       : {
           kind: "salon" as const,

@@ -32,9 +32,9 @@ export function LiveSearch({
   live = true,
 }: {
   defaultValue?: string;
-  /** Dirección de /buscar en el idioma actual, para que el formulario funcione sin JavaScript. */
+  /** Dirección de la página de inicio en el idioma actual, para que el formulario funcione sin JavaScript. */
   action: string;
-  /** Actualizar los resultados de la página al escribir (en /buscar). */
+  /** Actualizar los resultados de la página al escribir (en la página de inicio). */
   live?: boolean;
 }) {
   const t = useTranslations("directory");
@@ -98,7 +98,7 @@ export function LiveSearch({
       // Con menos de 2 letras no se busca (la página avisa); con el cuadro vacío se limpia.
       if (term.length === 1) return;
       startTransition(() => {
-        router.replace({ pathname: "/buscar", query: term ? { q: term } : {} }, { scroll: false });
+        router.replace({ pathname: "/", query: term ? { q: term } : {} }, { scroll: false });
       });
     }, RESULTS_MS);
   }

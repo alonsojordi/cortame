@@ -839,7 +839,6 @@
     "listCount": "{count, plural, one {# peluquería} other {# peluquerías}}",
     "listNone": "Aún no hay peluquerías en esta lista.",
     "listNoneCity": "No hay peluquerías en «{city}».",
-    "searchByName": "Buscar por nombre",
     "firstSlot": "Primer hueco: {day}",
     "book": "Reservar",
     "bookSlot": "{day} {time}, reservar en {salon}",

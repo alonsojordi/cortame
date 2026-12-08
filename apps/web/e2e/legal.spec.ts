@@ -141,7 +141,7 @@ test("en los demás idiomas se muestra el texto en castellano con un aviso", asy
 test("quien solo mira o reserva no recibe ninguna cookie y no hay banner", async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
-  for (const path of ["/", "/buscar", "/s/barberia-toni", "/cookies", "/ca/privacidad"]) {
+  for (const path of ["/", "/?q=toni", "/s/barberia-toni", "/cookies", "/ca/privacidad"]) {
     await page.goto(path);
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }

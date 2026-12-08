@@ -1,6 +1,6 @@
 # 05 · Dirección de diseño
 
-Estado: propuesta v0.3 · 2026-12-01 (ADR 0018) · Marca: **Cortame**.
+Estado: propuesta v0.3 · 2026-12-01 (ADR 0039) · Marca: **Cortame**.
 
 **Logotipo:** la palabra "Cortame" en Barlow Condensed, sola, sin ningún dibujo. El icono de la app será una hora (por ejemplo 12:15) sobre el color de acento; la opción concreta la elige Jordi.
 

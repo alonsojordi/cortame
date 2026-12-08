@@ -1,11 +1,11 @@
 name: ci
 
 # Minutos de Actions: el repositorio es privado y el plan Free incluye unos 2.000 minutos al
-# mes (ADR 0024). Para gastar menos sin quitar ninguna comprobación a los PR:
+# mes (ADR 0040). Para gastar menos sin quitar ninguna comprobación a los PR:
 # - En cada PR corren siempre lint, tipos y tests. Si fallan, no se gastan minutos en lo demás.
 # - Un PR apilado (su base no es main, depende de otro PR sin fusionar) solo corre lo rápido.
 #   Al fusionarse el anterior, GitHub cambia su base a main y ci-cambio-de-base.yml lanza la CI
-#   entera. Antes de entrar en main, todo PR ha pasado todos los trabajos (ADR 0024).
+#   entera. Antes de entrar en main, todo PR ha pasado todos los trabajos (ADR 0040).
 # - pgTAP solo corre si el PR toca la base de datos; e2e, si toca algo más que documentación.
 # - En main no se repite todo tras cada fusión: una vez por la noche, si main cambió.
 # - Un push nuevo a la misma rama cancela la ejecución anterior (concurrency).

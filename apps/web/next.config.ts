@@ -18,6 +18,18 @@ const nextConfig: NextConfig = {
     "@cortame/i18n",
     "@cortame/tokens",
   ],
+  async redirects() {
+    // /buscar ya no existe: la búsqueda vive en la página de inicio (ADR 0041). 308 permanente;
+    // Next.js conserva la búsqueda (?q=…) en la dirección nueva. Los idiomas con prefijo son
+    // los de packages/i18n distintos del castellano (ADR 0011).
+    return [
+      { source: "/buscar", destination: "/", permanent: true },
+      { source: "/:locale(ca|en|de|ar)/buscar", destination: "/:locale", permanent: true },
+      // /ayuda no tiene página propia (solo /ayuda/enlace-google): lleva a la portada.
+      { source: "/ayuda", destination: "/", permanent: true },
+      { source: "/:locale(ca|en|de|ar)/ayuda", destination: "/:locale", permanent: true },
+    ];
+  },
   async headers() {
     // Cabeceras fijas para todas las rutas (RNF-21). La CSP con nonce se añade en proxy.ts.
     return [

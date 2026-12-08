@@ -131,7 +131,7 @@ test.describe("listado de peluquerías (RF-3D)", () => {
     await menu.getByRole("link", { name: "Peluquerías" }).click();
     await expect(page).toHaveURL(/\/$/);
 
-    await page.goto("/buscar");
+    await page.goto("/?q=toni");
     await expect(menu.getByRole("link", { name: "Peluquerías" })).toBeVisible();
 
     await page.goto("/ca");
