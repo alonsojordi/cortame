@@ -99,7 +99,7 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
       client.getByRole("heading", { level: 1, name: "¿Cancelar la cita?" }),
     ).toBeVisible();
     await expectNoA11yViolations(client);
-    await client.getByRole("link", { name: "No, mantenerla" }).click();
+    await client.getByRole("link", { name: "No, mantener la cita" }).click();
     await expect(client.getByRole("heading", { level: 1, name: "Tu cita" })).toBeVisible();
 
     await client.getByRole("link", { name: "Cancelar la cita" }).click();
