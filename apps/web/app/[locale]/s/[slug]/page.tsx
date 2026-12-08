@@ -1,6 +1,7 @@
 import {
   ANY_STAFF,
   bookingStepSchema,
+  formatPhone,
   MAX_COMBO_SERVICES,
   MIN_COMBO_SERVICES,
   Temporal,
@@ -218,7 +219,9 @@ async function SalonHero({
         </li>
         {salon.phone ? (
           <li>
-            <a href={`tel:${salon.phone}`}>{t("call")}</a>
+            <a className="link-block" href={`tel:${salon.phone}`}>
+              {t("call")}
+            </a>
           </li>
         ) : null}
       </ul>
@@ -337,7 +340,10 @@ async function ServiceStep({
         {salon.phone ? (
           <p>
             <a className="button-primary" href={`tel:${salon.phone}`}>
-              {t("callSalon", { phone: salon.phone })}
+              {t.rich("callSalon", {
+                phone: formatPhone(salon.phone),
+                num: (chunks) => <span className="numeric-inline">{chunks}</span>,
+              })}
             </a>
           </p>
         ) : null}

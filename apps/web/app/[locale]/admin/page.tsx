@@ -130,7 +130,9 @@ export default async function AdminPage() {
       )}
 
       <p>
-        <Link href="/panel">{t("back")}</Link>
+        <Link className="link-block" href="/panel">
+          {t("back")}
+        </Link>
       </p>
     </>
   );

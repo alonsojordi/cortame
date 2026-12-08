@@ -136,7 +136,7 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
     await page.getByLabel("Móvil").fill("644 11 22 33");
     await page.getByRole("button", { name: "Guardar contacto" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Contacto guardado." })).toBeVisible();
-    await expect(page.getByRole("link", { name: "+34644112233" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "644 11 22 33" })).toBeVisible();
   });
 
   test("sin móvil ni email se pide uno de los dos", async ({ page, browser }, testInfo) => {

@@ -82,7 +82,9 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
           })}
         </ul>
         <p>
-          <Link href="/ayuda/enlace-google">{t("helpLink")}</Link>
+          <Link className="link-block" href="/ayuda/enlace-google">
+            {t("helpLink")}
+          </Link>
         </p>
       </section>
 
@@ -134,7 +136,9 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
 
       {isOwner ? (
         <p>
-          <Link href={`${base}/identidad`}>{t("identityLink")}</Link>
+          <Link className="link-block" href={`${base}/identidad`}>
+            {t("identityLink")}
+          </Link>
         </p>
       ) : null}
     </>

@@ -20,7 +20,9 @@ export default async function SignUpPage() {
       <AccountPrivacyNotice />
       <ul className="link-list">
         <li>
-          <Link href="/entrar/contrasena">{t("haveAccount")}</Link>
+          <Link className="link-block" href="/entrar/contrasena">
+            {t("haveAccount")}
+          </Link>
         </li>
       </ul>
     </div>

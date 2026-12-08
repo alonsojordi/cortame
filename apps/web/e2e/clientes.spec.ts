@@ -76,7 +76,7 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
 
     // Ficha: notas privadas y técnicas con fecha
     await page.goto(fileUrl);
-    await expect(page.getByText("+34600111222")).toBeVisible();
+    await expect(page.getByText("600 11 12 22")).toBeVisible();
     // Las ayudas están tras una «i»: no se ven hasta abrirla.
     await expect(page.getByText("Solo las ve tu equipo. El cliente nunca las ve.")).toBeHidden();
     await page.getByRole("button", { name: "Más información" }).first().click();
@@ -162,7 +162,7 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await page.getByRole("button", { name: "Suprimir sus datos" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Datos suprimidos." })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: "Cliente suprimido" })).toBeVisible();
-    await expect(page.getByText("+34600111222")).toHaveCount(0);
+    await expect(page.getByText("600 11 12 22")).toHaveCount(0);
     await expectNoA11yViolations(page);
 
     // La búsqueda ya no la encuentra

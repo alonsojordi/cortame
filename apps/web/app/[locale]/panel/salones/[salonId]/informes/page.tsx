@@ -7,6 +7,7 @@ import {
   Temporal,
 } from "@cortame/core";
 import type { Metadata } from "next";
+import { formatNumber } from "@cortame/i18n";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { localDate, longDate } from "@/components/booking/format";
@@ -129,7 +130,7 @@ export default async function ReportsPage({
                     noShow: report.absences.no_show,
                     late: report.absences.late_cancellations,
                     base: report.absences.base,
-                    percent: report.absences.percent ?? 0,
+                    percent: formatNumber(locale, report.absences.percent ?? 0),
                   })}
                 </p>
               </>

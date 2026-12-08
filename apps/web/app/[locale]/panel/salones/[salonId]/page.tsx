@@ -188,7 +188,9 @@ export default async function SalonHomePage({
       </section>
       {isOwner ? (
         <p>
-          <Link href={`/panel/salones/${salon.id}/contrato`}>{tAgreement("link")}</Link>
+          <Link className="link-block" href={`/panel/salones/${salon.id}/contrato`}>
+            {tAgreement("link")}
+          </Link>
         </p>
       ) : null}
     </>
