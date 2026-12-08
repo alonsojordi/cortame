@@ -172,9 +172,6 @@ async function DayTimes({
               <div className="times hour-grid">
                 {part.rows.map((row) => (
                   <div key={row.hour} className="hour-row">
-                    <span className="hour-label" aria-hidden="true">
-                      {row.hour}
-                    </span>
                     {row.cells.map((cell) =>
                       cell.free ? (
                         <Link

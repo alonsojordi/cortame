@@ -587,6 +587,8 @@
     "call": "Anrufen",
     "seeTimes": "Termine ansehen",
     "bookSoonest": "So bald wie möglich buchen",
+    "chooseService": "Leistung wählen",
+    "pickDayAndTime": "Tag und Uhrzeit wählen",
     "popular": "am beliebtesten",
     "severalLink": "Mehr als eine Leistung buchen",
     "severalTitle": "Leistungen wählen",
@@ -637,7 +639,7 @@
   "manage": {
     "metaTitle": "Dein Termin bei {salon}",
     "title": "Dein Termin",
-    "keepLink": "Speichere diese Seite als Lesezeichen oder mach einen Screenshot: Hier kannst du den Termin ändern oder absagen.",
+    "keepLink": "Wir haben dir diesen Termin per E-Mail mit einer Datei für deinen Kalender geschickt. Speichere auch diese Seite: Hier kannst du den Termin ändern oder absagen.",
     "change": "Tag oder Uhrzeit ändern",
     "cancel": "Termin absagen",
     "lockedHint": "Es ist weniger als {hours, plural, one {# Stunde} other {# Stunden}} bis zum Termin: Zum Ändern oder Absagen ruf den Salon an.",
@@ -666,7 +668,8 @@
     "when": "Am {date} um {time} bei {staff}.",
     "whenAny": "Am {date} um {time}.",
     "comboHint": "Dieser Termin hat mehrere Leistungen. Um die Zeit zu ändern, storniere ihn und buche neu oder ruf den Salon an.",
-    "keepLinkNoEmail": "Du hast keine E-Mail angegeben, deshalb senden wir dir nichts. Speichere diesen Link: Nur damit kannst du den Termin von hier aus ändern oder absagen. Wenn du ihn verlierst, ruf den Salon an.",
+    "keepLinkNoEmail": "Du hast keine E-Mail angegeben, deshalb senden wir dir keine Bestätigung. Speichere diesen Link: Nur damit kannst du den Termin von hier aus ändern oder absagen. Wenn du ihn verlierst, ruf den Salon an.",
+    "addToCalendar": "Zum Kalender hinzufügen",
     "copyLink": "Link zu meinem Termin kopieren",
     "copied": "Link kopiert",
     "repeat": "Diesen Termin wiederholen"

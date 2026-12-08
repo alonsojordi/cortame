@@ -152,6 +152,7 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toBe("image/webp");
     expect((await image.body()).toString("latin1")).not.toContain("Casa de Juan");
+    await clientPage.getByText("Más información").click();
     await expect(clientPage.getByRole("heading", { name: "Si no puedes venir" })).toBeVisible();
     await expect(clientPage.getByText("Avisa con 24 horas si no puedes venir.")).toBeVisible();
     await expect(
@@ -185,6 +186,7 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     await createOwnedSalon(page, `sinidentidad-${stamp}@example.com`, `Peluquería Sobria ${stamp}`);
     await page.goto("/s/barberia-toni");
+    await page.getByText("Más información").click();
     await expect(page.getByRole("heading", { name: "Si no puedes venir" })).toBeVisible();
     await expect(page.getByText(/hasta 1 hora antes/)).toBeVisible();
     await expect(page.getByRole("link", { name: /^Instagram/ })).toHaveCount(0);
