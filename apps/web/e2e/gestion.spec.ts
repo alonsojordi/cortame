@@ -28,6 +28,7 @@ function nextWorkingDay(): Temporal.PlainDate {
 async function bookFirstSlot(client: Page, slug: string, name: string, phone: string) {
   await client.goto(`/s/${slug}`);
   await client.getByRole("link", { name: /Corte/ }).click();
+  await client.getByRole("link", { name: "Elegir día y hora" }).click();
   const firstTime = client.locator(".times a").first();
   const time = (await firstTime.textContent())?.trim() ?? "";
   await firstTime.click();
@@ -120,6 +121,7 @@ test.describe("gestionar la cita con el enlace (RF-35)", () => {
     const other2 = await clientPage(browser, page, randomIp());
     await other2.goto(`/s/${slug}`);
     await other2.getByRole("link", { name: /Corte/ }).click();
+    await other2.getByRole("link", { name: "Elegir día y hora" }).click();
     await other2.locator(`a.day[href*="dia=${newDay}"]`).click();
     await expect(other2.locator(`a.day[aria-current="date"][href*="dia=${newDay}"]`)).toBeVisible();
     await expect(other2.locator(".times a").filter({ hasText: newTime }).first()).toBeVisible();

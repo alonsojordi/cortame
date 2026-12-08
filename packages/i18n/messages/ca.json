@@ -587,6 +587,8 @@
     "call": "Trucar",
     "seeTimes": "Veure forats",
     "bookSoonest": "Reservar com més aviat millor",
+    "chooseService": "Tria un servei",
+    "pickDayAndTime": "Triar dia i hora",
     "popular": "el més demanat",
     "severalLink": "Reservar més d'un servei",
     "severalTitle": "Tria els serveis",
@@ -637,7 +639,7 @@
   "manage": {
     "metaTitle": "La teva cita a {salon}",
     "title": "La teva cita",
-    "keepLink": "Desa aquesta pàgina a les adreces d'interès o fes-ne una captura: des d'aquí pots canviar o cancel·lar la cita.",
+    "keepLink": "T’hem enviat un correu amb aquesta cita i un fitxer per al teu calendari. Desa també aquesta pàgina: des d’aquí pots canviar o cancel·lar la cita.",
     "change": "Canviar el dia o l'hora",
     "cancel": "Cancel·lar la cita",
     "lockedHint": "Falta menys d'{hours, plural, one {# hora} other {# hores}}: per canviar o cancel·lar, truca al saló.",
@@ -666,7 +668,8 @@
     "when": "El {date} a les {time} amb {staff}.",
     "whenAny": "El {date} a les {time}.",
     "comboHint": "Aquesta cita té diversos serveis. Per canviar l'hora, cancel·la-la i reserva de nou, o truca al saló.",
-    "keepLinkNoEmail": "No ens has donat cap correu, així que no t’enviarem res. Desa aquest enllaç: és l’única manera de canviar o cancel·lar la cita des d’aquí. Si el perds, truca al saló.",
+    "keepLinkNoEmail": "No ens has donat cap correu, així que no t’enviem cap confirmació. Desa aquest enllaç: és l’única manera de canviar o cancel·lar la cita des d’aquí. Si el perds, truca al saló.",
+    "addToCalendar": "Afegir al calendari",
     "copyLink": "Copia l’enllaç de la meva cita",
     "copied": "Enllaç copiat",
     "repeat": "Repetir aquesta cita"

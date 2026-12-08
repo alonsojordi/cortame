@@ -35,15 +35,17 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toBeVisible();
     // Una sola acción principal: el botón fijo; el hero no repite otro botón para lo mismo.
     await expect(hero.getByRole("link")).toHaveCount(0);
-    // «Si no puedes venir» va después de los servicios, para que el primer paso sea lo primero.
-    const policyY =
-      (await client.getByRole("heading", { name: "Si no puedes venir" }).boundingBox())?.y ?? 0;
+    // «Más información» (horario, enlaces y «Si no puedes venir») va plegada y después de los
+    // servicios, para que el primer paso sea lo primero.
+    await expect(client.getByRole("heading", { name: "Si no puedes venir" })).toBeHidden();
+    const policyY = (await client.getByText("Más información").boundingBox())?.y ?? 0;
     const firstServiceY =
       (await client.getByRole("link", { name: /Corte/ }).first().boundingBox())?.y ?? 0;
     expect(policyY).toBeGreaterThan(firstServiceY);
     await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
+    await client.getByRole("link", { name: "Elegir día y hora" }).click();
 
     // Paso 2: día y hora (propuesta B3): el hueco más próximo arriba, los días con cuántas
     // horas libres quedan y la rejilla por horas del día. El profesional se elige aquí mismo,
@@ -78,6 +80,12 @@ test.describe("reserva pública (RF-31)", () => {
     // Paso 3: datos. Enviar vacío marca los errores junto a cada campo.
     await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
     await expectNoA11yViolations(client);
+    // «Si no puedes venir» va después del formulario, junto al botón de reservar.
+    const reserveY =
+      (await client.getByRole("button", { name: `Reservar a las ${time}` }).boundingBox())?.y ?? 0;
+    const noticeY =
+      (await client.getByRole("heading", { name: "Si no puedes venir" }).boundingBox())?.y ?? 0;
+    expect(noticeY).toBeGreaterThan(reserveY);
     await client.getByLabel("Nombre").fill("Ana López");
     await client.getByRole("button", { name: `Reservar a las ${time}` }).click();
     // Propuesta A1: resumen arriba, con el foco, y un enlace a cada campo marcado.
@@ -120,6 +128,15 @@ test.describe("reserva pública (RF-31)", () => {
     // La hora reservada se ve grande, como hora elegida (ADR 0018), y es decorativa.
     await expect(client.locator(".hour-chosen")).toHaveText(time);
     await expect(client.locator(".hour-chosen")).toHaveAttribute("aria-hidden", "true");
+    // Reservó con móvil y sin email: no se le promete ningún correo. Puede añadir la cita a su
+    // calendario con un .ics del servidor, y el teléfono del salón se lee con espacios.
+    await expect(client.getByTestId("keep-link")).not.toContainText("Te hemos enviado un email");
+    const calendarLink = client.getByRole("link", { name: "Añadir al calendario" });
+    const ics = await client.request.get((await calendarLink.getAttribute("href")) ?? "");
+    expect(ics.status()).toBe(200);
+    expect(ics.headers()["content-type"]).toContain("text/calendar");
+    expect(await ics.text()).toContain("BEGIN:VEVENT");
+    await expect(client.getByRole("link", { name: "Llama al 931 11 22 33" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.context().close();
 
@@ -156,6 +173,7 @@ test.describe("reserva pública (RF-31)", () => {
     const first = await clientPage(browser, page, randomIp());
     await first.goto(`/s/${slug}`);
     await first.getByRole("link", { name: /Corte/ }).click();
+    await first.getByRole("link", { name: "Elegir día y hora" }).click();
     await expect(first.getByText("Paso 2 de 3: Día y hora")).toBeVisible();
     await expect(first.getByRole("navigation", { name: "Con" })).toHaveCount(0);
     await first.locator(".times a").first().click();
@@ -204,6 +222,7 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByRole("heading", { level: 1, name: "اختر الخدمة" })).toBeVisible();
     await expectNoA11yViolations(client);
     await client.getByRole("link", { name: /Corte/ }).click();
+    await client.getByRole("link", { name: "Elegir día y hora" }).click();
     await expect(
       client.getByRole("heading", { level: 1, name: "اختر اليوم والساعة" }),
     ).toBeVisible();

@@ -587,6 +587,8 @@
     "call": "Llamar",
     "seeTimes": "Ver huecos",
     "bookSoonest": "Reservar lo antes posible",
+    "chooseService": "Elige un servicio",
+    "pickDayAndTime": "Elegir día y hora",
     "popular": "el más pedido",
     "severalLink": "Reservar más de un servicio",
     "severalTitle": "Elige los servicios",
@@ -637,7 +639,7 @@
   "manage": {
     "metaTitle": "Tu cita en {salon}",
     "title": "Tu cita",
-    "keepLink": "Guarda esta página en favoritos o haz una captura: desde aquí puedes cambiar o cancelar la cita.",
+    "keepLink": "Te hemos enviado un email con esta cita y un archivo para tu calendario. Guarda también esta página: desde aquí puedes cambiar o cancelar la cita.",
     "change": "Cambiar día u hora",
     "cancel": "Cancelar la cita",
     "lockedHint": "Falta menos de {hours, plural, one {# hora} other {# horas}}: para cambiar o cancelar, llama al salón.",
@@ -666,7 +668,8 @@
     "when": "El {date} a las {time} con {staff}.",
     "whenAny": "El {date} a las {time}.",
     "comboHint": "Esta cita tiene varios servicios. Para cambiar la hora, cancélala y reserva de nuevo, o llama al salón.",
-    "keepLinkNoEmail": "No nos has dado un email, así que no te enviaremos nada. Guarda este enlace: es la única forma de cambiar o cancelar la cita desde aquí. Si lo pierdes, llama al salón.",
+    "keepLinkNoEmail": "No nos has dado un email, así que no te enviamos ninguna confirmación. Guarda este enlace: es la única forma de cambiar o cancelar la cita desde aquí. Si lo pierdes, llama al salón.",
+    "addToCalendar": "Añadir al calendario",
     "copyLink": "Copiar el enlace de mi cita",
     "copied": "Enlace copiado",
     "repeat": "Repetir esta cita"

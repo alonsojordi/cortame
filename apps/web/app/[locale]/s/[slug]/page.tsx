@@ -113,6 +113,13 @@ export default async function BookingPage({
   if (services.length === 0) {
     // Portada del salón (propuesta C1): quién es, si está abierto y el hueco más próximo.
     const highlights = await getSalonHighlights(salon, DAYS_SHOWN);
+    const tCommon = await getTranslations("common");
+    // Primero se marca un servicio y luego se reserva (ADR 0037). Con un solo servicio ya viene marcado.
+    const selected =
+      salon.services.length === 1
+        ? salon.services[0]
+        : salon.services.find((s) => s.id === first(raw.elegido));
+    const soonest = selected ? await soonestFor(salon, selected) : null;
     // Visita contada por origen (?o=, RF-3A): solo un contador, sin cookies ni datos personales.
     const requestHeaders = await headers();
     after(() => recordSalonVisit(salon.id, first(raw.o), requestHeaders));
@@ -120,11 +127,19 @@ export default async function BookingPage({
       <div className="booking">
         <SalonCover salon={salon} />
         <SalonHero salon={salon} highlights={highlights} />
-        <ServiceStep salon={salon} totalSteps={3} popularServiceId={highlights.popularServiceId} />
-        <SalonHoursList salon={salon} />
-        <SalonLinks salon={salon} />
-        <CancellationPolicy salon={salon} />
-        {highlights.next ? <SoonestBar salon={salon} next={highlights.next} /> : null}
+        <ServiceStep
+          salon={salon}
+          totalSteps={3}
+          popularServiceId={highlights.popularServiceId}
+          selectedId={selected?.id ?? null}
+        />
+        <details className="more-info">
+          <summary>{tCommon("moreInfo")}</summary>
+          <SalonHoursList salon={salon} />
+          <SalonLinks salon={salon} />
+          <CancellationPolicy salon={salon} />
+        </details>
+        <SoonestBar salon={salon} selected={selected ?? null} next={soonest} />
       </div>
     );
   }
@@ -149,11 +164,10 @@ async function SalonHeader({ salon }: { salon: BookingSalon }) {
   // Salón demo (ADR 0012): lo que se escriba aquí lo verá cualquiera que entre como gestor demo.
   const [demo, t] = await Promise.all([isDemoSalon(salon.id), getTranslations("demo")]);
   return (
-    <div className="booking-salon">
+    <div className="booking-salon booking-salon-compact">
       <SalonMark salon={salon} />
       <div className="booking-salon-text">
         <p className="booking-salon-name">{salon.name}</p>
-        {salon.address ? <p className="hint">{salon.address}</p> : null}
         {demo ? (
           <p className="notice" role="note">
             {t("salonNotice")}
@@ -212,28 +226,66 @@ async function SalonHero({
   );
 }
 
-/** Botón fijo abajo, a mano del pulgar: reserva el hueco más próximo (propuesta C1). */
+/** El primer hueco libre del servicio elegido, con cualquier profesional. */
+async function soonestFor(salon: BookingSalon, service: BookingService) {
+  const today = localDate(Temporal.Now.instant(), salon.timeZone);
+  const days = await getAvailability(
+    salon,
+    service,
+    ANY_STAFF,
+    today,
+    today.add({ days: DAYS_SHOWN - 1 }),
+    { now: Temporal.Now.instant() },
+  );
+  const day = days.find((d) => d.slots.length > 0);
+  const slot = day?.slots[0];
+  return day && slot ? { date: day.date, startsAt: slot.start } : null;
+}
+
+/**
+ * Botones fijos abajo, a mano del pulgar. «Reservar lo antes posible» no se puede pulsar hasta
+ * que haya un servicio marcado: dice «Elige un servicio» (ADR 0037).
+ */
 async function SoonestBar({
   salon,
+  selected,
   next,
 }: {
   salon: BookingSalon;
-  next: NonNullable<SalonHighlights["next"]>;
+  selected: BookingService | null;
+  next: { date: Temporal.PlainDate; startsAt: Temporal.Instant } | null;
 }) {
   const t = await getTranslations("booking");
+  if (salon.services.length === 0) return null;
   return (
     <div className="soonest-bar">
-      <Link
-        className="button-primary"
-        href={hrefFor(salon, {
-          servicio: next.service.id,
-          profesional: ANY_STAFF,
-          dia: next.date.toString(),
-          hora: next.startsAt.toString(),
-        })}
-      >
-        {t("bookSoonest")}
-      </Link>
+      {!selected ? (
+        <button className="button-primary" type="button" disabled>
+          {t("chooseService")}
+        </button>
+      ) : (
+        <>
+          {next ? (
+            <Link
+              className="button-primary"
+              href={hrefFor(salon, {
+                servicio: selected.id,
+                profesional: ANY_STAFF,
+                dia: next.date.toString(),
+                hora: next.startsAt.toString(),
+              })}
+            >
+              {t("bookSoonest")}
+            </Link>
+          ) : null}
+          <Link
+            className={next ? "button-secondary" : "button-primary"}
+            href={hrefFor(salon, { servicio: selected.id })}
+          >
+            {t("pickDayAndTime")}
+          </Link>
+        </>
+      )}
     </div>
   );
 }
@@ -268,10 +320,12 @@ async function ServiceStep({
   salon,
   totalSteps,
   popularServiceId = null,
+  selectedId = null,
 }: {
   salon: BookingSalon;
   totalSteps: number;
   popularServiceId?: string | null;
+  selectedId?: string | null;
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
@@ -296,7 +350,11 @@ async function ServiceStep({
       <ul className="choice-list">
         {salon.services.map((service) => (
           <li key={service.id}>
-            <Link className="choice" href={hrefFor(salon, { servicio: service.id })}>
+            <Link
+              className="choice choice-select"
+              href={hrefFor(salon, { elegido: service.id })}
+              {...(service.id === selectedId ? { "aria-current": "true" as const } : {})}
+            >
               <span className="choice-name">
                 {service.name}
                 {service.id === popularServiceId ? (
@@ -579,7 +637,6 @@ async function TimeOrDetails({
           staffChoice={staffChoice}
         />
 
-        <CancellationPolicy salon={salon} />
         <BookingForm
           slug={salon.slug}
           salonName={salon.name}
@@ -593,6 +650,7 @@ async function TimeOrDetails({
           testMode={isTestModeFromProcess()}
           whatsappReminders={(await getPlatformSettings()).whatsappReminders}
         />
+        <CancellationPolicy salon={salon} />
       </>
     );
   }

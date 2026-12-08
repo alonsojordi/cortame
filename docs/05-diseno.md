@@ -126,3 +126,8 @@ Revisar en cada pantalla antes de dar por buena:
 - El inicio del salón tiene una sola acción principal («Nueva cita»); el resto son secundarias.
 - Los periodos de Informes van en una fila de columnas iguales; nada fuerza un ancho mayor que la pantalla.
 - «Mis salones» pone primero el último abierto y solo muestra buscador desde 9 salones.
+
+## Reserva pública (ADR 0037)
+- Cabecera de una línea en los pasos 2 y 3; la tarjeta completa solo en el paso 1, con «Más información» plegada.
+- El servicio se marca (círculo) antes de reservar; sin marcar, el botón fijo está desactivado.
+- Filas de la rejilla de horas sin etiqueta repetida; mañana y tarde como enlaces de salto.

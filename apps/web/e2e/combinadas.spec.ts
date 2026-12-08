@@ -155,4 +155,60 @@ test.describe("reserva de varios servicios (RF-15)", () => {
     await expect(page.getByRole("link", { name: "Cambiar día u hora" })).toHaveCount(0);
     await expectNoA11yViolations(page);
   });
+
+  test("con varios servicios, «Reservar lo antes posible» espera a que se marque uno", async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Peluqueria Marcar ${stamp}`;
+    const salonId = await createOwnedSalon(page, `marcar-${stamp}@example.com`, salonName);
+    const { slug, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    const [barba] = await rest<{ id: string }[]>("services", {
+      method: "POST",
+      body: { salon_id: salonId, name: "Barba", price_cents: 1200, buffer_minutes: 0 },
+    });
+    await rest("service_phases", {
+      method: "POST",
+      body: {
+        salon_id: salonId,
+        service_id: barba?.id,
+        position: 1,
+        kind: "active",
+        duration_minutes: 20,
+      },
+    });
+    await rest("staff_services", {
+      method: "POST",
+      body: { staff_id: staffIds[0], service_id: barba?.id, salon_id: salonId },
+    });
+
+    const client = await clientPage(browser, page, randomIp());
+    await client.goto(`/s/${slug}`);
+    // Sin servicio marcado: el botón está desactivado y lo dice
+    const disabled = client.getByRole("button", { name: "Elige un servicio" });
+    await expect(disabled).toBeDisabled();
+    await expect(client.getByRole("link", { name: "Reservar lo antes posible" })).toHaveCount(0);
+    await expectNoA11yViolations(client);
+
+    // Al marcar uno, queda señalado y se puede reservar
+    await client.getByRole("link", { name: /^Barba/ }).click();
+    await expect(client.getByRole("link", { name: /^Barba/ })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(client.getByRole("link", { name: /^Corte/ })).not.toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(client.getByRole("button", { name: "Elige un servicio" })).toHaveCount(0);
+    await expectNoA11yViolations(client);
+    await client.getByRole("link", { name: "Reservar lo antes posible" }).click();
+    await expect(client.getByRole("heading", { level: 1, name: "Tus datos" })).toBeVisible();
+    await expect(client.locator(".booking-summary").getByText("Barba")).toBeVisible();
+  });
 });
