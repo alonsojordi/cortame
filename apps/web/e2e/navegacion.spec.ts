@@ -132,7 +132,7 @@ test.describe("navegación del panel", () => {
       "page",
     );
     await expectNoA11yViolations(page);
-    await page.goto("/buscar");
+    await page.goto("/?q=toni");
     await expect(menu.getByRole("link", { name: "Peluquerías" })).toHaveAttribute(
       "aria-current",
       "page",

@@ -1,4 +1,4 @@
-# ADR 0024 · Ahorro de minutos de la CI
+# ADR 0040 · Ahorro de minutos de la CI
 
 Fecha: 2026-12-01 · Estado: aceptada · Relacionada: ADR 0003 (GitHub Flow), ADR 0010 (rama prueba), ADR 0014 (consumo)
 

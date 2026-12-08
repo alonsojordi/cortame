@@ -1,6 +1,6 @@
 name: ci-cambio-de-base
 
-# Un PR apilado (ADR 0024) solo pasa lint, tipos y tests mientras depende de otro PR. Cuando
+# Un PR apilado (ADR 0040) solo pasa lint, tipos y tests mientras depende de otro PR. Cuando
 # se fusiona el anterior y su rama se borra, GitHub cambia la base del PR a main sin ningún
 # push nuevo. Este workflow detecta ese cambio y lanza la CI entera (ci.yml) para que
 # pgTAP y e2e corran antes de fusionar.

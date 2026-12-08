@@ -162,7 +162,7 @@ Objetivo (patrón outbox): la transacción de la cita inserta en `notification_o
 | Sesión móvil | Tokens en `expo-secure-store` (Keychain/Keystore), nunca en AsyncStorage |
 | Antibots | Prueba de trabajo propia con el esquema de ALTCHA, sin terceros ni rompecabezas (ADR 0009) |
 | Límite de tasa | Por IP y por salón en reserva, login y envío de emails |
-| Cabeceras | CSP con nonces, HSTS, Referrer-Policy, Permissions-Policy, frame-ancestors 'none' |
+| Cabeceras | CSP con nonces, HSTS, Referrer-Policy, Permissions-Policy, frame-ancestors 'none'. El e2e `csp-consola.spec.ts` falla ante cualquier error de CSP en consola; ignora solo los que citan `vercel.live` (barra de Vercel en previews, ADR 0041) |
 | Secretos | Variables de entorno del proveedor; `.env.example` sin valores; escaneo de secretos con push protection |
 | Dependencias | Lockfile, Dependabot, CodeQL; parches de seguridad de Next.js aplicados en cuanto salen (publica versiones de seguridad programadas) |
 | Datos | Región UE en todo: Supabase en Frankfurt, funciones de Vercel en `fra1`, email, errores y analítica con región UE y DPA |

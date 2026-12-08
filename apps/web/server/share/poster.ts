@@ -4,7 +4,7 @@ import { PDFDocument, rgb, type Color, type PDFFont, type PDFPage } from "pdf-li
 import { QR_QUIET_ZONE, darkRuns, qrMatrix } from "../../lib/qr";
 
 /**
- * Cartel imprimible del salón (RF-30). La hora es el motivo visual (ADR 0018): una hora libre,
+ * Cartel imprimible del salón (RF-30). La hora es el motivo visual (ADR 0039): una hora libre,
  * una ocupada y una elegida, distintas por la forma además del color (WCAG 1.4.1). Todo es
  * vectorial y usa los tokens y las tipografías autoalojadas: no se descarga nada.
  */

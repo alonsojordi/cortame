@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Decide qué trabajos de la CI hacen falta (ADR 0024). Escribe en $GITHUB_OUTPUT:
+# Decide qué trabajos de la CI hacen falta (ADR 0040). Escribe en $GITHUB_OUTPUT:
 #   seguir: lint, tipos, tests y build (siempre en los PR).
 #   bd:     migraciones, RLS (pgTAP) y tipos de BD, si cambia algo de la base de datos.
 #   e2e:    Playwright y axe, si cambia algo más que documentación.
