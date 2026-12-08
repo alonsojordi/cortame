@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedBookableSalon } from "./booking-helpers";
 import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
@@ -44,6 +45,12 @@ test.describe("un botón principal por pantalla", () => {
       `etiquetas-${stamp}@example.com`,
       `Barbería Etiquetas ${stamp}`,
     );
+    // Con profesionales, Inicio enseña el panel «Hoy» con sus cifras.
+    await seedBookableSalon({
+      salonId,
+      name: `Barbería Etiquetas ${stamp}`,
+      staff: ["Toni"],
+    });
     const size = (selector: string) =>
       page
         .locator(selector)

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { clientPage, fillDetails, randomIp, rest, seedBookableSalon } from "./booking-helpers";
-import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
  * Reserva pública de extremo a extremo (RF-30, RF-31, RF-32, RF-33, RF-37, RF-22,
@@ -151,7 +151,6 @@ test.describe("reserva pública (RF-31)", () => {
 
     // El salón ve la cita en el panel.
     await page.goto(`/panel/salones/${salonId}`);
-    await openSalonMenu(page);
     await page.getByRole("link", { name: "Próximas citas" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Próximas citas" })).toBeVisible();
     const appointment = page.getByRole("listitem").filter({ hasText: "Ana López" });
