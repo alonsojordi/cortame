@@ -7,10 +7,13 @@ export function CopyLink({
   url,
   label,
   copiedLabel,
+  visibleLabel,
 }: {
   url: string;
   label: string;
   copiedLabel: string;
+  /** Texto corto del botón; el nombre accesible sigue siendo `label`. */
+  visibleLabel?: string;
 }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -19,6 +22,7 @@ export function CopyLink({
         type="button"
         className="button-secondary"
         data-url={url}
+        aria-label={visibleLabel ? label : undefined}
         onClick={() => {
           // Una dirección relativa (/cita/…) se completa con la del sitio en el navegador.
           const absolute = new URL(url, window.location.href).toString();
@@ -28,7 +32,7 @@ export function CopyLink({
           );
         }}
       >
-        {label}
+        {visibleLabel ?? label}
       </button>
       <span role="status" className="hint">
         {copied ? copiedLabel : ""}

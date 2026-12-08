@@ -85,6 +85,24 @@ test.describe("navegación del panel", () => {
     await expect(sections.getByRole("link", { name: "Equipo" })).toBeVisible();
     await expectNoA11yViolations(page);
 
+    // «Más» es una hoja modal con título y «Cerrar»: el foco se queda dentro y Escape la cierra.
+    const sheet = page.getByRole("dialog", { name: "Más" });
+    await expect(sheet).toBeVisible();
+    const close = sheet.getByRole("button", { name: "Cerrar" });
+    expect((await close.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press("Tab");
+      expect(await sheet.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(more).toBeFocused();
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await more.click();
+    await close.click();
+    await expect(sheet).toBeHidden();
+    await openSalonMenu(page);
+
     // Al elegir una sección, «Más» se recoge y queda marcado como donde estás.
     await sections.getByRole("link", { name: "Servicios" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Servicios" })).toBeVisible();

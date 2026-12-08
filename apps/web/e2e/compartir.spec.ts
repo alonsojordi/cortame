@@ -55,6 +55,12 @@ test.describe("compartir, cartel y página del salón (RF-30, RF-3A, RF-3C)", ()
       "data-url",
       /\?o=instagram/,
     );
+    // Cada canal es una fila: el nombre y, a la derecha, «Copiar». Al pulsar avisa con «Copiado».
+    const instagramRow = page.getByRole("listitem").filter({ hasText: "Instagram" }).first();
+    await expect(instagramRow.getByRole("button")).toHaveText("Copiar");
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await instagramRow.getByRole("button").click();
+    await expect(instagramRow.getByRole("status")).toHaveText("Copiado");
     // Las ayudas están tras una «i» y no se ven hasta abrirla.
     await expect(page.getByText("Apunta con la cámara del móvil")).toBeHidden();
     await page.getByRole("button", { name: "Más información" }).nth(1).click();
