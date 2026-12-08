@@ -65,4 +65,40 @@ test.describe("informes sencillos (RF-72)", () => {
       "true",
     );
   });
+
+  test("en el móvil cabe en pantalla, los periodos van en una fila y cada profesional muestra lo que le queda libre", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Informes Movil ${stamp}`;
+    const salonId = await createOwnedSalon(page, `informes-movil-${stamp}@example.com`, salonName);
+    await seedBookableSalon({ salonId, name: salonName, staff: ["Toni", "Bea"] });
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/panel/salones/${salonId}/informes?periodo=trimestre&semanas=12`);
+    await expect(page.getByRole("heading", { level: 1, name: "Cómo va el salón" })).toBeVisible();
+
+    // Sin scroll horizontal: la página no es más ancha que la pantalla.
+    const widths = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      inner: window.innerWidth,
+      wide: [...document.querySelectorAll("body *")]
+        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1)
+        .slice(0, 6)
+        .map((el) => `${el.tagName}.${el.className}`),
+    }));
+    expect(widths.scroll, widths.wide.join(" | ")).toBeLessThanOrEqual(widths.inner);
+
+    // Los tres periodos caben en una sola fila.
+    const tops = await page
+      .getByRole("navigation", { name: "Periodo" })
+      .getByRole("link")
+      .evaluateAll((links) => links.map((l) => Math.round(l.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+
+    // Lo que queda libre de la semana, por profesional; con coma decimal en castellano.
+    const occupancy = page.getByRole("region", { name: "Cuánto se ha llenado la agenda" });
+    await expect(occupancy.getByText(/Libre lo que queda de semana: /)).toHaveCount(2);
+    await expect(occupancy.getByText(/\d\.\d h/)).toHaveCount(0);
+    await expectNoA11yViolations(page);
+  });
 });
