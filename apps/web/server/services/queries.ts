@@ -89,3 +89,23 @@ export function toFormValues(service: ServiceRow): ServiceFormValues {
     })),
   };
 }
+
+/**
+ * Citas reservadas de un servicio de hoy en adelante (sin contar las canceladas). Con alguna,
+ * el servicio no se puede eliminar, solo desactivar.
+ */
+export async function countUpcomingAppointments(
+  session: PanelSession,
+  salonId: string,
+  serviceId: string,
+): Promise<number> {
+  if (!uuidSchema.safeParse(serviceId).success) return 0;
+  const { count } = await session.supabase
+    .from("appointments")
+    .select("id, appointment_items!inner(service_id)", { count: "exact", head: true })
+    .eq("salon_id", salonId)
+    .neq("status", "cancelled")
+    .gt("ends_at", new Date().toISOString())
+    .eq("appointment_items.service_id", serviceId);
+  return count ?? 0;
+}

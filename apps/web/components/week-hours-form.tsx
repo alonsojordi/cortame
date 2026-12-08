@@ -4,6 +4,7 @@ import { TIME_OPTIONS, WEEKDAYS, type Weekday } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { ErrorSummary } from "@/components/form/error-summary";
+import { copyDayToWeek } from "@/components/week-hours-copy";
 import type { WeekFormState } from "@/server/hours/actions";
 import type { WeekFormValues } from "@/server/hours/week-form";
 
@@ -31,10 +32,9 @@ export function WeekHoursForm({
     generic: false,
     values: null,
   });
-  const values = state.values ?? initial;
-  const [open, setOpen] = useState(() => new Set(WEEKDAYS.filter((d) => initial[d].open)));
+  // Todos los campos son controlados: así «Copiar a todos los días» puede rellenarlos.
+  const [rows, setRows] = useState<WeekFormValues>(() => state.values ?? initial);
   const [custom, setCustom] = useState(inherit?.custom ?? true);
-  const [split, setSplit] = useState(() => new Set(WEEKDAYS.filter((d) => initial[d].split)));
 
   const hasDayErrors = Object.keys(state.errors).length > 0;
   const summary = state.generic ? "generic" : hasDayErrors ? "review" : null;
@@ -46,25 +46,25 @@ export function WeekHoursForm({
     startTransition(() => formAction(data));
   };
 
-  const toggle = (
-    setter: (fn: (s: Set<Weekday>) => Set<Weekday>) => void,
-    day: Weekday,
-    on: boolean,
-  ) =>
-    setter((current) => {
-      const next = new Set(current);
-      if (on) next.add(day);
-      else next.delete(day);
-      return next;
-    });
+  const update = (day: Weekday, patch: Partial<WeekFormValues[Weekday]>) =>
+    setRows((current) => ({ ...current, [day]: { ...current[day], ...patch } }));
 
-  const timeSelect = (id: string, label: string, value: string, describedBy?: string) => (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
+  const timeSelect = (
+    id: string,
+    label: string,
+    value: string,
+    onChange: (value: string) => void,
+    describedBy?: string,
+  ) => (
+    <div className="time-field">
+      <label htmlFor={id} className="visually-hidden">
+        {label}
+      </label>
       <select
         id={id}
         name={id}
-        defaultValue={value}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
         className="numeric"
         aria-invalid={describedBy ? true : undefined}
         aria-describedby={describedBy}
@@ -135,60 +135,91 @@ export function WeekHoursForm({
 
       <div className="week" hidden={!custom}>
         {WEEKDAYS.map((day) => {
-          const v = values[day];
-          const isOpen = open.has(day);
-          const isSplit = split.has(day);
+          const v = rows[day];
           const error = state.errors[day];
           const errorId = error ? `day-${day}-error` : undefined;
           return (
-            <fieldset key={day} className="phases day">
+            <fieldset key={day} className="day-row">
               <legend>{t(`weekdays.${day}`)}</legend>
-              <div className="check">
-                <input
-                  id={`open-${day}`}
-                  name={`open-${day}`}
-                  type="checkbox"
-                  checked={isOpen}
-                  onChange={(e) => toggle(setOpen, day, e.target.checked)}
-                />
-                <label htmlFor={`open-${day}`}>{t("open")}</label>
+              <div className="day-head">
+                <div className="check">
+                  <input
+                    id={`open-${day}`}
+                    name={`open-${day}`}
+                    type="checkbox"
+                    checked={v.open}
+                    onChange={(e) => update(day, { open: e.target.checked })}
+                  />
+                  <label htmlFor={`open-${day}`}>{t("open")}</label>
+                  {v.open ? null : <span className="hint">{t("closed")}</span>}
+                </div>
+                {day === 1 ? (
+                  <button
+                    type="button"
+                    className="button-secondary"
+                    onClick={() => setRows((current) => copyDayToWeek(current, 1))}
+                  >
+                    {t("copyAll")}
+                  </button>
+                ) : null}
               </div>
-              {isOpen ? (
+              {v.open ? (
                 <>
-                  <div className="phase">
-                    {timeSelect(`start-${day}-1`, t("opens"), v.first.startsAt, errorId)}
-                    {timeSelect(`end-${day}-1`, t("closes"), v.first.endsAt, errorId)}
+                  <div className="day-ranges">
+                    <span className="range">
+                      {timeSelect(
+                        `start-${day}-1`,
+                        t("opens"),
+                        v.first.startsAt,
+                        (startsAt) => update(day, { first: { ...v.first, startsAt } }),
+                        errorId,
+                      )}
+                      <span aria-hidden="true">–</span>
+                      {timeSelect(
+                        `end-${day}-1`,
+                        t("closes"),
+                        v.first.endsAt,
+                        (endsAt) => update(day, { first: { ...v.first, endsAt } }),
+                        errorId,
+                      )}
+                    </span>
+                    {v.split ? (
+                      <span className="range">
+                        {timeSelect(
+                          `start-${day}-2`,
+                          t("opensAfternoon"),
+                          v.second.startsAt,
+                          (startsAt) => update(day, { second: { ...v.second, startsAt } }),
+                          errorId,
+                        )}
+                        <span aria-hidden="true">–</span>
+                        {timeSelect(
+                          `end-${day}-2`,
+                          t("closesAfternoon"),
+                          v.second.endsAt,
+                          (endsAt) => update(day, { second: { ...v.second, endsAt } }),
+                          errorId,
+                        )}
+                      </span>
+                    ) : null}
                   </div>
                   <div className="check">
                     <input
                       id={`split-${day}`}
                       name={`split-${day}`}
                       type="checkbox"
-                      checked={isSplit}
-                      onChange={(e) => toggle(setSplit, day, e.target.checked)}
+                      checked={v.split}
+                      onChange={(e) => update(day, { split: e.target.checked })}
                     />
                     <label htmlFor={`split-${day}`}>{t("split")}</label>
                   </div>
-                  {isSplit ? (
-                    <div className="phase">
-                      {timeSelect(
-                        `start-${day}-2`,
-                        t("opensAfternoon"),
-                        v.second.startsAt,
-                        errorId,
-                      )}
-                      {timeSelect(`end-${day}-2`, t("closesAfternoon"), v.second.endsAt, errorId)}
-                    </div>
-                  ) : null}
                   {error ? (
                     <p id={errorId} className="error field-error">
                       {t(`errors.${error}`)}
                     </p>
                   ) : null}
                 </>
-              ) : (
-                <p className="hint">{t("closed")}</p>
-              )}
+              ) : null}
             </fieldset>
           );
         })}

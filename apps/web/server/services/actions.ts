@@ -7,6 +7,7 @@ import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { requirePanelSession } from "../auth/guard";
 import { getSalonAccess, uuidSchema } from "../salons/queries";
+import { countUpcomingAppointments } from "./queries";
 
 export type ServiceField = "name" | "category" | "price" | "phases";
 export type ServiceError = ServiceField | "priceFrom" | "generic";
@@ -169,10 +170,40 @@ export async function deleteService(formData: FormData): Promise<void> {
   if (!input.success) return redirect({ href: "/panel", locale });
 
   const { salonId, serviceId } = input.data;
+  // Con citas reservadas no se elimina: se ofrece desactivarlo (ver la pantalla de eliminar).
+  if ((await countUpcomingAppointments(session, salonId, serviceId)) > 0) {
+    return redirect({ href: `/panel/salones/${salonId}/servicios/${serviceId}/eliminar`, locale });
+  }
   const { data, error } = await session.supabase.rpc("delete_service", {
     p_salon_id: salonId,
     p_service_id: serviceId,
   });
   const result = error ? "error" : data === "archived" ? "oculto" : "eliminado";
   redirect({ href: `/panel/salones/${salonId}/servicios?${result}=1`, locale });
+}
+
+/**
+ * Desactivar un servicio (RF-10): deja de ofrecerse, también en la reserva online, pero las
+ * citas ya reservadas se mantienen. Solo owner con MFA (RLS).
+ */
+export async function deactivateService(formData: FormData): Promise<void> {
+  const session = await requirePanelSession();
+  const locale = await getLocale();
+  const input = z
+    .object({ salonId: uuidSchema, serviceId: uuidSchema })
+    .safeParse({ salonId: formData.get("salonId"), serviceId: formData.get("serviceId") });
+  if (!input.success) return redirect({ href: "/panel", locale });
+
+  const { salonId, serviceId } = input.data;
+  const { data, error } = await session.supabase
+    .from("services")
+    .update({ active: false, online_bookable: false })
+    .eq("salon_id", salonId)
+    .eq("id", serviceId)
+    .select("id");
+  const done = !error && (data?.length ?? 0) > 0;
+  redirect({
+    href: `/panel/salones/${salonId}/servicios?${done ? "desactivado" : "error"}=1`,
+    locale,
+  });
 }

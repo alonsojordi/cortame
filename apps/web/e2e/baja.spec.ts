@@ -26,7 +26,17 @@ test.describe("baja del salón (RF-65)", () => {
     });
 
     await page.goto(`/panel/salones/${salonId}/datos`);
-    await page.getByRole("link", { name: "Dar de baja el salón" }).click();
+    // La baja va al final y aparte, con el color de error, y dice qué se borra
+    const zone = page.locator(".danger-zone");
+    await expect(page.locator("main section").last()).toHaveClass(/danger-zone/);
+    await expect(zone).toContainText("después no se puede deshacer");
+    const baja = zone.getByRole("link", { name: "Dar de baja el salón" });
+    await expect(baja).toHaveCSS("color", "rgb(179, 38, 30)");
+    await expect(page.getByRole("link", { name: "Importar datos" })).not.toHaveClass(
+      /button-danger/,
+    );
+    await expectNoA11yViolations(page);
+    await baja.click();
     await expect(
       page.getByRole("heading", { level: 1, name: "Dar de baja el salón" }),
     ).toBeVisible();

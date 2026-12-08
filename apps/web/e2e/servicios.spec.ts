@@ -1,4 +1,6 @@
+import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
+import { rpc, seedBookableSalon } from "./booking-helpers";
 import { createOwnedSalon, expectNoA11yViolations, signIn, openSalonMenu } from "./helpers";
 
 test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
@@ -74,7 +76,7 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await expect(page.getByRole("listitem").filter({ hasText: "Tinte completo" })).toHaveCount(0);
   });
 
-  test("muestra Editar y Eliminar en cada servicio y elimina con confirmación", async ({
+  test("Editar es un botón y Eliminar vive dentro de la edición, con confirmación", async ({
     page,
   }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
@@ -86,28 +88,83 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await page.goto(`/panel/salones/${salonId}/servicios`);
     await page.getByRole("button", { name: "Usar plantilla de barbería" }).click();
 
+    // En la lista solo hay «Editar», como botón; «Eliminar» ya no está al lado.
     const corte = page.getByRole("listitem").filter({ hasText: "Corte de hombre" });
-    await expect(corte.getByRole("link", { name: "Editar Corte de hombre" })).toBeVisible();
-    await expect(corte.getByRole("link", { name: "Eliminar Corte de hombre" })).toBeVisible();
-    // Lo que se ve en pantalla es solo «Editar» y «Eliminar».
-    await expect(corte.getByText("Editar", { exact: true })).toBeVisible();
-    await expect(corte.getByText("Eliminar", { exact: true })).toBeVisible();
+    const edit = corte.getByRole("link", { name: "Editar Corte de hombre" });
+    await expect(edit).toBeVisible();
+    await expect(edit).toHaveClass(/button-secondary/);
+    expect((await edit.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await expect(page.getByRole("link", { name: /^Eliminar/ })).toHaveCount(0);
     await expectNoA11yViolations(page);
 
-    // Cancelar no borra nada.
-    await page.getByRole("link", { name: "Eliminar Corte de hombre" }).click();
+    // Eliminar está al final de la pantalla de edición
+    await edit.click();
+    await expect(page.getByRole("heading", { level: 1, name: "Editar servicio" })).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.getByRole("link", { name: "Eliminar este servicio" }).click();
     await expect(
       page.getByRole("heading", { level: 1, name: "¿Eliminar «Corte de hombre»?" }),
     ).toBeVisible();
+    await expect(page.getByText("No tiene citas reservadas.")).toBeVisible();
     await expectNoA11yViolations(page);
+
+    // Cancelar no borra nada.
     await page.getByRole("link", { name: "Cancelar" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Editar servicio" })).toBeVisible();
+    await page.goto(`/panel/salones/${salonId}/servicios`);
     await expect(page.getByRole("listitem").filter({ hasText: "Corte de hombre" })).toHaveCount(1);
 
     // Confirmar elimina el servicio (no tiene citas).
-    await page.getByRole("link", { name: "Eliminar Corte de hombre" }).click();
+    await page.getByRole("link", { name: "Editar Corte de hombre" }).click();
+    await page.getByRole("link", { name: "Eliminar este servicio" }).click();
     await page.getByRole("button", { name: "Sí, eliminar" }).click();
     await expect(page.getByRole("status")).toHaveText("Servicio eliminado.");
     await expect(page.getByRole("listitem").filter({ hasText: "Corte de hombre" })).toHaveCount(0);
+  });
+
+  test("con citas reservadas no se elimina: se desactiva y las citas se mantienen", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barbería Citas Servicio ${stamp}`;
+    const salonId = await createOwnedSalon(page, `servicios-citas-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    let day = Temporal.Now.plainDateISO("Europe/Madrid").add({ days: 2 });
+    while (day.dayOfWeek === 7) day = day.add({ days: 1 });
+    const startsAt = day
+      .toPlainDateTime(Temporal.PlainTime.from("10:00"))
+      .toZonedDateTime("Europe/Madrid")
+      .toInstant()
+      .toString();
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [staffIds[0]],
+      p_starts_at: startsAt,
+      p_client_name: "Ana López",
+      p_client_phone: "+34600112233",
+      p_client_email: "ana.servicio@example.com",
+    });
+
+    await page.goto(`/panel/salones/${salonId}/servicios/${serviceId}/eliminar`);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /No se puede eliminar/ }),
+    ).toBeVisible();
+    await expect(page.getByText("Tiene 1 cita reservada desde hoy")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sí, eliminar" })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.getByRole("button", { name: "Desactivar el servicio" }).click();
+    await expect(page.getByRole("status")).toContainText("Servicio desactivado");
+    await expect(page.getByRole("listitem").filter({ hasText: "Desactivado" })).toHaveCount(1);
+
+    // La cita sigue en la agenda
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
+    await expect(page.getByRole("link", { name: /Ana López/ })).toBeVisible();
   });
 
   test("marca los errores y conserva lo escrito", async ({ page }, testInfo) => {

@@ -75,17 +75,6 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
         </p>
       </section>
 
-      <section className="stack" aria-labelledby="data-deletion">
-        <InfoTip label={tCommon("moreInfo")} text={t("deletionHint")}>
-          <h2 id="data-deletion">{t("deletionTitle")}</h2>
-        </InfoTip>
-        <p>
-          <Link className="button-secondary" href={`${base}/datos/baja`}>
-            {t("deletionButton")}
-          </Link>
-        </p>
-      </section>
-
       <section className="stack" aria-labelledby="data-audit">
         <InfoTip label={tCommon("moreInfo")} text={t("auditHint")}>
           <h2 id="data-audit">{t("auditTitle")}</h2>
@@ -139,6 +128,16 @@ export default async function DataPage({ params }: { params: Promise<{ salonId: 
             ) : null}
           </>
         )}
+      </section>
+
+      <section className="stack danger-zone" aria-labelledby="data-deletion">
+        <h2 id="data-deletion">{t("deletionTitle")}</h2>
+        <p>{t("deletionHint")}</p>
+        <p>
+          <Link className="button-secondary button-danger" href={`${base}/datos/baja`}>
+            {t("deletionButton")}
+          </Link>
+        </p>
       </section>
     </>
   );

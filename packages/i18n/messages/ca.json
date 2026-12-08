@@ -259,15 +259,15 @@
     "edit": "Editar {name}",
     "readOnly": "Només el propietari pot canviar els serveis.",
     "editShort": "Edita",
-    "deleteShort": "Elimina",
-    "delete": "Elimina {name}",
     "deleted": "Servei eliminat.",
     "archived": "El servei té cites, així que s'ha amagat: ja no s'ofereix, però l'historial es conserva.",
+    "deactivated": "Servei desactivat: ja no s'ofereix i les cites reservades es mantenen.",
     "deleteError": "No s'ha pogut eliminar. Torna-ho a provar."
   },
   "serviceForm": {
     "titleNew": "Nou servei",
     "titleEdit": "Editar el servei",
+    "deleteLink": "Eliminar aquest servei",
     "name": "Nom",
     "category": "Categoria (opcional)",
     "price": "Preu en euros (opcional)",
@@ -305,8 +305,11 @@
   },
   "serviceDelete": {
     "title": "Vols eliminar «{name}»?",
-    "body": "Si el servei ja té cites, no s'esborra: s'amaga i deixa d'oferir-se, i l'historial es conserva. Si no en té, s'elimina del tot.",
+    "titleBlocked": "No es pot eliminar «{name}»",
+    "bodyFree": "S'eliminarà «{name}» i deixarà d'oferir-se. No té cites reservades. Si va tenir cites en el passat, no s'esborra: s'amaga i l'historial es conserva.",
+    "bodyBlocked": "Té {count, plural, one {# cita reservada} other {# cites reservades}} a partir d'avui i no es poden perdre. Pots desactivar-lo: deixa d'oferir-se i les cites es mantenen.",
     "confirm": "Sí, elimina",
+    "deactivate": "Desactivar el servei",
     "cancel": "Cancel·la"
   },
   "templates": {
@@ -431,6 +434,7 @@
     "opens": "Obre",
     "closes": "Tanca",
     "split": "Pausa al migdia",
+    "copyAll": "Copiar a tots els dies",
     "opensAfternoon": "Obre a la tarda",
     "closesAfternoon": "Tanca a la tarda",
     "submit": "Desa l'horari",
@@ -1242,7 +1246,7 @@
     "importHint": "Importa els teus clients i les cites futures des d'un fitxer CSV, amb vista prèvia i la possibilitat de desfer-ho.",
     "importButton": "Importa dades",
     "deletionTitle": "Dona de baixa el saló",
-    "deletionHint": "Esborra el saló i totes les seves dades amb un justificant. Abans te n'endus una còpia i hi ha un temps d'espera per poder cancel·lar.",
+    "deletionHint": "S'esborren el saló, els clients, les cites, els serveis i l'equip. Abans te n'endus una còpia i tens un temps d'espera per cancel·lar; després no es pot desfer.",
     "deletionButton": "Dona de baixa el saló"
   },
   "importPage": {

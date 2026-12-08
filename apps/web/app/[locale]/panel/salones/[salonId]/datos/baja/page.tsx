@@ -166,7 +166,11 @@ export default async function DeletionPage({
                 <label htmlFor="confirm">{t("confirm")}</label>
               </div>
               <p>
-                <button type="submit" className="button-primary" disabled={!exported}>
+                <button
+                  type="submit"
+                  className="button-secondary button-danger"
+                  disabled={!exported}
+                >
                   {t("submit")}
                 </button>
               </p>
