@@ -824,6 +824,7 @@
     "metaTitle": "Finde deinen Salon",
     "title": "Finde deinen Salon",
     "label": "Name des Salons oder Ort",
+    "placeholder": "Name oder Ort",
     "submit": "Suchen",
     "results": "Ergebnisse",
     "tooShort": "Gib mindestens 2 Buchstaben ein.",

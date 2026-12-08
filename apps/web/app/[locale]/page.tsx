@@ -4,6 +4,7 @@ import { LiveSearch } from "@/components/directory/live-search";
 import { SalonResults } from "@/components/directory/salon-results";
 import { getPathname, Link } from "@/i18n/navigation";
 import { listSalonCities, listSalons } from "@/server/directory/queries";
+import { slotsFirst } from "@/server/directory/order";
 import { withQuickSlots } from "@/server/directory/quick-slots";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -31,7 +32,7 @@ export default async function HomePage({ searchParams }: { searchParams: Search 
   const current =
     cities.find((c) => c.city.toLowerCase() === requested.trim().toLowerCase())?.city ?? null;
   const visible = current ? salons : requested.trim() ? [] : salons;
-  const shown = await withQuickSlots(visible);
+  const shown = slotsFirst(await withQuickSlots(visible));
   const showNoMatch = !current && requested.trim() !== "";
 
   return (
@@ -63,7 +64,9 @@ export default async function HomePage({ searchParams }: { searchParams: Search 
       ) : null}
 
       <section aria-labelledby="peluquerias-lista" className="stack">
-        <h2 id="peluquerias-lista">{current ? current : t("allCities")}</h2>
+        <h2 id="peluquerias-lista" className={current ? undefined : "visually-hidden"}>
+          {current ? current : t("listTitle")}
+        </h2>
         {shown.length === 0 ? (
           <p role="status">
             {showNoMatch ? t("listNoneCity", { city: requested.trim() }) : t("listNone")}
