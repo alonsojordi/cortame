@@ -98,6 +98,9 @@ a {
 }
 
 .skip-link {
+  min-block-size: var(--min-target);
+  display: inline-flex;
+  align-items: center;
   position: absolute;
   inset-inline-start: var(--space-2);
   inset-block-start: -100%;
@@ -304,6 +307,9 @@ input[type="search"],
 input[type="tel"],
 input[type="number"],
 input[type="date"],
+input[type="password"],
+input[type="time"],
+input[type="url"],
 select {
   min-height: 3rem;
   padding-inline: var(--space-3);
@@ -504,9 +510,19 @@ h2 {
   margin: 0;
 }
 
+/*
+ * Cifras dentro de una frase o de un botón (la hora de «Reservar a las 11:30», un teléfono): la
+ * tipografía de cifras de la marca, tabulares y con el cero normal (Atkinson lo trae tachado).
+ */
+.numeric-inline {
+  font-family: var(--font-condensada);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Horas, minutos y precios en la tipografía condensada (05-diseno.md). */
 .numeric {
   font-family: var(--font-condensada);
+  font-variant-numeric: tabular-nums;
   font-size: var(--font-size-1);
 }
 
@@ -548,6 +564,10 @@ h2 {
   accent-color: var(--color-acento);
 }
 .check label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-block-size: var(--min-target);
   font-weight: 400;
 }
 
@@ -615,6 +635,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: var(--min-target);
+  min-inline-size: var(--min-target);
   font-size: var(--font-size-1);
   text-decoration: none;
 }
@@ -1450,6 +1471,18 @@ a.day:hover {
   padding: 0;
   list-style: none;
 }
+/*
+ * Enlace que va solo en su línea (no dentro de un párrafo): el área táctil llega a 44 px con el
+ * alto mínimo, sin agrandar la letra (RNF-62).
+ */
+.link-block,
+.salon-name,
+.service-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  min-inline-size: var(--min-target);
+}
 .footer-links a {
   display: inline-flex;
   align-items: center;
@@ -1510,6 +1543,11 @@ main:has(.agenda-wide) {
   padding: 0 0 var(--space-2);
   list-style: none;
   overflow-x: auto;
+  /* Sin barra de desplazamiento gris: el último filtro queda cortado y así se ve que hay más. */
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
 }
 .chips-wrap {
   flex-wrap: wrap;
@@ -1781,6 +1819,11 @@ a.agenda-slot:hover {
 /* «Ver la semana»: un enlace discreto, no un botón más. */
 .agenda-switch {
   margin: 0 0 var(--space-2);
+}
+.agenda-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--min-target);
 }
 .agenda-service {
   font-size: var(--font-size--1);

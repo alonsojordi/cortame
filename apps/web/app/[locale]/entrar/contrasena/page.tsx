@@ -24,13 +24,19 @@ export default async function PasswordSignInPage() {
       ) : null}
       <ul className="link-list">
         <li>
-          <Link href="/entrar/recuperar">{t("forgot")}</Link>
+          <Link className="link-block" href="/entrar/recuperar">
+            {t("forgot")}
+          </Link>
         </li>
         <li>
-          <Link href="/entrar/crear-cuenta">{t("noAccount")}</Link>
+          <Link className="link-block" href="/entrar/crear-cuenta">
+            {t("noAccount")}
+          </Link>
         </li>
         <li>
-          <Link href="/entrar">{t("withLink")}</Link>
+          <Link className="link-block" href="/entrar">
+            {t("withLink")}
+          </Link>
         </li>
       </ul>
     </div>

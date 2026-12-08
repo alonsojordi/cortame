@@ -1,5 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { occupancyPercent } from "@cortame/core";
+import { formatNumber } from "@cortame/i18n";
 
 export interface OccupancyRow {
   id: string;
@@ -20,8 +21,8 @@ const BAR_HEIGHT = 12;
  * para ellos). La barra se distingue por su longitud y su borde, no solo por el color.
  */
 export async function OccupancyChart({ rows }: { rows: OccupancyRow[] }) {
-  const t = await getTranslations("reports");
-  const hoursValue = (minutes: number) => Math.round(minutes / 6) / 10;
+  const [t, locale] = await Promise.all([getTranslations("reports"), getLocale()]);
+  const hoursValue = (minutes: number) => formatNumber(locale, Math.round(minutes / 6) / 10);
   const hours = (minutes: number) => t("hours", { value: hoursValue(minutes) });
 
   return (
@@ -57,7 +58,9 @@ export async function OccupancyChart({ rows }: { rows: OccupancyRow[] }) {
                   ) : null}
                 </svg>
                 <span className="chart-figure numeric">
-                  {percent === null ? t("noHours") : t("percent", { value: percent })}
+                  {percent === null
+                    ? t("noHours")
+                    : t("percent", { value: formatNumber(locale, percent) })}
                 </span>
                 <span className="chart-detail hint">
                   {t("ofHours", {
@@ -96,7 +99,11 @@ export async function OccupancyChart({ rows }: { rows: OccupancyRow[] }) {
                   <th scope="row">{row.name}</th>
                   <td>{hours(row.bookedMinutes)}</td>
                   <td>{hours(row.availableMinutes)}</td>
-                  <td>{percent === null ? t("noHours") : t("percent", { value: percent })}</td>
+                  <td>
+                    {percent === null
+                      ? t("noHours")
+                      : t("percent", { value: formatNumber(locale, percent) })}
+                  </td>
                 </tr>
               );
             })}

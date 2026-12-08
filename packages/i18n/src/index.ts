@@ -1,6 +1,7 @@
 import type { Locale } from "./locales";
 
 export * from "./locales";
+export * from "./numbers";
 
 import type esMessages from "../messages/es.json";
 

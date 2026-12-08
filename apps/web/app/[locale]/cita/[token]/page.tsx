@@ -185,7 +185,10 @@ export default async function ManageAppointmentPage({
       {appointment.salon.phone && appointment.state !== "cancelled" ? (
         <p>
           <a href={`tel:${appointment.salon.phone}`}>
-            {tb("callSalon", { phone: formatPhone(appointment.salon.phone) })}
+            {tb.rich("callSalon", {
+              phone: formatPhone(appointment.salon.phone),
+              num: (chunks) => <span className="numeric-inline">{chunks}</span>,
+            })}
           </a>
         </p>
       ) : null}

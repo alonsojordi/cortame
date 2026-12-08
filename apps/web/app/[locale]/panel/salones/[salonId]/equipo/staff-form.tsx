@@ -172,7 +172,9 @@ export function StaffForm({
         {pending ? t("saving") : t("submit")}
       </button>
       <p>
-        <Link href={`/panel/salones/${salonId}/equipo`}>{t("cancel")}</Link>
+        <Link className="link-block" href={`/panel/salones/${salonId}/equipo`}>
+          {t("cancel")}
+        </Link>
       </p>
     </form>
   );

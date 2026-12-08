@@ -1,6 +1,6 @@
 "use client";
 
-import { searchClients } from "@cortame/core";
+import { formatPhone, searchClients } from "@cortame/core";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -65,7 +65,11 @@ export function ClientList({ salonId, rows }: { salonId: string; rows: ClientLis
               <p className="service-meta">
                 {client.erased ? null : (
                   <span dir="ltr" className="numeric">
-                    {client.phone ?? t("noPhone")}
+                    {client.phone ? (
+                      <span className="numeric-inline">{formatPhone(client.phone)}</span>
+                    ) : (
+                      t("noPhone")
+                    )}
                   </span>
                 )}
                 <span>{t("visits", { count: client.visits })}</span>

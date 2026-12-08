@@ -50,7 +50,9 @@ export default async function ChangeAppointmentPage({
   const service = salon?.services.find((s) => s.id === appointment.serviceId);
   const back = (
     <p>
-      <Link href={`/cita/${token}`}>{t("backToAppointment")}</Link>
+      <Link className="link-block" href={`/cita/${token}`}>
+        {t("backToAppointment")}
+      </Link>
     </p>
   );
 
