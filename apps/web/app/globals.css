@@ -564,6 +564,10 @@ h2 {
   accent-color: var(--color-acento);
 }
 .check label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-block-size: var(--min-target);
   font-weight: 400;
 }
 
@@ -1813,6 +1817,11 @@ a.agenda-slot:hover {
 /* «Ver la semana»: un enlace discreto, no un botón más. */
 .agenda-switch {
   margin: 0 0 var(--space-2);
+}
+.agenda-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--min-target);
 }
 .agenda-service {
   font-size: var(--font-size--1);
