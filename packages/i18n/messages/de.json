@@ -14,6 +14,18 @@
     "change": "Sprache ändern",
     "machineNotice": "Maschinelle Übersetzung. Sie kann Fehler enthalten."
   },
+  "notFound": {
+    "metaTitle": "Diese Seite gibt es nicht",
+    "title": "Diese Seite gibt es nicht",
+    "text": "Der Link ist vielleicht falsch geschrieben, oder die Seite existiert nicht mehr. Sieh dir die verfügbaren Friseursalons an.",
+    "action": "Friseursalons ansehen"
+  },
+  "errorPage": {
+    "title": "Etwas ist schiefgelaufen",
+    "text": "Das liegt nicht an dir. Versuche es noch einmal und komm später wieder, wenn es so bleibt.",
+    "retry": "Noch einmal versuchen",
+    "action": "Friseursalons ansehen"
+  },
   "theme": {
     "toDark": "Dunkler Modus",
     "toLight": "Heller Modus"

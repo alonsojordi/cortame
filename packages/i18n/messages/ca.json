@@ -14,6 +14,18 @@
     "change": "Canviar d'idioma",
     "machineNotice": "Traducció automàtica. Pot contenir errors."
   },
+  "notFound": {
+    "metaTitle": "No trobem aquesta pàgina",
+    "title": "No trobem aquesta pàgina",
+    "text": "Pot ser que l'enllaç estigui mal escrit o que la pàgina ja no existeixi. Mira les perruqueries disponibles.",
+    "action": "Veure perruqueries"
+  },
+  "errorPage": {
+    "title": "Alguna cosa ha fallat",
+    "text": "No és culpa teva. Torna-ho a provar i, si continua igual, torna més tard.",
+    "retry": "Tornar-ho a provar",
+    "action": "Veure perruqueries"
+  },
   "theme": {
     "toDark": "Mode fosc",
     "toLight": "Mode clar"

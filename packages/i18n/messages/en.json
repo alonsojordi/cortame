@@ -14,6 +14,18 @@
     "change": "Change language",
     "machineNotice": "Machine translation. It may contain errors."
   },
+  "notFound": {
+    "metaTitle": "We can't find this page",
+    "title": "We can't find this page",
+    "text": "The link may be mistyped, or the page no longer exists. See the available hair salons.",
+    "action": "See hair salons"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "It is not your fault. Try again and, if it keeps happening, come back later.",
+    "retry": "Try again",
+    "action": "See hair salons"
+  },
   "theme": {
     "toDark": "Dark mode",
     "toLight": "Light mode"
