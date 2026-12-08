@@ -140,6 +140,7 @@ export function LiveSearch({
           id="salon-search-q"
           name="q"
           type="search"
+          placeholder={t("placeholder")}
           role="combobox"
           value={value}
           onChange={(event) => onChange(event.target.value)}
