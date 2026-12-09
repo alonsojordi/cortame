@@ -469,7 +469,9 @@
     "inheritOwn": "Different hours",
     "dayRange": "{from} to {to}",
     "allClosed": "Closed every day",
-    "sameAsSalon": "Same as the salon: {hours}"
+    "sameAsSalon": "Same as the salon: {hours}",
+    "edit": "Edit",
+    "editDone": "Done"
   },
   "closures": {
     "title": "Closures",
