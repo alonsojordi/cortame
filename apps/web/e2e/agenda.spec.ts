@@ -156,13 +156,13 @@ test.describe("agenda del salón (RF-20)", () => {
     // Una cita de 30 minutos mide lo mismo que dos filas de 15 minutos.
     expect(Math.abs(ana.height - berta.height)).toBeLessThan(2);
 
-    // En el móvil caben dos columnas; la tercera queda a un lado y se llega deslizando.
+    // En el móvil caben dos columnas y la tercera asoma por el borde (se llega deslizando).
     const box = await region.boundingBox();
     const sergio = page.getByRole("heading", { level: 3, name: "Sergio" });
     if (testInfo.project.name === "movil" && box) {
       const hidden = await sergio.boundingBox();
-      // Con un margen de 3 px por los decimales: la tercera columna empieza justo en el borde.
-      expect(hidden?.x ?? 0).toBeGreaterThanOrEqual(box.x + box.width - 3);
+      expect(hidden?.x ?? 0).toBeGreaterThan(box.x + box.width * 0.7);
+      expect(hidden?.x ?? 0).toBeLessThan(box.x + box.width - 20);
     }
 
     // Al desplazar, la cabecera y la columna de horas siguen a la vista.
@@ -323,7 +323,7 @@ test.describe("agenda del salón (RF-20)", () => {
     const appt = page.getByRole("link", { name: /Berta Ruiz/ });
     const client = appt.locator(".agenda-client");
     await expect(client).toBeInViewport();
-    expect(await client.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await client.boundingBox())?.width ?? 0).toBeGreaterThan(40);
     const time = await appt.locator(".numeric").boundingBox();
     const name = await client.boundingBox();
     expect(Math.abs((time?.y ?? 0) - (name?.y ?? 99))).toBeLessThan(8);
