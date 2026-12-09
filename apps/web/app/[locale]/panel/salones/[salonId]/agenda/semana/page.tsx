@@ -129,7 +129,19 @@ export default async function AgendaWeekPage({
         })}
       </p>
       <WeekList
+        jump={days.map((date) => ({
+          key: date.toString(),
+          letter: date.toLocaleString(locale, { weekday: "narrow" }),
+          number: date.day,
+          label: longDate(date, locale),
+          href: {
+            pathname: `/panel/salones/${salon.id}/agenda/semana`,
+            query: { dia: date.toString(), profesional: selected },
+          },
+          current: date.equals(today),
+        }))}
         days={dayItems.map(({ date, list }) => ({
+          past: Temporal.PlainDate.compare(date, query.date) < 0,
           key: date.toString(),
           head: longDate(date, locale),
           headHref: {

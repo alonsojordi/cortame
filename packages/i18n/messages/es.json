@@ -809,7 +809,9 @@
       },
       "errorGeneric": "No se ha podido cancelar la serie. Inténtalo de nuevo."
     },
-    "calendar": "Calendario de citas"
+    "calendar": "Calendario de citas",
+    "pastDays": "Días anteriores",
+    "daysNav": "Días de la semana"
   },
   "nav": {
     "menu": "Menú",

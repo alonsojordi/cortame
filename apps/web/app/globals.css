@@ -1856,6 +1856,14 @@ a.agenda-slot:hover {
   border-inline-start: 4px solid var(--color-acento);
   padding-inline-start: var(--space-2);
 }
+/* «Días anteriores»: el resumen es un objetivo táctil de 44 px como cualquier enlace. */
+.week-list-only .fold > summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--min-target);
+  cursor: pointer;
+  text-decoration: underline;
+}
 .week-list-only h2 a {
   display: inline-flex;
   align-items: center;
@@ -3002,6 +3010,33 @@ input[type="file"] {
   cursor: pointer;
   color: var(--color-acento);
   font-weight: 600;
+}
+
+/* Semana en el móvil: fila de días para saltar (L M X J V S D). Solo el día de hoy lleva marca. */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.day-strip a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--min-target);
+  border-radius: var(--radius-pequeno);
+  color: inherit;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.day-strip a:hover {
+  background: var(--color-acento-suave);
+}
+.day-strip a[aria-current] {
+  border: 2px solid var(--color-acento);
 }
 
 /* Ficha de cliente (RF-24): nombre con «Editar contacto» al lado y apartados plegables. */
