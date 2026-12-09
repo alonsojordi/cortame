@@ -890,7 +890,14 @@
     "online": "Online gebucht",
     "newAppointment": "Neuer Termin",
     "agenda": "Kalender ansehen",
-    "delay": "Verspätung melden"
+    "delay": "Verspätung melden",
+    "busy": "Besetzt bis…",
+    "busyNow": "Besetzt bis {time} Uhr",
+    "busyUntil": "Bis",
+    "busyStaff": "Wer",
+    "busySave": "Als besetzt markieren",
+    "busyClear": "Aufheben",
+    "busySaving": "Wird gespeichert…"
   },
   "attendance": {
     "actions": {
@@ -905,7 +912,10 @@
       "noVino": "Notiert: Kund:in ist nicht gekommen.",
       "deshecho": "Rückgängig gemacht. Der Termin ist wieder bestätigt.",
       "forbidden": "Du kannst den Kalender dieser Person nicht ändern.",
-      "error": "Konnte nicht gespeichert werden. Versuche es erneut."
+      "error": "Konnte nicht gespeichert werden. Versuche es erneut.",
+      "busySaved": "Als besetzt markiert. In dieser Zeit kann niemand buchen.",
+      "busyCleared": "Nicht mehr besetzt.",
+      "busyInvalid": "Wähle eine Uhrzeit in den nächsten 12 Stunden."
     }
   },
   "delay": {
