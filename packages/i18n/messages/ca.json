@@ -469,7 +469,9 @@
     "inheritOwn": "Un altre horari",
     "dayRange": "{from} a {to}",
     "allClosed": "Tancat tots els dies",
-    "sameAsSalon": "El mateix que el saló: {hours}"
+    "sameAsSalon": "El mateix que el saló: {hours}",
+    "edit": "Editar",
+    "editDone": "Fet"
   },
   "closures": {
     "title": "Dies de tancament",

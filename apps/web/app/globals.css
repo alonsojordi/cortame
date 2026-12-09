@@ -739,26 +739,66 @@ thead th {
 /* Horario: una fila por día, con los dos tramos en una línea. */
 .day-row {
   margin: 0;
-  padding: var(--space-2) 0;
+  padding: var(--space-1) 0;
   border: 0;
   border-block-end: 1px solid var(--color-linea);
 }
-.day-row legend {
-  padding: 0;
+.day-row {
+  position: relative;
+}
+/* Una línea por día: nombre, «Abierto» y «Editar»; debajo, las horas. En pantallas anchas, todo
+   en una fila. Un día cerrado dice «Cerrado» en la primera línea. */
+.day-head {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  grid-template-areas:
+    "name check edit"
+    "sum sum sum";
+  align-items: center;
+  gap: 0 var(--space-3);
+}
+.day-name {
+  grid-area: name;
   font-weight: 700;
 }
-.day-head {
+.day-head .check {
+  grid-area: check;
+}
+.day-summary {
+  grid-area: sum;
+  min-inline-size: 0;
+}
+.day-summary[data-closed] {
+  grid-area: edit;
+  justify-self: end;
+}
+.day-head .button-secondary {
+  grid-area: edit;
+}
+@media (min-width: 40rem) {
+  .day-head {
+    grid-template-columns: 7rem 1fr auto auto;
+    grid-template-areas: "name sum check edit";
+  }
+  .day-summary[data-closed] {
+    grid-area: sum;
+    justify-self: start;
+  }
+}
+.day-editor {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+.day-editor[hidden] {
+  display: none;
 }
 .day-ranges {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
-  margin-block: var(--space-2);
 }
 .day-ranges .range {
   display: inline-flex;

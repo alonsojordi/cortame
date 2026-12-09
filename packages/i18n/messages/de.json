@@ -469,7 +469,9 @@
     "inheritOwn": "Andere Arbeitszeiten",
     "dayRange": "{from} bis {to}",
     "allClosed": "Jeden Tag geschlossen",
-    "sameAsSalon": "Wie der Salon: {hours}"
+    "sameAsSalon": "Wie der Salon: {hours}",
+    "edit": "Bearbeiten",
+    "editDone": "Fertig"
   },
   "closures": {
     "title": "Schließtage",

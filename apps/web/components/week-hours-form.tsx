@@ -9,8 +9,8 @@ import type { WeekFormState } from "@/server/hours/actions";
 import type { WeekFormValues } from "@/server/hours/week-form";
 
 /**
- * Horario semanal (RF-05, RF-12): un bloque por día con "Abierto" y sus horas. El descanso
- * de mediodía es un segundo tramo opcional. Sirve para el salón y para cada profesional.
+ * Horario semanal (RF-05, RF-12): una línea por día con «Abierto», su resumen y «Editar», que
+ * despliega los selectores solo de ese día. El descanso de mediodía va antes del tramo de tarde. Sirve para el salón y para cada profesional.
  */
 export function WeekHoursForm({
   action,
@@ -35,6 +35,8 @@ export function WeekHoursForm({
   // Todos los campos son controlados: así «Copiar a todos los días» puede rellenarlos.
   const [rows, setRows] = useState<WeekFormValues>(() => state.values ?? initial);
   const [custom, setCustom] = useState(inherit?.custom ?? true);
+  // Qué días tienen desplegados los selectores de hora (el resto, solo su resumen).
+  const [editing, setEditing] = useState<Partial<Record<Weekday, boolean>>>({});
 
   const hasDayErrors = Object.keys(state.errors).length > 0;
   const summary = state.generic ? "generic" : hasDayErrors ? "review" : null;
@@ -138,10 +140,18 @@ export function WeekHoursForm({
           const v = rows[day];
           const error = state.errors[day];
           const errorId = error ? `day-${day}-error` : undefined;
+          // Un día con error se despliega solo: así se puede llegar al campo que falla.
+          const expanded = Boolean(editing[day]) || Boolean(error);
+          const summaryText = v.split
+            ? `${v.first.startsAt}–${v.first.endsAt} · ${v.second.startsAt}–${v.second.endsAt}`
+            : `${v.first.startsAt}–${v.first.endsAt}`;
           return (
             <fieldset key={day} className="day-row">
-              <legend>{t(`weekdays.${day}`)}</legend>
+              <legend className="visually-hidden">{t(`weekdays.${day}`)}</legend>
               <div className="day-head">
+                <span className="day-name" aria-hidden="true">
+                  {t(`weekdays.${day}`)}
+                </span>
                 <div className="check">
                   <input
                     id={`open-${day}`}
@@ -151,20 +161,27 @@ export function WeekHoursForm({
                     onChange={(e) => update(day, { open: e.target.checked })}
                   />
                   <label htmlFor={`open-${day}`}>{t("open")}</label>
-                  {v.open ? null : <span className="hint">{t("closed")}</span>}
                 </div>
-                {day === 1 ? (
+                <span
+                  className={v.open ? "day-summary numeric" : "day-summary hint"}
+                  data-closed={v.open ? undefined : "true"}
+                >
+                  {v.open ? summaryText : t("closed")}
+                </span>
+                {v.open && !error ? (
                   <button
                     type="button"
                     className="button-secondary"
-                    onClick={() => setRows((current) => copyDayToWeek(current, 1))}
+                    aria-expanded={expanded}
+                    aria-controls={`day-${day}-editor`}
+                    onClick={() => setEditing((current) => ({ ...current, [day]: !current[day] }))}
                   >
-                    {t("copyAll")}
+                    {expanded ? t("editDone") : t("edit")}
                   </button>
                 ) : null}
               </div>
               {v.open ? (
-                <>
+                <div id={`day-${day}-editor`} className="day-editor" hidden={!expanded}>
                   <div className="day-ranges">
                     <span className="range">
                       {timeSelect(
@@ -183,7 +200,19 @@ export function WeekHoursForm({
                         errorId,
                       )}
                     </span>
-                    {v.split ? (
+                  </div>
+                  <div className="check">
+                    <input
+                      id={`split-${day}`}
+                      name={`split-${day}`}
+                      type="checkbox"
+                      checked={v.split}
+                      onChange={(e) => update(day, { split: e.target.checked })}
+                    />
+                    <label htmlFor={`split-${day}`}>{t("split")}</label>
+                  </div>
+                  {v.split ? (
+                    <div className="day-ranges">
                       <span className="range">
                         {timeSelect(
                           `start-${day}-2`,
@@ -201,24 +230,21 @@ export function WeekHoursForm({
                           errorId,
                         )}
                       </span>
-                    ) : null}
-                  </div>
-                  <div className="check">
-                    <input
-                      id={`split-${day}`}
-                      name={`split-${day}`}
-                      type="checkbox"
-                      checked={v.split}
-                      onChange={(e) => update(day, { split: e.target.checked })}
-                    />
-                    <label htmlFor={`split-${day}`}>{t("split")}</label>
-                  </div>
+                    </div>
+                  ) : null}
                   {error ? (
                     <p id={errorId} className="error field-error">
                       {t(`errors.${error}`)}
                     </p>
                   ) : null}
-                </>
+                  <button
+                    type="button"
+                    className="button-secondary"
+                    onClick={() => setRows((current) => copyDayToWeek(current, day))}
+                  >
+                    {t("copyAll")}
+                  </button>
+                </div>
               ) : null}
             </fieldset>
           );

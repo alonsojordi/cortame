@@ -469,7 +469,9 @@
     "inheritOwn": "Otro horario",
     "dayRange": "{from} a {to}",
     "allClosed": "Cerrado todos los días",
-    "sameAsSalon": "El mismo que el salón: {hours}"
+    "sameAsSalon": "El mismo que el salón: {hours}",
+    "edit": "Editar",
+    "editDone": "Listo"
   },
   "closures": {
     "title": "Días de cierre",
