@@ -58,7 +58,7 @@ test.describe("agenda del salón (RF-20)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Agenda" })).toBeVisible();
 
     // El día de las citas, con todos los profesionales
-    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
     await expect(page.getByRole("heading", { level: 3, name: "Toni" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Marta" })).toBeVisible();
     await expect(page.getByText("2 citas")).toBeVisible();
@@ -283,7 +283,7 @@ test.describe("agenda del salón (RF-20)", () => {
       p_client_email: "600445566@example.com",
     });
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
     // Toni es el primero (color 0) y Marta el segundo (color 1); cada columna dice su nombre
     await expect(page.locator("section.agenda-column.prof-0 .agenda-head")).toHaveText("Toni");
     await expect(page.locator("section.agenda-column.prof-1 .agenda-head")).toHaveText("Marta");
@@ -332,6 +332,11 @@ test.describe("agenda del salón (RF-20)", () => {
       // Un solo scroll vertical: la rejilla no tiene el suyo, y hay un asomo de la 3.ª columna
       const grid = page.locator(".agenda-scroll");
       expect(await grid.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+      // Sin elegir a nadie, el móvil enseña solo al primero
+      await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+      await expect(page.locator(".agenda-head")).toHaveCount(1);
+      await expect(page.locator(".agenda-head")).toHaveText("Toni");
+      await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
       const head = await page.locator(".agenda-head", { hasText: "Lola" }).boundingBox();
       const width = page.viewportSize()?.width ?? 0;
       expect(head?.x ?? width).toBeLessThan(width);
