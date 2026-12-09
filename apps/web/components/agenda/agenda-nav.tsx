@@ -40,29 +40,31 @@ export async function AgendaNav({
   const step = view === "semana" ? { days: 7 } : { days: 1 };
   return (
     <>
-      <nav aria-label={t("viewNav")} className="agenda-nav">
-        <Link
-          className="button-secondary"
-          href={href(salonId, view, date.subtract(step), selected)}
-        >
-          {view === "semana" ? t("prevWeek") : t("prevDay")}
-        </Link>
-        <Link
-          className="button-secondary"
-          href={href(salonId, view, today, selected)}
-          aria-current={date.equals(today) ? "date" : undefined}
-        >
-          {t("today")}
-        </Link>
-        <Link className="button-secondary" href={href(salonId, view, date.add(step), selected)}>
-          {view === "semana" ? t("nextWeek") : t("nextDay")}
-        </Link>
-      </nav>
-      <p className="agenda-switch">
-        <Link href={href(salonId, view === "semana" ? "dia" : "semana", date, selected)}>
-          {view === "semana" ? t("dayView") : t("weekView")}
-        </Link>
-      </p>
+      <div className="agenda-controls">
+        <nav aria-label={t("viewNav")} className="agenda-nav">
+          <Link
+            className="button-secondary"
+            href={href(salonId, view, date.subtract(step), selected)}
+          >
+            {view === "semana" ? t("prevWeek") : t("prevDay")}
+          </Link>
+          <Link
+            className="button-secondary"
+            href={href(salonId, view, today, selected)}
+            aria-current={date.equals(today) ? "date" : undefined}
+          >
+            {t("today")}
+          </Link>
+          <Link className="button-secondary" href={href(salonId, view, date.add(step), selected)}>
+            {view === "semana" ? t("nextWeek") : t("nextDay")}
+          </Link>
+        </nav>
+        <p className="agenda-switch">
+          <Link href={href(salonId, view === "semana" ? "dia" : "semana", date, selected)}>
+            {view === "semana" ? t("dayView") : t("weekView")}
+          </Link>
+        </p>
+      </div>
       {staff.length > 1 ? (
         <nav aria-label={t("staffNav")}>
           <ul className="chips">

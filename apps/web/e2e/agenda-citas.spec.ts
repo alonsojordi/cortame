@@ -211,7 +211,7 @@ test.describe("citas desde la agenda (RF-21)", () => {
     ).toBeVisible();
     await expect(page.getByLabel("Nombre del cliente")).toHaveValue("Dani Mas");
 
-    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
     await expect(page.getByText("1 cita", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /Dani Mas/ })).toHaveCount(0);
   });

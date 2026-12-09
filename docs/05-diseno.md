@@ -106,6 +106,8 @@ Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las ho
 4. **Modo silla:** "Ahora" y "Siguiente" a pantalla completa, botones de llegada, fin, no presentado y retraso, todos a una mano.
 5. **Agenda semanal:** rejilla por profesional con su color; las fases de exposición se ven rayadas (el profesional queda libre). En el móvil (menos de 768 px) la semana es una lista por día, con la hora grande (ADR 0033).
 
+**Agenda del día en móvil:** un solo desplazamiento vertical (el de la página). Cada cita enseña la hora y el cliente en la misma línea y, desde 30 minutos, el servicio debajo. Los controles (Anterior, Hoy, Siguiente, Ver la semana) caben en una fila y la tercera columna asoma para indicar que hay más. Con tres o más columnas hay desplazamiento lateral y los nombres no quedan fijos arriba (limitación del navegador: `position: sticky` no funciona dentro de un contenedor con scroll lateral). «Volver a la agenda» regresa a la vista de origen (día o semana).
+
 **Color de los profesionales** (ADR 0033): seis colores fijos (`staffColors` en `packages/tokens`, `--color-prof-0` a `--color-prof-5`), todos con al menos 4,5:1 sobre el fondo. Es un punto junto al nombre y el filo de la cita; el nombre siempre va escrito.
 
 ## 10. Lista de control anti-plantilla

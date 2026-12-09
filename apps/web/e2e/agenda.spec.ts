@@ -58,7 +58,7 @@ test.describe("agenda del salón (RF-20)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Agenda" })).toBeVisible();
 
     // El día de las citas, con todos los profesionales
-    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
     await expect(page.getByRole("heading", { level: 3, name: "Toni" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Marta" })).toBeVisible();
     await expect(page.getByText("2 citas")).toBeVisible();
@@ -156,13 +156,13 @@ test.describe("agenda del salón (RF-20)", () => {
     // Una cita de 30 minutos mide lo mismo que dos filas de 15 minutos.
     expect(Math.abs(ana.height - berta.height)).toBeLessThan(2);
 
-    // En el móvil caben dos columnas; la tercera queda a un lado y se llega deslizando.
+    // En el móvil caben dos columnas y la tercera asoma por el borde (se llega deslizando).
     const box = await region.boundingBox();
     const sergio = page.getByRole("heading", { level: 3, name: "Sergio" });
     if (testInfo.project.name === "movil" && box) {
       const hidden = await sergio.boundingBox();
-      // Con un margen de 3 px por los decimales: la tercera columna empieza justo en el borde.
-      expect(hidden?.x ?? 0).toBeGreaterThanOrEqual(box.x + box.width - 3);
+      expect(hidden?.x ?? 0).toBeGreaterThan(box.x + box.width * 0.7);
+      expect(hidden?.x ?? 0).toBeLessThan(box.x + box.width - 20);
     }
 
     // Al desplazar, la cabecera y la columna de horas siguen a la vista.
@@ -283,7 +283,7 @@ test.describe("agenda del salón (RF-20)", () => {
       p_client_email: "600445566@example.com",
     });
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
     // Toni es el primero (color 0) y Marta el segundo (color 1); cada columna dice su nombre
     await expect(page.locator("section.agenda-column.prof-0 .agenda-head")).toHaveText("Toni");
     await expect(page.locator("section.agenda-column.prof-1 .agenda-head")).toHaveText("Marta");
@@ -294,6 +294,79 @@ test.describe("agenda del salón (RF-20)", () => {
     const appt = page.locator("section.prof-1").getByRole("link", { name: /Berta Ruiz/ });
     await expect(appt.locator(".agenda-service").first()).toBeVisible();
     await expectNoA11yViolations(page);
+  });
+
+  test("la cita corta enseña la hora y el cliente en la misma línea, y un solo scroll en móvil", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Corta ${stamp}`;
+    const salonId = await createOwnedSalon(page, `corta-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni", "Marta", "Lola"],
+      durationMinutes: 20,
+    });
+    const [toni] = staffIds;
+    const day = nextWorkingDay();
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [toni],
+      p_starts_at: at(day, "10:00"),
+      p_client_name: "Berta Ruiz",
+      p_client_phone: "+34600445566",
+      p_client_email: "600445566@example.com",
+    });
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
+    const appt = page.getByRole("link", { name: /Berta Ruiz/ });
+    const client = appt.locator(".agenda-client");
+    await expect(client).toBeInViewport();
+    expect((await client.boundingBox())?.width ?? 0).toBeGreaterThan(40);
+    const time = await appt.locator(".numeric").boundingBox();
+    const name = await client.boundingBox();
+    expect(Math.abs((time?.y ?? 0) - (name?.y ?? 99))).toBeLessThan(8);
+
+    if (testInfo.project.name.startsWith("movil")) {
+      // Un solo scroll vertical: la rejilla no tiene el suyo, y hay un asomo de la 3.ª columna
+      const grid = page.locator(".agenda-scroll");
+      expect(await grid.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+      // Sin elegir a nadie, el móvil enseña solo al primero
+      await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+      await expect(page.locator(".agenda-head")).toHaveCount(1);
+      await expect(page.locator(".agenda-head")).toHaveText("Toni");
+      await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
+      const head = await page.locator(".agenda-head", { hasText: "Lola" }).boundingBox();
+      const width = page.viewportSize()?.width ?? 0;
+      expect(head?.x ?? width).toBeLessThan(width);
+    }
+    await expectNoA11yViolations(page);
+  });
+
+  test("volver desde una cita de la semana regresa a la semana", async ({ page }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Vuelta ${stamp}`;
+    const salonId = await createOwnedSalon(page, `vuelta-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    const day = nextWorkingDay();
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [staffIds[0]],
+      p_starts_at: at(day, "10:00"),
+      p_client_name: "Berta Ruiz",
+      p_client_phone: "+34600445566",
+      p_client_email: "600445566@example.com",
+    });
+    await page.goto(`/panel/salones/${salonId}/agenda/semana?dia=${day.toString()}`);
+    await page.getByRole("link", { name: /Berta Ruiz/ }).click();
+    await page.getByRole("link", { name: "Volver a la agenda" }).click();
+    await expect(page).toHaveURL(new RegExp(`/agenda/semana\\?dia=${day.toString()}`));
   });
 
   test("la ficha de la cita muestra el teléfono legible y escribe por WhatsApp a un móvil", async ({

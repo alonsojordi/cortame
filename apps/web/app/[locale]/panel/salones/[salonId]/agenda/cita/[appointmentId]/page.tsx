@@ -70,9 +70,14 @@ export default async function AgendaAppointmentPage({
   const whatsapp = appointment.clientPhone ? whatsappUrl(appointment.clientPhone) : null;
   const detail = `/panel/salones/${salon.id}/agenda/cita/${appointment.id}`;
   const date = localDate(appointment.start, salon.timeZone);
+  // «Volver» regresa a la vista de la que vienes: la semana (?vista=semana) o el día.
+  const fromWeek = first(raw.vista) === "semana";
   const back = {
-    pathname: `/panel/salones/${salon.id}/agenda`,
-    query: { dia: date.toString(), profesional: appointment.staffId },
+    pathname: `/panel/salones/${salon.id}/agenda${fromWeek ? "/semana" : ""}`,
+    query: {
+      dia: date.toString(),
+      profesional: (fromWeek && first(raw.profesional)) || appointment.staffId,
+    },
   };
 
   return (
