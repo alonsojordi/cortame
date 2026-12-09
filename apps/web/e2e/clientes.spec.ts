@@ -95,7 +95,7 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await page
       .getByRole("textbox", { name: "Nueva nota técnica" })
       .fill("Color 6.3 con 20 vol, 35 min");
-    await page.getByRole("button", { name: "Guardar nota" }).click();
+    await page.getByRole("button", { name: "Guardar nota", exact: true }).click();
     await expect(page.getByRole("status").filter({ hasText: "Nota añadida." })).toBeVisible();
     await expect(page.getByText("Color 6.3 con 20 vol, 35 min")).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Historial" })).toBeVisible();

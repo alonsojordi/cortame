@@ -122,7 +122,7 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
     await page.getByRole("link", { name }).click();
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
     await expect(page.getByRole("link", { name: "Ver la cita" })).toHaveCount(2);
-    await expect(page.getByRole("definition").filter({ hasText: "Sin móvil" })).toBeVisible();
+    await expect(page.getByText("Sin móvil")).toBeVisible();
     await expectNoA11yViolations(page);
 
     // Editar el contacto: no se puede dejar la ficha sin móvil ni email.
