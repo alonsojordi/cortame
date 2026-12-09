@@ -512,7 +512,7 @@ h2 {
 
 .breadcrumb {
   margin-block: 0 var(--space-2);
-  font-size: var(--font-size--1);
+  font-size: var(--font-size-0);
 }
 .breadcrumb a {
   display: inline-flex;
@@ -2077,7 +2077,7 @@ main:has(.salon-shell) {
   border-radius: var(--radius-pequeno);
 }
 .today-figures dt {
-  font-size: var(--font-size--1);
+  font-size: var(--font-size-0);
 }
 .today-figures dd {
   margin: 0;
@@ -2222,10 +2222,27 @@ main:has(.salon-shell) {
   padding: 0;
   list-style: none;
 }
+/* Lista de canales: el nombre a la izquierda y «Copiar» a la derecha (ADR 0045). */
 .share-list li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-linea);
+}
+.share-list li [role="status"] {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.share-list li [role="status"]:empty {
+  display: none;
+}
+.share-channel {
+  font-weight: 700;
+}
+.share-section {
+  margin-block-start: var(--space-8);
 }
 textarea {
   min-block-size: 6rem;
@@ -2679,10 +2696,6 @@ input[type="file"] {
     gap: var(--space-1);
   }
   .today-figures div {
-    flex-direction: row-reverse;
-    align-items: baseline;
-    justify-content: flex-end;
-    gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
   }
   .today-figures dd {
@@ -2741,26 +2754,57 @@ input[type="file"] {
     font-weight: 700;
     border-block-start-color: var(--color-acento);
   }
-  .salon-tabs-more {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 100%;
+  /* Hoja «Más»: un <dialog> modal pegado abajo (ADR 0045). Sin animación de entrada. */
+  .salon-sheet {
+    inset: auto 0 0 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: 85dvh;
     margin: 0;
-    padding: var(--space-2) var(--space-4);
-    list-style: none;
-    background: var(--color-fondo);
+    padding: var(--space-2) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border: 0;
     border-block-start: 2px solid var(--color-texto);
+    background: var(--color-fondo);
+    color: var(--color-texto);
   }
-  .salon-tabs-more a {
+  .salon-sheet::backdrop {
+    background: color-mix(in srgb, var(--color-texto) 45%, transparent);
+  }
+  .salon-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .salon-sheet-head h2 {
+    margin: 0;
+    font-size: var(--font-size-1);
+  }
+  .salon-sheet-head button {
+    inline-size: auto;
+    min-block-size: var(--min-target);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radius-pildora);
+    font-size: var(--font-size-0);
+  }
+  .salon-sheet ul {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .salon-sheet a {
     flex-direction: row;
     justify-content: flex-start;
-    min-block-size: 3rem;
+    gap: var(--space-3);
+    min-block-size: var(--min-target);
     padding-inline: var(--space-2);
     border-block-start: 0;
     border-block-end: 1px solid var(--color-linea);
     font-size: var(--font-size-0);
   }
-  .salon-tabs-more a[aria-current="page"] {
+  .salon-sheet a[aria-current="page"] {
     border-block-end-color: var(--color-acento);
   }
   /* Sin JavaScript, «Más» no abriría nada: vuelve el menú desplegado de siempre. */

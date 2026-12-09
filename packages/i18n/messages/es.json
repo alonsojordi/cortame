@@ -827,7 +827,8 @@
     "forSalons": "Soy peluquería",
     "myAppointments": "Mis citas",
     "accountMenu": "Cuenta y ajustes",
-    "more": "Más"
+    "more": "Más",
+    "close": "Cerrar"
   },
   "demo": {
     "salonNotice": "Salón de demostración: lo que escribas aquí lo verá cualquiera que pruebe Cortame. Usa datos inventados."
@@ -967,6 +968,8 @@
     },
     "copy": "Copiar enlace de {channel}",
     "copied": "Enlace copiado.",
+    "copyShort": "Copiar",
+    "copiedShort": "Copiado",
     "qrTitle": "Código QR",
     "qrHint": "Apunta con la cámara del móvil y abre tu página de reservas. Se genera aquí, sin servicios externos.",
     "qrAlt": "Código QR de la página de reservas de {salon}",

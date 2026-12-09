@@ -18,6 +18,7 @@ export async function TodayPanel({
   appointments,
   canBook,
   nextLater = null,
+  hasFirstSteps = false,
 }: {
   salonId: string;
   timeZone: string;
@@ -27,6 +28,8 @@ export async function TodayPanel({
   canBook: boolean;
   /** Cuando hoy no queda nada: la próxima cita de otro día. */
   nextLater?: AgendaAppointment | null;
+  /** Si los primeros pasos ya llevan el botón principal, aquí no hay otro. */
+  hasFirstSteps?: boolean;
 }) {
   const [t, tAttendance, locale] = await Promise.all([
     getTranslations("today"),
@@ -36,6 +39,14 @@ export async function TodayPanel({
   const now = Temporal.Now.instant();
   const today = now.toZonedDateTimeISO(timeZone).toPlainDate();
   const summary = todaySummary(appointments, staff, now);
+  // Un solo botón principal por pantalla (ADR 0045): primeros pasos, luego «Ha llegado» de la
+  // primera cita que lo tenga y, si no hay ninguno, «Nueva cita».
+  const primaryId = hasFirstSteps
+    ? null
+    : ([...summary.now, ...(summary.next ? [summary.next] : [])].find((a) =>
+        attendanceActions(a, now).includes("arrived"),
+      )?.id ?? null);
+  const newIsPrimary = !hasFirstSteps && primaryId === null;
   const staffName = (id: string) => staff.find((s) => s.id === id)?.name ?? "";
   const citaHref = (a: AgendaAppointment) => `/panel/salones/${salonId}/agenda/cita/${a.id}`;
 
@@ -59,6 +70,7 @@ export async function TodayPanel({
             appointmentId={a.id}
             actions={attendanceActions(a, now)}
             back="hoy"
+            primary={a.id === primaryId}
           />
           <div className="today-actions">
             <Link className="button-secondary" href={citaHref(a)}>
@@ -93,6 +105,7 @@ export async function TodayPanel({
             appointmentId={summary.next.id}
             actions={attendanceActions(summary.next, now)}
             back="hoy"
+            primary={summary.next.id === primaryId}
           />
         </article>
       ) : summary.now.length === 0 ? (
@@ -138,7 +151,10 @@ export async function TodayPanel({
 
       <div className="today-quick">
         {canBook ? (
-          <Link className="button-primary" href={`/panel/salones/${salonId}/agenda/nueva`}>
+          <Link
+            className={newIsPrimary ? "button-primary" : "button-secondary"}
+            href={`/panel/salones/${salonId}/agenda/nueva`}
+          >
             {t("newAppointment")}
           </Link>
         ) : null}

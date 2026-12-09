@@ -61,7 +61,7 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
       </p>
       <h1>{t("title")}</h1>
 
-      <section className="stack" aria-labelledby="share-links">
+      <section className="stack share-section" aria-labelledby="share-links">
         <InfoTip label={tCommon("moreInfo")} text={t("linkHint")}>
           <h2 id="share-links">{t("linkTitle")}</h2>
         </InfoTip>
@@ -70,13 +70,13 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
             const url = urlFor(channel);
             return (
               <li key={channel}>
-                <div className="share-actions">
-                  <CopyLink
-                    url={url}
-                    label={t("copy", { channel: t(`channel.${channel}`) })}
-                    copiedLabel={t("copied")}
-                  />
-                </div>
+                <span className="share-channel">{t(`channel.${channel}`)}</span>
+                <CopyLink
+                  url={url}
+                  label={t("copy", { channel: t(`channel.${channel}`) })}
+                  visibleLabel={t("copyShort")}
+                  copiedLabel={t("copiedShort")}
+                />
               </li>
             );
           })}
@@ -88,7 +88,7 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
         </p>
       </section>
 
-      <section className="stack" aria-labelledby="share-qr">
+      <section className="stack share-section" aria-labelledby="share-qr">
         <InfoTip label={tCommon("moreInfo")} text={t("qrHint")}>
           <h2 id="share-qr">{t("qrTitle")}</h2>
         </InfoTip>
@@ -100,7 +100,7 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
         </p>
       </section>
 
-      <section className="stack" aria-labelledby="share-poster">
+      <section className="stack share-section" aria-labelledby="share-poster">
         <InfoTip label={tCommon("moreInfo")} text={t("posterHint")}>
           <h2 id="share-poster">{t("posterTitle")}</h2>
         </InfoTip>
@@ -115,7 +115,7 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
       </section>
 
       {stats ? (
-        <section className="stack" aria-labelledby="share-stats">
+        <section className="stack share-section" aria-labelledby="share-stats">
           <InfoTip label={tCommon("moreInfo")} text={t("statsHint")}>
             <h2 id="share-stats">{t("statsTitle")}</h2>
           </InfoTip>

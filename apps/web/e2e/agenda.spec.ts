@@ -1,7 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { expect, test } from "@playwright/test";
 import { rpc, seedBookableSalon } from "./booking-helpers";
-import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations, openSalonMenu } from "./helpers";
+import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
  * Agenda del salón (RF-20): día con una columna por profesional, filtro por profesional,
@@ -54,7 +54,6 @@ test.describe("agenda del salón (RF-20)", () => {
 
     // Desde la ficha del salón
     await page.goto(`/panel/salones/${salonId}`);
-    await openSalonMenu(page);
     await page.getByRole("link", { name: "Agenda", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Agenda" })).toBeVisible();
 
