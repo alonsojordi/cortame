@@ -236,7 +236,6 @@
     "back": "Volver al panel",
     "team": "Equipo",
     "hours": "Horario",
-    "appointments": "Próximas citas",
     "agenda": "Agenda",
     "openPage": "Abrir mi página de reservas",
     "listedTitle": "Buscador de Cortame",
@@ -638,15 +637,10 @@
     "testNotice": "Esto es una versión de prueba de Cortame. No escribas datos reales de otras personas."
   },
   "appointments": {
-    "title": "Próximas citas",
-    "empty": "Aún no hay citas. Comparte tu enlace para recibir la primera.",
     "link": "Tu enlace de reservas",
     "linkHint": "Ponlo en Instagram, en Google o en un cartel del salón.",
     "copy": "Copiar enlace",
-    "copied": "Enlace copiado",
-    "with": "con {staff}",
-    "call": "Llamar a {name}",
-    "back": "Volver al salón"
+    "copied": "Enlace copiado"
   },
   "manage": {
     "metaTitle": "Tu cita en {salon}",
