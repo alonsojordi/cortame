@@ -827,7 +827,8 @@
     "forSalons": "Sóc perruqueria",
     "myAppointments": "Les meves cites",
     "accountMenu": "Compte i ajustos",
-    "more": "Més"
+    "more": "Més",
+    "close": "Tanca"
   },
   "demo": {
     "salonNotice": "Saló de demostració: el que escriguis aquí ho veurà qualsevol que provi Cortame. Fes servir dades inventades."
@@ -967,6 +968,8 @@
     },
     "copy": "Copiar l'enllaç de {channel}",
     "copied": "Enllaç copiat.",
+    "copyShort": "Copia",
+    "copiedShort": "Copiat",
     "qrTitle": "Codi QR",
     "qrHint": "Apunta amb la càmera del mòbil i s'obre la teva pàgina de reserves. Es genera aquí, sense serveis externs.",
     "qrAlt": "Codi QR de la pàgina de reserves de {salon}",

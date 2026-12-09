@@ -146,3 +146,6 @@ Título que dice qué pasó, una frase que dice qué hacer y un solo botón prin
 
 ## Errores del formulario y confirmación (ADR 0044)
 Un error se ve con resumen arriba (enlaces), borde del campo y mensaje corto de una línea; sin barra lateral ni etiqueta roja. La confirmación de la reserva no lleva parámetros en la URL: el aviso «Reservado» sale una sola vez.
+
+## Menú «Más», Compartir y botón principal (ADR 0045)
+«Más» es una hoja modal con título y «Cerrar», iconos de trazo recto y foco atrapado. Compartir va en lista (canal a la izquierda, «Copiar» a la derecha, aviso «Copiado»). Cada pantalla tiene un solo botón principal relleno. Las etiquetas pequeñas no bajan de 16 px.

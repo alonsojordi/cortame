@@ -18,11 +18,14 @@ export async function AttendanceButtons({
   appointmentId,
   actions,
   back,
+  primary = true,
 }: {
   salonId: string;
   appointmentId: string;
   actions: AttendanceAction[];
   back: "hoy" | "cita";
+  /** Una pantalla tiene un solo botón principal: si ya hay otro, «Ha llegado» va sin relleno. */
+  primary?: boolean;
 }) {
   if (actions.length === 0) return null;
   const t = await getTranslations("attendance");
@@ -37,7 +40,7 @@ export async function AttendanceButtons({
           <SubmitButton
             label={t(`actions.${action}`)}
             pendingLabel={t("saving")}
-            className={STYLE[action]}
+            className={action === "arrived" && !primary ? "button-secondary" : STYLE[action]}
           />
         </form>
       ))}

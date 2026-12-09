@@ -827,7 +827,8 @@
     "forSalons": "I run a salon",
     "myAppointments": "My appointments",
     "accountMenu": "Account and settings",
-    "more": "More"
+    "more": "More",
+    "close": "Close"
   },
   "demo": {
     "salonNotice": "Demo salon: anyone trying Cortame will see what you write here. Use made-up data."
@@ -967,6 +968,8 @@
     },
     "copy": "Copy the {channel} link",
     "copied": "Link copied.",
+    "copyShort": "Copy",
+    "copiedShort": "Copied",
     "qrTitle": "QR code",
     "qrHint": "Point a phone camera at it to open your booking page. It is generated here, with no outside services.",
     "qrAlt": "QR code for the booking page of {salon}",

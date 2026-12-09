@@ -27,12 +27,16 @@ export async function SalonNav({
     { href: `${base}/agenda`, label: t("agenda"), icon: "agenda" as const },
     { href: `${base}/citas`, label: t("appointments"), icon: "appointments" as const },
     { href: `${base}/clientes`, label: tClients("title"), icon: "clients" as const },
-    ...(isOwner ? [{ href: `${base}/informes`, label: tReports("link") }] : []),
-    { href: `${base}/servicios`, label: t("services") },
-    { href: `${base}/equipo`, label: t("team") },
-    { href: `${base}/horario`, label: t("hours") },
-    { href: `${base}/compartir`, label: tShare("title") },
-    ...(isOwner ? [{ href: `${base}/datos`, label: tData("link") }] : []),
+    ...(isOwner
+      ? [{ href: `${base}/informes`, label: tReports("link"), sheetIcon: "reports" as const }]
+      : []),
+    { href: `${base}/servicios`, label: t("services"), sheetIcon: "services" as const },
+    { href: `${base}/equipo`, label: t("team"), sheetIcon: "team" as const },
+    { href: `${base}/horario`, label: t("hours"), sheetIcon: "hours" as const },
+    { href: `${base}/compartir`, label: tShare("title"), sheetIcon: "share" as const },
+    ...(isOwner
+      ? [{ href: `${base}/datos`, label: tData("link"), sheetIcon: "data" as const }]
+      : []),
   ];
 
   return (
@@ -41,6 +45,7 @@ export async function SalonNav({
       navLabel={tNav("sections")}
       menuLabel={tNav("menu")}
       moreLabel={tNav("more")}
+      closeLabel={tNav("close")}
       sections={sections}
     />
   );

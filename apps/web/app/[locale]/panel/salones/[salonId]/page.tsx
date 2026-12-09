@@ -139,6 +139,7 @@ export default async function SalonHomePage({
       {setup && showFirstSteps ? <FirstSteps salonId={salon.id} progress={setup} /> : null}
       {todayStaff.length > 0 ? (
         <TodayPanel
+          hasFirstSteps={Boolean(setup && showFirstSteps)}
           salonId={salon.id}
           timeZone={salon.timeZone}
           staff={todayStaff}

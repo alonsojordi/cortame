@@ -17,7 +17,6 @@ test.describe("navegación del panel", () => {
 
     const sections = page.getByRole("navigation", { name: "Secciones del salón" });
     await expect(sections).toBeVisible();
-    await openSalonMenu(page);
     await expect(sections.getByRole("link", { name: "Inicio" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -33,10 +32,8 @@ test.describe("navegación del panel", () => {
     await expectNoA11yViolations(page);
 
     // Cada sección queda marcada en el menú, también en sus subpáginas.
-    await openSalonMenu(page);
     await sections.getByRole("link", { name: "Agenda" }).click();
     await expect(page).toHaveURL(new RegExp(`/panel/salones/${salonId}/agenda`));
-    await openSalonMenu(page);
     await expect(sections.getByRole("link", { name: "Agenda" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -84,6 +81,29 @@ test.describe("navegación del panel", () => {
     await expect(sections.getByRole("link", { name: "Servicios" })).toBeVisible();
     await expect(sections.getByRole("link", { name: "Equipo" })).toBeVisible();
     await expectNoA11yViolations(page);
+
+    // «Más» es una hoja modal con título y «Cerrar»: el foco se queda dentro y Escape la cierra.
+    const sheet = page.getByRole("dialog", { name: "Más" });
+    await expect(sheet).toBeVisible();
+    const close = sheet.getByRole("button", { name: "Cerrar" });
+    expect((await close.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    // Con Tab el foco nunca cae en la página de detrás (si sale del todo, queda en el navegador).
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press("Tab");
+      expect(
+        await sheet.evaluate(
+          (el) => el.contains(document.activeElement) || document.activeElement === document.body,
+        ),
+      ).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(more).toBeFocused();
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await more.click();
+    await close.click();
+    await expect(sheet).toBeHidden();
+    await openSalonMenu(page);
 
     // Al elegir una sección, «Más» se recoge y queda marcado como donde estás.
     await sections.getByRole("link", { name: "Servicios" }).click();
