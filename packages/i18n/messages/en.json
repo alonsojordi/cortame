@@ -809,7 +809,9 @@
       },
       "errorGeneric": "The series could not be cancelled. Please try again."
     },
-    "calendar": "Appointments calendar"
+    "calendar": "Appointments calendar",
+    "pastDays": "Earlier days",
+    "daysNav": "Days of the week"
   },
   "nav": {
     "menu": "Menu",
