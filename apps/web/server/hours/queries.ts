@@ -87,6 +87,8 @@ export async function listUpcomingTimeOff(
     .select("id, during, all_day")
     .eq("salon_id", salonId)
     .eq("staff_id", staffId)
+    // «Ocupado hasta» (ADR 0046) caduca solo y no es una ausencia: no sale en la lista.
+    .eq("kind", "absence")
     .order("during");
   const now = Temporal.Now.instant();
   return (data ?? []).flatMap((row) => {

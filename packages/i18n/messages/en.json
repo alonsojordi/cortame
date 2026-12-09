@@ -896,7 +896,14 @@
     "online": "Booked online",
     "newAppointment": "New appointment",
     "agenda": "See the agenda",
-    "delay": "Running late"
+    "delay": "Running late",
+    "busy": "Busy until…",
+    "busyNow": "Busy until {time}",
+    "busyUntil": "Until",
+    "busyStaff": "Who",
+    "busySave": "Mark as busy",
+    "busyClear": "Clear",
+    "busySaving": "Saving…"
   },
   "attendance": {
     "actions": {
@@ -911,7 +918,10 @@
       "noVino": "Noted: the client didn't come.",
       "deshecho": "Undone. The appointment is confirmed again.",
       "forbidden": "You can't change this stylist's agenda.",
-      "error": "It couldn't be saved. Try again."
+      "error": "It couldn't be saved. Try again.",
+      "busySaved": "Marked as busy. Nobody can book that time.",
+      "busyCleared": "No longer busy.",
+      "busyInvalid": "Choose a time within the next 12 hours."
     }
   },
   "delay": {

@@ -896,7 +896,14 @@
     "online": "Reservadas online",
     "newAppointment": "Nueva cita",
     "agenda": "Ver la agenda",
-    "delay": "Avisar de un retraso"
+    "delay": "Avisar de un retraso",
+    "busy": "Ocupado hasta…",
+    "busyNow": "Ocupado hasta las {time}",
+    "busyUntil": "Hasta las",
+    "busyStaff": "Quién",
+    "busySave": "Marcar como ocupado",
+    "busyClear": "Quitar",
+    "busySaving": "Guardando…"
   },
   "attendance": {
     "actions": {
@@ -911,7 +918,10 @@
       "noVino": "Apuntado: no ha venido.",
       "deshecho": "Deshecho. La cita vuelve a estar confirmada.",
       "forbidden": "No puedes cambiar la agenda de este profesional.",
-      "error": "No se ha podido guardar. Inténtalo de nuevo."
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "busySaved": "Marcado como ocupado. Nadie podrá reservar ese rato.",
+      "busyCleared": "Ya no estás ocupado.",
+      "busyInvalid": "Elige una hora de las próximas 12 horas."
     }
   },
   "delay": {

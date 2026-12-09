@@ -896,7 +896,14 @@
     "online": "Reservades en línia",
     "newAppointment": "Nova cita",
     "agenda": "Veure l'agenda",
-    "delay": "Avisar d'un retard"
+    "delay": "Avisar d'un retard",
+    "busy": "Ocupat fins…",
+    "busyNow": "Ocupat fins a les {time}",
+    "busyUntil": "Fins a les",
+    "busyStaff": "Qui",
+    "busySave": "Marcar com a ocupat",
+    "busyClear": "Treure",
+    "busySaving": "Desant…"
   },
   "attendance": {
     "actions": {
@@ -911,7 +918,10 @@
       "noVino": "Apuntat: no ha vingut.",
       "deshecho": "Desfet. La cita torna a estar confirmada.",
       "forbidden": "No pots canviar l'agenda d'aquest professional.",
-      "error": "No s'ha pogut desar. Torna-ho a provar."
+      "error": "No s'ha pogut desar. Torna-ho a provar.",
+      "busySaved": "Marcat com a ocupat. Ningú no podrà reservar aquest temps.",
+      "busyCleared": "Ja no estàs ocupat.",
+      "busyInvalid": "Tria una hora de les properes 12 hores."
     }
   },
   "delay": {
