@@ -1,5 +1,5 @@
 -- «Ocupado hasta»: el profesional avisa de que atiende a alguien en persona, sin cita,
--- hasta una hora. Ese tramo se quita de los huecos que ve el cliente (ADR 0046).
+-- hasta una hora. Ese tramo se quita de los huecos que ve el cliente (ADR 0047).
 -- Requisitos: RF-12, RF-28. Reutiliza time_off: la disponibilidad pública y la agenda ya
 -- lo leen. Caduca solo: pasada la hora, el tramo ya no cuenta.
 
@@ -8,7 +8,7 @@ alter table public.time_off
     constraint time_off_kind_check check (kind in ('absence', 'busy'));
 
 comment on column public.time_off.kind is
-  'absence = ausencia o bloqueo (RF-12); busy = «Ocupado hasta» desde el panel (ADR 0046).';
+  'absence = ausencia o bloqueo (RF-12); busy = «Ocupado hasta» desde el panel (ADR 0047).';
 
 -- ---------------------------------------------------------------------------
 -- public.set_busy_until: ocupado desde ahora hasta p_until (como mucho 12 horas)
@@ -56,7 +56,7 @@ end;
 $$;
 
 comment on function public.set_busy_until(uuid, timestamptz) is
-  '«Ocupado hasta»: bloquea al profesional desde ahora hasta p_until (máx. 12 h). ADR 0046.';
+  '«Ocupado hasta»: bloquea al profesional desde ahora hasta p_until (máx. 12 h). ADR 0047.';
 
 revoke all on function public.set_busy_until(uuid, timestamptz) from public, anon;
 grant execute on function public.set_busy_until(uuid, timestamptz) to authenticated;
@@ -84,7 +84,7 @@ end;
 $$;
 
 comment on function public.clear_busy(uuid) is
-  'Quita el «Ocupado hasta» de un profesional (ADR 0046).';
+  'Quita el «Ocupado hasta» de un profesional (ADR 0047).';
 
 revoke all on function public.clear_busy(uuid) from public, anon;
 grant execute on function public.clear_busy(uuid) to authenticated;

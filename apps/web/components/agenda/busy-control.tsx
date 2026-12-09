@@ -6,7 +6,7 @@ import { clearBusy, setBusyUntil } from "@/server/agenda/busy-actions";
 import type { AgendaStaff } from "@/server/agenda/queries";
 
 /**
- * «Ocupado hasta…» (ADR 0046): quien atiende a alguien sin cita marca hasta qué hora. Ese
+ * «Ocupado hasta…» (ADR 0047): quien atiende a alguien sin cita marca hasta qué hora. Ese
  * tramo no se ofrece a los clientes y caduca solo. Si ya está marcado, se enseña la hora y
  * «Quitar». Cada formulario funciona también sin JavaScript.
  */

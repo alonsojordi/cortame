@@ -2,7 +2,7 @@ import "server-only";
 import { parseTstzRange, Temporal } from "@cortame/core";
 import type { PanelSession } from "../auth/guard";
 
-/** «Ocupado hasta» activo ahora de cada profesional: id → cuándo acaba (ADR 0046). */
+/** «Ocupado hasta» activo ahora de cada profesional: id → cuándo acaba (ADR 0047). */
 export async function getBusyNow(
   session: PanelSession,
   salonId: string,

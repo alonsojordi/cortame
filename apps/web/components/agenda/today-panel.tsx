@@ -32,7 +32,7 @@ export async function TodayPanel({
   nextLater?: AgendaAppointment | null;
   /** Si los primeros pasos ya llevan el botón principal, aquí no hay otro. */
   hasFirstSteps?: boolean;
-  /** «Ocupado hasta»: quién está ocupado ahora y hasta cuándo (ADR 0046). */
+  /** «Ocupado hasta»: quién está ocupado ahora y hasta cuándo (ADR 0047). */
   busy: Map<string, Temporal.Instant>;
 }) {
   const [t, tAttendance, locale] = await Promise.all([

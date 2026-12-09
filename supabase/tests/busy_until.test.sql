@@ -1,4 +1,4 @@
--- «Ocupado hasta» (ADR 0046): permisos por rol, aislamiento entre salones, límites de hora,
+-- «Ocupado hasta» (ADR 0047): permisos por rol, aislamiento entre salones, límites de hora,
 -- una sola marca activa y que quitarla funciona.
 begin;
 

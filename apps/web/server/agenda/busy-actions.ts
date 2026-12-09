@@ -8,7 +8,7 @@ import { requirePanelSession } from "../auth/guard";
 import { getSalonAccess } from "../salons/queries";
 
 /**
- * «Ocupado hasta» (ADR 0046): el profesional atiende a alguien sin cita y pide que no se
+ * «Ocupado hasta» (ADR 0047): el profesional atiende a alguien sin cita y pide que no se
  * reserve encima hasta una hora. Se valida con Zod; la zona horaria sale de la base de
  * datos, nunca del formulario. Quien decide el permiso es Postgres (app.can_manage_agenda).
  */

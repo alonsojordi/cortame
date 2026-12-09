@@ -1,4 +1,4 @@
-# 0046 · «Ocupado hasta»: avisar de que se atiende a alguien sin cita
+# 0047 · «Ocupado hasta»: avisar de que se atiende a alguien sin cita
 
 Estado: aceptada · Fecha: 2026-12-09 · Requisitos: RF-12, RF-28
 

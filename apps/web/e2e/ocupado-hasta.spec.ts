@@ -3,7 +3,7 @@ import { rest, seedBookableSalon } from "./booking-helpers";
 import { createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
- * «Ocupado hasta…» (ADR 0046): se marca desde el inicio del salón, se enseña la hora con
+ * «Ocupado hasta…» (ADR 0047): se marca desde el inicio del salón, se enseña la hora con
  * «Quitar» y el tramo queda guardado para el profesional (de ahí lo leen los huecos públicos).
  */
 test("se marca «Ocupado hasta» desde el inicio y se quita", async ({ page }, testInfo) => {
