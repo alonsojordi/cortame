@@ -487,14 +487,14 @@ isOneToOne: false
                   ]
                 },"time_off": {
                   Row: {
-                    "all_day": boolean,"created_at": string,"during": unknown,"id": string,"salon_id": string,"staff_id": string
+                    "all_day": boolean,"created_at": string,"during": unknown,"id": string,"kind": string,"salon_id": string,"staff_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "all_day"?: boolean,"created_at"?: string,"during": unknown,"id"?: string,"salon_id": string,"staff_id": string
+                    "all_day"?: boolean,"created_at"?: string,"during": unknown,"id"?: string,"kind"?: string,"salon_id": string,"staff_id": string
                   }
                   Update: {
-                    "all_day"?: boolean,"created_at"?: string,"during"?: unknown,"id"?: string,"salon_id"?: string,"staff_id"?: string
+                    "all_day"?: boolean,"created_at"?: string,"during"?: unknown,"id"?: string,"kind"?: string,"salon_id"?: string,"staff_id"?: string
                   }
                   Relationships: [
                     {
@@ -571,6 +571,9 @@ isOneToOne: false
                            },
 "cancel_salon_deletion":
 { Args: { "p_salon_id": string }; Returns: undefined
+                           },
+"clear_busy":
+{ Args: { "p_staff_id": string }; Returns: undefined
                            },
 "create_appointment_series":
 { Args: { "p_client_email"?: string,"p_client_name": string,"p_client_phone"?: string,"p_every_weeks": number,"p_salon_id": string,"p_service_id": string,"p_staff_id": string,"p_starts_at": (string)[] }; Returns: {
@@ -690,6 +693,9 @@ isOneToOne: false
                            },
 "set_appointment_attendance":
 { Args: { "p_action": string,"p_appointment_id": string }; Returns: undefined
+                           },
+"set_busy_until":
+{ Args: { "p_staff_id": string,"p_until": string }; Returns: string
                            },
 "set_client_notes":
 { Args: { "p_client_id": string,"p_notes": string }; Returns: undefined

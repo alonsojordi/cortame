@@ -1,6 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AttendanceButtons } from "@/components/agenda/attendance-buttons";
+import { BusyControl } from "@/components/agenda/busy-control";
 import { longDate, timeLabel } from "@/components/booking/format";
 import { Link } from "@/i18n/navigation";
 import { attendanceActions } from "@/server/agenda/permissions";
@@ -19,6 +20,7 @@ export async function TodayPanel({
   canBook,
   nextLater = null,
   hasFirstSteps = false,
+  busy,
 }: {
   salonId: string;
   timeZone: string;
@@ -30,6 +32,8 @@ export async function TodayPanel({
   nextLater?: AgendaAppointment | null;
   /** Si los primeros pasos ya llevan el botón principal, aquí no hay otro. */
   hasFirstSteps?: boolean;
+  /** «Ocupado hasta»: quién está ocupado ahora y hasta cuándo (ADR 0047). */
+  busy: Map<string, Temporal.Instant>;
 }) {
   const [t, tAttendance, locale] = await Promise.all([
     getTranslations("today"),
@@ -167,6 +171,7 @@ export async function TodayPanel({
           </Link>
         ) : null}
       </div>
+      <BusyControl salonId={salonId} timeZone={timeZone} staff={staff} busy={busy} />
     </section>
   );
 }

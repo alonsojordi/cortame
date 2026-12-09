@@ -9,6 +9,7 @@ import { FirstSteps } from "@/components/salon/first-steps";
 import { Link } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/submit-button";
 import { manageableStaff } from "@/server/agenda/permissions";
+import { getBusyNow } from "@/server/agenda/busy-queries";
 import { getAgendaDay, getNextAppointment } from "@/server/agenda/queries";
 import { todaySummary } from "@/server/agenda/today";
 import { getSalonSlug } from "@/server/appointments/queries";
@@ -35,6 +36,9 @@ const ATTENDANCE_NOTICES = {
   deshecho: { key: "notice.deshecho", error: false },
   forbidden: { key: "notice.forbidden", error: true },
   error: { key: "notice.error", error: true },
+  busySaved: { key: "notice.busySaved", error: false },
+  busyCleared: { key: "notice.busyCleared", error: false },
+  busyInvalid: { key: "notice.busyInvalid", error: true },
 } as const;
 
 export default async function SalonHomePage({
@@ -63,6 +67,7 @@ export default async function SalonHomePage({
     query,
     day,
     setup,
+    busy,
   ] = await Promise.all([
     getTranslations("salonHome"),
     getTranslations("common"),
@@ -76,6 +81,7 @@ export default async function SalonHomePage({
     searchParams,
     getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
     isOwner ? getSetupProgress(session, salon.id) : null,
+    getBusyNow(session, salon.id, Temporal.Now.instant()),
   ]);
   // En la web de prueba, el listado público muestra siempre los salones demo (ADR 0012):
   // el panel dice lo mismo y no ofrece un interruptor que no cambiaría nada.
@@ -146,6 +152,7 @@ export default async function SalonHomePage({
           appointments={day.appointments}
           canBook
           nextLater={nextLater}
+          busy={busy}
         />
       ) : null}
       {publicUrl ? (
