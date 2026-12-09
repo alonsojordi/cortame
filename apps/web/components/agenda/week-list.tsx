@@ -85,15 +85,10 @@ export async function WeekList({ days, jump }: { days: WeekListDay[]; jump: Week
         <ul className="day-strip">
           {jump.map((d) => (
             <li key={d.key}>
-              <Link
-                href={d.href}
-                aria-label={d.label}
-                aria-current={d.current ? "date" : undefined}
-              >
-                <span aria-hidden="true">{d.letter}</span>
-                <span className="numeric" aria-hidden="true">
-                  {d.number}
-                </span>
+              <Link href={d.href} aria-current={d.current ? "date" : undefined}>
+                <span>{d.letter}</span>
+                <span className="numeric">{d.number}</span>
+                <span className="visually-hidden">, {d.label}</span>
               </Link>
             </li>
           ))}
