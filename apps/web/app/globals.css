@@ -2963,3 +2963,30 @@ input[type="file"] {
   color: var(--color-acento);
   font-weight: 600;
 }
+
+/* Semana en el móvil: fila de días para saltar (L M X J V S D). Solo el día de hoy lleva marca. */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.day-strip a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--min-target);
+  border-radius: var(--radius-pequeno);
+  color: inherit;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.day-strip a:hover {
+  background: var(--color-acento-suave);
+}
+.day-strip a[aria-current] {
+  border: 2px solid var(--color-acento);
+}

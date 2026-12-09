@@ -807,7 +807,9 @@
       },
       "errorGeneric": "No s'ha pogut cancel·lar la sèrie. Torna-ho a provar."
     },
-    "calendar": "Calendari de cites"
+    "calendar": "Calendari de cites",
+    "pastDays": "Dies anteriors",
+    "daysNav": "Dies de la setmana"
   },
   "nav": {
     "menu": "Menú",

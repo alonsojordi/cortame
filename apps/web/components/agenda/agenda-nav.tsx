@@ -1,4 +1,4 @@
-import type { Temporal } from "@cortame/core";
+import { weekStart, type Temporal } from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ALL_STAFF } from "@/server/agenda/params";
@@ -38,13 +38,15 @@ export async function AgendaNav({
 }) {
   const t = await getTranslations("agenda");
   const step = view === "semana" ? { days: 7 } : { days: 1 };
+  // En la semana, anterior y siguiente abren el lunes: así no se pliegan días de esa semana.
+  const from = view === "semana" ? weekStart(date) : date;
   return (
     <>
       <div className="agenda-controls">
         <nav aria-label={t("viewNav")} className="agenda-nav">
           <Link
             className="button-secondary"
-            href={href(salonId, view, date.subtract(step), selected)}
+            href={href(salonId, view, from.subtract(step), selected)}
           >
             {view === "semana" ? t("prevWeek") : t("prevDay")}
           </Link>
@@ -55,7 +57,7 @@ export async function AgendaNav({
           >
             {t("today")}
           </Link>
-          <Link className="button-secondary" href={href(salonId, view, date.add(step), selected)}>
+          <Link className="button-secondary" href={href(salonId, view, from.add(step), selected)}>
             {view === "semana" ? t("nextWeek") : t("nextDay")}
           </Link>
         </nav>

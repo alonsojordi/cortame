@@ -807,7 +807,9 @@
       },
       "errorGeneric": "Die Serie konnte nicht abgesagt werden. Bitte versuche es erneut."
     },
-    "calendar": "Terminkalender"
+    "calendar": "Terminkalender",
+    "pastDays": "Frühere Tage",
+    "daysNav": "Tage der Woche"
   },
   "nav": {
     "menu": "Menü",

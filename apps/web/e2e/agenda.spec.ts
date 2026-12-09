@@ -1,4 +1,4 @@
-import { Temporal } from "@cortame/core";
+import { Temporal, weekStart } from "@cortame/core";
 import { expect, test } from "@playwright/test";
 import { rpc, seedBookableSalon } from "./booking-helpers";
 import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations } from "./helpers";
@@ -237,6 +237,9 @@ test.describe("agenda del salón (RF-20)", () => {
     await page.goto(url);
     await expect(page.getByRole("region", { name: "Calendario" })).toBeHidden();
     const list = page.locator(".week-list-only");
+    // Los días anteriores al abierto van plegados en «Días anteriores»
+    const earlier = list.locator("summary");
+    if (await earlier.count()) await earlier.click();
     await expect(list.getByRole("heading", { level: 2 })).toHaveCount(7);
     const ana = list.getByRole("link", { name: /Ana López/ });
     await expect(ana).toContainText("13:00");
@@ -367,6 +370,65 @@ test.describe("agenda del salón (RF-20)", () => {
     await page.getByRole("link", { name: /Berta Ruiz/ }).click();
     await page.getByRole("link", { name: "Volver a la agenda" }).click();
     await expect(page).toHaveURL(new RegExp(`/agenda/semana\\?dia=${day.toString()}`));
+  });
+
+  test("la semana en móvil abre en el día elegido, pliega los anteriores y salta con L M X J V S D", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Semana ${stamp}`;
+    const salonId = await createOwnedSalon(page, `semana-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    // Dos semanas por delante, para que toda la semana sea futura y se pueda reservar
+    const monday = weekStart(Temporal.Now.plainDateISO(TZ)).add({ days: 14 });
+    const tuesday = monday.add({ days: 1 });
+    const thursday = monday.add({ days: 3 });
+    const book = (date: Temporal.PlainDate, time: string, name: string, phone: string) =>
+      rpc("book_appointment", {
+        p_salon_id: salonId,
+        p_service_id: serviceId,
+        p_staff_ids: staffIds,
+        p_starts_at: at(date, time),
+        p_client_name: name,
+        p_client_phone: phone,
+        p_client_email: "",
+      });
+    await book(tuesday, "10:00", "Berta Ruiz", "+34600111001");
+    await book(thursday, "13:00", "Ana López", "+34600111002");
+
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/panel/salones/${salonId}/agenda/semana?dia=${thursday.toString()}`);
+    const list = page.locator(".week-list-only");
+
+    // Abre en el jueves: el martes está plegado en «Días anteriores»
+    const ana = list.getByRole("link", { name: /Ana López/ });
+    await expect(ana).toBeVisible();
+    await expect(list.getByRole("link", { name: /Berta Ruiz/ })).toBeHidden();
+    // El mismo orden que la agenda del día: hora, cliente, servicio
+    expect(await ana.textContent()).toMatch(/13:00.*Ana López.*Corte/);
+    await list.getByText("Días anteriores").click();
+    await expect(list.getByRole("link", { name: /Berta Ruiz/ })).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    // Fila de días para saltar: siete enlaces de 44 px o más
+    const strip = list.getByRole("navigation", { name: "Días de la semana" }).getByRole("link");
+    await expect(strip).toHaveCount(7);
+    expect((await strip.first().boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await strip.nth(1).click();
+    await expect(page).toHaveURL(new RegExp(`dia=${tuesday.toString()}`));
+    // Ahora abre en el martes: el jueves ya no está plegado y el martes está arriba
+    await expect(list.getByRole("link", { name: /Berta Ruiz/ })).toBeVisible();
+    await expect(list.getByRole("link", { name: /Ana López/ })).toBeVisible();
+
+    // La semana siguiente abre en su lunes, sin días plegados
+    await page.getByRole("link", { name: "Semana siguiente" }).click();
+    await expect(page).toHaveURL(new RegExp(`dia=${monday.add({ days: 7 }).toString()}`));
+    await expect(list.locator("summary")).toHaveCount(0);
+    await expectNoA11yViolations(page);
   });
 
   test("la ficha de la cita muestra el teléfono legible y escribe por WhatsApp a un móvil", async ({
