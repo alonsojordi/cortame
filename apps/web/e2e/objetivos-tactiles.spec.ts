@@ -119,7 +119,6 @@ test.describe("objetivos táctiles de 44 px a 375 px", () => {
       `${base}/equipo`,
       `${base}/horario`,
       `${base}/clientes`,
-      `${base}/citas`,
       `${base}/compartir`,
       `${base}/informes`,
       `${base}/datos`,

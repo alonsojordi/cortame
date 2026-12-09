@@ -70,7 +70,7 @@ test.describe("navegación del panel", () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     // Lo más usado está siempre a mano; el resto, tras «Más».
-    for (const label of ["Inicio", "Agenda", "Citas", "Clientes"]) {
+    for (const label of ["Inicio", "Agenda", "Clientes"]) {
       await expect(sections.getByRole("link", { name: label })).toBeVisible();
     }
     const more = sections.getByRole("button", { name: "Más" });

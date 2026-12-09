@@ -236,7 +236,6 @@
     "back": "Back to dashboard",
     "team": "Team",
     "hours": "Opening hours",
-    "appointments": "Upcoming appointments",
     "agenda": "Agenda",
     "openPage": "Open my booking page",
     "listedTitle": "Cortame search",
@@ -638,15 +637,10 @@
     "testNotice": "This is a test version of Cortame. Don't enter real data about other people."
   },
   "appointments": {
-    "title": "Upcoming appointments",
-    "empty": "No appointments yet. Share your link to get the first one.",
     "link": "Your booking link",
     "linkHint": "Put it on Instagram, on Google or on a sign in the salon.",
     "copy": "Copy link",
-    "copied": "Link copied",
-    "with": "with {staff}",
-    "call": "Call {name}",
-    "back": "Back to the salon"
+    "copied": "Link copied"
   },
   "manage": {
     "metaTitle": "Your appointment at {salon}",

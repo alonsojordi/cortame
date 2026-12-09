@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
+  appointmentPath,
   clientPage,
   emailFor,
   randomIp,
@@ -65,11 +66,11 @@ test.describe("reservar con móvil o con email (RF-33)", () => {
     await client.context().close();
 
     // El salón ve la cita con el móvil y sin email.
-    await page.goto(`/panel/salones/${salonId}/citas`);
-    const appointment = page.getByRole("listitem").filter({ hasText: "Luis Solo Movil" });
-    await expect(
-      appointment.getByRole("link", { name: /Llamar a Luis Solo Movil/ }),
-    ).toHaveAttribute("href", "tel:+34655112233");
+    await page.goto(await appointmentPath(salonId, "Luis Solo Movil"));
+    await expect(page.getByRole("link", { name: /Llamar a Luis Solo Movil/ })).toHaveAttribute(
+      "href",
+      "tel:+34655112233",
+    );
     await expectNoA11yViolations(page);
   });
 

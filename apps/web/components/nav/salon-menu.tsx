@@ -8,7 +8,7 @@ export interface SalonMenuSection {
   label: string;
   exact?: boolean;
   /** Si lleva icono, sale en la barra de abajo del móvil; el resto va en «Más». */
-  icon?: "home" | "agenda" | "appointments" | "clients";
+  icon?: "home" | "agenda" | "clients";
   /** Icono de trazo recto para la hoja «Más». */
   sheetIcon?: "reports" | "services" | "team" | "hours" | "share" | "data";
 }
@@ -29,7 +29,6 @@ const ICONS = {
       <path d="M4 10h16M9 3v4M15 3v4" />
     </>
   ),
-  appointments: <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />,
   clients: (
     <>
       <circle cx="9" cy="8" r="3" />

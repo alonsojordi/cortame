@@ -322,17 +322,12 @@ test.describe("agenda del salón (RF-20)", () => {
     await book("10:00", "Ana López", "+34600112233");
     await book("12:00", "Fija Gómez", "+34971112233");
 
-    // Próximas citas: toda la fila abre la ficha, con una zona táctil de 44 px
-    await page.goto(`/panel/salones/${salonId}/citas`);
-    await expect(page.getByText("Tu enlace de reservas")).toHaveCount(0);
-    const row = page.getByRole("listitem").filter({ hasText: "Ana López" });
+    // Agenda del día: cada cita es un enlace a su ficha, con una zona táctil de 44 px
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    const row = page.getByRole("link", { name: /10:00 Ana López/ });
     expect((await row.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
-    await expect(row.getByRole("link", { name: /Llamar a Ana López/ })).toHaveAttribute(
-      "href",
-      "tel:+34600112233",
-    );
     await expectNoA11yViolations(page);
-    await row.getByRole("link").first().click();
+    await row.click();
     await expect(page.getByRole("heading", { level: 1, name: "Ana López" })).toBeVisible();
 
     // Ficha: teléfono con espacios y WhatsApp solo para móviles
@@ -345,13 +340,8 @@ test.describe("agenda del salón (RF-20)", () => {
     await expectNoA11yViolations(page);
 
     // Un fijo no tiene WhatsApp
-    await page.goto(`/panel/salones/${salonId}/citas`);
-    await page
-      .getByRole("listitem")
-      .filter({ hasText: "Fija Gómez" })
-      .getByRole("link")
-      .first()
-      .click();
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}`);
+    await page.getByRole("link", { name: /12:00 Fija Gómez/ }).click();
     await expect(page.getByTestId("client-phone")).toHaveText("971 11 22 33");
     await expect(page.getByRole("link", { name: /WhatsApp/ })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Llamar a Fija Gómez" })).toBeVisible();
