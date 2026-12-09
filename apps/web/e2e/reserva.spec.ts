@@ -1,5 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
-import { clientPage, fillDetails, randomIp, rest, seedBookableSalon } from "./booking-helpers";
+import {
+  appointmentPath,
+  clientPage,
+  fillDetails,
+  randomIp,
+  rest,
+  seedBookableSalon,
+} from "./booking-helpers";
 import { chooseDarkMode, createOwnedSalon, expectNoA11yViolations } from "./helpers";
 
 /**
@@ -149,22 +156,16 @@ test.describe("reserva pública (RF-31)", () => {
     await expect(client.getByText(new RegExp(`a las ${time} con (Toni|Marta)`))).toBeVisible();
     await client.context().close();
 
-    // El salón ve la cita en el panel.
-    await page.goto(`/panel/salones/${salonId}`);
-    await page.getByRole("link", { name: "Próximas citas" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Próximas citas" })).toBeVisible();
-    const appointment = page.getByRole("listitem").filter({ hasText: "Ana López" });
-    await expect(appointment).toContainText(time);
-    await expect(appointment).toContainText("Corte");
-    await expect(appointment.getByRole("link", { name: /Llamar a Ana López/ })).toHaveAttribute(
+    // El salón ve la cita en su panel: la ficha trae la hora, el servicio y el teléfono.
+    await page.goto(await appointmentPath(salonId, "Ana López"));
+    await expect(page.getByRole("heading", { level: 1, name: "Ana López" })).toBeVisible();
+    await expect(page.getByRole("main")).toContainText(time);
+    await expect(page.getByRole("main")).toContainText("Corte");
+    await expect(page.getByRole("link", { name: /Llamar a Ana López/ })).toHaveAttribute(
       "href",
       "tel:+34600112233",
     );
-    // Toda la fila abre la ficha de la cita; el enlace de reservas ya no se repite aquí.
-    await expect(page.getByText(`/s/${slug}`)).toHaveCount(0);
     await expectNoA11yViolations(page);
-    await appointment.getByRole("link").first().click();
-    await expect(page.getByRole("heading", { level: 1, name: "Ana López" })).toBeVisible();
   });
 
   test("dos personas a la vez en el mismo hueco: una reserva y la otra elige otro", async ({

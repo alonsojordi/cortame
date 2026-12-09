@@ -236,7 +236,6 @@
     "back": "Zurück zum Dashboard",
     "team": "Team",
     "hours": "Öffnungszeiten",
-    "appointments": "Nächste Termine",
     "agenda": "Kalender",
     "openPage": "Meine Buchungsseite öffnen",
     "listedTitle": "Cortame-Suche",
@@ -638,15 +637,10 @@
     "testNotice": "Dies ist eine Testversion von Cortame. Gib keine echten Daten anderer Personen ein."
   },
   "appointments": {
-    "title": "Nächste Termine",
-    "empty": "Noch keine Termine. Teile deinen Link, um den ersten zu bekommen.",
     "link": "Dein Buchungslink",
     "linkHint": "Stell ihn auf Instagram, bei Google oder auf ein Schild im Salon.",
     "copy": "Link kopieren",
-    "copied": "Link kopiert",
-    "with": "bei {staff}",
-    "call": "{name} anrufen",
-    "back": "Zurück zum Salon"
+    "copied": "Link kopiert"
   },
   "manage": {
     "metaTitle": "Dein Termin bei {salon}",

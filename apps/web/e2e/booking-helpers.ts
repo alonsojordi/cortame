@@ -187,3 +187,12 @@ export function readZip(zip: Buffer): Map<string, Buffer> {
   }
   return files;
 }
+
+/** Ruta de la ficha de la cita de un salón que lleva ese nombre de contacto (la más próxima). */
+export async function appointmentPath(salonId: string, contactName: string): Promise<string> {
+  const rows = await rest<{ id: string }[]>(
+    `appointments?salon_id=eq.${salonId}&contact_name=eq.${encodeURIComponent(contactName)}&select=id&order=starts_at&limit=1`,
+  );
+  if (!rows[0]) throw new Error(`No hay cita de ${contactName}`);
+  return `/panel/salones/${salonId}/agenda/cita/${rows[0].id}`;
+}
