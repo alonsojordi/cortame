@@ -82,16 +82,20 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await page.getByRole("button", { name: "Más información" }).first().click();
     await expect(page.getByText("Solo las ve tu equipo. El cliente nunca las ve.")).toBeVisible();
     await expectNoA11yViolations(page);
+    // Sin notas, el apartado está plegado tras «Añadir nota»
+    await expect(page.getByRole("textbox", { name: "Notas privadas" })).toBeHidden();
+    await page.locator("summary").filter({ hasText: "Añadir nota" }).first().click();
     await page.getByRole("textbox", { name: "Notas privadas" }).fill("Prefiere por la tarde");
     await page.getByRole("button", { name: "Guardar notas" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Notas guardadas." })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Notas privadas" })).toHaveValue(
       "Prefiere por la tarde",
     );
+    await page.locator("summary").filter({ hasText: "Añadir nota" }).click();
     await page
       .getByRole("textbox", { name: "Nueva nota técnica" })
       .fill("Color 6.3 con 20 vol, 35 min");
-    await page.getByRole("button", { name: "Añadir nota" }).click();
+    await page.getByRole("button", { name: "Guardar nota", exact: true }).click();
     await expect(page.getByRole("status").filter({ hasText: "Nota añadida." })).toBeVisible();
     await expect(page.getByText("Color 6.3 con 20 vol, 35 min")).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Historial" })).toBeVisible();
@@ -112,6 +116,7 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Ángela Peña Mas" })).toBeVisible();
 
     // Unir con la ficha duplicada
+    await page.locator("summary").filter({ hasText: "Datos del cliente" }).click();
     await page.getByRole("link", { name: "Unir con otra ficha" }).click();
     await expect(
       page.getByRole("heading", { level: 1, name: "Unir con otra ficha" }),
@@ -169,5 +174,100 @@ test.describe("fichas de cliente (RF-24, RF-25, RF-60)", () => {
     await page.goto(base);
     await page.getByLabel("Buscar por nombre o teléfono").fill("Ángela");
     await expect(page.getByRole("status")).toContainText("Ningún cliente coincide");
+  });
+  test("la ficha separa próximas citas e historial, y el historial se carga de 20 en 20", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Historial ${stamp}`;
+    const salonId = await createOwnedSalon(page, `historial-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    const TZ = "Europe/Madrid";
+    const now = Temporal.Now.instant();
+    // La base de datos solo deja reservar en el futuro: se reserva y luego se pasa al pasado.
+    let day = Temporal.Now.plainDateISO(TZ).add({ days: 1 });
+    const book = async (): Promise<string> => {
+      while (day.dayOfWeek === 7) day = day.add({ days: 1 });
+      const [booked] = await rpc<{ appointment_id: string }[]>("book_appointment", {
+        p_salon_id: salonId,
+        p_service_id: serviceId,
+        p_staff_ids: staffIds,
+        p_starts_at: day
+          .toPlainDateTime(Temporal.PlainTime.from("10:00"))
+          .toZonedDateTime(TZ)
+          .toInstant()
+          .toString(),
+        p_client_name: "Marta Soler",
+        p_client_phone: "+34600555123",
+        p_client_email: "",
+      });
+      day = day.add({ days: 1 });
+      return booked?.appointment_id ?? "";
+    };
+    // 4 por venir y 27 pasadas (una por día, hacia atrás)
+    for (let i = 0; i < 4; i += 1) await book();
+    for (let i = 1; i <= 27; i += 1) {
+      const id = await book();
+      await rest(`appointments?id=eq.${id}`, {
+        method: "PATCH",
+        body: {
+          starts_at: now.subtract({ hours: 24 * i }).toString(),
+          ends_at: now.subtract({ hours: 24 * i - 1 }).toString(),
+        },
+      });
+    }
+
+    await page.goto(`/panel/salones/${salonId}/clientes`);
+    await page.getByRole("link", { name: "Marta Soler" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Marta Soler" })).toBeVisible();
+
+    // Arriba: contacto con Llamar y WhatsApp, resumen y «Cliente desde» (la cita más antigua)
+    await expect(page.getByRole("link", { name: "Llamar a Marta Soler" })).toHaveAttribute(
+      "href",
+      "tel:+34600555123",
+    );
+    await expect(
+      page.getByRole("link", { name: "Escribir por WhatsApp a Marta Soler" }),
+    ).toBeVisible();
+    await expect(page.getByText("27 visitas")).toBeVisible();
+    const oldest = new Date(now.subtract({ hours: 24 * 27 }).epochMilliseconds).toLocaleDateString(
+      "es",
+      { day: "numeric", month: "long", year: "numeric", timeZone: TZ },
+    );
+    await expect(page.getByText(`Cliente desde ${oldest}`)).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Próxima cita: .+, \d{2}:\d{2}$/ })).toBeVisible();
+
+    // Próximas citas: 3 y «Ver todas»
+    const upcoming = page.getByRole("region", { name: "Próximas citas" });
+    await expect(upcoming.getByRole("link", { name: "Ver la cita" })).toHaveCount(3);
+    await upcoming.getByRole("link", { name: "Ver todas" }).click();
+    await expect(page).toHaveURL(/proximas=todas/);
+    await expect(
+      page
+        .getByRole("region", { name: "Próximas citas" })
+        .getByRole("link", { name: "Ver la cita" }),
+    ).toHaveCount(4);
+
+    // Historial: 5 y «Ver más» añade 20 cada vez, sin traer todo de golpe
+    const history = page.getByRole("region", { name: "Historial" });
+    await expect(history.getByRole("link", { name: "Ver la cita" })).toHaveCount(5);
+    await expectNoA11yViolations(page);
+    await history.getByRole("button", { name: "Ver más" }).click();
+    await expect(history.getByRole("link", { name: "Ver la cita" })).toHaveCount(25);
+    await history.getByRole("button", { name: "Ver más" }).click();
+    await expect(history.getByRole("link", { name: "Ver la cita" })).toHaveCount(27);
+    await expect(history.getByRole("button", { name: "Ver más" })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    // Las acciones de datos están plegadas al final, con «Suprimir» aparte
+    await expect(page.getByRole("link", { name: "Suprimir sus datos" })).toBeHidden();
+    await page.locator("summary").filter({ hasText: "Datos del cliente" }).click();
+    await expect(page.getByRole("link", { name: "Suprimir sus datos" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Descargar sus datos" })).toBeVisible();
+    await expectNoA11yViolations(page);
   });
 });

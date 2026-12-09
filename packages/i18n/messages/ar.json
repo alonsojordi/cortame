@@ -1199,7 +1199,21 @@
     "eraseSubmit": "حذف بياناته",
     "eraseOwnerOnly": "يمكن لمالك الصالون فقط حذف بيانات العميل.",
     "noPhone": "بلا رقم جوال",
-    "contactHint": "يلزم واحد على الأقل: رقم الجوال أو البريد الإلكتروني."
+    "contactHint": "يلزم واحد على الأقل: رقم الجوال أو البريد الإلكتروني.",
+    "callLabel": "الاتصال بـ {name}",
+    "whatsappLabel": "مراسلة {name} على واتساب",
+    "call": "اتصال",
+    "whatsapp": "واتساب",
+    "cancellationsCount": "{count, plural, one {# إلغاء} other {# إلغاءات}}",
+    "sinceDate": "عميل منذ {date}",
+    "upcomingTitle": "المواعيد القادمة",
+    "viewAll": "عرض الكل",
+    "historyMore": "عرض المزيد",
+    "notesAdd": "إضافة ملاحظة",
+    "techOpen": "إضافة ملاحظة",
+    "techSave": "حفظ الملاحظة",
+    "techOlder": "{count, plural, one {# ملاحظة سابقة} other {# ملاحظات سابقة}}",
+    "nextLine": "الموعد القادم: {date}، {time}"
   },
   "push": {
     "newTitle": "موعد جديد في {salon}",

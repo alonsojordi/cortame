@@ -1199,7 +1199,21 @@
     "eraseSubmit": "Suprimir sus datos",
     "eraseOwnerOnly": "Solo el propietario del salón puede suprimir datos de un cliente.",
     "noPhone": "Sin móvil",
-    "contactHint": "Hace falta al menos uno: el móvil o el email."
+    "contactHint": "Hace falta al menos uno: el móvil o el email.",
+    "callLabel": "Llamar a {name}",
+    "whatsappLabel": "Escribir por WhatsApp a {name}",
+    "call": "Llamar",
+    "whatsapp": "WhatsApp",
+    "cancellationsCount": "{count, plural, one {# cancelación} other {# cancelaciones}}",
+    "sinceDate": "Cliente desde {date}",
+    "upcomingTitle": "Próximas citas",
+    "viewAll": "Ver todas",
+    "historyMore": "Ver más",
+    "notesAdd": "Añadir nota",
+    "techOpen": "Añadir nota",
+    "techSave": "Guardar nota",
+    "techOlder": "{count, plural, one {# nota anterior} other {# notas anteriores}}",
+    "nextLine": "Próxima cita: {date}, {time}"
   },
   "push": {
     "newTitle": "Nueva cita en {salon}",
