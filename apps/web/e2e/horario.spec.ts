@@ -34,6 +34,10 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     await expectNoA11yViolations(page);
 
     // Lunes con descanso a mediodía; martes mal (cierra antes de abrir).
+    // Los selectores de hora están plegados: «Editar» abre solo los de ese día.
+    await expect(monday.getByLabel("Cierra", { exact: true })).toBeHidden();
+    await monday.getByRole("button", { name: "Editar" }).click();
+    await tuesday.getByRole("button", { name: "Editar" }).click();
     await monday.getByLabel("Cierra", { exact: true }).selectOption("14:00");
     await monday.getByLabel("Descanso a mediodía").check();
     await monday.getByLabel("Abre por la tarde").selectOption("16:30");
@@ -99,17 +103,28 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
 
     // En el móvil la semana ya no mide más de 2.000 px: una fila compacta por día (medido: 1.291 px)
     const week = page.locator(".week");
-    expect((await week.boundingBox())?.height ?? 0).toBeLessThan(1400);
+    // La semana entera cabe en pantalla y media de móvil (800 px de alto).
+    expect((await week.boundingBox())?.height ?? 0).toBeLessThan(900);
     const monday = page.getByRole("group", { name: "Lunes" });
-    expect((await monday.boundingBox())?.height ?? 0).toBeLessThan(220);
+    expect((await monday.boundingBox())?.height ?? 0).toBeLessThan(120);
+    await expect(monday).toContainText("09:30–20:00");
+    await expectNoA11yViolations(page);
+    await monday.getByRole("button", { name: "Editar" }).click();
 
     // Lunes con descanso a mediodía y copiar a todos los días
     await monday.getByLabel("Abre", { exact: true }).selectOption("10:00");
     await monday.getByLabel("Cierra", { exact: true }).selectOption("14:00");
     await monday.getByLabel("Descanso a mediodía").check();
+    // La casilla del descanso va antes del tramo de tarde que controla
+    const rest = await monday.getByLabel("Descanso a mediodía").boundingBox();
+    const afternoon = await monday.getByLabel("Abre por la tarde").boundingBox();
+    expect(rest?.y ?? 1e6).toBeLessThan(afternoon?.y ?? 0);
     await monday.getByLabel("Abre por la tarde").selectOption("16:00");
     await monday.getByLabel("Cierra por la tarde").selectOption("20:00");
     await monday.getByRole("button", { name: "Copiar a todos los días" }).click();
+    await expect(page.getByRole("group", { name: "Domingo" })).toContainText(
+      "10:00–14:00 · 16:00–20:00",
+    );
 
     const sunday = page.getByRole("group", { name: "Domingo" });
     await expect(sunday.getByLabel("Abierto")).toBeChecked();
