@@ -39,3 +39,20 @@ export function summarizeAppointments(
   }
   return { visits, noShows, cancellations, nextAt: next };
 }
+
+/**
+ * «Cliente desde»: lo más antiguo entre el alta de la ficha y la primera cita. Las fichas
+ * creadas al importar o con la demo pueden tener citas anteriores a su fecha de alta.
+ */
+export function clientSince(createdAtIso: string, startsAtIso: readonly string[]): string {
+  let oldest = Date.parse(createdAtIso);
+  let result = createdAtIso;
+  for (const s of startsAtIso) {
+    const t = Date.parse(s);
+    if (t < oldest) {
+      oldest = t;
+      result = s;
+    }
+  }
+  return result;
+}

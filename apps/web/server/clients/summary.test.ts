@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summarizeAppointments } from "./summary";
+import { clientSince, summarizeAppointments } from "./summary";
 
 const NOW = "2026-12-10T10:00:00Z";
 
@@ -38,5 +38,20 @@ describe("summarizeAppointments", () => {
       summarizeAppointments([{ status: "cancelled", startsAt: "2026-12-20T09:00:00Z" }], NOW)
         .nextAt,
     ).toBeNull();
+  });
+});
+
+describe("clientSince", () => {
+  it("usa el alta si no hay citas más antiguas", () => {
+    expect(clientSince("2026-12-01T09:00:00Z", ["2026-12-05T09:00:00Z"])).toBe(
+      "2026-12-01T09:00:00Z",
+    );
+    expect(clientSince("2026-12-01T09:00:00Z", [])).toBe("2026-12-01T09:00:00Z");
+  });
+
+  it("usa la primera cita si es anterior al alta", () => {
+    expect(
+      clientSince("2026-12-09T09:00:00Z", ["2026-12-05T09:00:00Z", "2026-12-01T09:00:00Z"]),
+    ).toBe("2026-12-01T09:00:00Z");
   });
 });
