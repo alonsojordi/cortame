@@ -1492,11 +1492,17 @@ main:has(.agenda-wide) {
 .agenda {
   --agenda-row: 1.5rem;
 }
+.agenda-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  margin-block-end: var(--space-2);
+}
 .agenda-nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-block-end: var(--space-3);
 }
 .agenda-day-head {
   display: flex;
@@ -1587,9 +1593,25 @@ main:has(.agenda-wide) {
   grid-auto-columns: minmax(var(--agenda-col-min), 1fr);
   inline-size: 100%;
 }
+/* Móvil: dos columnas y un asomo de la tercera, para que se vea que hay más. */
+@container (max-width: 39.99rem) {
+  .agenda-grid {
+    --agenda-col-min: max(6.5rem, calc((100cqw - var(--agenda-hour-w)) / 2.3));
+  }
+}
 @container (min-width: 40rem) {
   .agenda-grid {
     --agenda-col-min: 9rem;
+  }
+}
+/* Móvil: un solo desplazamiento vertical, el de la página. Con dos columnas o menos no hay
+   desplazamiento lateral y los nombres quedan fijos arriba al bajar. */
+@media (max-width: 47.99rem) {
+  .agenda-scroll {
+    max-block-size: none;
+  }
+  .agenda-scroll[data-fit="true"] {
+    overflow: visible;
   }
 }
 .agenda-corner,
@@ -1702,18 +1724,18 @@ a.agenda-slot:hover {
 .agenda-appt[data-status="pending"] {
   border-inline-start-style: dashed;
 }
+/* La hora y el cliente siempre en la misma línea; el servicio debajo desde 30 minutos. */
+.agenda-line {
+  display: flex;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  white-space: nowrap;
+}
 .agenda-client {
+  min-inline-size: 0;
   overflow: hidden;
   font-weight: 700;
   text-overflow: ellipsis;
-}
-/* Cita de 15 minutos: la hora y el nombre en una sola línea, para que no se corte. De 30 minutos
-   en adelante caben dos líneas y se ve también el servicio. */
-.agenda-item[data-short="true"] .agenda-appt {
-  flex-direction: row;
-  align-items: baseline;
-  gap: var(--space-2);
-  white-space: nowrap;
 }
 /* Color del profesional: --prof sale de la paleta de tokens (--color-prof-N). Siempre va con
    su nombre; el color solo ayuda a distinguir. */
@@ -1802,7 +1824,25 @@ a.agenda-slot:hover {
 }
 /* «Ver la semana»: un enlace discreto, no un botón más. */
 .agenda-switch {
-  margin: 0 0 var(--space-2);
+  margin: 0;
+}
+@media (max-width: 47.99rem) {
+  /* Anterior, Hoy, Siguiente y «Ver la semana» en una sola fila. */
+  .agenda-controls {
+    flex-wrap: nowrap;
+    gap: 0 var(--space-2);
+  }
+  .agenda-nav {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+  .agenda-nav .button-secondary {
+    padding-inline: var(--space-3);
+  }
+  .agenda-switch a {
+    white-space: nowrap;
+    font-size: var(--font-size--1);
+  }
 }
 .agenda-switch a {
   display: inline-flex;

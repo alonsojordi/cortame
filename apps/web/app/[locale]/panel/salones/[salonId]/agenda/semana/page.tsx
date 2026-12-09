@@ -88,7 +88,10 @@ export default async function AgendaWeekPage({
                 span: at.span,
                 lane: lanes[i]?.lane ?? 0,
                 lanes: lanes[i]?.lanes ?? 1,
-                href: `/panel/salones/${salon.id}/agenda/cita/${a.id}`,
+                href: {
+                  pathname: `/panel/salones/${salon.id}/agenda/cita/${a.id}`,
+                  query: { vista: "semana", profesional: selected },
+                },
                 status: a.status,
                 time: timeLabel(a.start, salon.timeZone),
                 title: a.clientName,
@@ -136,7 +139,10 @@ export default async function AgendaWeekPage({
           current: date.equals(today),
           items: list.map((a) => ({
             key: a.id,
-            href: `/panel/salones/${salon.id}/agenda/cita/${a.id}`,
+            href: {
+              pathname: `/panel/salones/${salon.id}/agenda/cita/${a.id}`,
+              query: { vista: "semana", profesional: selected },
+            },
             time: timeLabel(a.start, salon.timeZone),
             client: a.clientName,
             service: a.serviceName,

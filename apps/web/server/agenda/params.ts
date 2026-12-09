@@ -45,3 +45,17 @@ export function defaultStaff(staff: { id: string; isMe: boolean }[]): string {
   const [only] = staff;
   return staff.length === 1 && only ? only.id : ALL_STAFF;
 }
+
+/** Móvil o no, a partir del User-Agent. Solo sirve para elegir qué se ve por defecto. */
+export function isMobileAgent(userAgent: string | null): boolean {
+  return /Mobi|Android|iPhone|iPad/i.test(userAgent ?? "");
+}
+
+/**
+ * En el móvil, sin elegir a nadie, se ve un solo profesional (el propio o el primero) para que
+ * quepa la columna; con «Todos» se ven dos columnas y la siguiente asoma (RF-20).
+ */
+export function defaultStaffFor(staff: { id: string; isMe: boolean }[], mobile: boolean): string {
+  const first = staff[0];
+  return mobile && first && !staff.some((s) => s.isMe) ? first.id : defaultStaff(staff);
+}

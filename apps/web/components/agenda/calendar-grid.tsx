@@ -66,7 +66,13 @@ export async function CalendarGrid({
   const cls = (...names: string[]) => names.join(" ");
 
   return (
-    <div className="agenda-scroll" tabIndex={0} role="region" aria-label={t("calendar")}>
+    <div
+      className="agenda-scroll"
+      data-fit={columns.length <= 2 ? "true" : undefined}
+      tabIndex={0}
+      role="region"
+      aria-label={t("calendar")}
+    >
       <div className="agenda-grid">
         <span className="agenda-corner">{corner}</span>
         {labels.map((label) => (
@@ -151,14 +157,18 @@ export async function CalendarGrid({
                       data-short={item.span <= 1 ? "true" : undefined}
                     >
                       <Link className="agenda-appt" data-status={item.status} href={item.href}>
-                        <span className="numeric">{item.time}</span>{" "}
-                        <span className="agenda-client">{item.title}</span>
+                        <span className="agenda-line">
+                          <span className="numeric">{item.time}</span>{" "}
+                          <span className="agenda-client">{item.title}</span>
+                        </span>
                         {item.span >= 2 ? (
                           <span className="agenda-service">{item.service}</span>
                         ) : (
                           <span className="visually-hidden">, {item.service}</span>
                         )}
-                        {item.extra ? <span className="agenda-service">{item.extra}</span> : null}
+                        {item.extra && item.span >= 2 ? (
+                          <span className="agenda-service">{item.extra}</span>
+                        ) : null}
                       </Link>
                     </li>
                   ))}

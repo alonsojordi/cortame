@@ -88,7 +88,7 @@ test.describe("equipo del salón (RF-11)", () => {
     await expectNoA11yViolations(page);
 
     // En la agenda, la cabecera de cada columna lleva su nombre (el color nunca va solo)
-    await page.goto(`/panel/salones/${salonId}/agenda`);
+    await page.goto(`/panel/salones/${salonId}/agenda?profesional=todos`);
     await expect(page.getByRole("heading", { level: 3, name: "Toni" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 3, name: "Marta" })).toBeVisible();
     await expect(page.locator("section.agenda-column.prof-2 .agenda-head")).toHaveText("Marta");

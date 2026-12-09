@@ -1,12 +1,18 @@
 import { Temporal } from "@cortame/core";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { AgendaNav } from "@/components/agenda/agenda-nav";
 import { DayGrid } from "@/components/agenda/day-grid";
 import { localDate, longDate } from "@/components/booking/format";
 import { Link } from "@/i18n/navigation";
-import { ALL_STAFF, defaultStaff, parseAgendaParams } from "@/server/agenda/params";
+import {
+  ALL_STAFF,
+  defaultStaffFor,
+  isMobileAgent,
+  parseAgendaParams,
+} from "@/server/agenda/params";
 import { manageableStaff } from "@/server/agenda/permissions";
 import { getAgendaDay } from "@/server/agenda/queries";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -44,7 +50,7 @@ export default async function AgendaDayPage({
   const selected =
     query.staff && (query.staff === ALL_STAFF || day.staff.some((s) => s.id === query.staff))
       ? query.staff
-      : defaultStaff(day.staff);
+      : defaultStaffFor(day.staff, isMobileAgent((await headers()).get("user-agent")));
   const shown = selected === ALL_STAFF ? day.staff : day.staff.filter((s) => s.id === selected);
   const appointments = day.appointments.filter((a) => shown.some((s) => s.id === a.staffId));
   const canBook = manageableStaff(salon.role, day.staff).length > 0;
