@@ -1,7 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { z } from "zod";
 import { ownerMfaRequirement } from "@/server/auth/mfa";
-import { getClientFile } from "@/server/clients/queries";
+import { getClientFile, listAllClientAppointments } from "@/server/clients/queries";
 import { getSalonAccess } from "@/server/salons/queries";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
@@ -31,6 +31,7 @@ export async function GET(
   if (salon.role === "staff") return new Response(null, { status: 403 });
   const file = await getClientFile(session, salon.id, clientId);
   if (!file) return notFound();
+  const appointments = await listAllClientAppointments(session, salon.id, file.id);
 
   // Toda exportación de datos personales queda apuntada (RF-64): sin registro, no se entrega.
   const { error: auditError } = await supabase.rpc("record_audit", {
@@ -53,7 +54,7 @@ export async function GET(
       createdAt: file.createdAt.toString(),
       erased: file.erased,
     },
-    appointments: file.appointments.map((a) => ({
+    appointments: appointments.map((a) => ({
       start: local(a.startsAt),
       end: local(a.endsAt),
       status: a.status,

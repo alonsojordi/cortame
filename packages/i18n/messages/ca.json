@@ -1199,7 +1199,21 @@
     "eraseSubmit": "Suprimeix les seves dades",
     "eraseOwnerOnly": "Només el propietari del saló pot suprimir dades d'un client.",
     "noPhone": "Sense mòbil",
-    "contactHint": "Cal almenys un: el mòbil o el correu."
+    "contactHint": "Cal almenys un: el mòbil o el correu.",
+    "callLabel": "Trucar a {name}",
+    "whatsappLabel": "Escriure per WhatsApp a {name}",
+    "call": "Trucar",
+    "whatsapp": "WhatsApp",
+    "cancellationsCount": "{count, plural, one {# cancel·lació} other {# cancel·lacions}}",
+    "sinceDate": "Client des del {date}",
+    "upcomingTitle": "Properes cites",
+    "viewAll": "Veure-les totes",
+    "historyMore": "Veure'n més",
+    "notesAdd": "Afegir nota",
+    "techOpen": "Afegir nota",
+    "techSave": "Desar la nota",
+    "techOlder": "{count, plural, one {# nota anterior} other {# notes anteriors}}",
+    "nextLine": "Propera cita: {date}, {time}"
   },
   "push": {
     "newTitle": "Nova cita a {salon}",
