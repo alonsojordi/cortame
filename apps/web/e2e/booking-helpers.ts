@@ -41,6 +41,8 @@ export async function seedBookableSalon(options: {
   salonId?: string;
   name: string;
   staff: string[];
+  /** Duración del servicio «Corte» (30 minutos si no se indica). */
+  durationMinutes?: number;
 }): Promise<{ salonId: string; slug: string; serviceId: string; staffIds: string[] }> {
   let salonId = options.salonId;
   if (!salonId) {
@@ -69,7 +71,7 @@ export async function seedBookableSalon(options: {
       service_id: service?.id,
       position: 1,
       kind: "active",
-      duration_minutes: 30,
+      duration_minutes: options.durationMinutes ?? 30,
     },
   });
   const staff = await rest<{ id: string }[]>("staff", {

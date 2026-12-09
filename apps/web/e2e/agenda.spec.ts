@@ -296,6 +296,74 @@ test.describe("agenda del salón (RF-20)", () => {
     await expectNoA11yViolations(page);
   });
 
+  test("la cita corta enseña la hora y el cliente en la misma línea, y un solo scroll en móvil", async ({
+    page,
+  }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Corta ${stamp}`;
+    const salonId = await createOwnedSalon(page, `corta-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni", "Marta", "Lola"],
+      durationMinutes: 20,
+    });
+    const [toni] = staffIds;
+    const day = nextWorkingDay();
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [toni],
+      p_starts_at: at(day, "10:00"),
+      p_client_name: "Berta Ruiz",
+      p_client_phone: "+34600445566",
+      p_client_email: "600445566@example.com",
+    });
+    await page.goto(`/panel/salones/${salonId}/agenda?dia=${day.toString()}&profesional=todos`);
+    const appt = page.getByRole("link", { name: /Berta Ruiz/ });
+    const client = appt.locator(".agenda-client");
+    await expect(client).toBeInViewport();
+    expect(await client.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const time = await appt.locator(".numeric").boundingBox();
+    const name = await client.boundingBox();
+    expect(Math.abs((time?.y ?? 0) - (name?.y ?? 99))).toBeLessThan(8);
+
+    if (testInfo.project.name.startsWith("movil")) {
+      // Un solo scroll vertical: la rejilla no tiene el suyo, y hay un asomo de la 3.ª columna
+      const grid = page.locator(".agenda-scroll");
+      expect(await grid.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+      const head = await page.locator(".agenda-head", { hasText: "Lola" }).boundingBox();
+      const width = page.viewportSize()?.width ?? 0;
+      expect(head?.x ?? width).toBeLessThan(width);
+    }
+    await expectNoA11yViolations(page);
+  });
+
+  test("volver desde una cita de la semana regresa a la semana", async ({ page }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonName = `Barberia Vuelta ${stamp}`;
+    const salonId = await createOwnedSalon(page, `vuelta-${stamp}@example.com`, salonName);
+    const { serviceId, staffIds } = await seedBookableSalon({
+      salonId,
+      name: salonName,
+      staff: ["Toni"],
+    });
+    const day = nextWorkingDay();
+    await rpc("book_appointment", {
+      p_salon_id: salonId,
+      p_service_id: serviceId,
+      p_staff_ids: [staffIds[0]],
+      p_starts_at: at(day, "10:00"),
+      p_client_name: "Berta Ruiz",
+      p_client_phone: "+34600445566",
+      p_client_email: "600445566@example.com",
+    });
+    await page.goto(`/panel/salones/${salonId}/agenda/semana?dia=${day.toString()}`);
+    await page.getByRole("link", { name: /Berta Ruiz/ }).click();
+    await page.getByRole("link", { name: "Volver a la agenda" }).click();
+    await expect(page).toHaveURL(new RegExp(`/agenda/semana\\?dia=${day.toString()}`));
+  });
+
   test("la ficha de la cita muestra el teléfono legible y escribe por WhatsApp a un móvil", async ({
     page,
   }, testInfo) => {
