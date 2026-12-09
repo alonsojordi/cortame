@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
+  appointmentPath,
   clientPage,
   emailFor,
   fillDetails,
@@ -78,14 +79,13 @@ test.describe("identificación de clientes en la reserva (ADR 0019)", () => {
     expect(anaSubjects.some((s) => s.includes(otraTime))).toBe(false);
 
     // El salón ve cada cita con el nombre que dio quien la hizo, y el mismo móvil.
-    await page.goto(`/panel/salones/${salonId}/citas`);
-    // Solo las citas: la página tiene más listas (menú del panel).
-    const appointments = page.getByRole("main").locator("li.appointment");
-    await expect(appointments).toHaveCount(2);
-    await expect(appointments.filter({ hasText: ana })).toHaveCount(1);
-    await expect(appointments.filter({ hasText: otra })).toHaveCount(1);
-    await expect(appointments.filter({ hasText: "+34644444444" })).toHaveCount(2);
-    await expectNoA11yViolations(page);
+    for (const name of [ana, otra]) {
+      await page.goto(await appointmentPath(salonId, name));
+      await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+      await expect(page.getByTestId("client-phone")).toHaveText("644 44 44 44");
+      await expect(page.getByRole("main")).not.toContainText(name === ana ? otra : ana);
+      await expectNoA11yViolations(page);
+    }
 
     await anaClient.context().close();
     await otraClient.context().close();

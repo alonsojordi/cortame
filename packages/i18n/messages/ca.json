@@ -236,7 +236,6 @@
     "back": "Tornar al tauler",
     "team": "Equip",
     "hours": "Horari",
-    "appointments": "Properes cites",
     "agenda": "Agenda",
     "openPage": "Obrir la meva pàgina de reserves",
     "listedTitle": "Cercador de Cortame",
@@ -638,15 +637,10 @@
     "testNotice": "Això és una versió de prova de Cortame. No escriguis dades reals d'altres persones."
   },
   "appointments": {
-    "title": "Properes cites",
-    "empty": "Encara no hi ha cites. Comparteix el teu enllaç per rebre la primera.",
     "link": "El teu enllaç de reserves",
     "linkHint": "Posa'l a Instagram, a Google o en un cartell del saló.",
     "copy": "Copiar l'enllaç",
-    "copied": "Enllaç copiat",
-    "with": "amb {staff}",
-    "call": "Trucar a {name}",
-    "back": "Tornar al saló"
+    "copied": "Enllaç copiat"
   },
   "manage": {
     "metaTitle": "La teva cita a {salon}",

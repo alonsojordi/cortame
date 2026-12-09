@@ -25,7 +25,6 @@ export async function SalonNav({
   const sections = [
     { href: base, label: tNav("overview"), exact: true, icon: "home" as const },
     { href: `${base}/agenda`, label: t("agenda"), icon: "agenda" as const },
-    { href: `${base}/citas`, label: t("appointments"), icon: "appointments" as const },
     { href: `${base}/clientes`, label: tClients("title"), icon: "clients" as const },
     ...(isOwner
       ? [{ href: `${base}/informes`, label: tReports("link"), sheetIcon: "reports" as const }]
