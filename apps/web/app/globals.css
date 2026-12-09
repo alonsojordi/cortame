@@ -3037,6 +3037,7 @@ input[type="file"] {
 }
 .day-strip a[aria-current] {
   border: 2px solid var(--color-acento);
+}
 
 /* Ficha de cliente (RF-24): nombre con «Editar contacto» al lado y apartados plegables. */
 .client-head {
