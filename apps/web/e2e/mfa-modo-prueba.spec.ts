@@ -22,10 +22,9 @@ test("modo prueba: la MFA se puede aplazar aunque el salón tenga citas", async 
   await page.goto(`/panel/salones/${salonId}`);
   await openSalonMenu(page);
   await page.getByRole("link", { name: "Horario" }).click();
-  await page
-    .getByRole("group", { name: "Sábado" })
-    .getByLabel("Cierra", { exact: true })
-    .selectOption("14:00");
+  const saturday = page.getByRole("group", { name: "Sábado" });
+  await saturday.getByRole("button", { name: "Editar" }).click();
+  await saturday.getByLabel("Cierra", { exact: true }).selectOption("14:00");
   await page.getByRole("button", { name: "Guardar horario" }).click();
   await expect(page.getByRole("status")).toHaveText("Horario guardado.");
 

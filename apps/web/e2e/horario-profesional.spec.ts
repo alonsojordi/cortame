@@ -34,6 +34,7 @@ test.describe("horario de cada profesional y ausencias (RF-12)", () => {
     const tuesday = page.getByRole("group", { name: "Martes" });
     await expect(monday.getByLabel("Abre", { exact: true })).toHaveValue("09:30");
     await monday.getByLabel("Abierto").uncheck();
+    await tuesday.getByRole("button", { name: "Editar" }).click();
     await tuesday.getByLabel("Cierra", { exact: true }).selectOption("14:00");
     await tuesday.getByLabel("Descanso a mediodía").check();
     await tuesday.getByLabel("Abre por la tarde").selectOption("13:00");

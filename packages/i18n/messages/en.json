@@ -469,7 +469,9 @@
     "inheritOwn": "Different hours",
     "dayRange": "{from} to {to}",
     "allClosed": "Closed every day",
-    "sameAsSalon": "Same as the salon: {hours}"
+    "sameAsSalon": "Same as the salon: {hours}",
+    "edit": "Edit",
+    "editDone": "Done"
   },
   "closures": {
     "title": "Closures",
@@ -1201,7 +1203,21 @@
     "eraseSubmit": "Erase their data",
     "eraseOwnerOnly": "Only the salon owner can erase a client's data.",
     "noPhone": "No mobile",
-    "contactHint": "At least one is needed: the mobile or the email."
+    "contactHint": "At least one is needed: the mobile or the email.",
+    "callLabel": "Call {name}",
+    "whatsappLabel": "Message {name} on WhatsApp",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "cancellationsCount": "{count, plural, one {# cancellation} other {# cancellations}}",
+    "sinceDate": "Client since {date}",
+    "upcomingTitle": "Upcoming appointments",
+    "viewAll": "See all",
+    "historyMore": "See more",
+    "notesAdd": "Add note",
+    "techOpen": "Add note",
+    "techSave": "Save note",
+    "techOlder": "{count, plural, one {# earlier note} other {# earlier notes}}",
+    "nextLine": "Next appointment: {date}, {time}"
   },
   "push": {
     "newTitle": "New appointment at {salon}",
