@@ -919,7 +919,9 @@
       "error": "Konnte nicht gespeichert werden. Versuche es erneut.",
       "busySaved": "Als besetzt markiert. In dieser Zeit kann niemand buchen.",
       "busyCleared": "Nicht mehr besetzt.",
-      "busyInvalid": "Wähle eine Uhrzeit in den nächsten 12 Stunden."
+      "busyInvalid": "Wähle eine Uhrzeit in den nächsten 12 Stunden.",
+      "reminderForbidden": "Du darfst an diesen Termin nicht erinnern.",
+      "reminderError": "Die Erinnerung konnte nicht vorbereitet werden. Versuche es noch einmal."
     }
   },
   "delay": {
@@ -1544,5 +1546,14 @@
     "admin": "Verwaltung",
     "signIn": "Anmelden",
     "directory": "Friseursalons"
+  },
+  "reminders": {
+    "title": "An die Termine von morgen erinnern",
+    "button": "Per WhatsApp erinnern",
+    "buttonFor": "{name} per WhatsApp erinnern",
+    "sending": "WhatsApp wird geöffnet…",
+    "reminded": "Erinnert",
+    "with": "mit {staff}",
+    "message": "Hallo {client}, wir erinnern dich an deinen Termin bei {salon}: {day} um {time} ({service}, mit {staff}). Zum Ändern oder Absagen: {link}"
   }
 }

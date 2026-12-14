@@ -919,7 +919,9 @@
       "error": "No se ha podido guardar. Inténtalo de nuevo.",
       "busySaved": "Marcado como ocupado. Nadie podrá reservar ese rato.",
       "busyCleared": "Ya no estás ocupado.",
-      "busyInvalid": "Elige una hora de las próximas 12 horas."
+      "busyInvalid": "Elige una hora de las próximas 12 horas.",
+      "reminderForbidden": "No tienes permiso para recordar esta cita.",
+      "reminderError": "No se ha podido recordar la cita. Inténtalo de nuevo."
     }
   },
   "delay": {
@@ -1544,5 +1546,14 @@
     "admin": "Administración",
     "signIn": "Entrar",
     "directory": "Peluquerías"
+  },
+  "reminders": {
+    "title": "Recordar las citas de mañana",
+    "button": "Recordar por WhatsApp",
+    "buttonFor": "Recordar por WhatsApp a {name}",
+    "sending": "Abriendo WhatsApp…",
+    "reminded": "Recordado",
+    "with": "con {staff}",
+    "message": "Hola {client}, te recordamos tu cita en {salon}: {day} a las {time} ({service}, con {staff}). Para cambiarla o cancelarla: {link}"
   }
 }

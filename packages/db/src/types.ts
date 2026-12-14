@@ -103,14 +103,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "arrived_at": string | null,"cancelled_at": string | null,"client_id": string,"contact_email": string | null,"contact_name": string,"created_at": string,"ends_at": string,"id": string,"import_batch_id": string | null,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"salon_id": string,"sequence": number,"series_id": string | null,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
+                    "arrived_at": string | null,"cancelled_at": string | null,"client_id": string,"contact_email": string | null,"contact_name": string,"created_at": string,"ends_at": string,"id": string,"import_batch_id": string | null,"locale": string,"manage_token_hash": string | null,"privacy_accepted_at": string | null,"reminded_at": string | null,"salon_id": string,"sequence": number,"series_id": string | null,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id": string,"contact_email"?: string | null,"contact_name": string,"created_at"?: string,"ends_at": string,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id": string,"sequence"?: number,"series_id"?: string | null,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id": string,"contact_email"?: string | null,"contact_name": string,"created_at"?: string,"ends_at": string,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"reminded_at"?: string | null,"salon_id": string,"sequence"?: number,"series_id"?: string | null,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Update: {
-                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id"?: string,"contact_email"?: string | null,"contact_name"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"salon_id"?: string,"sequence"?: number,"series_id"?: string | null,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
+                    "arrived_at"?: string | null,"cancelled_at"?: string | null,"client_id"?: string,"contact_email"?: string | null,"contact_name"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"import_batch_id"?: string | null,"locale"?: string,"manage_token_hash"?: string | null,"privacy_accepted_at"?: string | null,"reminded_at"?: string | null,"salon_id"?: string,"sequence"?: number,"series_id"?: string | null,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -633,6 +633,9 @@ isOneToOne: false
 { Args: { "p_city"?: string,"p_include_demo"?: boolean }; Returns: {
               "address": string,"city": string,"name": string,"slug": string
             }[]
+                           },
+"mark_appointment_reminded":
+{ Args: { "p_appointment_id": string,"p_token_hash": string }; Returns: undefined
                            },
 "merge_clients":
 { Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined
