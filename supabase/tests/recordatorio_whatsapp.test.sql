@@ -54,6 +54,8 @@ select ok(
   'una cita nueva no está recordada'
 );
 
+select set_config('test.ana_id', (select id::text from public.appointments where contact_name = 'Ana'), true);
+
 -- El propietario de A marca la cita de Ana con un hash nuevo
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object(
@@ -94,9 +96,8 @@ select throws_ok(
 select set_config('request.jwt.claims', json_build_object(
   'sub', 'b2222222-0000-4000-8000-0000000000f1', 'role', 'authenticated', 'aal', 'aal1')::text, true);
 select throws_ok(
-  $$ select public.mark_appointment_reminded(
-    (select id from public.appointments where contact_name = 'Ana'), repeat('c', 64)) $$,
-  'P0002', 'appointment not found', 'otro salón no ve la cita, así que no puede marcarla'
+  $$ select public.mark_appointment_reminded(current_setting('test.ana_id')::uuid, repeat('c', 64)) $$,
+  '42501', 'not allowed', 'otro salón no puede marcar la cita, aunque conozca su id'
 );
 select is(
   (select count(*)::integer from public.appointments),
