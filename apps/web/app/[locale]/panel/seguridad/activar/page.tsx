@@ -3,6 +3,12 @@ import { Link, redirect } from "@/i18n/navigation";
 import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { EnrollForm } from "./enroll-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("mfaActivate") };
+}
 
 export default async function EnrollMfaPage({
   searchParams,

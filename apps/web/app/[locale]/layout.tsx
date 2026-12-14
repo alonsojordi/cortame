@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
-    title: t("title"),
+    title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
     // Modo prueba (ADR 0010): que ningún buscador indexe la versión de prueba.
     ...(isTestModeFromProcess() ? { robots: { index: false, follow: false } } : {}),

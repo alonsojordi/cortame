@@ -5,6 +5,12 @@ import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
 import { getService, toFormValues } from "@/server/services/queries";
 import { ServiceForm } from "../service-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("serviceEdit") };
+}
 
 export default async function EditServicePage({
   params,

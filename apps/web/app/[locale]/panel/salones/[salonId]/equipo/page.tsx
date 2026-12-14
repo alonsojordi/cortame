@@ -4,6 +4,12 @@ import { Link } from "@/i18n/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
 import { listStaff, staffColorMap } from "@/server/staff/queries";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("team") };
+}
 
 export default async function TeamPage({
   params,

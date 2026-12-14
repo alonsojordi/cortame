@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
 import { ServiceForm } from "../service-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("serviceNew") };
+}
 
 export default async function NewServicePage({ params }: { params: Promise<{ salonId: string }> }) {
   const session = await requirePanelSession();

@@ -6,6 +6,12 @@ import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
 import { applyServiceTemplate } from "@/server/services/actions";
 import { listServices } from "@/server/services/queries";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("services") };
+}
 
 export default async function ServicesPage({
   params,

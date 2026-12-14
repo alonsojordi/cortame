@@ -1483,7 +1483,7 @@
     "period": {
       "semana": "This week",
       "mes": "This month",
-      "trimestre": "Last 3 months"
+      "trimestre": "3 months"
     },
     "range": "From {from} to {to}.",
     "error": "The figures could not be worked out. Please try again.",
@@ -1525,5 +1525,24 @@
     "deviceHint": "These are the appointments you booked from this device. You do not need an account.",
     "forget": "Remove the appointments from this device",
     "forgetting": "Removing…"
+  },
+  "pageTitles": {
+    "panelHome": "Your salons",
+    "salonNew": "Create salon",
+    "home": "Home",
+    "schedule": "Opening hours",
+    "services": "Services",
+    "serviceNew": "New service",
+    "serviceEdit": "Edit service",
+    "serviceDelete": "Delete service",
+    "team": "Team",
+    "staffNew": "Add to the team",
+    "staffEdit": "Edit team member",
+    "staffHours": "Team member hours",
+    "mfaActivate": "Turn on two-step verification",
+    "mfaVerify": "Two-step verification",
+    "admin": "Administration",
+    "signIn": "Sign in",
+    "directory": "Hair salons"
   }
 }

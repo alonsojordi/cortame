@@ -22,6 +22,12 @@ import { serverEnv } from "@/server/env";
 import { getAcceptedAgreement } from "@/server/legal/queries";
 import { getSalonAccess } from "@/server/salons/queries";
 import { getSetupProgress } from "@/server/salons/setup";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("home") };
+}
 
 /** Inicio del salón: lo de hoy, la página de reservas y el buscador. El resto, en el menú. */
 const LISTED_NOTICES = {
