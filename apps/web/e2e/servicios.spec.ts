@@ -30,6 +30,19 @@ test.describe("servicios con fases (RF-03, RF-10, RF-13, RF-14, RF-16)", () => {
     await expect(corte).toContainText("30 min");
     await expect(corte).toContainText("+ 5 min de margen");
     await expect(corte).toContainText(/14,00\s€/);
+    // Fila única: duración, margen y precio en una línea, con el mismo tamaño y las cifras de la marca.
+    const meta = corte.locator(".service-meta");
+    const sizes = await meta
+      .locator("span")
+      .evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).fontSize))]);
+    expect(sizes).toHaveLength(1);
+    expect(await meta.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(
+      /Barlow|condensada/i,
+    );
+    const boxes = await meta
+      .locator("span")
+      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(boxes).size).toBe(1);
     await expect(page.getByRole("button", { name: /Usar plantilla/ })).toHaveCount(0);
     await expectNoA11yViolations(page);
 

@@ -1,6 +1,7 @@
 import { ANY_STAFF, Temporal } from "@cortame/core";
 import { getLocale, getTranslations } from "next-intl/server";
 import { timeLabel } from "@/components/booking/format";
+import { NumericText } from "@/components/numeric-text";
 import { bookingPath } from "@/server/booking/paths";
 import type { SalonWithSlots } from "@/server/directory/quick-slots";
 
@@ -44,7 +45,11 @@ export async function SalonResults({ salons }: { salons: readonly SalonWithSlots
                 <a className="salon-name" href={bookingPath(locale, salon.slug)}>
                   {salon.name}
                 </a>
-                {salon.address ? <span className="salon-address">{salon.address}</span> : null}
+                {salon.address ? (
+                  <span className="salon-address">
+                    <NumericText text={salon.address} />
+                  </span>
+                ) : null}
                 {salon.quick ? (
                   first ? (
                     <span className="salon-first">

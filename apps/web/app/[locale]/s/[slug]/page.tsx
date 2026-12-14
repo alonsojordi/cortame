@@ -14,6 +14,7 @@ import { after } from "next/server";
 import { BookingForm } from "@/components/booking/booking-form";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
 import { getPlatformSettings } from "@/server/admin/settings";
+import { NumericText } from "@/components/numeric-text";
 import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking/format";
 import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
@@ -201,7 +202,11 @@ async function SalonHero({
           <p className="booking-salon-name" id="salon-name">
             {salon.name}
           </p>
-          {salon.address ? <p className="hint">{salon.address}</p> : null}
+          {salon.address ? (
+            <p className="hint">
+              <NumericText text={salon.address} />
+            </p>
+          ) : null}
         </div>
       </div>
       {demo ? (

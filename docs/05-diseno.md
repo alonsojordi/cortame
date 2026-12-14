@@ -79,6 +79,8 @@ Dos familias claramente distintas, ambas con licencia abierta y **servidas desde
 
 Escala modular de proporción 1,25 sobre 16 px. Cifras tabulares en todas las horas. Texto en minúsculas de frase; sin mayúsculas sostenidas en etiquetas.
 
+Cifras con cero normal: Atkinson Hyperlegible Next trae el cero tachado y ninguna función OpenType lo quita. Por eso los precios, los teléfonos, los códigos postales y los números de una dirección van en Barlow Condensed (clase `numeric` o `numeric-inline`; para un texto libre, el componente `NumericText`). Una fila de servicio es una sola línea: «40 min · + 5 min de margen · 22,00 €».
+
 ## 6. Forma y estructura
 - **Radios con jerarquía**, no uno igual para todo: botones de acción principal con extremos redondos (como el mango de unas tijeras), contenedores y horas con radio pequeño.
 - **Sin rejillas de tarjetas idénticas.** Las listas son listas; las agendas son rejillas de tiempo reales.
