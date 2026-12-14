@@ -24,9 +24,20 @@ import { getSalonAccess } from "@/server/salons/queries";
 import { getSetupProgress } from "@/server/salons/setup";
 import type { Metadata } from "next";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("pageTitles");
-  return { title: t("home") };
+// Esta página comparte segmento con el layout del salón, así que su plantilla de título no le
+// llega: se escribe completo («Inicio · Salón · Cortame»).
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ salonId: string }>;
+}): Promise<Metadata> {
+  const [t, session, { salonId }] = await Promise.all([
+    getTranslations("pageTitles"),
+    requirePanelSession(),
+    params,
+  ]);
+  const salon = await getSalonAccess(session, salonId);
+  return { title: salon ? `${t("home")} · ${salon.name} · Cortame` : t("home") };
 }
 
 /** Inicio del salón: lo de hoy, la página de reservas y el buscador. El resto, en el menú. */
