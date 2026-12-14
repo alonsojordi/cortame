@@ -11,6 +11,12 @@ import { summarizeWeek, toWeekFormValues } from "@/server/hours/week-form";
 import { getSalonAccess } from "@/server/salons/queries";
 import { getStaff } from "@/server/staff/queries";
 import { TimeOffForm } from "./time-off-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("staffHours") };
+}
 
 const NOTICES = ["horario", "ausencia", "quitada"] as const;
 

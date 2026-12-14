@@ -1483,7 +1483,7 @@
     "period": {
       "semana": "Aquesta setmana",
       "mes": "Aquest mes",
-      "trimestre": "Últims 3 mesos"
+      "trimestre": "3 mesos"
     },
     "range": "Del {from} al {to}.",
     "error": "No s'han pogut calcular les xifres. Torna-ho a provar.",
@@ -1525,5 +1525,24 @@
     "deviceHint": "Aquí surten les cites que has reservat des d'aquest dispositiu. No cal compte.",
     "forget": "Treure les cites d'aquest dispositiu",
     "forgetting": "Traient…"
+  },
+  "pageTitles": {
+    "panelHome": "Els teus salons",
+    "salonNew": "Crear salon",
+    "home": "Inici",
+    "schedule": "Horari",
+    "services": "Serveis",
+    "serviceNew": "Nou servei",
+    "serviceEdit": "Editar servei",
+    "serviceDelete": "Eliminar servei",
+    "team": "Equip",
+    "staffNew": "Afegir a l'equip",
+    "staffEdit": "Editar professional",
+    "staffHours": "Horari del professional",
+    "mfaActivate": "Activar la verificació en dos passos",
+    "mfaVerify": "Verificar en dos passos",
+    "admin": "Administració",
+    "signIn": "Entrar",
+    "directory": "Perruqueries"
   }
 }

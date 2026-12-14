@@ -15,6 +15,12 @@ import { getBookingWindow, getSalonHours, listUpcomingClosures } from "@/server/
 import { toWeekFormValues } from "@/server/hours/week-form";
 import { getSalonAccess } from "@/server/salons/queries";
 import { ClosureForm } from "./closure-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("schedule") };
+}
 
 const NOTICES = ["horario", "cierre", "quitado", "ventana"] as const;
 

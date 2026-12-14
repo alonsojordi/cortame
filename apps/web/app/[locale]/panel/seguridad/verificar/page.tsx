@@ -3,6 +3,12 @@ import { redirect } from "@/i18n/navigation";
 import { MFA_PATHS, ownerMfaRequirement } from "@/server/auth/mfa";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { VerifyForm } from "./verify-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("mfaVerify") };
+}
 
 export default async function VerifyMfaPage() {
   const supabase = await createSupabaseServerClient();

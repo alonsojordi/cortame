@@ -2,6 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { AccountPrivacyNotice } from "@/components/legal/account-privacy-notice";
 import { Link } from "@/i18n/navigation";
 import { LoginForm } from "./login-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("signIn") };
+}
 
 /**
  * Entrar (ADR 0013, ADR 0015). Solo para la peluquería (dueño y profesionales): enlace por

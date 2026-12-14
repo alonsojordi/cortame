@@ -6,6 +6,12 @@ import { getSalonAccess } from "@/server/salons/queries";
 import { listServices } from "@/server/services/queries";
 import { listStaff } from "@/server/staff/queries";
 import { StaffForm } from "../staff-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("staffNew") };
+}
 
 export default async function NewStaffPage({ params }: { params: Promise<{ salonId: string }> }) {
   const session = await requirePanelSession();

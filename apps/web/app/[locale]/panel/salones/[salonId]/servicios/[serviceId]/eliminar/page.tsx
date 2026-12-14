@@ -5,6 +5,12 @@ import { requirePanelSession } from "@/server/auth/guard";
 import { getSalonAccess } from "@/server/salons/queries";
 import { deactivateService, deleteService } from "@/server/services/actions";
 import { countUpcomingAppointments, getService } from "@/server/services/queries";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("serviceDelete") };
+}
 
 export default async function DeleteServicePage({
   params,

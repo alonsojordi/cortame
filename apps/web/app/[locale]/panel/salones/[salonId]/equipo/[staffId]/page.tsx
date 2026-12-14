@@ -9,6 +9,12 @@ import { cancelStaffInvitation, revokeStaffAccess } from "@/server/staff/invitat
 import { getStaffAccess } from "@/server/staff/invitations";
 import { getStaff, listStaff, staffColorMap, toStaffFormValues } from "@/server/staff/queries";
 import { StaffForm } from "../staff-form";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("staffEdit") };
+}
 
 const NOTICES = ["invitado", "sinCorreo", "anulada", "quitado", "limite", "error"] as const;
 

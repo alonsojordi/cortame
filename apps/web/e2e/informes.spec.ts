@@ -43,10 +43,19 @@ test.describe("informes sencillos (RF-72)", () => {
     await expect(page.getByText(/No aparecen ingresos ni propinas/)).toBeVisible();
     await expectNoA11yViolations(page);
 
+    // Los tres botones de periodo caben en una línea cada uno, también a 375 px.
+    const heights = await page
+      .locator(".report-periods")
+      .first()
+      .locator("a")
+      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
+    expect(new Set(heights).size).toBe(1);
+    expect(Math.max(...heights)).toBeLessThan(60);
+
     // Cambiar de periodo y de semanas sin perder la elección.
-    await page.getByRole("link", { name: "Últimos 3 meses" }).click();
+    await page.getByRole("link", { name: "3 meses" }).click();
     await expect(page).toHaveURL(/periodo=trimestre/);
-    await expect(page.getByRole("link", { name: "Últimos 3 meses" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "3 meses" })).toHaveAttribute(
       "aria-current",
       "true",
     );
