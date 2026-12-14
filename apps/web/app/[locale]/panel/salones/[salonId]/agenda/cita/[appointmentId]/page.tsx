@@ -163,7 +163,7 @@ export default async function AgendaAppointmentPage({
           />
           {appointment.clientPhone ? (
             <>
-              <p dir="ltr" className="client-phone" data-testid="client-phone">
+              <p dir="ltr" className="client-phone numeric" data-testid="client-phone">
                 {formatPhone(appointment.clientPhone)}
               </p>
               <div className="manage-actions">

@@ -15,6 +15,7 @@ import {
 } from "@/server/manage/new-appointment-flag";
 import { managePath } from "@/server/manage/paths";
 import { getManagedAppointment, type ManagedAppointment } from "@/server/manage/queries";
+import { NumericText } from "@/components/numeric-text";
 
 type Params = Promise<{ token: string }>;
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -89,7 +90,11 @@ export default async function ManageAppointmentPage({
       ) : null}
       <div className="booking-salon">
         <p className="booking-salon-name">{appointment.salon.name}</p>
-        {appointment.salon.address ? <p className="hint">{appointment.salon.address}</p> : null}
+        {appointment.salon.address ? (
+          <p className="hint">
+            <NumericText text={appointment.salon.address} />
+          </p>
+        ) : null}
       </div>
 
       {notice === "cambiada" || notice === "cancelada" ? (
