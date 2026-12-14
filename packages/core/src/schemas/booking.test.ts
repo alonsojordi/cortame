@@ -5,6 +5,7 @@ import {
   bookingStepSchema,
   comboBookingRequestSchema,
   attendanceSchema,
+  reminderSchema,
   cancelAppointmentSchema,
   manageTokenSchema,
   manualAppointmentSchema,
@@ -229,6 +230,20 @@ describe("moveAppointmentSchema y cancelAppointmentSchema", () => {
     expect(
       moveAppointmentSchema.safeParse({ ...move, startsAt: "2026-12-03T10:45:00+01:00" }).success,
     ).toBe(false);
+  });
+});
+
+describe("reminderSchema", () => {
+  const ids = {
+    salonId: "a1000000-0000-4000-8000-00000000000a",
+    appointmentId: "a8000000-0000-4000-8000-0000000000a1",
+  };
+  it("acepta un salón y una cita", () => {
+    expect(reminderSchema.safeParse(ids).success).toBe(true);
+  });
+  it("rechaza ids que no son uuid o que faltan", () => {
+    expect(reminderSchema.safeParse({ ...ids, appointmentId: "1" }).success).toBe(false);
+    expect(reminderSchema.safeParse({ salonId: ids.salonId }).success).toBe(false);
   });
 });
 

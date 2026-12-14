@@ -27,6 +27,8 @@ export interface AgendaAppointment {
   status: AgendaStatus;
   /** Cuándo marcó el salón que el cliente ha llegado (RF-26). */
   arrivedAt: Temporal.Instant | null;
+  /** Cuándo pulsó el salón «Recordar por WhatsApp» (RF-46). */
+  remindedAt: Temporal.Instant | null;
   source: "online" | "manual" | "walk_in";
   serviceName: string;
   clientName: string;
@@ -79,7 +81,7 @@ async function appointmentsBetween(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, status, source, locale, starts_at, ends_at, arrived_at, contact_name, clients(phone), appointment_items(position, service_name, staff_id)",
+      "id, status, source, locale, starts_at, ends_at, arrived_at, reminded_at, contact_name, clients(phone), appointment_items(position, service_name, staff_id)",
     )
     .eq("salon_id", salonId)
     .neq("status", "cancelled")
@@ -99,6 +101,7 @@ async function appointmentsBetween(
         end: Temporal.Instant.from(row.ends_at),
         status: row.status,
         arrivedAt: row.arrived_at ? Temporal.Instant.from(row.arrived_at) : null,
+        remindedAt: row.reminded_at ? Temporal.Instant.from(row.reminded_at) : null,
         source: row.source,
         serviceName: describeItems(row.appointment_items).serviceName,
         clientName: row.contact_name,
@@ -226,7 +229,7 @@ export async function getAgendaAppointment(
   const { data } = await session.supabase
     .from("appointments")
     .select(
-      "id, client_id, series_id, status, source, locale, starts_at, ends_at, arrived_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, client_id, series_id, status, source, locale, starts_at, ends_at, arrived_at, reminded_at, cancelled_at, contact_name, contact_email, clients(phone), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("salon_id", salonId)
     .eq("id", appointmentId)
@@ -244,6 +247,7 @@ export async function getAgendaAppointment(
     end: Temporal.Instant.from(data.ends_at),
     status: data.status,
     arrivedAt: data.arrived_at ? Temporal.Instant.from(data.arrived_at) : null,
+    remindedAt: data.reminded_at ? Temporal.Instant.from(data.reminded_at) : null,
     source: data.source,
     serviceName: describeItems(data.appointment_items).serviceName,
     isCombo: data.appointment_items.length > 1,

@@ -168,6 +168,12 @@ export const cancelSeriesSchema = z.object({
 export const ATTENDANCE_ACTIONS = ["arrived", "no_show", "undo"] as const;
 export type AttendanceAction = (typeof ATTENDANCE_ACTIONS)[number];
 
+/** «Recordar por WhatsApp» (RF-46): solo hacen falta el salón y la cita. */
+export const reminderSchema = z.object({
+  salonId: z.uuid(),
+  appointmentId: z.uuid(),
+});
+
 export const attendanceSchema = z.object({
   salonId: z.uuid(),
   appointmentId: z.uuid(),

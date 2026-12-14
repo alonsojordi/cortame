@@ -919,7 +919,9 @@
       "error": "No s'ha pogut desar. Torna-ho a provar.",
       "busySaved": "Marcat com a ocupat. Ningú no podrà reservar aquest temps.",
       "busyCleared": "Ja no estàs ocupat.",
-      "busyInvalid": "Tria una hora de les properes 12 hores."
+      "busyInvalid": "Tria una hora de les properes 12 hores.",
+      "reminderForbidden": "No tens permís per recordar aquesta cita.",
+      "reminderError": "No s'ha pogut recordar la cita. Torna-ho a provar."
     }
   },
   "delay": {
@@ -1544,5 +1546,14 @@
     "admin": "Administració",
     "signIn": "Entrar",
     "directory": "Perruqueries"
+  },
+  "reminders": {
+    "title": "Recordar les cites de demà",
+    "button": "Recordar per WhatsApp",
+    "buttonFor": "Recordar per WhatsApp a {name}",
+    "sending": "Obrint WhatsApp…",
+    "reminded": "Recordat",
+    "with": "amb {staff}",
+    "message": "Hola {client}, et recordem la teva cita a {salon}: {day} a les {time} ({service}, amb {staff}). Per canviar-la o cancel·lar-la: {link}"
   }
 }
