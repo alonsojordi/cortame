@@ -2533,7 +2533,7 @@ input[type="file"] {
   margin-block: var(--space-8);
 }
 
-/* Primeros pasos de un salón nuevo: tres pasos y una sola acción grande. */
+/* Primeros pasos de un salón nuevo: cuatro pasos, cada uno con su enlace. */
 .first-steps {
   padding: var(--space-4);
   border: 2px solid var(--color-acento);
@@ -2545,6 +2545,10 @@ input[type="file"] {
 .first-steps-state {
   font-family: var(--font-condensada);
   font-weight: 600;
+}
+.first-steps-inline {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
 }
 
 /* Sugerencias del buscador (RF-3D): lista bajo el campo, sin sombras ni adornos. */

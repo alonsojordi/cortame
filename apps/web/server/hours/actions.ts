@@ -6,6 +6,7 @@ import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { requirePanelSession } from "../auth/guard";
 import { getSalonAccess, uuidSchema } from "../salons/queries";
+import { markSetupStep } from "../salons/setup";
 import {
   parseWeekForm,
   readWeekForm,
@@ -46,6 +47,7 @@ export async function saveSalonHours(
     p_hours: toRpcHours(parsed.hours),
   });
   if (error) return { errors: {}, generic: true, values };
+  await markSetupStep(session.supabase, salonId.data, "hours");
 
   redirect({
     href: `/panel/salones/${salonId.data}/horario?guardado=horario`,
