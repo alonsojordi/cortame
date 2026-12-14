@@ -1143,10 +1143,12 @@ a.day:hover {
   border-style: dashed;
   border-color: var(--color-linea);
 }
+/* El día elegido: fondo suave y borde de acento, con el texto normal. Con el texto claro sobre el
+ * acento, el nombre del día y su número no llegaban al contraste AA en algunas horas del día. */
 .day[aria-current="date"] {
-  background: var(--color-acento);
+  background: var(--color-acento-suave);
   border-color: var(--color-acento);
-  color: var(--color-fondo);
+  color: inherit;
 }
 .day-free {
   padding-inline: var(--space-1);
@@ -1164,13 +1166,6 @@ a.day:hover {
 }
 .day[data-empty="true"] .day-free {
   font-weight: 400;
-}
-/* El día elegido va sobre el color de acento: la etiqueta lleva su propio fondo para no perder el
- * contraste (con pocos huecos o ninguno no tenía fondo y el texto pequeño no llegaba a 4,5:1). */
-.day[aria-current="date"] .day-free {
-  background: var(--color-hueco);
-  color: var(--color-acero);
-  border: 0;
 }
 
 /* Elegir día y hora (propuesta B3): el hueco más próximo, arriba y grande. */
