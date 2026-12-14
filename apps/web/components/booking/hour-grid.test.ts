@@ -30,6 +30,22 @@ describe("hourGrid", () => {
     expect(parts[1]?.rows[0]?.cells[0]?.column).toBe(1);
   });
 
+  it("no enseña las horas que ya han pasado ni las de la antelación mínima", () => {
+    const cells = [
+      cell("09:00", false),
+      cell("09:15", false),
+      cell("09:30", true),
+      cell("10:00", true),
+    ];
+    const slots = cells.filter((t) => t.free).map((t) => ({ start: t.start, staffIds: ["a"] }));
+    // Son las 08:30 y hay que reservar con una hora de antelación: la primera hora es las 09:30.
+    const parts = hourGrid(cells, slots, zone, at("09:30"));
+    expect(parts[0]?.rows.flatMap((r) => r.cells.map((c) => [r.hour, c.column, c.free]))).toEqual([
+      ["09:00", 2, true],
+      ["10:00", 0, true],
+    ]);
+  });
+
   it("no esconde una hora libre aunque no caiga en el horario del salón", () => {
     const parts = hourGrid([cell("09:00", false)], [{ start: at("09:15"), staffIds: ["a"] }], zone);
     expect(parts[0]?.rows[0]?.cells.map((c) => [c.column, c.free])).toEqual([
