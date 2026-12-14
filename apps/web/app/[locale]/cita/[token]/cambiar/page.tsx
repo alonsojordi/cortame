@@ -151,6 +151,7 @@ export default async function ChangeAppointmentPage({
         salonHours={salon.salonHours}
         days={days}
         day={step.dia}
+        notBefore={now.add({ minutes: salon.minNoticeMinutes })}
         hrefFor={({ dia, hora }) => {
           const query: Record<string, string> = { dia };
           if (hora) query.hora = hora;

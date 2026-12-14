@@ -31,13 +31,18 @@ export function hourGrid(
   cells: readonly DayCell[],
   slots: readonly Slot[],
   timeZone: string,
+  notBefore?: Temporal.Instant,
 ): GridPart[] {
   const byStart = new Map<bigint, { start: Temporal.Instant; free: boolean }>();
   for (const cell of cells) byStart.set(cell.start.epochNanoseconds, cell);
   for (const slot of slots)
     byStart.set(slot.start.epochNanoseconds, { start: slot.start, free: true });
 
-  const sorted = [...byStart.values()].sort((a, b) => Temporal.Instant.compare(a.start, b.start));
+  // Las horas que ya han pasado (o que caen dentro de la antelación mínima) no se enseñan: sin
+  // esto salían tachadas igual que las ocupadas y confundían (RF-32).
+  const sorted = [...byStart.values()]
+    .filter((c) => !notBefore || Temporal.Instant.compare(c.start, notBefore) >= 0)
+    .sort((a, b) => Temporal.Instant.compare(a.start, b.start));
   const parts: GridPart[] = [
     { part: "morning", rows: [], free: 0 },
     { part: "afternoon", rows: [], free: 0 },
