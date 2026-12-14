@@ -7,6 +7,12 @@ import { requirePanelSession } from "@/server/auth/guard";
 import { LAST_SALON_COOKIE, salonsLastUsedFirst } from "@/server/salons/last-salon";
 import { acceptStaffInvitation } from "@/server/staff/invitation-actions";
 import { listMyInvitations } from "@/server/staff/invitations";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("panelHome") };
+}
 
 export default async function PanelPage({
   searchParams,

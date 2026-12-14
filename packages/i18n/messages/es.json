@@ -1483,7 +1483,7 @@
     "period": {
       "semana": "Esta semana",
       "mes": "Este mes",
-      "trimestre": "Últimos 3 meses"
+      "trimestre": "3 meses"
     },
     "range": "Del {from} al {to}.",
     "error": "No se han podido calcular las cifras. Inténtalo de nuevo.",
@@ -1525,5 +1525,24 @@
     "deviceHint": "Aquí salen las citas que has reservado desde este dispositivo. No necesitas cuenta.",
     "forget": "Quitar las citas de este dispositivo",
     "forgetting": "Quitando…"
+  },
+  "pageTitles": {
+    "panelHome": "Tus salones",
+    "salonNew": "Crear salón",
+    "home": "Inicio",
+    "schedule": "Horario",
+    "services": "Servicios",
+    "serviceNew": "Nuevo servicio",
+    "serviceEdit": "Editar servicio",
+    "serviceDelete": "Eliminar servicio",
+    "team": "Equipo",
+    "staffNew": "Añadir al equipo",
+    "staffEdit": "Editar profesional",
+    "staffHours": "Horario del profesional",
+    "mfaActivate": "Activar la verificación en dos pasos",
+    "mfaVerify": "Verificar en dos pasos",
+    "admin": "Administración",
+    "signIn": "Entrar",
+    "directory": "Peluquerías"
   }
 }

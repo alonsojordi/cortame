@@ -8,6 +8,12 @@ import { requirePlatformAdmin } from "@/server/admin/guard";
 import { getAdminOverview } from "@/server/admin/queries";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
 import { createSupabaseServerClient } from "@/server/supabase/server";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pageTitles");
+  return { title: t("admin") };
+}
 
 /**
  * Modo prueba de la base de datos (ADR 0010), con la sesión del administrador. Si la

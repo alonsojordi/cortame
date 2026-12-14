@@ -1483,7 +1483,7 @@
     "period": {
       "semana": "Diese Woche",
       "mes": "Dieser Monat",
-      "trimestre": "Letzte 3 Monate"
+      "trimestre": "3 Monate"
     },
     "range": "Vom {from} bis {to}.",
     "error": "Die Zahlen konnten nicht berechnet werden. Bitte versuche es erneut.",
@@ -1525,5 +1525,24 @@
     "deviceHint": "Hier siehst du die Termine, die du von diesem Gerät aus gebucht hast. Ein Konto ist nicht nötig.",
     "forget": "Termine von diesem Gerät entfernen",
     "forgetting": "Wird entfernt…"
+  },
+  "pageTitles": {
+    "panelHome": "Ihre Salons",
+    "salonNew": "Salon anlegen",
+    "home": "Start",
+    "schedule": "Öffnungszeiten",
+    "services": "Leistungen",
+    "serviceNew": "Neue Leistung",
+    "serviceEdit": "Leistung bearbeiten",
+    "serviceDelete": "Leistung löschen",
+    "team": "Team",
+    "staffNew": "Zum Team hinzufügen",
+    "staffEdit": "Teammitglied bearbeiten",
+    "staffHours": "Arbeitszeiten des Teammitglieds",
+    "mfaActivate": "Zwei-Schritt-Verifizierung aktivieren",
+    "mfaVerify": "Zwei-Schritt-Verifizierung",
+    "admin": "Verwaltung",
+    "signIn": "Anmelden",
+    "directory": "Friseursalons"
   }
 }

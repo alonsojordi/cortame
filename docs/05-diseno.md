@@ -153,3 +153,7 @@ Un error se ve con resumen arriba (enlaces), borde del campo y mensaje corto de 
 
 ## Menú «Más», Compartir y botón principal (ADR 0045)
 «Más» es una hoja modal con título y «Cerrar», iconos de trazo recto y foco atrapado. Compartir va en lista (canal a la izquierda, «Copiar» a la derecha, aviso «Copiado»). Cada pantalla tiene un solo botón principal relleno. Las etiquetas pequeñas no bajan de 16 px.
+
+## Títulos de página
+
+Cada pantalla tiene un título propio con la forma «Pantalla · Salón · Cortame» (WCAG 2.2, criterio 2.4.2). La página pone «Pantalla» desde `pageTitles` (o su propio espacio de nombres); el layout de las páginas del salón añade el nombre del salón y el layout de idioma añade «Cortame» (`title.template`). El test `e2e/titulos.spec.ts` recorre las rutas del panel y falla si dos comparten título o si alguna se queda en «Cortame». Los botones de periodo de Informes usan textos cortos («3 meses») para caber en una línea a 375 px.
