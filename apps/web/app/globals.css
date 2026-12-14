@@ -1143,10 +1143,12 @@ a.day:hover {
   border-style: dashed;
   border-color: var(--color-linea);
 }
+/* El día elegido: fondo suave y borde de acento, con el texto normal. Con el texto claro sobre el
+ * acento, el nombre del día y su número no llegaban al contraste AA en algunas horas del día. */
 .day[aria-current="date"] {
-  background: var(--color-acento);
+  background: var(--color-acento-suave);
   border-color: var(--color-acento);
-  color: var(--color-fondo);
+  color: inherit;
 }
 .day-free {
   padding-inline: var(--space-1);
@@ -3080,4 +3082,30 @@ input[type="file"] {
   margin-block-start: var(--space-4);
   padding-block-start: var(--space-4);
   border-block-start: 1px solid var(--color-linea);
+}
+
+/* Recordar las citas de mañana por WhatsApp (RF-46). */
+.reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reminder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-linea);
+}
+.reminder-text {
+  margin: 0;
+}
+.reminder-done {
+  margin: 0;
+  font-weight: 600;
 }

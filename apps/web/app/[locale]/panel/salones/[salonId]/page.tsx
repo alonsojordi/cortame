@@ -1,6 +1,7 @@
 import { Temporal } from "@cortame/core";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { RemindersPanel } from "@/components/agenda/reminders-panel";
 import { TodayPanel } from "@/components/agenda/today-panel";
 import { localDate } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
@@ -11,6 +12,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { manageableStaff } from "@/server/agenda/permissions";
 import { getBusyNow } from "@/server/agenda/busy-queries";
 import { getAgendaDay, getNextAppointment } from "@/server/agenda/queries";
+import { tomorrowReminders } from "@/server/agenda/reminders";
 import { todaySummary } from "@/server/agenda/today";
 import { getSalonSlug } from "@/server/appointments/queries";
 import { requirePanelSession } from "@/server/auth/guard";
@@ -56,6 +58,8 @@ const ATTENDANCE_NOTICES = {
   busySaved: { key: "notice.busySaved", error: false },
   busyCleared: { key: "notice.busyCleared", error: false },
   busyInvalid: { key: "notice.busyInvalid", error: true },
+  reminderForbidden: { key: "notice.reminderForbidden", error: true },
+  reminderError: { key: "notice.reminderError", error: true },
 } as const;
 
 export default async function SalonHomePage({
@@ -85,6 +89,7 @@ export default async function SalonHomePage({
     day,
     setup,
     busy,
+    tomorrowDay,
   ] = await Promise.all([
     getTranslations("salonHome"),
     getTranslations("common"),
@@ -99,6 +104,11 @@ export default async function SalonHomePage({
     getAgendaDay(session, salon, localDate(Temporal.Now.instant(), salon.timeZone)),
     isOwner ? getSetupProgress(session, salon.id) : null,
     getBusyNow(session, salon.id, Temporal.Now.instant()),
+    getAgendaDay(
+      session,
+      salon,
+      localDate(Temporal.Now.instant(), salon.timeZone).add({ days: 1 }),
+    ),
   ]);
   // En la web de prueba, el listado público muestra siempre los salones demo (ADR 0012):
   // el panel dice lo mismo y no ofrece un interruptor que no cambiaría nada.
@@ -172,6 +182,16 @@ export default async function SalonHomePage({
           busy={busy}
         />
       ) : null}
+      <RemindersPanel
+        salonId={salon.id}
+        timeZone={salon.timeZone}
+        rows={tomorrowReminders(
+          tomorrowDay.appointments,
+          manageableStaff(salon.role, tomorrowDay.staff),
+          tomorrowDay.date,
+          salon.timeZone,
+        )}
+      />
       {publicUrl ? (
         <section className="share" aria-labelledby="enlace">
           <InfoTip label={tCommon("moreInfo")} text={tAppointments("linkHint")}>

@@ -919,7 +919,9 @@
       "error": "It couldn't be saved. Try again.",
       "busySaved": "Marked as busy. Nobody can book that time.",
       "busyCleared": "No longer busy.",
-      "busyInvalid": "Choose a time within the next 12 hours."
+      "busyInvalid": "Choose a time within the next 12 hours.",
+      "reminderForbidden": "You are not allowed to remind this appointment.",
+      "reminderError": "The reminder could not be prepared. Try again."
     }
   },
   "delay": {
@@ -1544,5 +1546,14 @@
     "admin": "Administration",
     "signIn": "Sign in",
     "directory": "Hair salons"
+  },
+  "reminders": {
+    "title": "Remind tomorrow's appointments",
+    "button": "Remind on WhatsApp",
+    "buttonFor": "Remind {name} on WhatsApp",
+    "sending": "Opening WhatsApp…",
+    "reminded": "Reminded",
+    "with": "with {staff}",
+    "message": "Hi {client}, a reminder of your appointment at {salon}: {day} at {time} ({service}, with {staff}). To change or cancel it: {link}"
   }
 }
