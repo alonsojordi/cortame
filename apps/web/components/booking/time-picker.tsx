@@ -25,10 +25,13 @@ export async function TimePicker({
   days,
   day,
   hrefFor,
+  notBefore,
 }: {
   timeZone: string;
   salonHours: WeeklyRange[];
   days: DaySlots[];
+  /** Primera hora que se enseña (ahora más la antelación mínima); sin ella se ven todas. */
+  notBefore?: Temporal.Instant;
   /** Día elegido en la dirección (AAAA-MM-DD), si lo hay. */
   day?: string;
   hrefFor: (query: { dia: string; hora?: string }) => PickerHref;
@@ -93,6 +96,7 @@ export async function TimePicker({
           timeZone={timeZone}
           salonHours={salonHours}
           day={selected}
+          notBefore={notBefore}
           firstFree={firstFree}
           hrefFor={hrefFor}
         />
@@ -119,16 +123,23 @@ async function DayTimes({
   day,
   firstFree,
   hrefFor,
+  notBefore,
 }: {
   timeZone: string;
   salonHours: WeeklyRange[];
   day: DaySlots;
+  notBefore?: Temporal.Instant;
   firstFree: DaySlots;
   hrefFor: (query: { dia: string; hora?: string }) => PickerHref;
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
-  const parts = hourGrid(dayCells(day.date, salonHours, timeZone, day.slots), day.slots, timeZone);
+  const parts = hourGrid(
+    dayCells(day.date, salonHours, timeZone, day.slots),
+    day.slots,
+    timeZone,
+    notBefore,
+  );
 
   return (
     <section className="day-times" aria-labelledby="dia-elegido">

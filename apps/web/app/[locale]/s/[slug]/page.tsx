@@ -29,6 +29,7 @@ import {
   SalonLinks,
 } from "@/components/salon/salon-profile";
 import { recordSalonVisit } from "@/server/share/visits";
+import { InfoTip } from "@/components/info-tip";
 import {
   comboTotals,
   getAvailability,
@@ -164,17 +165,22 @@ export default async function BookingPage({
 
 async function SalonHeader({ salon }: { salon: BookingSalon }) {
   // Salón demo (ADR 0012): lo que se escriba aquí lo verá cualquiera que entre como gestor demo.
-  const [demo, t] = await Promise.all([isDemoSalon(salon.id), getTranslations("demo")]);
+  const [demo, t, tCommon] = await Promise.all([
+    isDemoSalon(salon.id),
+    getTranslations("demo"),
+    getTranslations("common"),
+  ]);
   return (
     <div className="booking-salon booking-salon-compact">
       <SalonMark salon={salon} />
       <div className="booking-salon-text">
-        <p className="booking-salon-name">{salon.name}</p>
         {demo ? (
-          <p className="notice" role="note">
-            {t("salonNotice")}
-          </p>
-        ) : null}
+          <InfoTip label={tCommon("moreInfo")} text={t("salonNotice")}>
+            <p className="booking-salon-name">{salon.name}</p>
+          </InfoTip>
+        ) : (
+          <p className="booking-salon-name">{salon.name}</p>
+        )}
       </div>
     </div>
   );
@@ -698,6 +704,7 @@ async function TimeOrDetails({
         salonHours={salon.salonHours}
         days={days}
         day={day}
+        notBefore={Temporal.Now.instant().add({ minutes: salon.minNoticeMinutes })}
         hrefFor={(query) =>
           hrefFor(salon, { ...serviceQuery(services), profesional: staffChoice, ...query })
         }
