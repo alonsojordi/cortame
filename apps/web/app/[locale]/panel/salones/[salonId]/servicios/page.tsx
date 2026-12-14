@@ -112,16 +112,14 @@ export default async function ServicesPage({
                     </span>
                   ) : null}
                 </p>
-                <p className="service-meta">
-                  <span className="numeric">
+                <p className="service-meta numeric-inline">
+                  <span>
                     {hasProcessing
                       ? t("durationWithProcessing", { minutes: total, active: busy })
                       : t("duration", { minutes: total })}
                   </span>
                   {service.bufferMinutes > 0 ? (
-                    <span className="numeric">
-                      {t("buffer", { minutes: service.bufferMinutes })}
-                    </span>
+                    <span>{t("buffer", { minutes: service.bufferMinutes })}</span>
                   ) : null}
                   <span>{price}</span>
                   {service.category ? <span>{service.category}</span> : null}

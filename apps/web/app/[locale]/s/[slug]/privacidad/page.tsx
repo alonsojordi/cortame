@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getBookingSalon } from "@/server/booking/queries";
 import { isTestModeFromProcess } from "@/server/env/test-mode";
+import { NumericText } from "@/components/numeric-text";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("privacy");
@@ -41,7 +42,13 @@ export default async function BookingPrivacyPage({
       ) : null}
       <p>
         <strong>{salon.name}</strong>
-        {salon.address ? `, ${salon.address}` : ""}
+        {salon.address ? (
+          <>
+            , <NumericText text={salon.address} />
+          </>
+        ) : (
+          ""
+        )}
         {salon.phone ? (
           <>
             , <span className="numeric-inline">{formatPhone(salon.phone)}</span>
