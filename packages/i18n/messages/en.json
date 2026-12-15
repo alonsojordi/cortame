@@ -226,11 +226,11 @@
       "done": "Done",
       "todo": "To do",
       "services": "Add your services",
-      "team": "Say who works in the salon",
+      "hours": "Check your hours",
+      "team": "Add the team",
       "share": "Share your booking link",
-      "servicesCta": "Add my services",
-      "teamCta": "Add to the team",
-      "shareCta": "Share my link"
+      "solo": "I work alone",
+      "close": "Close the list"
     },
     "services": "Services",
     "back": "Back to dashboard",

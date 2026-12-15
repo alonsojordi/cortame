@@ -5,6 +5,7 @@ import { bookingPath } from "@/server/booking/paths";
 import { serverEnv } from "@/server/env";
 import { buildPoster, isPosterSize } from "@/server/share/poster";
 import { loadPosterFonts } from "@/server/share/poster-fonts";
+import { markSetupStep } from "@/server/salons/setup";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
 /** Idiomas del cartel: los de las tipografías latinas autoalojadas (el árabe no cabe en ellas). */
@@ -31,6 +32,8 @@ export async function GET(
     .eq("id", salonId)
     .maybeSingle();
   if (!salon) return notFound();
+  // Primeros pasos (RF-47): descargar el QR o el cartel cuenta como compartir.
+  await markSetupStep(supabase, salonId, "shared");
 
   const requested = new URL(request.url).searchParams.get("lang") ?? salon.default_locale;
   const locale = (POSTER_LOCALES as readonly string[]).includes(requested) ? requested : "es";

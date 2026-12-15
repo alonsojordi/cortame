@@ -10,6 +10,7 @@ import { requirePanelSession } from "@/server/auth/guard";
 import { bookingPath } from "@/server/booking/paths";
 import { serverEnv } from "@/server/env";
 import { getSalonAccess } from "@/server/salons/queries";
+import { markShared } from "@/server/salons/setup-actions";
 import { getSalonIdentity, getVisitStats } from "@/server/share/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -76,6 +77,7 @@ export default async function SharePage({ params }: { params: Promise<{ salonId:
                   label={t("copy", { channel: t(`channel.${channel}`) })}
                   visibleLabel={t("copyShort")}
                   copiedLabel={t("copiedShort")}
+                  onCopy={isOwner ? markShared.bind(null, salon.id) : undefined}
                 />
               </li>
             );

@@ -13,7 +13,7 @@ test.describe("horario del salón y días de cierre (RF-05)", () => {
     );
 
     await openSalonMenu(page);
-    await page.getByRole("link", { name: "Horario" }).click();
+    await page.getByRole("link", { name: "Horario", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Horario" })).toBeVisible();
 
     // Las ayudas están tras una «i»: no se ven hasta abrirla.

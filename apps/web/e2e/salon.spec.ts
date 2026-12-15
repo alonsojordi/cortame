@@ -84,27 +84,64 @@ test.describe("alta del salón (RF-02, RF-04)", () => {
   });
 });
 
-test.describe("primeros pasos de un salón nuevo", () => {
-  test("un salón sin servicios ni equipo muestra tres pasos y una acción; al completarlos desaparece", async ({
+test.describe("primeros pasos de un salón nuevo (RF-47)", () => {
+  test("cuatro pasos que se marcan solos al hacerlos y la lista desaparece al completarse", async ({
     page,
   }, testInfo) => {
     const stamp = `${testInfo.project.name}-${Date.now()}`;
     const salonId = await createOwnedSalon(page, `pasos-${stamp}@example.com`, `Pasos ${stamp}`);
-
+    const home = `/panel/salones/${salonId}`;
     const steps = page.getByRole("region", { name: "Primeros pasos" });
+    const step = (name: string) => steps.getByRole("listitem").filter({ hasText: name });
+
     await expect(steps).toBeVisible();
-    await expect(steps.getByRole("listitem")).toHaveCount(3);
+    await expect(steps.getByRole("listitem")).toHaveCount(4);
+    await expect(steps.getByText("Pendiente")).toHaveCount(4);
     await expectNoA11yViolations(page);
 
-    // Una sola acción grande: el primer paso pendiente.
-    await expect(steps.getByRole("link")).toHaveCount(1);
-    await steps.getByRole("link", { name: "Añadir mis servicios" }).click();
-    await expect(page).toHaveURL(new RegExp(`/panel/salones/${salonId}/servicios/nuevo$`));
+    // Cada paso lleva a su pantalla.
+    await steps.getByRole("link", { name: "Añade tus servicios" }).click();
+    await expect(page).toHaveURL(new RegExp(`${home}/servicios/nuevo$`));
 
-    // Con servicios y equipo, la tarjeta ya no sale.
+    // «Trabajo solo» da por hecho el paso del equipo sin apuntar a nadie.
+    await page.goto(home);
+    await steps.getByRole("button", { name: "Trabajo solo" }).click();
+    await expect(step("Añade al equipo").getByText("Hecho")).toBeVisible();
+
+    // Los servicios cuentan al existir de verdad (consulta a la base de datos).
     await seedBookableSalon({ salonId, name: `Pasos ${stamp}`, staff: ["Toni"] });
-    await page.goto(`/panel/salones/${salonId}`);
+    await page.goto(home);
+    await expect(step("Añade tus servicios").getByText("Hecho")).toBeVisible();
+    // El horario por defecto no cuenta: hay que guardarlo.
+    await expect(step("Revisa tu horario").getByText("Pendiente")).toBeVisible();
+    await expect(step("Comparte tu enlace").getByText("Pendiente")).toBeVisible();
+
+    // Descargar el QR cuenta como compartir.
+    await page.goto(`${home}/compartir`);
+    const download = page.waitForEvent("download");
+    await page.getByRole("link", { name: "Descargar QR (SVG)" }).click();
+    await download;
+    await page.goto(home);
+    await expect(step("Comparte tu enlace").getByText("Hecho")).toBeVisible();
+
+    // Guardar el horario cuenta y, con los cuatro pasos hechos, la lista desaparece.
+    await page.goto(`${home}/horario`);
+    await page.getByRole("button", { name: "Guardar horario" }).click();
+    await expect(page.getByRole("status")).toBeVisible();
+    await page.goto(home);
     await expect(page.getByRole("heading", { level: 1, name: `Pasos ${stamp}` })).toBeVisible();
     await expect(page.getByRole("region", { name: "Primeros pasos" })).toHaveCount(0);
+  });
+
+  test("el propietario puede cerrar la lista y no vuelve a salir", async ({ page }, testInfo) => {
+    const stamp = `${testInfo.project.name}-${Date.now()}`;
+    const salonId = await createOwnedSalon(page, `cierra-${stamp}@example.com`, `Cierra ${stamp}`);
+    const steps = page.getByRole("region", { name: "Primeros pasos" });
+    await steps.getByRole("button", { name: "Cerrar la lista" }).click();
+    await expect(page).toHaveURL(new RegExp(`/panel/salones/${salonId}$`));
+    await expect(steps).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1, name: `Cierra ${stamp}` })).toBeVisible();
+    await expect(steps).toHaveCount(0);
   });
 });

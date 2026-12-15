@@ -21,7 +21,7 @@ test("modo prueba: la MFA se puede aplazar aunque el salón tenga citas", async 
   // Y sigue pudiendo guardar cambios en su salón sin MFA: la base de datos también lo deja.
   await page.goto(`/panel/salones/${salonId}`);
   await openSalonMenu(page);
-  await page.getByRole("link", { name: "Horario" }).click();
+  await page.getByRole("link", { name: "Horario", exact: true }).click();
   const saturday = page.getByRole("group", { name: "Sábado" });
   await saturday.getByRole("button", { name: "Editar" }).click();
   await saturday.getByLabel("Cierra", { exact: true }).selectOption("14:00");

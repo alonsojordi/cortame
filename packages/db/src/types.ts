@@ -361,14 +361,14 @@ isOneToOne: false
                   ]
                 },"salons": {
                   Row: {
-                    "address": string | null,"booking_max_days_ahead": number,"booking_min_notice_minutes": number,"cancellation_policy": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"default_locale": string,"id": string,"instagram": string | null,"listed": boolean,"logo_alt": string | null,"logo_path": string | null,"name": string,"phone": string | null,"slug": string,"time_zone": string,"updated_at": string
+                    "address": string | null,"booking_max_days_ahead": number,"booking_min_notice_minutes": number,"cancellation_policy": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"default_locale": string,"id": string,"instagram": string | null,"listed": boolean,"logo_alt": string | null,"logo_path": string | null,"name": string,"phone": string | null,"setup_dismissed_at": string | null,"setup_hours_at": string | null,"setup_shared_at": string | null,"setup_solo_at": string | null,"slug": string,"time_zone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"booking_max_days_ahead"?: number,"booking_min_notice_minutes"?: number,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name": string,"phone"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
+                    "address"?: string | null,"booking_max_days_ahead"?: number,"booking_min_notice_minutes"?: number,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name": string,"phone"?: string | null,"setup_dismissed_at"?: string | null,"setup_hours_at"?: string | null,"setup_shared_at"?: string | null,"setup_solo_at"?: string | null,"slug": string,"time_zone"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "address"?: string | null,"booking_max_days_ahead"?: number,"booking_min_notice_minutes"?: number,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
+                    "address"?: string | null,"booking_max_days_ahead"?: number,"booking_min_notice_minutes"?: number,"cancellation_policy"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"default_locale"?: string,"id"?: string,"instagram"?: string | null,"listed"?: boolean,"logo_alt"?: string | null,"logo_path"?: string | null,"name"?: string,"phone"?: string | null,"setup_dismissed_at"?: string | null,"setup_hours_at"?: string | null,"setup_shared_at"?: string | null,"setup_solo_at"?: string | null,"slug"?: string,"time_zone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -636,6 +636,9 @@ isOneToOne: false
                            },
 "mark_appointment_reminded":
 { Args: { "p_appointment_id": string,"p_token_hash": string }; Returns: undefined
+                           },
+"mark_setup_step":
+{ Args: { "p_salon_id": string,"p_step": string }; Returns: undefined
                            },
 "merge_clients":
 { Args: { "p_keep_id": string,"p_remove_id": string }; Returns: undefined

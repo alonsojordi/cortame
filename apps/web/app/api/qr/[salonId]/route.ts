@@ -2,6 +2,7 @@ import { z } from "zod";
 import { qrSvg } from "@/lib/qr";
 import { bookingPath } from "@/server/booking/paths";
 import { serverEnv } from "@/server/env";
+import { markSetupStep } from "@/server/salons/setup";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
 /**
@@ -22,6 +23,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sal
     .eq("id", salonId)
     .maybeSingle();
   if (!salon) return notFound();
+  // Primeros pasos (RF-47): descargar el QR o el cartel cuenta como compartir.
+  await markSetupStep(supabase, salonId, "shared");
 
   const url = new URL(
     bookingPath(salon.default_locale, salon.slug, { o: "cartel" }),
