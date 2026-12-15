@@ -2551,6 +2551,23 @@ input[type="file"] {
   margin-inline-start: var(--space-2);
 }
 
+/* Aviso para instalar la app (RF-48): una línea de título, sin color de relleno. */
+.install-prompt {
+  margin-block-end: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pequeno);
+}
+.install-prompt p {
+  margin-block: var(--space-1);
+}
+.install-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
 /* Sugerencias del buscador (RF-3D): lista bajo el campo, sin sombras ni adornos. */
 .search-field {
   position: relative;

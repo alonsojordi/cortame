@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { removePushSubscription, savePushSubscription } from "@/server/push/actions";
+import { isIosDevice } from "./install";
 import { urlBase64ToBytes } from "./vapid-key";
 
 type Status = "loading" | "notConfigured" | "iosInstall" | "unsupported" | "denied" | "off" | "on";
@@ -13,9 +14,7 @@ interface InstallPromptEvent extends Event {
 }
 
 function isIos(): boolean {
-  const ua = navigator.userAgent;
-  // iPadOS 13+ se presenta como Mac: se distingue por la pantalla táctil.
-  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  return isIosDevice(navigator.userAgent, navigator.maxTouchPoints);
 }
 
 function isStandalone(): boolean {

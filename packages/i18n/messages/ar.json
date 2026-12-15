@@ -1228,6 +1228,13 @@
     "testTitle": "تم تفعيل الإشعارات",
     "testBody": "ستظهر هنا المواعيد الجديدة والملغاة."
   },
+  "installPrompt": {
+    "title": "ثبّت Cortame على هاتفك",
+    "iosStep1": "اضغط على مشاركة.",
+    "iosStep2": "اختر «إضافة إلى الشاشة الرئيسية».",
+    "install": "تثبيت Cortame",
+    "dismiss": "ليس الآن"
+  },
   "notifications": {
     "link": "الإشعارات",
     "metaTitle": "الإشعارات على هذا الجهاز",

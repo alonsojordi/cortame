@@ -1228,6 +1228,13 @@
     "testTitle": "Notifications on",
     "testBody": "New and cancelled appointments will show up here."
   },
+  "installPrompt": {
+    "title": "Install Cortame on your phone",
+    "iosStep1": "Tap Share.",
+    "iosStep2": "Choose “Add to Home Screen”.",
+    "install": "Install Cortame",
+    "dismiss": "Not now"
+  },
   "notifications": {
     "link": "Notifications",
     "metaTitle": "Notifications on this device",
