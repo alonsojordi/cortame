@@ -6,6 +6,7 @@ import { TodayPanel } from "@/components/agenda/today-panel";
 import { localDate } from "@/components/booking/format";
 import { CopyLink } from "@/components/copy-link";
 import { InfoTip } from "@/components/info-tip";
+import { InstallPrompt } from "@/components/push/install-prompt";
 import { FirstSteps } from "@/components/salon/first-steps";
 import { Link } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/submit-button";
@@ -194,6 +195,7 @@ export default async function SalonHomePage({
           salon.timeZone,
         )}
       />
+      <InstallPrompt />
       {publicUrl ? (
         <section className="share" aria-labelledby="enlace">
           <InfoTip label={tCommon("moreInfo")} text={tAppointments("linkHint")}>
