@@ -1228,6 +1228,13 @@
     "testTitle": "Avisos activats",
     "testBody": "Rebràs aquí les cites noves i les cancel·lades."
   },
+  "installPrompt": {
+    "title": "Instal·la Cortame al mòbil",
+    "iosStep1": "Toca Comparteix.",
+    "iosStep2": "Tria «Afegeix a la pantalla d'inici».",
+    "install": "Instal·lar Cortame",
+    "dismiss": "Ara no"
+  },
   "notifications": {
     "link": "Avisos",
     "metaTitle": "Avisos en aquest dispositiu",

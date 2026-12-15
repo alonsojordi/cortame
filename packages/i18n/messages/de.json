@@ -1228,6 +1228,13 @@
     "testTitle": "Mitteilungen aktiviert",
     "testBody": "Neue und abgesagte Termine erscheinen hier."
   },
+  "installPrompt": {
+    "title": "Installiere Cortame auf deinem Handy",
+    "iosStep1": "Tippe auf Teilen.",
+    "iosStep2": "Wähle „Zum Home-Bildschirm“.",
+    "install": "Cortame installieren",
+    "dismiss": "Jetzt nicht"
+  },
   "notifications": {
     "link": "Mitteilungen",
     "metaTitle": "Mitteilungen auf diesem Gerät",
