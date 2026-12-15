@@ -7,14 +7,18 @@ import type { SetupProgress } from "@/server/salons/setup";
 /**
  * Primeros pasos (RF-47, ADR 0050): servicios, horario, equipo (o «trabajo solo») y compartir
  * el enlace. Cada paso lleva a su pantalla y se marca solo cuando está hecho de verdad. La
- * lista desaparece al completarse, y el propietario puede cerrarla antes.
+ * lista desaparece al completarse, y el propietario puede cerrarla antes. Solo el siguiente
+ * paso es botón principal, y únicamente si la pantalla no tiene otro (la agenda de hoy).
  */
 export async function FirstSteps({
   salonId,
   progress,
+  primary,
 }: {
   salonId: string;
   progress: SetupProgress;
+  /** El siguiente paso pendiente es el botón principal de la pantalla (si no hay agenda de hoy). */
+  primary: boolean;
 }) {
   const t = await getTranslations("salonHome.firstSteps");
   const base = `/panel/salones/${salonId}`;
@@ -24,6 +28,7 @@ export async function FirstSteps({
     { key: "team", done: progress.hasTeam, href: `${base}/equipo/nuevo` },
     { key: "share", done: progress.hasShared, href: `${base}/compartir` },
   ] as const;
+  const nextKey = steps.find((step) => !step.done)?.key;
   return (
     <section className="first-steps" aria-labelledby="primeros-pasos">
       <h2 id="primeros-pasos">{t("title")}</h2>
@@ -31,7 +36,12 @@ export async function FirstSteps({
         {steps.map((step) => (
           <li key={step.key} data-done={step.done ? "true" : undefined}>
             <span className="first-steps-state">{step.done ? t("done") : t("todo")}</span>{" "}
-            <Link href={step.href}>{t(step.key)}</Link>
+            <Link
+              className={primary && step.key === nextKey ? "button-primary" : "link-block"}
+              href={step.href}
+            >
+              {t(step.key)}
+            </Link>
             {step.key === "team" && !step.done ? (
               <form action={markWorksAlone} className="first-steps-inline">
                 <input type="hidden" name="salonId" value={salonId} />

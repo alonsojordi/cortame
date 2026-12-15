@@ -170,10 +170,11 @@ export default async function SalonHomePage({
           <Link href={`/panel/salones/${salon.id}/contrato`}>{tAgreement("read")}</Link>
         </p>
       ) : null}
-      {setup && showFirstSteps ? <FirstSteps salonId={salon.id} progress={setup} /> : null}
+      {setup && showFirstSteps ? (
+        <FirstSteps salonId={salon.id} progress={setup} primary={todayStaff.length === 0} />
+      ) : null}
       {todayStaff.length > 0 ? (
         <TodayPanel
-          hasFirstSteps={Boolean(setup && showFirstSteps)}
           salonId={salon.id}
           timeZone={salon.timeZone}
           staff={todayStaff}

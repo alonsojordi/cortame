@@ -11,7 +11,8 @@ La lista de primeros pasos del Inicio solo comprobaba servicios y equipo. Faltab
 3. **El estado vive en el salón, no en el navegador**: cuatro columnas `timestamptz` en `salons` (`setup_hours_at`, `setup_solo_at`, `setup_shared_at`, `setup_dismissed_at`), para que la lista no reaparezca en otro móvil u ordenador. Las escribe `public.mark_setup_step` (`security invoker`, `search_path = ''`): la RLS de `salons` solo deja al propietario con MFA, y si llama otra persona no cambia nada. La RLS no cambia.
 4. **Desaparece al completarse** o cuando el propietario pulsa «Cerrar la lista». Solo la ve el propietario.
 5. Los salones que ya tenían servicios y equipo reciben `setup_dismissed_at` en la migración, para que no les salga una lista nueva.
-6. Copiar el enlace avisa al servidor con una Server Action; si falla, la copia no se ve afectada.
+6. **Botón principal (ADR 0045):** la lista ya no le quita el botón principal a «Nueva cita» ni a «Ha llegado». Solo cuando no hay agenda de hoy (salón sin equipo), el siguiente paso pendiente es el botón principal. Cada enlace mide al menos 44 px.
+7. Copiar el enlace avisa al servidor con una Server Action; si falla, la copia no se ve afectada.
 
 ## Consecuencias
 Sin dependencias nuevas. Descargar el QR o el cartel marca un paso con una petición GET; es un efecto secundario mínimo, solo para miembros del salón y con efecto solo si es propietario.
