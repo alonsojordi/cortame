@@ -226,11 +226,11 @@
       "done": "Hecho",
       "todo": "Pendiente",
       "services": "Añade tus servicios",
-      "team": "Di quién trabaja en el salón",
+      "hours": "Revisa tu horario",
+      "team": "Añade al equipo",
       "share": "Comparte tu enlace de reservas",
-      "servicesCta": "Añadir mis servicios",
-      "teamCta": "Añadir al equipo",
-      "shareCta": "Compartir mi enlace"
+      "solo": "Trabajo solo",
+      "close": "Cerrar la lista"
     },
     "services": "Servicios",
     "back": "Volver al panel",

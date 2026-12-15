@@ -226,11 +226,11 @@
       "done": "Erledigt",
       "todo": "Offen",
       "services": "Füge deine Leistungen hinzu",
-      "team": "Sag, wer im Salon arbeitet",
+      "hours": "Prüfe deine Öffnungszeiten",
+      "team": "Füge das Team hinzu",
       "share": "Teile deinen Buchungslink",
-      "servicesCta": "Leistungen hinzufügen",
-      "teamCta": "Zum Team hinzufügen",
-      "shareCta": "Meinen Link teilen"
+      "solo": "Ich arbeite allein",
+      "close": "Liste schließen"
     },
     "services": "Leistungen",
     "back": "Zurück zum Dashboard",

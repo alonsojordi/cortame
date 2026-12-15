@@ -24,7 +24,8 @@ import { getSalonListed } from "@/server/directory/queries";
 import { serverEnv } from "@/server/env";
 import { getAcceptedAgreement } from "@/server/legal/queries";
 import { getSalonAccess } from "@/server/salons/queries";
-import { getSetupProgress } from "@/server/salons/setup";
+import { getSetupProgress, showSetup } from "@/server/salons/setup";
+import { markShared } from "@/server/salons/setup-actions";
 import type { Metadata } from "next";
 
 // Esta página comparte segmento con el layout del salón, así que su plantilla de título no le
@@ -114,7 +115,7 @@ export default async function SalonHomePage({
   // En la web de prueba, el listado público muestra siempre los salones demo (ADR 0012):
   // el panel dice lo mismo y no ofrece un interruptor que no cambiaría nada.
   const listed = listedByOwner || demoSalon;
-  const showFirstSteps = Boolean(setup && !(setup.hasServices && setup.hasStaff));
+  const showFirstSteps = showSetup(setup);
   // Hoy (propuesta C2): el propietario y recepción ven todo el salón; cada profesional, lo suyo.
   const todayStaff = manageableStaff(salon.role, day.staff);
   // Si hoy no queda nada, el inicio enseña la próxima cita de otro día.
@@ -170,10 +171,11 @@ export default async function SalonHomePage({
           <Link href={`/panel/salones/${salon.id}/contrato`}>{tAgreement("read")}</Link>
         </p>
       ) : null}
-      {setup && showFirstSteps ? <FirstSteps salonId={salon.id} progress={setup} /> : null}
+      {setup && showFirstSteps ? (
+        <FirstSteps salonId={salon.id} progress={setup} primary={todayStaff.length === 0} />
+      ) : null}
       {todayStaff.length > 0 ? (
         <TodayPanel
-          hasFirstSteps={Boolean(setup && showFirstSteps)}
           salonId={salon.id}
           timeZone={salon.timeZone}
           staff={todayStaff}
@@ -207,6 +209,7 @@ export default async function SalonHomePage({
               url={publicUrl}
               label={tAppointments("copy")}
               copiedLabel={tAppointments("copied")}
+              onCopy={isOwner ? markShared.bind(null, salon.id) : undefined}
             />
           </div>
         </section>

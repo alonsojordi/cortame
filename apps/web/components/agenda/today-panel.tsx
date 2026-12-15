@@ -19,7 +19,6 @@ export async function TodayPanel({
   appointments,
   canBook,
   nextLater = null,
-  hasFirstSteps = false,
   busy,
 }: {
   salonId: string;
@@ -31,7 +30,6 @@ export async function TodayPanel({
   /** Cuando hoy no queda nada: la próxima cita de otro día. */
   nextLater?: AgendaAppointment | null;
   /** Si los primeros pasos ya llevan el botón principal, aquí no hay otro. */
-  hasFirstSteps?: boolean;
   /** «Ocupado hasta»: quién está ocupado ahora y hasta cuándo (ADR 0047). */
   busy: Map<string, Temporal.Instant>;
 }) {
@@ -43,14 +41,14 @@ export async function TodayPanel({
   const now = Temporal.Now.instant();
   const today = now.toZonedDateTimeISO(timeZone).toPlainDate();
   const summary = todaySummary(appointments, staff, now);
-  // Un solo botón principal por pantalla (ADR 0045): primeros pasos, luego «Ha llegado» de la
-  // primera cita que lo tenga y, si no hay ninguno, «Nueva cita».
-  const primaryId = hasFirstSteps
-    ? null
-    : ([...summary.now, ...(summary.next ? [summary.next] : [])].find((a) =>
-        attendanceActions(a, now).includes("arrived"),
-      )?.id ?? null);
-  const newIsPrimary = !hasFirstSteps && primaryId === null;
+  // Un solo botón principal por pantalla (ADR 0045): «Ha llegado» de la primera cita que lo
+  // tenga y, si no hay ninguno, «Nueva cita». Los primeros pasos solo tienen botón principal
+  // cuando este panel no sale (ADR 0050).
+  const primaryId =
+    [...summary.now, ...(summary.next ? [summary.next] : [])].find((a) =>
+      attendanceActions(a, now).includes("arrived"),
+    )?.id ?? null;
+  const newIsPrimary = primaryId === null;
   const staffName = (id: string) => staff.find((s) => s.id === id)?.name ?? "";
   const citaHref = (a: AgendaAppointment) => `/panel/salones/${salonId}/agenda/cita/${a.id}`;
 
