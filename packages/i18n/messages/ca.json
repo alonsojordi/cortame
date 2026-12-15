@@ -226,11 +226,11 @@
       "done": "Fet",
       "todo": "Pendent",
       "services": "Afegeix els teus serveis",
-      "team": "Digues qui treballa al saló",
+      "hours": "Revisa el teu horari",
+      "team": "Afegeix l'equip",
       "share": "Comparteix el teu enllaç de reserves",
-      "servicesCta": "Afegir els meus serveis",
-      "teamCta": "Afegir a l'equip",
-      "shareCta": "Compartir el meu enllaç"
+      "solo": "Treballo sol",
+      "close": "Tancar la llista"
     },
     "services": "Serveis",
     "back": "Tornar al tauler",

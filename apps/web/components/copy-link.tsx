@@ -8,12 +8,15 @@ export function CopyLink({
   label,
   copiedLabel,
   visibleLabel,
+  onCopy,
 }: {
   url: string;
   label: string;
   copiedLabel: string;
   /** Texto corto del botón; el nombre accesible sigue siendo `label`. */
   visibleLabel?: string;
+  /** Aviso al servidor de que se copió (Server Action); un fallo no afecta a la copia. */
+  onCopy?: () => Promise<void>;
 }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -27,7 +30,10 @@ export function CopyLink({
           // Una dirección relativa (/cita/…) se completa con la del sitio en el navegador.
           const absolute = new URL(url, window.location.href).toString();
           navigator.clipboard?.writeText(absolute).then(
-            () => setCopied(true),
+            () => {
+              setCopied(true);
+              void onCopy?.().catch(() => undefined);
+            },
             () => setCopied(false),
           );
         }}

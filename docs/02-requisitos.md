@@ -100,6 +100,7 @@ Cada requisito marcado con ★ responde a una carencia concreta de las solucione
 | RF-44 | Notificaciones push web al salón (PWA instalada) | S | 1 |
 | RF-45 | SMS y WhatsApp, tras confirmar coste por mensaje | S | 2 |
 | RF-46 | **Recordar por WhatsApp a mano**: en el Inicio, las citas de mañana con móvil, cada una con un botón que abre WhatsApp con el texto escrito y un enlace de gestión nuevo; la cita queda «Recordada». Cortame no envía nada (ADR 0049) | S | 1 |
+| RF-47 | **Primeros pasos**: en el Inicio del propietario, lista de cuatro pasos (servicios, horario, equipo o «trabajo solo», compartir el enlace), cada uno con enlace a su pantalla y marcado solo al hacerse; se puede cerrar y desaparece al completarse. El estado se guarda en el salón (ADR 0050) | S | 1 |
 
 ### 1.6 Idiomas
 | ID | Requisito | Prio | Fase |
