@@ -4,7 +4,7 @@
 -- modo prueba.
 begin;
 
-select plan(7);
+select plan(8);
 
 update app.environment set test_mode = true;
 select app.demo_refresh();
@@ -67,6 +67,18 @@ select ok(
     where a.salon_id = 'de5a0000-0000-4000-8000-000000000001' and a.status = 'confirmed' and a.starts_at > now()
   ),
   'las citas pasadas están hechas y las futuras confirmadas'
+);
+
+select ok(
+  not exists (
+    select 1 from public.salons s
+    where app.is_demo_salon(s.id)
+      and not exists (
+        select 1 from public.appointments a
+        where a.salon_id = s.id and a.starts_at > now() + interval '20 days'
+      )
+  ),
+  'cada salón demo tiene citas dentro de 20 días, sin depender de la fecha de hoy'
 );
 
 update app.environment set test_mode = false;
