@@ -16,6 +16,7 @@ const appointment: ManagedAppointment = {
   staffId: "s1",
   staffName: "Toni",
   clientName: "Eva",
+  confirmed: false,
   salon: {
     slug: "toni",
     name: "Barbería Toni",

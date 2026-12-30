@@ -69,7 +69,10 @@ export default async function ManageAppointmentPage({
   const confirmCancel = first(raw.paso) === "cancelar" && appointment.state === "active";
   // Quien acaba de reservar ya ha dicho que va: «Confirmo que voy» es para quien vuelve
   // al enlace (por ejemplo, desde el recordatorio del salón).
-  const canConfirm = appointment.state === "active" && !isNew && !appointment.confirmed;
+  const canConfirm =
+    (appointment.state === "active" || appointment.state === "locked") &&
+    !isNew &&
+    !appointment.confirmed;
 
   const locale = await getLocale();
   const t = await getTranslations("manage");
@@ -123,7 +126,8 @@ export default async function ManageAppointmentPage({
         <h1 id="cita">{title}</h1>
         <Details appointment={appointment} />
         {appointment.state === "cancelled" ? <p>{t("cancelledText")}</p> : null}
-        {appointment.confirmed && appointment.state === "active" ? (
+        {appointment.confirmed &&
+        (appointment.state === "active" || appointment.state === "locked") ? (
           <p data-testid="confirmed" role="status">
             {t("confirmed")}
           </p>
@@ -184,7 +188,15 @@ export default async function ManageAppointmentPage({
           </Link>
         </div>
       ) : appointment.state === "locked" ? (
-        <p>{t("lockedHint", { hours: Math.ceil(appointment.salon.noticeMinutes / 60) })}</p>
+        <>
+          <p>{t("lockedHint", { hours: Math.ceil(appointment.salon.noticeMinutes / 60) })}</p>
+          {canConfirm ? (
+            <form action={confirmAttendance}>
+              <input type="hidden" name="token" value={token} />
+              <SubmitButton label={t("confirm")} pendingLabel={t("confirming")} />
+            </form>
+          ) : null}
+        </>
       ) : (
         <div className="manage-actions">
           {appointment.repeat ? (

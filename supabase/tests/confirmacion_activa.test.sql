@@ -2,7 +2,7 @@
 -- cita activa y futura; confirmar dos veces conserva la primera hora; solo service_role.
 begin;
 
-select plan(11);
+select plan(12);
 
 insert into auth.users (id, email, aud, role)
 values ('a1111111-0000-4000-8000-0000000000e1', 'owner-c@test.local', 'authenticated', 'authenticated');
@@ -73,6 +73,14 @@ select is(
   (select a.confirmed_at from public.appointments a where a.contact_name = 'Ana'),
   '2026-01-01 00:00+00'::timestamptz,
   'conserva la primera hora'
+);
+
+-- Si la cita cambia de hora, la confirmación se borra.
+update public.appointments set starts_at = starts_at + interval '1 day', ends_at = ends_at + interval '1 day'
+where contact_name = 'Ana';
+select ok(
+  (select a.confirmed_at is null from public.appointments a where a.contact_name = 'Ana'),
+  'al cambiar de hora se borra la confirmación'
 );
 
 select throws_ok(

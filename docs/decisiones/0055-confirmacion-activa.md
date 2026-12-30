@@ -8,6 +8,7 @@ RF-43 pide que el cliente pueda decir «voy» y que el salón lo vea. Los record
 ## Decisiones
 1. **Botón «Confirmo que voy»** en la página del enlace (`/cita/<token>`), solo si la cita está activa, el cliente no ha confirmado y no acaba de reservar (quien acaba de reservar ya ha dicho que va). Es el botón principal de la página; «Cambiar día u hora» y «Cancelar» pasan a secundarios mientras sale.
 2. **Una columna, `appointments.confirmed_at`**, y una función `public.confirm_appointment_by_token(text)` (`security definer`, `search_path = ''`, solo `service_role`, como cancelar). No cambia el estado de la cita ni envía nada; confirmar dos veces conserva la primera hora. Citas canceladas o terminadas dan error `55000`.
+2b. Si la cita cambia de hora, un disparador borra `confirmed_at`: el cliente no ha confirmado la hora nueva. El botón sale también con la cita «bloqueada» (dentro de la antelación mínima), porque ahí ya no se puede cambiar ni cancelar, pero sí confirmar.
 3. **El salón lo ve** en «Recordar las citas de mañana»: donde ponía «Recordado» pone «Confirmó» si el cliente confirmó. Sin colores ni avisos nuevos, por la premisa de sencillez.
 4. El texto del recordatorio por WhatsApp pasa a «Para confirmarla, cambiarla o cancelarla: {enlace}» en los cinco idiomas.
 5. Mismo límite por IP que cancelar o cambiar; sin datos personales en errores ni logs. Sin dependencias nuevas.

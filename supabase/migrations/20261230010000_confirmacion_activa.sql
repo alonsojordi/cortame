@@ -36,7 +36,7 @@ begin
   end if;
 
   update public.appointments
-  set confirmed_at = pg_catalog.coalesce(v_appointment.confirmed_at, pg_catalog.now())
+  set confirmed_at = coalesce(v_appointment.confirmed_at, pg_catalog.now())
   where id = v_appointment.id;
 end;
 $$;
@@ -46,3 +46,25 @@ comment on function public.confirm_appointment_by_token(text) is
 
 revoke all on function public.confirm_appointment_by_token(text) from public, anon, authenticated;
 grant execute on function public.confirm_appointment_by_token(text) to service_role;
+
+-- Si la cita cambia de hora (el cliente desde su enlace o el salón desde la agenda), la
+-- confirmación anterior ya no vale: el cliente no ha confirmado la hora nueva.
+create function app.clear_confirmation_on_move()
+returns trigger
+language plpgsql
+volatile
+set search_path = ''
+as $$
+begin
+  if new.starts_at is distinct from old.starts_at then
+    new.confirmed_at := null;
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function app.clear_confirmation_on_move() from public;
+
+create trigger appointments_clear_confirmation_on_move
+  before update of starts_at on public.appointments
+  for each row execute function app.clear_confirmation_on_move();
