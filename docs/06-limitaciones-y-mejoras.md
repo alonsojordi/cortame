@@ -237,3 +237,8 @@ El secreto `SUPABASE_ACCESS_TOKEN` de GitHub debe ser un token con permisos limi
 - Solo lectura: Add-ons, Connection pooling, Database, Database config, SSL enforcement, Network restrictions, Data API config, Realtime config y Storage config.
 
 Si falta alguno, el trabajo imprime al final qué endpoint devuelve 403 y qué permiso pide.
+
+## Confirmación activa (ADR 0055, RF-43)
+
+- La confirmación solo se ve en «Recordar las citas de mañana» y en la página del enlace. Mejora: marcar en la agenda las citas recordadas y sin confirmar, y avisar por push al salón. Depende de los recordatorios automáticos (RF-40, dominio de correo).
+- Quien reservó antes del cambio y conserva el enlace de su correo también puede confirmar: el botón sale a quien vuelve al enlace.
