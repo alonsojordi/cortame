@@ -588,6 +588,8 @@
     "soonestWhen": "{day}، {time}",
     "choose": "اختر",
     "otherDay": "أو اختر يومًا آخر",
+    "moreDays": "أيام أخرى",
+    "earlierDays": "أيام سابقة",
     "freeCount": "{count, plural, one {# متاح} other {# متاحة}}",
     "full": "ممتلئ",
     "closed": "مغلق",
