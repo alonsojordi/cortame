@@ -73,6 +73,25 @@ export async function cancelAppointment(formData: FormData): Promise<void> {
 }
 
 /**
+ * «Confirmo que voy» desde el enlace (RF-43, ADR 0055). Solo guarda cuándo confirmó. Sin datos
+ * personales en errores ni logs; el límite por IP es el mismo que para cancelar o cambiar.
+ */
+export async function confirmAttendance(formData: FormData): Promise<void> {
+  const locale = await getLocale();
+  const token = text(formData, "token");
+  if (!manageTokenSchema.safeParse(token).success) redirect(homePath(locale));
+
+  const supabase = createSupabaseAdminClient();
+  if (!supabase || !(await withinLimit())) {
+    redirect(managePath(locale, token, "", { aviso: "error" }));
+  }
+  const { error } = await supabase.rpc("confirm_appointment_by_token", {
+    p_token_hash: hashManageToken(token),
+  });
+  redirect(managePath(locale, token, "", error ? { aviso: "error" } : {}));
+}
+
+/**
  * Cambiar de día u hora desde el enlace (RF-35, RF-37). Mismo servicio y mismo profesional.
  * La hora se recalcula con datos frescos y, al final, Postgres impide el solape.
  */

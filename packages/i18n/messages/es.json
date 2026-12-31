@@ -656,6 +656,9 @@
     "cancelTitle": "¿Cancelar la cita?",
     "cancelConfirm": "Sí, cancelar la cita",
     "cancelKeep": "No, mantener la cita",
+    "confirm": "Confirmo que voy",
+    "confirming": "Confirmando…",
+    "confirmed": "Has confirmado tu asistencia. ¡Te esperamos!",
     "cancelledTitle": "Cita cancelada",
     "cancelledText": "El hueco ya queda libre para otra persona.",
     "pastTitle": "Esta cita ya pasó",
@@ -1562,7 +1565,8 @@
     "buttonFor": "Recordar por WhatsApp a {name}",
     "sending": "Abriendo WhatsApp…",
     "reminded": "Recordado",
+    "confirmedByClient": "Confirmó",
     "with": "con {staff}",
-    "message": "Hola {client}, te recordamos tu cita en {salon}: {day} a las {time} ({service}, con {staff}). Para cambiarla o cancelarla: {link}"
+    "message": "Hola {client}, te recordamos tu cita en {salon}: {day} a las {time} ({service}, con {staff}). Para confirmarla, cambiarla o cancelarla: {link}"
   }
 }

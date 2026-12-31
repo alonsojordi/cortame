@@ -1,0 +1,39 @@
+name: dependencias
+
+# Auditoría de dependencias (RNF-32, RNF-33): avisa de vulnerabilidades conocidas con
+# `pnpm audit`, que consulta la base de avisos de npm. Va aparte de ci.yml para que un aviso
+# nuevo de un paquete ajeno no bloquee un PR que no lo toca: corre cuando cambia el lockfile
+# y una vez por semana.
+# https://pnpm.io/cli/audit
+on:
+  pull_request:
+    paths: ["pnpm-lock.yaml", "**/package.json"]
+  schedule:
+    # Lunes 04:41 UTC.
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependencias-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  auditar:
+    name: pnpm audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Vulnerabilidades altas o críticas
+        # Falla solo con gravedad alta o crítica. Las de gravedad menor se ven con
+        # `pnpm audit` en local y se atienden con el Dependabot mensual.
+        run: pnpm audit --audit-level high

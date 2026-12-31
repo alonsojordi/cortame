@@ -170,7 +170,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **El listado no pagina: muestra como mucho 100 salones.** Mejora: paginar o buscar dentro del listado cuando haya más.
 - **La población se saca de la dirección** (lo que hay tras la última coma, sin código postal). Si un salón escribe la dirección sin coma, sale en «Todas» pero no en ninguna población; «València» y «Valencia» cuentan como poblaciones distintas. Mejora: campo «población» propio en el alta y en el perfil del salón, con lista de municipios (INE).
 - **En producción el listado empieza vacío**: solo salen los salones que activan «Aparecer en el buscador» (ADR 0013).
-- **La demo de diciembre llega hasta el 31 de diciembre de 2026.** Pasada esa fecha, las citas fijas quedan en el pasado y `demo_reset` solo repone los próximos días. Mejora: que `demo_seed_december` reciba el mes y se ejecute cada mes en la demo diaria.
+- **La demo ya no caduca (2026-12-30).** Cada restablecimiento nocturno llena los 30 días siguientes de todos los salones demo (`app.demo_history_seed`). Las citas fijas de diciembre de 2026 que añade `demo_seed_december` pasan a ser historial.
 
 ## Servicios combinados (ADR 0024)
 
@@ -242,3 +242,8 @@ Si falta alguno, el trabajo imprime al final qué endpoint devuelve 403 y qué p
 
 - La tira enseña 14 días y «Ver más días» / «Días anteriores» pasan de dos semanas en dos semanas, hasta la antelación máxima del salón. El bloque sale del día elegido en la dirección (sin parámetros nuevos). Solo en la reserva pública y en el cambio desde el enlace; la agenda del salón conserva los 14 días.
 - En las dos semanas siguientes no sale «Lo antes posible» (es del primer hueco).
+
+## Confirmación activa (ADR 0055, RF-43)
+
+- La confirmación solo se ve en «Recordar las citas de mañana» y en la página del enlace. Mejora: marcar en la agenda las citas recordadas y sin confirmar, y avisar por push al salón. Depende de los recordatorios automáticos (RF-40, dominio de correo).
+- Quien reservó antes del cambio y conserva el enlace de su correo también puede confirmar: el botón sale a quien vuelve al enlace.
