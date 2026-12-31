@@ -8,7 +8,7 @@ import { ClearNewAppointment } from "@/components/clear-new-appointment";
 import { CopyLink } from "@/components/copy-link";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
-import { cancelAppointment } from "@/server/manage/actions";
+import { cancelAppointment, confirmAttendance } from "@/server/manage/actions";
 import {
   NEW_APPOINTMENT_COOKIE,
   parseNewAppointmentFlag,
@@ -67,6 +67,12 @@ export default async function ManageAppointmentPage({
   const aviso = first(raw.aviso);
   const notice = isNotice(aviso) ? aviso : undefined;
   const confirmCancel = first(raw.paso) === "cancelar" && appointment.state === "active";
+  // Quien acaba de reservar ya ha dicho que va: «Confirmo que voy» es para quien vuelve
+  // al enlace (por ejemplo, desde el recordatorio del salón).
+  const canConfirm =
+    (appointment.state === "active" || appointment.state === "locked") &&
+    !isNew &&
+    !appointment.confirmed;
 
   const locale = await getLocale();
   const t = await getTranslations("manage");
@@ -120,6 +126,12 @@ export default async function ManageAppointmentPage({
         <h1 id="cita">{title}</h1>
         <Details appointment={appointment} />
         {appointment.state === "cancelled" ? <p>{t("cancelledText")}</p> : null}
+        {appointment.confirmed &&
+        (appointment.state === "active" || appointment.state === "locked") ? (
+          <p data-testid="confirmed" role="status">
+            {t("confirmed")}
+          </p>
+        ) : null}
         {isNew && appointment.state === "active" ? (
           <p className="hint" data-testid="keep-link">
             {noEmail ? t("keepLinkNoEmail") : t("keepLink")}
@@ -154,20 +166,37 @@ export default async function ManageAppointmentPage({
         </div>
       ) : appointment.state === "active" ? (
         <div className="manage-actions">
+          {canConfirm ? (
+            <form action={confirmAttendance}>
+              <input type="hidden" name="token" value={token} />
+              <SubmitButton label={t("confirm")} pendingLabel={t("confirming")} />
+            </form>
+          ) : null}
           {appointment.isCombo ? null : (
-            <Link className="button-primary" href={`/cita/${token}/cambiar`}>
+            <Link
+              className={canConfirm ? "button-secondary" : "button-primary"}
+              href={`/cita/${token}/cambiar`}
+            >
               {t("change")}
             </Link>
           )}
           <Link
-            className={appointment.isCombo ? "button-primary" : "button-secondary"}
+            className={appointment.isCombo && !canConfirm ? "button-primary" : "button-secondary"}
             href={`/cita/${token}?paso=cancelar`}
           >
             {t("cancel")}
           </Link>
         </div>
       ) : appointment.state === "locked" ? (
-        <p>{t("lockedHint", { hours: Math.ceil(appointment.salon.noticeMinutes / 60) })}</p>
+        <>
+          <p>{t("lockedHint", { hours: Math.ceil(appointment.salon.noticeMinutes / 60) })}</p>
+          {canConfirm ? (
+            <form action={confirmAttendance}>
+              <input type="hidden" name="token" value={token} />
+              <SubmitButton label={t("confirm")} pendingLabel={t("confirming")} />
+            </form>
+          ) : null}
+        </>
       ) : (
         <div className="manage-actions">
           {appointment.repeat ? (
