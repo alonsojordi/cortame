@@ -7,6 +7,10 @@ import { defineConfig, devices } from "@playwright/test";
  */
 const executablePath = process.env.PW_CHROMIUM_PATH;
 const SIN_MODO_PRUEBA = /sin-modo-prueba\//;
+// Firefox y WebKit (Safari) solo con E2E_NAVEGADORES=todos, y solo para el flujo de reserva y
+// gestión de la cita (RNF-82): los corre navegadores.yml cada semana, no cada PR (ADR 0057).
+const OTROS_NAVEGADORES = process.env.E2E_NAVEGADORES === "todos";
+const FLUJO_DE_RESERVA = /(reserva|gestion|confirmar-asistencia|ver-mas-dias)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -27,6 +31,20 @@ export default defineConfig({
   projects: [
     { name: "movil", use: { ...devices["Pixel 7"] }, testIgnore: SIN_MODO_PRUEBA },
     { name: "escritorio", use: { ...devices["Desktop Chrome"] }, testIgnore: SIN_MODO_PRUEBA },
+    ...(OTROS_NAVEGADORES
+      ? [
+          {
+            name: "firefox",
+            testMatch: FLUJO_DE_RESERVA,
+            use: { ...devices["Desktop Firefox"], launchOptions: {} },
+          },
+          {
+            name: "webkit",
+            testMatch: FLUJO_DE_RESERVA,
+            use: { ...devices["iPhone 15"], launchOptions: {} },
+          },
+        ]
+      : []),
     {
       name: "movil-sin-modo-prueba",
       testMatch: SIN_MODO_PRUEBA,
