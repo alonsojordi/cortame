@@ -2,7 +2,7 @@
 -- (service_role) marca «client», y las cancelaciones del salón no cuentan como tardías.
 begin;
 
-select plan(7);
+select plan(8);
 
 insert into auth.users (id, email, aud, role)
 values ('a1111111-0000-4000-8000-0000000000d1', 'owner-d@test.local', 'authenticated', 'authenticated');
@@ -42,12 +42,13 @@ select lives_ok(
 reset role;
 
 select is(
-  (select a.cancelled_by from public.appointments a where a.contact_name = 'Ana'),
+  (select a.cancelled_by from public.appointments a where a.contact_name = 'Ana' and a.salon_id = 'a1000000-0000-4000-8000-0000000000da'),
   'salon', 'la cancelación desde la agenda queda como del salón'
 );
 
 -- El cliente cancela la de Berta desde su enlace: lo ejecuta el servidor con service_role.
-update public.appointments set manage_token_hash = repeat('d', 64) where contact_name = 'Berta';
+update public.appointments set manage_token_hash = repeat('d', 64)
+where contact_name = 'Berta' and salon_id = 'a1000000-0000-4000-8000-0000000000da';
 set local role service_role;
 select set_config('request.jwt.claims', json_build_object('role', 'service_role')::text, true);
 select lives_ok(
@@ -57,7 +58,7 @@ select lives_ok(
 reset role;
 
 select is(
-  (select a.cancelled_by from public.appointments a where a.contact_name = 'Berta'),
+  (select a.cancelled_by from public.appointments a where a.contact_name = 'Berta' and a.salon_id = 'a1000000-0000-4000-8000-0000000000da'),
   'client', 'la cancelación desde el enlace queda como del cliente'
 );
 
@@ -65,6 +66,16 @@ select throws_ok(
   $$ update public.appointments set cancelled_by = 'otro' where contact_name = 'Berta' $$,
   '23514', null, 'solo se admite client o salon'
 );
+
+-- Nadie escribe cancelled_by por la API: el propietario solo tiene lectura sobre la tabla.
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object(
+  'sub', 'a1111111-0000-4000-8000-0000000000d1', 'role', 'authenticated', 'aal', 'aal1')::text, true);
+select throws_ok(
+  $$ update public.appointments set cancelled_by = 'client' where contact_name = 'Ana' $$,
+  '42501', null, 'el propietario no puede escribir cancelled_by con un UPDATE directo'
+);
+reset role;
 
 select * from finish();
 rollback;
