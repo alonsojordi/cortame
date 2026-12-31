@@ -1297,7 +1297,10 @@
       "import": "Hat Kunden oder Termine importiert",
       "import_undone": "Hat einen Import rückgängig gemacht",
       "deletion_requested": "Hat die Abmeldung des Salons beantragt",
-      "deletion_cancelled": "Hat die Abmeldung des Salons abgebrochen"
+      "deletion_cancelled": "Hat die Abmeldung des Salons abgebrochen",
+      "service_added": "Hat eine Leistung hinzugefügt",
+      "service_removed": "Hat eine Leistung entfernt",
+      "hours_changed": "Hat die Öffnungszeiten geändert"
     },
     "importTitle": "Daten aus einem anderen Kalender übernehmen",
     "importHint": "Importiere deine Kunden und kommenden Termine aus einer CSV-Datei, mit Vorschau und der Möglichkeit, es rückgängig zu machen.",
