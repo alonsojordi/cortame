@@ -1,5 +1,6 @@
 import "server-only";
-import { getBookingSalon, getQuickSlots, type QuickSlots } from "../booking/queries";
+import { getBookingSalon } from "../booking/queries";
+import { getQuickSlots, type QuickSlots } from "../booking/highlights";
 import type { DirectorySalon } from "./queries";
 
 /** Salones con vista rápida por página: cada uno cuesta unas consultas, así que hay tope. */
