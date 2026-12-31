@@ -4,8 +4,7 @@ import { longDate, shortWeekday, timeLabel } from "@/components/booking/format";
 import { hourGrid } from "@/components/booking/hour-grid";
 import { Link } from "@/i18n/navigation";
 
-/** Días que enseña la tira de días: dos semanas. */
-export const DAYS_SHOWN = 14;
+export { DAYS_SHOWN } from "@/components/booking/day-window";
 
 /** Con estas horas libres o menos, el día se marca como "quedan pocas". */
 const FEW_FREE = 3;
@@ -26,7 +25,13 @@ export async function TimePicker({
   day,
   hrefFor,
   notBefore,
+  today: todayProp,
+  more,
 }: {
+  /** Hoy en la zona del salón; sin él, el primer día de la tira (la tira empieza hoy). */
+  today?: Temporal.PlainDate;
+  /** Primer día de las dos semanas anteriores y siguientes, si las hay (RF-36). */
+  more?: { previous: Temporal.PlainDate | null; next: Temporal.PlainDate | null };
   timeZone: string;
   salonHours: WeeklyRange[];
   days: DaySlots[];
@@ -38,32 +43,36 @@ export async function TimePicker({
 }) {
   const t = await getTranslations("booking");
   const locale = await getLocale();
-  const today = days[0]?.date;
+  const today = todayProp ?? days[0]?.date;
+  // En la tanda de días siguientes no se ofrece «el hueco más próximo»: ya se vio en la primera.
+  const later = more?.previous != null;
   const selected =
     days.find((d) => d.date.toString() === day) ?? days.find((d) => d.slots.length > 0) ?? days[0];
   const firstFree = days.find((d) => d.slots.length > 0);
   const soonest = firstFree?.slots[0];
 
-  if (!firstFree || !soonest || !today) return <p>{t("noSlotsAtAll")}</p>;
+  if (!today || (!later && (!firstFree || !soonest))) return <p>{t("noSlotsAtAll")}</p>;
 
   const name = (d: DaySlots) => dayName(d, today, locale, t("today"), t("tomorrow"));
 
   return (
     <>
-      <Link
-        className="soonest"
-        href={hrefFor({ dia: firstFree.date.toString(), hora: soonest.start.toString() })}
-      >
-        <span>
-          <span className="soonest-label">{t("soonest")}</span>
-          <strong className="soonest-time">
-            {t("soonestWhen", { day: name(firstFree), time: timeLabel(soonest.start, timeZone) })}
-          </strong>
-        </span>
-        <span className="soonest-action" aria-hidden="true">
-          {t("choose")}
-        </span>
-      </Link>
+      {firstFree && soonest && !later ? (
+        <Link
+          className="soonest"
+          href={hrefFor({ dia: firstFree.date.toString(), hora: soonest.start.toString() })}
+        >
+          <span>
+            <span className="soonest-label">{t("soonest")}</span>
+            <strong className="soonest-time">
+              {t("soonestWhen", { day: name(firstFree), time: timeLabel(soonest.start, timeZone) })}
+            </strong>
+          </span>
+          <span className="soonest-action" aria-hidden="true">
+            {t("choose")}
+          </span>
+        </Link>
+      ) : null}
 
       <h2 className="picker-heading">{t("otherDay")}</h2>
       <nav aria-label={t("days")}>
@@ -91,6 +100,20 @@ export async function TimePicker({
           })}
         </ul>
       </nav>
+      {more && (more.previous || more.next) ? (
+        <p className="day-more">
+          {more.previous ? (
+            <Link className="button-secondary" href={hrefFor({ dia: more.previous.toString() })}>
+              {t("earlierDays")}
+            </Link>
+          ) : null}
+          {more.next ? (
+            <Link className="button-secondary" href={hrefFor({ dia: more.next.toString() })}>
+              {t("moreDays")}
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
       {selected ? (
         <DayTimes
           timeZone={timeZone}
@@ -129,7 +152,7 @@ async function DayTimes({
   salonHours: WeeklyRange[];
   day: DaySlots;
   notBefore?: Temporal.Instant;
-  firstFree: DaySlots;
+  firstFree?: DaySlots;
   hrefFor: (query: { dia: string; hora?: string }) => PickerHref;
 }) {
   const t = await getTranslations("booking");
@@ -147,11 +170,13 @@ async function DayTimes({
       {day.slots.length === 0 ? (
         <>
           <p>{t("noSlotsDay")}</p>
-          <p>
-            <Link className="button-secondary" href={hrefFor({ dia: firstFree.date.toString() })}>
-              {t("firstFreeDay")}
-            </Link>
-          </p>
+          {firstFree ? (
+            <p>
+              <Link className="button-secondary" href={hrefFor({ dia: firstFree.date.toString() })}>
+                {t("firstFreeDay")}
+              </Link>
+            </p>
+          ) : null}
         </>
       ) : (
         <>

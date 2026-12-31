@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 import { localDate, longDate, timeLabel } from "@/components/booking/format";
-import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
+import { dayWindow } from "@/components/booking/day-window";
+import { TimePicker } from "@/components/booking/time-picker";
 import { SubmitButton } from "@/components/submit-button";
 import { Link } from "@/i18n/navigation";
 import { getAvailability, getBookingSalon } from "@/server/booking/queries";
@@ -68,12 +69,13 @@ export default async function ChangeAppointmentPage({
 
   const now = Temporal.Now.instant();
   const today = localDate(now, salon.timeZone);
+  const window = dayWindow(today, step.dia, salon.maxDaysAhead);
   const days = await getAvailability(
     salon,
     service,
     appointment.staffId,
-    today,
-    today.add({ days: DAYS_SHOWN - 1 }),
+    window.start,
+    window.end,
     { now, ignoreAppointmentId: appointment.id },
   );
   const chosen = step.hora ? Temporal.Instant.from(step.hora) : undefined;
@@ -151,6 +153,8 @@ export default async function ChangeAppointmentPage({
         salonHours={salon.salonHours}
         days={days}
         day={step.dia}
+        today={today}
+        more={window}
         notBefore={now.add({ minutes: salon.minNoticeMinutes })}
         hrefFor={({ dia, hora }) => {
           const query: Record<string, string> = { dia };

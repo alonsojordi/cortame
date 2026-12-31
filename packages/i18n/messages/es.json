@@ -588,6 +588,8 @@
     "soonestWhen": "{day}, {time}",
     "choose": "Elegir",
     "otherDay": "O elige otro día",
+    "moreDays": "Ver más días",
+    "earlierDays": "Días anteriores",
     "freeCount": "{count, plural, one {# libre} other {# libres}}",
     "full": "completo",
     "closed": "cerrado",
