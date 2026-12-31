@@ -10,6 +10,8 @@ export interface ReminderRow {
   staffName: string;
   /** El salón ya pulsó «Recordar por WhatsApp» para esta cita. */
   reminded: boolean;
+  /** El cliente confirmó desde el enlace (RF-43). */
+  confirmed: boolean;
 }
 
 /**
@@ -39,5 +41,6 @@ export function tomorrowReminders(
       serviceName: a.serviceName,
       staffName: names.get(a.staffId) ?? "",
       reminded: a.remindedAt !== null,
+      confirmed: a.confirmed,
     }));
 }

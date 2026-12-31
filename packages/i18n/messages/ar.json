@@ -654,6 +654,9 @@
     "cancelTitle": "هل تريد إلغاء الموعد؟",
     "cancelConfirm": "نعم، ألغِ الموعد",
     "cancelKeep": "لا، أبقِ الموعد",
+    "confirm": "سأحضر",
+    "confirming": "جارٍ التأكيد…",
+    "confirmed": "لقد أكدت حضورك. بانتظارك!",
     "cancelledTitle": "تم إلغاء الموعد",
     "cancelledText": "أصبح الوقت متاحًا لشخص آخر.",
     "pastTitle": "هذا الموعد قد مضى",
@@ -1560,7 +1563,8 @@
     "buttonFor": "تذكير {name} عبر واتساب",
     "sending": "جارٍ فتح واتساب…",
     "reminded": "تم التذكير",
+    "confirmedByClient": "أكّد الحضور",
     "with": "مع {staff}",
-    "message": "مرحبًا {client}، نذكّرك بموعدك في {salon}: {day} الساعة {time} ({service}، مع {staff}). لتغييره أو إلغائه: {link}"
+    "message": "مرحبًا {client}، نذكّرك بموعدك في {salon}: {day} الساعة {time} ({service}، مع {staff}). لتأكيده أو تغييره أو إلغائه: {link}"
   }
 }

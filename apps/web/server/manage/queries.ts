@@ -23,6 +23,8 @@ export interface ManagedAppointment {
   staffId: string;
   staffName: string;
   clientName: string;
+  /** El cliente ya confirmó su asistencia desde el enlace (RF-43). */
+  confirmed: boolean;
   salon: {
     slug: string;
     name: string;
@@ -51,7 +53,7 @@ export async function getManagedAppointment(
   const { data } = await supabase
     .from("appointments")
     .select(
-      "id, status, sequence, starts_at, ends_at, contact_name, salons(slug, name, address, phone, time_zone, booking_min_notice_minutes), appointment_items(position, service_id, service_name, staff_id, staff(name))",
+      "id, status, sequence, starts_at, ends_at, confirmed_at, contact_name, salons(slug, name, address, phone, time_zone, booking_min_notice_minutes), appointment_items(position, service_id, service_name, staff_id, staff(name))",
     )
     .eq("manage_token_hash", hashManageToken(token))
     .maybeSingle();
@@ -84,6 +86,7 @@ export async function getManagedAppointment(
     staffId: item.staff_id,
     staffName: described.staffName,
     clientName: data.contact_name,
+    confirmed: data.confirmed_at !== null,
     salon: {
       slug: data.salons.slug,
       name: data.salons.name,
