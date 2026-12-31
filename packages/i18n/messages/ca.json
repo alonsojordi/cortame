@@ -588,6 +588,8 @@
     "soonestWhen": "{day}, {time}",
     "choose": "Triar",
     "otherDay": "O tria un altre dia",
+    "moreDays": "Veure més dies",
+    "earlierDays": "Dies anteriors",
     "freeCount": "{count, plural, one {# lliure} other {# lliures}}",
     "full": "ple",
     "closed": "tancat",

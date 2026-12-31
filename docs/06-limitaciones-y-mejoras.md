@@ -160,7 +160,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## Fases reales y antelación (ADR 0024)
 
 - **Las citas anteriores a la migración siguen bloqueando todo su tiempo** (un solo tramo activo). Solo las nuevas liberan al profesional durante la exposición. No hace falta actuar: se van sustituyendo solas.
-- **La tira de días muestra 14 días.** Una ventana máxima mayor (30, 60 días…) vale para el motor y para la base de datos, pero el cliente no puede pasar de la segunda semana en pantalla. Mejora: botón «ver más días» en `TimePicker`.
+- **La tira de días muestra 14 días**, con «Ver más días» hasta la antelación máxima (ver «Ver más días en la reserva»). La agenda del salón conserva los 14 días.
 - **El máximo de días no se repite en Postgres**, solo en el motor, que recalcula el hueco justo antes de reservar. La mínima sí se repite.
 - **La exposición se considera tiempo dentro del salón**: la cita entera tiene que caber en el horario, aunque no ocupe al profesional.
 - **La agenda no dibuja las exposiciones de forma distinta**: se ve la cita entera. Mejora: marcar en la agenda el tramo en que el profesional está libre.
@@ -237,6 +237,11 @@ El secreto `SUPABASE_ACCESS_TOKEN` de GitHub debe ser un token con permisos limi
 - Solo lectura: Add-ons, Connection pooling, Database, Database config, SSL enforcement, Network restrictions, Data API config, Realtime config y Storage config.
 
 Si falta alguno, el trabajo imprime al final qué endpoint devuelve 403 y qué permiso pide.
+
+## Ver más días en la reserva (RF-36)
+
+- La tira enseña 14 días y «Ver más días» / «Días anteriores» pasan de dos semanas en dos semanas, hasta la antelación máxima del salón. El bloque sale del día elegido en la dirección (sin parámetros nuevos). Solo en la reserva pública y en el cambio desde el enlace; la agenda del salón conserva los 14 días.
+- En las dos semanas siguientes no sale «Lo antes posible» (es del primer hueco).
 
 ## Confirmación activa (ADR 0055, RF-43)
 

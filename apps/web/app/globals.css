@@ -3130,3 +3130,11 @@ input[type="file"] {
   margin: 0;
   font-weight: 600;
 }
+
+/* «Ver más días» y «Días anteriores» bajo la tira de días de la reserva (RF-36). */
+.day-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
