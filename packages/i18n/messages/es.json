@@ -1297,7 +1297,10 @@
       "import": "Importó clientes o citas",
       "import_undone": "Deshizo una importación",
       "deletion_requested": "Pidió la baja del salón",
-      "deletion_cancelled": "Canceló la baja del salón"
+      "deletion_cancelled": "Canceló la baja del salón",
+      "service_added": "Añadió un servicio",
+      "service_removed": "Quitó un servicio",
+      "hours_changed": "Cambió el horario del salón"
     },
     "importTitle": "Traer datos de otra agenda",
     "importHint": "Importa tus clientes y tus citas futuras desde un archivo CSV, con vista previa y la posibilidad de deshacerlo.",
