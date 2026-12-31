@@ -170,7 +170,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **El listado no pagina: muestra como mucho 100 salones.** Mejora: paginar o buscar dentro del listado cuando haya más.
 - **La población se saca de la dirección** (lo que hay tras la última coma, sin código postal). Si un salón escribe la dirección sin coma, sale en «Todas» pero no en ninguna población; «València» y «Valencia» cuentan como poblaciones distintas. Mejora: campo «población» propio en el alta y en el perfil del salón, con lista de municipios (INE).
 - **En producción el listado empieza vacío**: solo salen los salones que activan «Aparecer en el buscador» (ADR 0013).
-- **La demo de diciembre llega hasta el 31 de diciembre de 2026.** Pasada esa fecha, las citas fijas quedan en el pasado y `demo_reset` solo repone los próximos días. Mejora: que `demo_seed_december` reciba el mes y se ejecute cada mes en la demo diaria.
+- **La demo ya no caduca (2026-12-30).** Cada restablecimiento nocturno llena los 30 días siguientes de todos los salones demo (`app.demo_history_seed`). Las citas fijas de diciembre de 2026 que añade `demo_seed_december` pasan a ser historial.
 
 ## Servicios combinados (ADR 0024)
 
