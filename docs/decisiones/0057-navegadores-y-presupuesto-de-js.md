@@ -7,7 +7,7 @@ Los e2e solo corrían en Chromium (móvil y escritorio) y no había ninguna medi
 
 ## Decisiones
 1. **Firefox (escritorio) y WebKit (iPhone 15) solo para el flujo de reserva y gestión de la cita** (`reserva`, `gestion`, `confirmar-asistencia`, `ver-mas-dias`), con el workflow `navegadores.yml`: cada lunes y a mano. Los proyectos de Playwright solo existen con `E2E_NAVEGADORES=todos`, así que `pnpm e2e` y la CI de cada PR no cambian.
-2. **Presupuesto de JS** (`e2e/presupuesto-js.spec.ts`): suma el JS comprimido (gzip) de `/s/<salón>` y falla por encima de 250 KB. El objetivo sigue siendo 100 KB (RNF-71); el tope se baja cuando haya una medida real en la CI (la cifra sale en el registro del test).
+2. **Presupuesto de JS** (`e2e/presupuesto-js.spec.ts`): suma el JS comprimido (gzip) de `/s/<salón>` y falla por encima de 175 KB. Medida real en la CI (2026-12-31): 155 KB, por encima del objetivo de 100 KB (RNF-71). El tope evita que empeore; bajar la cifra (por ejemplo, cargar tarde lo que no se usa en la primera pantalla) queda como mejora.
 3. Sin dependencias nuevas (no se usa Lighthouse CI).
 
 ## Pendiente

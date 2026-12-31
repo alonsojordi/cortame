@@ -8,7 +8,7 @@ import { clientPage, randomIp, seedBookableSalon } from "./booking-helpers";
  * tope de este test es más holgado mientras no haya una primera medida en la CI, y detecta
  * regresiones gordas (una librería entera metida por error). La cifra queda en el informe.
  */
-const TOPE_KB = 250;
+const TOPE_KB = 175;
 
 test("la página pública del salón no pasa del presupuesto de JavaScript", async ({
   page,
