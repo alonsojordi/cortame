@@ -5,8 +5,8 @@ import { clientPage, randomIp, seedBookableSalon } from "./booking-helpers";
 /**
  * Presupuesto de JavaScript de la página pública del salón (RNF-71, ADR 0057). Suma el JS
  * comprimido (gzip) que descarga el navegador al abrirla. El objetivo de RNF-71 es 100 KB; el
- * tope de este test es más holgado mientras no haya una primera medida en la CI, y detecta
- * regresiones gordas (una librería entera metida por error). La cifra queda en el informe.
+ * hoy mide unos 155 KB en la CI (2026-12-31). El tope evita que empeore (una librería entera
+ * metida por error); bajarlo hacia los 100 KB es una mejora pendiente. La cifra queda en el registro.
  */
 const TOPE_KB = 175;
 
