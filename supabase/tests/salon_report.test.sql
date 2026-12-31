@@ -1,7 +1,7 @@
 -- Informes sencillos del propietario (RF-72): cifras, casos límite y acceso cruzado.
 begin;
 
-select plan(21);
+select plan(23);
 
 insert into auth.users (id, email, aud, role)
 values
@@ -166,6 +166,21 @@ select throws_ok(
 select throws_ok(
   $$ select public.salon_report('e1000000-0000-4000-8000-00000000000a', '2026-03-23', '2028-03-23', 8) $$,
   '22023', null, 'el periodo tiene un máximo'
+);
+
+-- Si la cita cancelada tarde la canceló el salón, ya no cuenta como cancelación tardía (ADR 0058).
+reset role;
+update public.appointments set cancelled_by = 'salon' where id = 'e8000000-0000-4000-8000-000000000005';
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object(
+  'sub', 'e1111111-0000-4000-8000-000000000001', 'role', 'authenticated', 'aal', 'aal2')::text, true);
+select is(
+  (select (public.salon_report('e1000000-0000-4000-8000-00000000000a', '2026-03-23', '2026-03-29', 8))->'absences'->>'late_cancellations'),
+  '0', 'la cancelación tardía del salón no cuenta'
+);
+select is(
+  (select (public.salon_report('e1000000-0000-4000-8000-00000000000a', '2026-03-23', '2026-03-29', 8))->'absences'->>'base'),
+  '4', 'y tampoco entra en la base del porcentaje'
 );
 
 select * from finish();
