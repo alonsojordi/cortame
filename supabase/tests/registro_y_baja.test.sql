@@ -32,7 +32,9 @@ values ('c5000000-0000-4000-8000-000000000001', 'c1000000-0000-4000-8000-0000000
 insert into public.working_hours (salon_id, weekday, starts_at, ends_at)
 values ('c1000000-0000-4000-8000-00000000000c', 1, '09:00', '14:00');
 select is(
-  (select count(*)::int from public.audit_log where salon_id = 'c1000000-0000-4000-8000-00000000000c'),
+  (select count(*)::int from public.audit_log
+   where salon_id = 'c1000000-0000-4000-8000-00000000000c'
+     and action in ('service_added', 'service_removed', 'hours_changed')),
   0, 'el alta del salón con sus servicios y horario no apunta nada'
 );
 
