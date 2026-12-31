@@ -1,0 +1,40 @@
+name: sbom
+
+# Lista de materiales de software (SBOM) en cada versión (RNF-34). Se genera con la API oficial
+# del grafo de dependencias de GitHub, en formato SPDX, sin añadir ninguna dependencia:
+# https://docs.github.com/rest/dependency-graph/sboms
+# Se adjunta a la release de la etiqueta vX.Y.Z; con ejecución manual se guarda como artefacto.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sbom:
+    name: SBOM (SPDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el SBOM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H "Accept: application/vnd.github+json" \
+            "repos/${{ github.repository }}/dependency-graph/sbom" \
+            --jq .sbom > cortame-sbom.spdx.json
+          test -s cortame-sbom.spdx.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: cortame-sbom.spdx.json
+      - name: Adjuntarlo a la release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ github.ref_name }}" >/dev/null 2>&1 \
+            || gh release create "${{ github.ref_name }}" --title "${{ github.ref_name }}" --notes "Versión ${{ github.ref_name }}."
+          gh release upload "${{ github.ref_name }}" cortame-sbom.spdx.json --clobber

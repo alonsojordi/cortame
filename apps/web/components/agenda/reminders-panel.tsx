@@ -35,7 +35,7 @@ export async function RemindersPanel({
             </p>
             {row.reminded ? (
               <p className="reminder-done" data-testid="reminded">
-                {t("reminded")}
+                {row.confirmed ? t("confirmedByClient") : t("reminded")}
               </p>
             ) : (
               <form action={remindByWhatsApp}>
