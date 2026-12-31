@@ -215,7 +215,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 ## Informes sencillos (RF-72, ADR 0028)
 
 - **Sin ingresos ni propinas**: no hay cobros registrados. Llegarán con el depósito y la suscripción (prompt 13, de pago y pendiente de decisiones de Jordi).
-- **Las cancelaciones tardías no distinguen quién canceló**: si cancela el salón con menos de 24 horas, también cuenta. Mejora: guardar quién canceló (`cancelled_by`) y contar solo las del cliente.
+- **Las cancelaciones tardías cuentan solo las del cliente** (ADR 0058, `appointments.cancelled_by`). Las anteriores a este cambio y las de demo, que no tienen dato, se cuentan como antes.
 - **El umbral de 24 horas es fijo** (no es el aviso mínimo configurable del salón). Mejora: usar el aviso mínimo del salón.
 - **La ocupación no descuenta las exposiciones como horas libres del profesional** (se cuenta solo el tiempo activo) y no distingue las citas de varios profesionales de un mismo servicio: cada tramo cuenta en el suyo.
 - **Los clientes que no vuelven**: máximo 20 y sin teléfono en la lista (el enlace lleva a la ficha, donde está el botón de llamar). Mejora: exportar la lista y enviar un aviso (necesita el correo del prompt 4).
