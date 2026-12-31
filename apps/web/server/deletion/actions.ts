@@ -6,7 +6,7 @@ import { redirect } from "@/i18n/navigation";
 import { requirePanelSession } from "../auth/guard";
 import { getSalonAccess } from "../salons/queries";
 import { executeSalonDeletion } from "./execute";
-import { getPendingDeletion, WAIT_OPTIONS } from "./queries";
+import { WAIT_OPTIONS } from "./queries";
 
 /**
  * Pedir, cancelar y ejecutar la baja de un salón (RF-65, ADR 0023). Solo el propietario; la base
@@ -71,8 +71,13 @@ export async function cancelDeletion(formData: FormData): Promise<void> {
 /** Borrar ya, cuando la espera ha terminado (sin esperar a la tarea programada). */
 export async function deleteNow(formData: FormData): Promise<void> {
   const { session, locale, salonId } = await ownerOf(formData);
-  const pending = await getPendingDeletion(session, salonId);
-  if (!pending?.due) return redirect({ href: `${PAGE(salonId)}?error=espera`, locale });
+  // La base de datos comprueba de forma explícita: propietario, segundo factor y espera vencida.
+  const { data: due, error: dueError } = await session.supabase.rpc("owner_deletion_due", {
+    p_salon_id: salonId,
+  });
+  if (dueError)
+    return redirect({ href: `${PAGE(salonId)}?error=${failure(dueError.code)}`, locale });
+  if (!due) return redirect({ href: `${PAGE(salonId)}?error=espera`, locale });
   const result = await executeSalonDeletion(salonId);
   if (!result.ok) return redirect({ href: `${PAGE(salonId)}?error=error`, locale });
   // El salón ya no existe: se lleva a la persona a su justificante.

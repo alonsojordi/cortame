@@ -1292,7 +1292,10 @@
       "import": "Va importar clients o cites",
       "import_undone": "Va desfer una importació",
       "deletion_requested": "Va demanar la baixa del saló",
-      "deletion_cancelled": "Va cancel·lar la baixa del saló"
+      "deletion_cancelled": "Va cancel·lar la baixa del saló",
+      "service_added": "Va afegir un servei",
+      "service_removed": "Va treure un servei",
+      "hours_changed": "Va canviar l'horari del saló"
     },
     "importTitle": "Porta dades d'una altra agenda",
     "importHint": "Importa els teus clients i les cites futures des d'un fitxer CSV, amb vista prèvia i la possibilitat de desfer-ho.",

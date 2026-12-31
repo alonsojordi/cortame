@@ -131,7 +131,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Se lee todo en una petición del servidor** (hasta 50.000 filas por tabla y una exportación por minuto y salón; el plan Hobby de Vercel limita memoria y tiempo de las funciones: https://vercel.com/docs/functions/limitations). Mejora para salones muy grandes: generar el archivo en segundo plano y avisar por correo.
 - **Recepción puede llenar el registro** llamando a la función de apuntar la exportación de un cliente, y esas entradas desplazan a las reales en la vista de 200. Mejora: que lleve la ficha exportada y limitar la frecuencia, y paginar.
 - **El registro muestra las últimas 200 entradas** y no se puede filtrar ni descargar. Mejora: paginar y exportar el registro.
-- **El registro no recoge todavía** la baja del salón (RF-65), los cambios de horarios o servicios ni los accesos. Las acciones de los clientes por su enlace tampoco: no son del equipo.
+- **El registro no recoge todavía** los accesos (ADR 0059 ya apunta servicios y horario del salón; la baja ejecutada no se apunta porque el registro desaparece con el salón). Las acciones de los clientes por su enlace tampoco: no son del equipo.
 - **El registro guarda el id de la cuenta**, no su nombre. Si una cuenta se elimina, aparece como «Cuenta que ya no está en el equipo».
 - **La instalación (P8) quedó sin:** página sin conexión y caché de lo estático, atajos «Hoy» y «Nueva cita» en el icono, aviso «cliente sin confirmar» (depende de RF-43, prompt 4), borrado de las suscripciones al revocar el acceso (hoy un dispositivo solo recibe avisos de salones de los que su cuenta sigue siendo miembro: se filtra al enviar), auditoría Lighthouse en la CI (Lighthouse ya no tiene categoría PWA) y el apartado del ADR 0022 sobre lo que la PWA no cubre frente a la app nativa (hápticos, widgets, offline completo).
 
@@ -155,7 +155,7 @@ Mientras Cortame solo lo prueban amigos, staging está en modo prueba. Esto sign
 - **Las copias de seguridad de Supabase no se pueden borrar a la vez**: el plan gratuito no hace copias automáticas (https://supabase.com/kb/faqs/platform/free-plan-backups). Con un plan de pago habría que fijar cuánto tardan en caducar y decirlo en el aviso de privacidad.
 - **Los clientes no reciben aviso** de que el salón se da de baja; el salón es el responsable de su agenda.
 - **La exigencia de exportar es una salvaguarda, no un control de seguridad**: el propietario podría anotar la acción `export` llamando él mismo a `record_audit`. Solo se perjudicaría a sí mismo (es su salón). Mejora: anotar la descarga solo desde el servidor, y una vez entregado el ZIP entero.
-- **`deleteNow` se apoya en la RLS** (`getPendingDeletion` solo devuelve la baja al propietario con segundo factor). Mejora: una función SQL que lo compruebe de forma explícita.
+- **`deleteNow` ya comprueba de forma explícita** (ADR 0059): `owner_deletion_due` exige propietario con segundo factor antes de usar la clave secreta.
 
 ## Fases reales y antelación (ADR 0024)
 

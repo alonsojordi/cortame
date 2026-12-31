@@ -1292,7 +1292,10 @@
       "import": "Imported clients or appointments",
       "import_undone": "Undid an import",
       "deletion_requested": "Requested the salon closure",
-      "deletion_cancelled": "Cancelled the salon closure"
+      "deletion_cancelled": "Cancelled the salon closure",
+      "service_added": "Added a service",
+      "service_removed": "Removed a service",
+      "hours_changed": "Changed the salon hours"
     },
     "importTitle": "Bring data from another diary",
     "importHint": "Import your clients and future appointments from a CSV file, with a preview and the option to undo it.",

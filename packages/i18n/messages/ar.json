@@ -1292,7 +1292,10 @@
       "import": "استورد عملاء أو مواعيد",
       "import_undone": "تراجع عن استيراد",
       "deletion_requested": "طلب إغلاق الصالون",
-      "deletion_cancelled": "ألغى إغلاق الصالون"
+      "deletion_cancelled": "ألغى إغلاق الصالون",
+      "service_added": "أضاف خدمة",
+      "service_removed": "حذف خدمة",
+      "hours_changed": "غيّر ساعات عمل الصالون"
     },
     "importTitle": "جلب بيانات من دفتر مواعيد آخر",
     "importHint": "استورد عملاءك ومواعيدك القادمة من ملف CSV، مع معاينة وإمكانية التراجع.",

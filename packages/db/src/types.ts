@@ -651,6 +651,9 @@ isOneToOne: false
               "id": string,"salon_name": string,"staff_name": string
             }[]
                            },
+"owner_deletion_due":
+{ Args: { "p_salon_id": string }; Returns: boolean
+                           },
 "owner_has_appointments":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },

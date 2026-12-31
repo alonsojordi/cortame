@@ -16,6 +16,9 @@ export const AUDIT_ACTIONS = [
   "import_undone",
   "deletion_requested",
   "deletion_cancelled",
+  "service_added",
+  "service_removed",
+  "hours_changed",
 ] as const;
 
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
