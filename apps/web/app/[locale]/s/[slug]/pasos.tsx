@@ -13,7 +13,8 @@ import { isTestModeFromProcess } from "@/server/env/test-mode";
 import { getPlatformSettings } from "@/server/admin/settings";
 
 import { localDate, longDate, priceLabel, timeLabel } from "@/components/booking/format";
-import { DAYS_SHOWN, TimePicker } from "@/components/booking/time-picker";
+import { dayWindow } from "@/components/booking/day-window";
+import { TimePicker } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
 import { newChallenge } from "@/server/booking/pow";
 
@@ -344,11 +345,11 @@ export async function TimeOrDetails({
   const totalSteps = 3;
   const now = Temporal.Now.instant();
   const today = localDate(now, salon.timeZone);
-  const last = today.add({ days: DAYS_SHOWN - 1 });
+  const window = dayWindow(today, day, salon.maxDaysAhead);
   const days = services[0]
     ? services.length === 1
-      ? await getAvailability(salon, services[0], staffChoice, today, last, { now })
-      : await getComboAvailability(salon, services, staffChoice, today, last, { now })
+      ? await getAvailability(salon, services[0], staffChoice, window.start, window.end, { now })
+      : await getComboAvailability(salon, services, staffChoice, window.start, window.end, { now })
     : [];
   const staffName =
     staffChoice === ANY_STAFF ? t("anyStaff") : salon.staff.find((s) => s.id === staffChoice)?.name;
@@ -427,6 +428,8 @@ export async function TimeOrDetails({
         salonHours={salon.salonHours}
         days={days}
         day={day}
+        today={today}
+        more={window}
         notBefore={Temporal.Now.instant().add({ minutes: salon.minNoticeMinutes })}
         hrefFor={(query) =>
           hrefFor(salon, { ...serviceQuery(services), profesional: staffChoice, ...query })

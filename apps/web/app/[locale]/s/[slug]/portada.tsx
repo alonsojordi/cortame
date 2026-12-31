@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 import { NumericText } from "@/components/numeric-text";
 import { localDate, timeLabel } from "@/components/booking/format";
+
 import { DAYS_SHOWN } from "@/components/booking/time-picker";
 import { Link } from "@/i18n/navigation";
 

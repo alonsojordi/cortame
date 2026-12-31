@@ -18,6 +18,7 @@ function appointment(
     status: "confirmed",
     arrivedAt: null,
     remindedAt: null,
+    confirmed: false,
     source: "manual",
     serviceName: "Corte",
     clientName: "Cliente",

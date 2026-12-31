@@ -33,5 +33,5 @@ El buscador del ADR 0013 ya permite encontrar un salón, pero hay que saber qué
 
 ## Consecuencias
 - En producción el listado empieza vacío: solo salen los salones que activen «Aparecer en el buscador».
-- La demo diaria tarda unos segundos más (unas 2.600 citas más) y tiene datos hasta el 31 de diciembre de 2026. Para otros meses habría que parametrizar el mes en `demo_seed_december`.
+- La demo diaria tarda unos segundos más (unas 2.600 citas más) y tiene datos hasta el 31 de diciembre de 2026 (desde el 30-12-2026, la ventana móvil de 30 días la sustituye, ver docs/06). Para otros meses habría que parametrizar el mes en `demo_seed_december`.
 - Cuando haya más de 100 salones visibles hará falta paginar el listado (docs/06).

@@ -25,7 +25,6 @@ import { getSalonHighlights } from "@/server/booking/highlights";
 
 import { SalonHeader, SalonHero, SoonestBar, soonestFor } from "./portada";
 import { SeveralStep, ServiceStep, TimeOrDetails } from "./pasos";
-
 type Search = Promise<Record<string, string | string[] | undefined>>;
 type Params = Promise<{ slug: string }>;
 

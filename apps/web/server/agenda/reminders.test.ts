@@ -20,6 +20,7 @@ function appointment(overrides: Partial<AgendaAppointment> & { id: string }): Ag
     status: "confirmed",
     arrivedAt: null,
     remindedAt: null,
+    confirmed: false,
     source: "manual",
     serviceName: "Corte",
     clientName: "Ana",
@@ -74,6 +75,22 @@ describe("tomorrowReminders", () => {
       zone,
     );
     expect(rows[0]?.reminded).toBe(true);
+  });
+
+  it("marca las que el cliente ya confirmó desde el enlace", () => {
+    const rows = tomorrowReminders(
+      [
+        appointment({ id: "a", remindedAt: at("09:00", "2026-12-14"), confirmed: true }),
+        appointment({ id: "b", start: at("12:00"), end: at("12:30") }),
+      ],
+      staff,
+      tomorrow,
+      zone,
+    );
+    expect(rows.map((r) => [r.id, r.confirmed])).toEqual([
+      ["a", true],
+      ["b", false],
+    ]);
   });
 
   it("usa el día local del salón, no UTC", () => {
