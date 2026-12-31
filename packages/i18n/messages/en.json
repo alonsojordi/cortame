@@ -588,6 +588,8 @@
     "soonestWhen": "{day}, {time}",
     "choose": "Choose",
     "otherDay": "Or pick another day",
+    "moreDays": "More days",
+    "earlierDays": "Earlier days",
     "freeCount": "{count, plural, one {# free} other {# free}}",
     "full": "full",
     "closed": "closed",
@@ -654,6 +656,9 @@
     "cancelTitle": "Cancel the appointment?",
     "cancelConfirm": "Yes, cancel the appointment",
     "cancelKeep": "No, keep the appointment",
+    "confirm": "I’ll be there",
+    "confirming": "Confirming…",
+    "confirmed": "You have confirmed you’re coming. See you soon!",
     "cancelledTitle": "Appointment cancelled",
     "cancelledText": "The slot is now free for someone else.",
     "pastTitle": "This appointment has already passed",
@@ -1563,7 +1568,8 @@
     "buttonFor": "Remind {name} on WhatsApp",
     "sending": "Opening WhatsApp…",
     "reminded": "Reminded",
+    "confirmedByClient": "Confirmed",
     "with": "with {staff}",
-    "message": "Hi {client}, a reminder of your appointment at {salon}: {day} at {time} ({service}, with {staff}). To change or cancel it: {link}"
+    "message": "Hi {client}, a reminder of your appointment at {salon}: {day} at {time} ({service}, with {staff}). To confirm, change or cancel it: {link}"
   }
 }

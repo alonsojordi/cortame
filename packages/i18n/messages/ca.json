@@ -588,6 +588,8 @@
     "soonestWhen": "{day}, {time}",
     "choose": "Triar",
     "otherDay": "O tria un altre dia",
+    "moreDays": "Veure més dies",
+    "earlierDays": "Dies anteriors",
     "freeCount": "{count, plural, one {# lliure} other {# lliures}}",
     "full": "ple",
     "closed": "tancat",
@@ -654,6 +656,9 @@
     "cancelTitle": "Vols cancel·lar la cita?",
     "cancelConfirm": "Sí, cancel·la la cita",
     "cancelKeep": "No, mantén la cita",
+    "confirm": "Confirmo que vindré",
+    "confirming": "Confirmant…",
+    "confirmed": "Has confirmat l’assistència. T’esperem!",
     "cancelledTitle": "Cita cancel·lada",
     "cancelledText": "El forat ja queda lliure per a una altra persona.",
     "pastTitle": "Aquesta cita ja ha passat",
@@ -1563,7 +1568,8 @@
     "buttonFor": "Recordar per WhatsApp a {name}",
     "sending": "Obrint WhatsApp…",
     "reminded": "Recordat",
+    "confirmedByClient": "Ha confirmat",
     "with": "amb {staff}",
-    "message": "Hola {client}, et recordem la teva cita a {salon}: {day} a les {time} ({service}, amb {staff}). Per canviar-la o cancel·lar-la: {link}"
+    "message": "Hola {client}, et recordem la teva cita a {salon}: {day} a les {time} ({service}, amb {staff}). Per confirmar-la, canviar-la o cancel·lar-la: {link}"
   }
 }

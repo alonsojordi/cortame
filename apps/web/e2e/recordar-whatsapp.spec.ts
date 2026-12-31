@@ -57,6 +57,9 @@ test("recordar por WhatsApp abre el chat con el texto escrito y marca la cita co
   });
   await page.getByRole("button", { name: "Recordar por WhatsApp a Marta Soler" }).click();
   await expect.poll(() => whatsappUrl).toContain("https://wa.me/34600555123?text=");
+  // La visita a WhatsApp termina de cargarse antes de volver al panel: si no, el `goto` de
+  // abajo choca con esa navegación y falla de vez en cuando («interrupted by another navigation»).
+  await page.waitForURL("https://wa.me/**");
 
   const text = new URL(whatsappUrl).searchParams.get("text") ?? "";
   expect(text).toContain(salonName);

@@ -588,6 +588,8 @@
     "soonestWhen": "{day}, {time}",
     "choose": "Wählen",
     "otherDay": "Oder wähle einen anderen Tag",
+    "moreDays": "Weitere Tage",
+    "earlierDays": "Frühere Tage",
     "freeCount": "{count, plural, one {# frei} other {# frei}}",
     "full": "ausgebucht",
     "closed": "geschlossen",
@@ -654,6 +656,9 @@
     "cancelTitle": "Termin absagen?",
     "cancelConfirm": "Ja, Termin absagen",
     "cancelKeep": "Nein, Termin behalten",
+    "confirm": "Ich komme",
+    "confirming": "Wird bestätigt…",
+    "confirmed": "Du hast zugesagt. Bis bald!",
     "cancelledTitle": "Termin abgesagt",
     "cancelledText": "Der Platz ist jetzt für jemand anderen frei.",
     "pastTitle": "Dieser Termin ist schon vorbei",
@@ -1563,7 +1568,8 @@
     "buttonFor": "{name} per WhatsApp erinnern",
     "sending": "WhatsApp wird geöffnet…",
     "reminded": "Erinnert",
+    "confirmedByClient": "Hat zugesagt",
     "with": "mit {staff}",
-    "message": "Hallo {client}, wir erinnern dich an deinen Termin bei {salon}: {day} um {time} ({service}, mit {staff}). Zum Ändern oder Absagen: {link}"
+    "message": "Hallo {client}, wir erinnern dich an deinen Termin bei {salon}: {day} um {time} ({service}, mit {staff}). Zum Bestätigen, Ändern oder Absagen: {link}"
   }
 }
